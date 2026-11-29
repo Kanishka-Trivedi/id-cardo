@@ -1,0 +1,284 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import AppShell from "@/components/shell/AppShell";
+import PageContainer from "@/components/shell/PageContainer";
+import RoleBadge from "@/components/ui/RoleBadge";
+import StatusChip from "@/components/ui/StatusChip";
+import manufacturerService from "@/services/manufacturerService";
+import {
+  Truck,
+  ArrowLeft,
+  CheckCircle2,
+  Building2,
+  QrCode,
+  Printer,
+  Calendar,
+  MapPin,
+  ExternalLink,
+  ShieldCheck,
+  Send,
+} from "lucide-react";
+
+function DispatchManifestContent() {
+  const params = useParams();
+  const router = useRouter();
+  const orderId = params.orderId;
+
+  const [order, setOrder] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [carrier, setCarrier] = useState("BlueDart Express");
+  const [awbNumber, setAwbNumber] = useState("");
+  const [estimatedDelivery, setEstimatedDelivery] = useState("30 Nov 2026");
+  const [shippingAddress, setShippingAddress] = useState("");
+  const [actionSuccess, setActionSuccess] = useState(null);
+
+  useEffect(() => {
+    if (orderId) {
+      loadOrder();
+    }
+  }, [orderId]);
+
+  const loadOrder = async () => {
+    try {
+      const data = await manufacturerService.getOrderById(orderId);
+      setOrder(data);
+      setAwbNumber(data.dispatchDetails?.trackingAwb || `BLD-${Math.floor(10000000 + Math.random() * 90000000)}`);
+      setShippingAddress(data.dispatchDetails?.shippingAddress || `${data.schoolName}, Main Campus Administration`);
+    } catch (err) {
+      console.error("Order not found:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleConfirmDispatch = async (e) => {
+    e.preventDefault();
+    try {
+      await manufacturerService.dispatchOrder(orderId, {
+        carrier,
+        trackingAwb: awbNumber,
+        estimatedDelivery,
+        shippingAddress,
+      });
+      setActionSuccess(`Consignment ${awbNumber} dispatched! School and reseller tracking telemetry updated.`);
+      setTimeout(() => {
+        router.push("/plant/dispatch");
+      }, 1500);
+    } catch (err) {
+      alert("Error confirming dispatch: " + err.message);
+    }
+  };
+
+  if (loading) {
+    return (
+      <AppShell currentRole="plant">
+        <PageContainer title="Loading Dispatch Workstation...">
+          <div className="p-8 text-center text-xs text-slate-400">Loading courier manifest...</div>
+        </PageContainer>
+      </AppShell>
+    );
+  }
+
+  if (!order) {
+    return (
+      <AppShell currentRole="plant">
+        <PageContainer title="Order Not Found">
+          <div className="p-8 text-center space-y-3">
+            <p className="text-xs text-rose-600 font-semibold">Production order not found.</p>
+            <Link
+              href="/plant"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Floor</span>
+            </Link>
+          </div>
+        </PageContainer>
+      </AppShell>
+    );
+  }
+
+  return (
+    <AppShell currentRole="plant">
+      <PageContainer
+        title={`Logistics Dispatch: ${order.id}`}
+        subtitle={`${order.schoolName} • Batch ${order.batchId} (${order.totalQuantity} Cards)`}
+        actions={
+          <div className="flex items-center gap-2">
+            <Link
+              href="/plant/dispatch"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>All Shipments</span>
+            </Link>
+          </div>
+        }
+      >
+        {/* Success Alert */}
+        {actionSuccess && (
+          <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2 text-xs font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            <span>{actionSuccess}</span>
+          </div>
+        )}
+
+        {/* Dispatch Form and Shipping Label Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Dispatch Input Form */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-5">
+            <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+              <div>
+                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                  Carrier Air Manifest Details
+                </h3>
+                <p className="text-[11px] text-slate-500">Record logistics courier assignment & Air Waybill</p>
+              </div>
+              <StatusChip status="pending" label="Ready for Courier" />
+            </div>
+
+            <form onSubmit={handleConfirmDispatch} className="space-y-4 text-xs">
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Designated Courier Partner:
+                </label>
+                <select
+                  value={carrier}
+                  onChange={(e) => setCarrier(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-1 focus:ring-emerald-500"
+                >
+                  <option value="BlueDart Express">BlueDart Express (Priority Air Freight)</option>
+                  <option value="Delhivery Surface">Delhivery Surface Cargo</option>
+                  <option value="DTDC Express Air">DTDC Express Air Priority</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Air Waybill (AWB) Barcode Number:
+                </label>
+                <input
+                  type="text"
+                  value={awbNumber}
+                  onChange={(e) => setAwbNumber(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-900 font-bold focus:ring-1 focus:ring-emerald-500"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Estimated Delivery Date to School:
+                </label>
+                <input
+                  type="text"
+                  value={estimatedDelivery}
+                  onChange={(e) => setEstimatedDelivery(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-900 focus:ring-1 focus:ring-emerald-500"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Destination Delivery Address:
+                </label>
+                <textarea
+                  rows={3}
+                  value={shippingAddress}
+                  onChange={(e) => setShippingAddress(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-1 focus:ring-emerald-500"
+                  required
+                />
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition-colors"
+                >
+                  <Truck className="w-4 h-4" />
+                  <span>Confirm Hand-off to Carrier & Dispatch</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          {/* Printable Shipping Label Preview */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                  Industrial Shipping Label Preview
+                </h3>
+                <button
+                  onClick={() => alert("Printing thermal adhesive shipping label")}
+                  className="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 flex items-center gap-1"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Print Label</span>
+                </button>
+              </div>
+
+              {/* Thermal Label Graphic Box */}
+              <div className="p-6 bg-slate-100 rounded-xl my-4">
+                <div className="bg-white border-2 border-black rounded-lg p-4 text-black space-y-3 font-sans shadow-md">
+                  <div className="flex items-center justify-between border-b-2 border-black pb-2">
+                    <div className="font-black text-sm tracking-wider">ID CARDO DISPATCH</div>
+                    <div className="font-mono text-xs font-bold">{carrier.toUpperCase()}</div>
+                  </div>
+
+                  <div className="text-xs space-y-1">
+                    <div className="text-[10px] uppercase font-bold text-slate-500">SHIP TO:</div>
+                    <div className="font-black text-sm">{order.schoolName}</div>
+                    <div className="text-[11px] text-slate-700">{shippingAddress}</div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 border-t border-b border-black py-2 text-[10px]">
+                    <div>
+                      <span className="text-slate-500">ORDER REF:</span>
+                      <div className="font-mono font-bold text-xs">{order.id}</div>
+                    </div>
+                    <div>
+                      <span className="text-slate-500">TOTAL QUANTITY:</span>
+                      <div className="font-mono font-bold text-xs">{order.totalQuantity} CR80 CARDS</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
+                    <div>
+                      <div className="text-[9px] text-slate-500 font-mono">AWB: {awbNumber}</div>
+                      <div className="font-mono font-bold text-xs">PRIORITY AIR SHIPMENT</div>
+                    </div>
+                    <QrCode className="w-10 h-10" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-xs text-slate-500 text-center">
+              Automated notifications with live GPS link dispatched to School Admin & Reseller upon hand-off.
+            </div>
+          </div>
+        </div>
+      </PageContainer>
+    </AppShell>
+  );
+}
+
+export default function DispatchManifestPage() {
+  return (
+    <React.Suspense
+      fallback={
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
+          <div className="text-xs font-semibold text-slate-400">Loading dispatch workstation...</div>
+        </div>
+      }
+    >
+      <DispatchManifestContent />
+    </React.Suspense>
+  );
+}
