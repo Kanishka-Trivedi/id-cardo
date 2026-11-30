@@ -337,7 +337,7 @@ function StudentPhotoCaptureContent() {
             </div>
 
             {/* VIEWFINDER FRAME (Always houses the <video> element to avoid unmount/remount ref bugs) */}
-            <div className="relative w-64 h-[340px] bg-black rounded-xl overflow-hidden flex items-center justify-center border border-cyan-500/60 shadow-inner">
+            <div className="relative w-full max-w-[260px] sm:w-64 aspect-[3/4] max-h-[340px] bg-black rounded-xl overflow-hidden flex items-center justify-center border border-cyan-500/60 shadow-inner">
               {/* LIVE VIDEO ELEMENT - Always kept mounted so videoRef is never null */}
               <video
                 ref={videoRef}

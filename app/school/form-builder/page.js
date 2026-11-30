@@ -231,7 +231,7 @@ export default function FormBuilderPage() {
         ) : (
           /* FIELD CONFIGURATION TABLE */
           <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+            <div className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-semibold text-slate-800">
                   Configured Student Data Schema ({fields.length} Attributes)

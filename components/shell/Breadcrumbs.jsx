@@ -88,7 +88,7 @@ export default function Breadcrumbs({ customCrumbs, className = "" }) {
   const roleMeta = ROLE_DEFINITIONS[roleKey];
 
   return (
-    <nav aria-label="Breadcrumb" className={`flex items-center gap-1.5 text-xs text-slate-500 font-medium ${className}`}>
+    <nav aria-label="Breadcrumb" className={`flex items-center gap-1 sm:gap-1.5 text-xs text-slate-500 font-medium min-w-0 overflow-hidden ${className}`}>
       <Link href={`/${roleKey}`} className="flex items-center gap-1 hover:text-slate-800 transition-colors shrink-0">
         <Home className="w-3.5 h-3.5 text-slate-400" />
         <span className="hidden sm:inline">ID Cardo</span>
@@ -103,11 +103,11 @@ export default function Breadcrumbs({ customCrumbs, className = "" }) {
           <React.Fragment key={subPath}>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             {isLast ? (
-              <span className="text-slate-900 font-semibold truncate max-w-[160px] sm:max-w-xs">
+              <span className="text-slate-900 font-semibold truncate max-w-[110px] sm:max-w-[180px] md:max-w-xs shrink-0 sm:shrink">
                 {label}
               </span>
             ) : (
-              <Link href={subPath} className="hover:text-slate-800 transition-colors truncate max-w-[120px]">
+              <Link href={subPath} className="hover:text-slate-800 transition-colors truncate max-w-[80px] sm:max-w-[120px] shrink-0 sm:shrink">
                 {label}
               </Link>
             )}

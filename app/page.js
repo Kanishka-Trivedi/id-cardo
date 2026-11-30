@@ -88,7 +88,7 @@ export default function LandingAndSignInPage() {
     },
     {
       id: "admin",
-      label: "Platform Admin",
+      label: "Admin",
       roleTitle: "ID Cardo Operations HQ",
       desc: "System oversight, territory allocations, and audit logs.",
       demoEmail: "admin@idcardo.internal",

@@ -109,7 +109,7 @@ export default function ResellerOverviewPage() {
         </div>
 
         {/* METRICS GRID */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
             <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               Assigned Schools

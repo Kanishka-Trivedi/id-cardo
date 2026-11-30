@@ -107,7 +107,7 @@ export default function TeacherDashboardPage() {
       >
         {/* OFFLINE ENGINE SIMULATION BANNER */}
         {isOffline && (
-          <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-between text-xs text-amber-900 shadow-xs">
+          <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-amber-900 shadow-xs">
             <div className="flex items-center gap-2">
               <WifiOff className="w-4 h-4 text-amber-600 shrink-0" />
               <span>
@@ -118,7 +118,7 @@ export default function TeacherDashboardPage() {
             </div>
             <Link
               href="/teacher/sync"
-              className="px-2.5 py-1 bg-amber-200/80 hover:bg-amber-300 rounded font-semibold text-[11px] text-amber-900 shrink-0 ml-3"
+              className="px-2.5 py-1 bg-amber-200/80 hover:bg-amber-300 rounded font-semibold text-[11px] text-amber-900 shrink-0"
             >
               View Sync Queue
             </Link>
@@ -126,7 +126,7 @@ export default function TeacherDashboardPage() {
         )}
 
         {/* TOP METRIC CARDS (MOBILE-OPTIMIZED) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
             <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               Assigned Cohorts

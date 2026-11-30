@@ -153,7 +153,7 @@ export default function PlantDashboardPage() {
         </div>
 
         {/* Real-time Production KPIs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
             <div className="text-[11px] font-semibold text-slate-500 uppercase">Incoming & Pre-press</div>
             <div className="text-xl font-bold text-slate-900 mt-1">{stats?.incomingCount ?? 2} Orders</div>

@@ -114,7 +114,7 @@ export default function ProductionQueuePage() {
 
         {/* Scheduled Print Jobs Table (P-04) */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+          <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
               <Layers className="w-4 h-4 text-emerald-600" />
               <span>Active Scheduled Jobs in Production Queue ({queueOrders.length})</span>
@@ -130,7 +130,7 @@ export default function ProductionQueuePage() {
             <div className="p-12 text-center text-xs text-slate-400">No print jobs currently in queue.</div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full min-w-[640px] text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500">
                     <th className="py-3 px-4">Order / Job Ref</th>

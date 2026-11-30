@@ -134,28 +134,28 @@ export default function DataTable({
       </div>
 
       {/* Table Action Bar */}
-      <div className="px-6 py-4 border-b border-slate-100 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <div className="relative">
+      <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="relative flex-1 sm:flex-initial min-w-[200px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search students by name or admission no..."
+              placeholder="Search students..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="text-xs sm:text-sm pl-9 pr-3 py-1.5 w-64 sm:w-80 rounded-lg border border-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+              className="text-xs sm:text-sm pl-9 pr-3 py-1.5 w-full sm:w-64 md:w-80 rounded-lg border border-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
             />
           </div>
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer shrink-0"
           >
             <Filter className="w-3.5 h-3.5 text-slate-500" />
             <span>Class 6A (All)</span>
           </button>
         </div>
 
-        <div className="text-xs text-slate-500 flex items-center gap-2">
+        <div className="text-xs text-slate-500 flex items-center justify-between sm:justify-start gap-2">
           <span>
             Selected: <strong className="text-slate-900 font-semibold">{selectedIds.length}</strong> of {data.length}
           </span>
@@ -172,8 +172,8 @@ export default function DataTable({
       </div>
 
       {/* Table Container */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse" aria-label="Student Roster">
+      <div className="overflow-x-auto w-full">
+        <table className="w-full min-w-[640px] text-left border-collapse" aria-label="Student Roster">
           <thead>
             <tr className="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wide select-none">
               <th className="py-3 px-4 w-10 text-center">

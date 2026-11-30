@@ -165,7 +165,7 @@ export default function ProofApprovalsPage() {
             {selectedProof ? (
               <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs flex flex-col items-center">
                 {/* TOOLBAR */}
-                <div className="w-full flex items-center justify-between mb-6 pb-3 border-b border-slate-200">
+                <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-3 border-b border-slate-200">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-slate-700">
                       View Side:

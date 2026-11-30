@@ -131,9 +131,9 @@ function TemplateEditorContent() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* LEFT 2 COLS: INTERACTIVE CARD CANVAS */}
-          <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col items-center justify-between">
+          <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col items-center justify-between">
             {/* CANVAS TOOLBAR */}
-            <div className="w-full flex items-center justify-between border-b border-slate-200 pb-3 mb-6">
+            <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3 mb-6">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-700">Side:</span>
                 <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
@@ -172,20 +172,21 @@ function TemplateEditorContent() {
             </div>
 
             {/* THE INTERACTIVE CR80 CANVAS */}
-            <div
-              className={`relative rounded-2xl shadow-2xl p-6 text-white overflow-hidden border-2 border-slate-800 transition-all ${
-                isHorizontal
-                  ? "w-full max-w-lg aspect-[1.586/1]"
-                  : "w-72 aspect-[1/1.586]"
-              }`}
-              style={{
-                background:
-                  activeSide === "front"
-                    ? `linear-gradient(135deg, ${primaryColor}, ${primaryColor}dd)`
-                    : "#FFFFFF",
-                color: activeSide === "front" ? "#FFFFFF" : "#0F172A",
-              }}
-            >
+            <div className="w-full overflow-x-auto flex items-center justify-center py-2">
+              <div
+                className={`relative rounded-2xl shadow-2xl p-4 sm:p-6 text-white overflow-hidden border-2 border-slate-800 transition-all ${
+                  isHorizontal
+                    ? "w-full max-w-lg aspect-[1.586/1]"
+                    : "w-[260px] sm:w-72 aspect-[1/1.586]"
+                }`}
+                style={{
+                  background:
+                    activeSide === "front"
+                      ? `linear-gradient(135deg, ${primaryColor}, ${primaryColor}dd)`
+                      : "#FFFFFF",
+                  color: activeSide === "front" ? "#FFFFFF" : "#0F172A",
+                }}
+              >
               {/* 3MM BLEED GUIDE OVERLAY */}
               {showBleed && (
                 <div className="absolute inset-2 border border-dashed border-red-400/40 rounded-xl pointer-events-none z-20">
@@ -323,8 +324,9 @@ function TemplateEditorContent() {
                 </div>
               )}
             </div>
+            </div>
 
-            <div className="mt-6 text-slate-400 text-xs font-mono">
+            <div className="mt-6 text-slate-400 text-xs font-mono text-center">
               Trim Size: 85.60 × 53.98 mm • Corner Radius: 3.18 mm • 300 DPI
             </div>
           </div>

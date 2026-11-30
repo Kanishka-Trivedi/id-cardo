@@ -111,7 +111,7 @@ export default function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="dialog-title"
@@ -124,37 +124,37 @@ export default function ConfirmDialog({
     >
       <div
         ref={dialogRef}
-        className="relative w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150"
+        className="relative w-full max-w-md max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150"
       >
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
           disabled={isLoading}
-          className="absolute top-4 right-4 p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 z-10"
           aria-label="Close dialog"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="p-6">
-          <div className="flex items-start gap-4">
+        <div className="p-4 sm:p-6 overflow-y-auto">
+          <div className="flex items-start gap-3 sm:gap-4">
             <div
-              className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center ${currentSeverity.iconBg}`}
+              className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl flex items-center justify-center ${currentSeverity.iconBg}`}
             >
-              <IconComponent className="w-6 h-6 stroke-[2]" />
+              <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" />
             </div>
 
-            <div className="flex-1 pr-4">
+            <div className="flex-1 pr-3 sm:pr-4">
               <h3
                 id="dialog-title"
-                className="text-base font-semibold text-slate-900 tracking-tight"
+                className="text-sm sm:text-base font-semibold text-slate-900 tracking-tight"
               >
                 {title}
               </h3>
               <p
                 id="dialog-description"
-                className="mt-2 text-sm text-slate-600 leading-relaxed"
+                className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed"
               >
                 {description}
               </p>
@@ -163,7 +163,7 @@ export default function ConfirmDialog({
         </div>
 
         {/* Action Footer */}
-        <div className="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-3">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-2.5 sm:gap-3 shrink-0">
           <Button
             ref={cancelBtnRef}
             variant="secondary"

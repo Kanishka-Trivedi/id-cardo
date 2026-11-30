@@ -49,8 +49,8 @@ export default function QualityControlOverviewPage() {
         subtitle="100% optical verification, contactless chip frequency analysis, and automated defect recording"
       >
         {/* Search */}
-        <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-between">
-          <div className="relative w-80">
+        <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
@@ -73,7 +73,7 @@ export default function QualityControlOverviewPage() {
             <div className="p-12 text-center text-xs text-slate-400">No orders currently awaiting QC inspection.</div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full min-w-[640px] text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500">
                     <th className="py-3 px-4">Order ID & Date</th>

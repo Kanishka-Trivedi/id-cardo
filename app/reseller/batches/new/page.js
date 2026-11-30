@@ -159,7 +159,7 @@ export default function ResellerBatchGeneratorWizard() {
         </div>
 
         {/* Step Content Container */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm min-h-[420px] flex flex-col justify-between">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm min-h-[420px] flex flex-col justify-between">
           {/* STEP 1: Select School & Group */}
           {currentStep === 1 && (
             <div className="space-y-4">

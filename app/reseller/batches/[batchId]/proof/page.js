@@ -259,7 +259,7 @@ function WatermarkedProofContent() {
         </div>
 
         {/* Visual Watermarked Proof Viewport */}
-        <div className="bg-slate-900/90 rounded-2xl p-8 min-h-[460px] flex items-center justify-center relative overflow-hidden border border-slate-800 shadow-inner">
+        <div className="bg-slate-900/90 rounded-2xl p-4 sm:p-8 min-h-[380px] sm:min-h-[460px] flex items-center justify-center relative overflow-x-auto border border-slate-800 shadow-inner w-full">
           {/* Simulated 1:1 CR80 ID Card with scale */}
           <div
             style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "center center" }}
