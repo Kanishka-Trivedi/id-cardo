@@ -3,6 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Boxes } from "@/components/ui/background-boxes";
+import LifecycleFlow from "@/components/landing/LifecycleFlow";
+import EcosystemBento from "@/components/landing/EcosystemBento";
+import RadialBurst from "@/components/landing/RadialBurst";
+import DitheredFooter from "@/components/landing/DitheredFooter";
+import { cn } from "@/lib/utils";
 import {
   Shield,
   Building2,
@@ -13,7 +19,6 @@ import {
   Lock,
   Mail,
   CheckCircle2,
-  Sparkles,
   QrCode,
   FileCheck2,
   Camera,
@@ -23,6 +28,9 @@ import {
   ChevronRight,
   ClipboardCheck,
   UserCheck,
+  ChevronDown,
+  Menu,
+  X,
 } from "lucide-react";
 
 export default function LandingAndSignInPage() {
@@ -32,6 +40,7 @@ export default function LandingAndSignInPage() {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [isDemoMode, setIsDemoMode] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const roleProfiles = [
     {
@@ -131,415 +140,399 @@ export default function LandingAndSignInPage() {
     }, 350);
   };
 
-  const workflowSteps = [
-    {
-      step: "01",
-      title: "School Registration",
-      desc: "Schools register with verified institutional details and affiliation credentials.",
-      icon: Building2,
-    },
-    {
-      step: "02",
-      title: "Student Data & Photos",
-      desc: "Teachers collect rosters and capture photos using guided 3:4 passport camera framing.",
-      icon: Camera,
-    },
-    {
-      step: "03",
-      title: "Card Design Studio",
-      desc: "Resellers apply approved school branding, color themes, and dynamic field layouts.",
-      icon: Layers,
-    },
-    {
-      step: "04",
-      title: "School Proof Review",
-      desc: "Principals inspect watermarked digital proofs and request revisions before print sign-off.",
-      icon: FileCheck2,
-    },
-    {
-      step: "05",
-      title: "Industrial Production",
-      desc: "Orders flow to certified print plants with 300 DPI pre-flight and quality control checks.",
-      icon: Factory,
-    },
-    {
-      step: "06",
-      title: "Packaged Delivery",
-      desc: "Cards are packaged by class and section, then dispatched with express carrier tracking.",
-      icon: Truck,
-    },
-  ];
-
-  const stakeholderBenefits = [
-    {
-      role: "Schools & Principals",
-      icon: Building2,
-      color: "text-blue-600",
-      bgColor: "bg-blue-50 border-blue-200",
-      benefits: [
-        "Eliminate error-prone manual spreadsheets and photo mix-ups.",
-        "Review and approve digital card proofs before mass printing.",
-        "Maintain strict control over student data sharing permissions.",
-      ],
-    },
-    {
-      role: "Teachers & Staff",
-      icon: GraduationCap,
-      color: "text-cyan-600",
-      bgColor: "bg-cyan-50 border-cyan-200",
-      benefits: [
-        "Mobile camera studio with built-in 3:4 passport alignment guides.",
-        "Quick class roster management with missing field indicators.",
-        "Offline draft saving for seamless classroom data collection.",
-      ],
-    },
-    {
-      role: "Reseller Partners",
-      icon: Store,
-      color: "text-amber-600",
-      bgColor: "bg-amber-50 border-amber-200",
-      benefits: [
-        "Protected territorial assignments to prevent duplicate outreach.",
-        "Powerful drag-and-drop template editor and 10-step batch generator.",
-        "Transparent order tracking, margin views, and direct plant routing.",
-      ],
-    },
-    {
-      role: "Manufacturing Plants",
-      icon: Factory,
-      color: "text-emerald-600",
-      bgColor: "bg-emerald-50 border-emerald-200",
-      benefits: [
-        "Automated 6-point pre-press validation (DPI, bleed, CMYK, barcodes).",
-        "Clear floor queue scheduling across high-speed press lines.",
-        "Systematic class-wise carton packing and shipping label generation.",
-      ],
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-between selection:bg-blue-600 selection:text-white">
-      {/* Top Header */}
-      <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 cursor-pointer">
-            <div className="bg-white rounded-lg px-2.5 py-1.5 flex items-center justify-center shadow-xs">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between overflow-x-hidden selection:bg-blue-600 selection:text-white">
+      {/* Solidroad-style White Navbar with Inverted Corner Fillets */}
+      <header className="fixed top-0 inset-x-0 z-50 flex justify-center pointer-events-none">
+        {/* Full-width white top strip running across viewport */}
+        <div className="absolute top-0 inset-x-0 h-3 sm:h-3.5 bg-white pointer-events-none" />
+
+        <div className="relative w-full max-w-6xl bg-white text-slate-800 rounded-b-[18px] sm:rounded-b-[24px] shadow-xl shadow-slate-950/20 px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between pointer-events-auto">
+          {/* Left Inverted Corner Ear (Seamless concave transition from top bar) */}
+          <svg
+            className="hidden lg:block absolute top-[14px] -left-5 w-5 h-5 fill-white pointer-events-none"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+          >
+            <path d="M0,0 L20,0 L20,20 A 20 20 0 0,0 0,0 Z" />
+          </svg>
+
+          {/* Right Inverted Corner Ear (Seamless concave transition to top bar) */}
+          <svg
+            className="hidden lg:block absolute top-[14px] -right-5 w-5 h-5 fill-white pointer-events-none"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+          >
+            <path d="M0,20 A 20 20 0 0,1 20,0 L0,0 Z" />
+          </svg>
+
+          {/* Desktop Left Nav - Perfectly sized and left-aligned */}
+          <nav className="hidden lg:flex flex-1 items-center justify-start gap-5 xl:gap-6 text-[13px] font-medium text-slate-700">
+            <a href="#how-it-works" className="hover:text-slate-950 transition-colors whitespace-nowrap">
+              How It Works
+            </a>
+            <a href="#benefits" className="hover:text-slate-950 transition-colors whitespace-nowrap">
+              Stakeholder Benefits
+            </a>
+            <Link
+              href="/register/school"
+              className="hover:text-slate-950 transition-colors whitespace-nowrap"
+            >
+              School Sign-Up
+            </Link>
+          </nav>
+
+          {/* Center Brand Logo (Desktop) - True Mathematical Center */}
+          <div className="hidden lg:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+            <Link href="/" className="flex items-center justify-center cursor-pointer">
               <img
                 src="/brand/iCardo ERP Logo.svg"
                 alt="iCardo ERP"
                 className="h-7 w-auto object-contain"
               />
-            </div>
-            <span className="hidden sm:inline-block text-[10px] font-semibold text-slate-400 border border-slate-700 bg-slate-800 px-2 py-0.5 rounded-full">
-              School ID Lifecycle Platform
-            </span>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
-            <a href="#how-it-works" className="hover:text-white transition-colors">
-              How It Works
-            </a>
-            <a href="#benefits" className="hover:text-white transition-colors">
-              Stakeholder Benefits
-            </a>
-            <Link href="/register/school" className="hover:text-blue-400 transition-colors">
-              School Sign-Up
             </Link>
-            <Link href="/verify/DEMO-CARD-TOKEN-881" className="hover:text-emerald-400 transition-colors">
+          </div>
+
+          {/* Mobile & Tablet Header Bar (Logo left, Hamburger right) */}
+          <div className="flex lg:hidden items-center justify-between w-full">
+            <Link href="/" className="flex items-center cursor-pointer">
+              <img
+                src="/brand/iCardo ERP Logo.svg"
+                alt="iCardo ERP"
+                className="h-6 sm:h-7 w-auto object-contain"
+              />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open menu"
+              className="p-1.5 text-slate-700 hover:text-slate-950 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Desktop Right Nav & CTAs - Balanced against left side */}
+          <div className="hidden lg:flex flex-1 items-center justify-end gap-4 xl:gap-5">
+            <Link
+              href="/verify/DEMO-CARD-TOKEN-881"
+              className="text-[13px] font-medium text-slate-700 hover:text-slate-950 transition-colors whitespace-nowrap"
+            >
               Verify Card QR
             </Link>
-          </nav>
-
-          <div className="flex items-center gap-2">
+            <a
+              href="#signin"
+              className="text-[13px] font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Sign in
+            </a>
             <Link
               href="/register/school"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-sm transition-all"
+              className="bg-[#22c55e] hover:bg-[#16a34a] text-white text-[13px] font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-sm hover:shadow transition-all cursor-pointer whitespace-nowrap"
             >
-              <span>Register School</span>
+              <span>Register</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
+
+        {/* Mobile & Tablet Menu Card */}
+        {mobileMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-start justify-center p-4 sm:p-6 pointer-events-auto overflow-y-auto"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <div
+              className="bg-white text-slate-900 rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-200 mt-2 space-y-4 max-h-[calc(100dvh-2rem)] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Card Top: Logo and Close Button */}
+              <div className="flex items-center justify-between pb-2">
+                <img
+                  src="/brand/iCardo ERP Logo.svg"
+                  alt="iCardo ERP"
+                  className="h-7 w-auto object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close menu"
+                  className="p-1 rounded-full text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors cursor-pointer"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              {/* Stacked Links with Dividers - Original links */}
+              <div className="space-y-1">
+                <a
+                  href="#how-it-works"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-3 text-slate-900 font-medium text-base hover:text-blue-600 transition-colors"
+                >
+                  How It Works
+                </a>
+                <div className="border-b border-slate-100" />
+
+                <a
+                  href="#benefits"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-3 text-slate-900 font-medium text-base hover:text-blue-600 transition-colors"
+                >
+                  Stakeholder Benefits
+                </a>
+                <div className="border-b border-slate-100" />
+
+                <Link
+                  href="/register/school"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-3 text-slate-900 font-medium text-base hover:text-blue-600 transition-colors"
+                >
+                  School Sign-Up
+                </Link>
+                <div className="border-b border-slate-100" />
+
+                <Link
+                  href="/verify/DEMO-CARD-TOKEN-881"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-3 text-slate-900 font-medium text-base hover:text-blue-600 transition-colors"
+                >
+                  Verify Card QR
+                </Link>
+              </div>
+
+              {/* Bottom Action Row: Sign in on left, Register Green Pill Button on right */}
+              <div className="pt-4 flex items-center justify-between">
+                <a
+                  href="#signin"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm font-semibold text-slate-800 hover:text-slate-950 transition-colors cursor-pointer"
+                >
+                  Sign in
+                </a>
+                <Link
+                  href="/register/school"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="bg-[#22c55e] hover:bg-[#16a34a] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                >
+                  <span>Register</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* Hero Section & Sign-In Grid */}
-      <section className="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Column: Business Value Proposition */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-950/60 border border-blue-800/60 rounded-full text-xs text-blue-300 font-medium mx-auto lg:mx-0">
-                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                <span>Complete School ID Card Lifecycle Management</span>
-              </div>
+      {/* Hero Section with Aceternity Background Boxes & Dashboard Preview Mockup */}
+      <section className="relative overflow-hidden border-b border-slate-800/80 bg-slate-950 min-h-[calc(100svh)] lg:min-h-[640px] lg:h-screen flex flex-col justify-between pt-20 pb-0 sm:pt-24 lg:pt-22">
+        {/* Radial mask overlay for smooth vignette fade */}
+        <div className="absolute inset-0 w-full h-full bg-slate-950 z-10 [mask-image:radial-gradient(transparent,white)] pointer-events-none" />
+        <Boxes />
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-                From Student Registration to Delivered ID Cards,{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-amber-300">
-                  Fully Streamlined.
-                </span>
-              </h1>
+        <div className="relative z-20 max-w-[1400px] mx-auto px-5 sm:px-8 lg:pl-4 xl:pl-6 lg:pr-8 w-full flex flex-col lg:flex-row items-start justify-between gap-6 flex-1 pointer-events-none pb-0">
+          {/* Left Column: Clean alignment on mobile/tablet, shifted further left on desktop */}
+          <div className="w-full max-w-md lg:max-w-[400px] xl:max-w-[460px] space-y-4 sm:space-y-5 text-left pt-2 sm:pt-3 md:pt-4 lg:pt-1.5 pointer-events-auto self-start z-10 ml-0 lg:-ml-4">
+            <h1 className="font-['Boska',Georgia,serif] font-light text-2xl sm:text-3xl md:text-[2rem] lg:text-[2.15rem] text-white tracking-[-0.01em] leading-[1.2] select-none text-left">
+              From Student Records to<br />
+              <span className="font-['Atavian','Boska',Georgia,serif] font-normal italic text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-cyan-200 to-amber-200">
+                Delivered ID Cards.
+              </span>
+            </h1>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
-                ID Cardo connects schools, classroom teachers, authorized design partners, and
-                manufacturing plants on a single operational platform. Replace scattered
-                spreadsheets and physical proof cycles with structured digital approvals and
-                organized production.
-              </p>
+            <p className="font-['Boska',Georgia,serif] font-light text-[15px] sm:text-base text-slate-300/90 leading-relaxed max-w-[340px] select-none text-left">
+              Manage student information, approvals, card production and delivery — all through one connected platform.
+            </p>
 
-              {/* Highlights List */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left">
-                <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="font-bold text-white text-xs mb-1 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                    Zero Photo Confusion
-                  </div>
-                  <p className="text-[11px] text-slate-400 leading-normal">
-                    Class-wise photo capture with real-time passport framing.
-                  </p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="font-bold text-white text-xs mb-1 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                    School-Approved Proofs
-                  </div>
-                  <p className="text-[11px] text-slate-400 leading-normal">
-                    Principals inspect digital proofs before cards are printed.
-                  </p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                  <div className="font-bold text-white text-xs mb-1 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    Factory Direct Fulfillment
-                  </div>
-                  <p className="text-[11px] text-slate-400 leading-normal">
-                    Pre-press verified files sent directly to printing presses.
-                  </p>
-                </div>
-              </div>
+            {/* Hero CTA - Try now taking to sign in */}
+            <div className="pt-1 sm:pt-2">
+              <a
+                href="#signin"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-full shadow-md shadow-blue-600/30 transition-all cursor-pointer pointer-events-auto"
+              >
+                <span>Try now</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
+          </div>
+        </div>
 
-            {/* Right Column: Role-Based Sign-In Panel */}
-            <div className="lg:col-span-5 w-full max-w-md mx-auto">
-              <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-base font-bold text-slate-900">Sign In to ID Cardo</h2>
-                    <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600">
-                      Multi-Role Portal
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Select your operational role to access your dedicated workspace.
-                  </p>
+        {/* Dashboard Mockup - Anchored neatly on mobile/tablet and pinned bottom-right on desktop */}
+        <div className="relative z-20 w-full pl-5 sm:pl-10 lg:pl-0 lg:w-[55%] xl:w-[58%] lg:absolute lg:bottom-0 lg:right-0 pointer-events-auto mt-8 sm:mt-10 lg:mt-0 flex justify-end">
+          <div className="w-full relative rounded-tl-xl sm:rounded-tl-2xl md:rounded-tl-3xl border-t border-l border-slate-700/80 bg-slate-900/95 shadow-2xl shadow-black/90 overflow-hidden transition-transform hover:scale-[1.008] duration-300">
+            {/* Dashboard image */}
+            <img
+              src="/screenshots/school-overview.png"
+              alt="ID Cardo School Admin Dashboard"
+              className="w-full h-auto object-cover object-top max-h-[280px] sm:max-h-[400px] md:max-h-[460px] lg:max-h-[66vh] xl:max-h-[70vh]"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Visual Workflow Section - LifecycleFlow */}
+      <LifecycleFlow />
+
+      {/* Stakeholder Value Bento Grid */}
+      <EcosystemBento />
+
+      {/* Radial Fibre-Burst Showcase Section */}
+      <section className="relative overflow-hidden bg-white border-b border-slate-200">
+        <RadialBurst className="h-[250px] sm:h-[360px] md:h-[480px] lg:h-[600px]" />
+      </section>
+
+      {/* Multi-Role Portal Sign-In Section (At End of Page) */}
+      <section id="signin" className="py-16 sm:py-24 md:py-32 border-b border-slate-800 bg-slate-950 relative overflow-hidden">
+        {/* Radial mask overlay for smooth vignette fade */}
+        <div className="absolute inset-0 w-full h-full bg-slate-950 z-10 [mask-image:radial-gradient(transparent,white)] pointer-events-none" />
+        <Boxes />
+
+        {/* Ambient radial glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[750px] h-[550px] bg-blue-600/15 blur-[140px] rounded-full pointer-events-none z-10" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-20 space-y-8 sm:space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3 px-2">
+            <h2 className="font-['Boska',Georgia,serif] font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-[-0.015em] leading-[1.2]">
+              Sign In to Your <span className="font-['Atavian','Boska',Georgia,serif] italic font-normal text-[#38bdf8]">Workspace</span>
+            </h2>
+            <p className="font-['Atavian',Georgia,serif] text-sm sm:text-base md:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto">
+              Select your operational role below to access your dedicated dashboard. Use the instant demo credentials toggle for functional evaluation.
+            </p>
+          </div>
+
+          {/* Centered Sign-In Card - Responsive Width & Padding */}
+          <div className="w-full max-w-xl mx-auto pointer-events-auto">
+            <div className="bg-white text-slate-900 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-9 shadow-2xl shadow-blue-950/50 border border-slate-200/90 space-y-5 sm:space-y-6">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900">Sign In to ID Cardo</h2>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-100">
+                    MULTI-ROLE PORTAL
+                  </span>
                 </div>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1.5">
+                  Select your operational role below to enter your dedicated environment.
+                </p>
+              </div>
 
-                {/* Role Tabs */}
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">
-                    Select Your Role
-                  </label>
-                  <div className="grid grid-cols-5 gap-1 p-1 bg-slate-100 rounded-xl">
-                    {roleProfiles.map((role) => {
-                      const Icon = role.icon;
-                      const isSelected = selectedRole === role.id;
-                      return (
-                        <button
-                          key={role.id}
-                          type="button"
-                          onClick={() => handleSelectRole(role)}
-                          className={`py-2 px-1 rounded-lg flex flex-col items-center gap-1 transition-all text-center cursor-pointer ${isSelected
-                            ? "bg-white shadow-sm ring-2 ring-slate-900"
-                            : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/60"
-                            }`}
-                          title={role.roleTitle}
-                        >
-                          <Icon className={`w-4 h-4 ${isSelected ? role.color : ""}`} />
-                          <span className="text-[10px] font-bold truncate max-w-full leading-tight">
-                            {role.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Selected Role Summary Card */}
-                <div className={`p-3 rounded-xl border text-xs flex items-center justify-between ${currentRole.accent}`}>
-                  <div className="min-w-0 flex-1 mr-2">
-                    <div className="font-bold truncate">{currentRole.roleTitle}</div>
-                    <div className="text-[11px] opacity-85 truncate">{currentRole.desc}</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleToggleDemoMode}
-                    className={`text-[10px] font-semibold px-2 py-1 rounded transition-colors shrink-0 cursor-pointer ${isDemoMode
-                      ? "bg-slate-900 text-white font-bold"
-                      : "bg-white/80 hover:bg-white text-slate-700 border border-slate-300"
-                      }`}
-                  >
-                    {isDemoMode ? "Demo Mode ON" : "Fill Demo Info"}
-                  </button>
-                </div>
-
-                {/* Credentials Form */}
-                <form onSubmit={handleSignIn} className="space-y-3.5 text-xs">
-                  <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
-                      Email / User Identifier
-                    </label>
-                    <div className="relative">
-                      <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="Enter your registered email address"
-                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <label className="font-semibold text-slate-700">Password</label>
-                      <Link
-                        href="/auth/reset-password"
-                        className="text-[11px] text-blue-600 hover:underline font-medium"
+              {/* Role Tabs - 3-col on mobile, 5-col on sm+ so labels never truncate */}
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2.5">
+                  Select Your Role
+                </label>
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2 p-1.5 bg-slate-100 rounded-2xl">
+                  {roleProfiles.map((role) => {
+                    const Icon = role.icon;
+                    const isSelected = selectedRole === role.id;
+                    return (
+                      <button
+                        key={role.id}
+                        type="button"
+                        onClick={() => handleSelectRole(role)}
+                        className={`py-2.5 px-1.5 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-center cursor-pointer ${isSelected
+                          ? "bg-white shadow-md ring-2 ring-slate-900"
+                          : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/60"
+                          }`}
+                        title={role.roleTitle}
                       >
-                        Forgot Password?
-                      </Link>
-                    </div>
-                    <div className="relative">
-                      <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                      <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••••••"
-                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-xs disabled:opacity-50 cursor-pointer"
-                  >
-                    <span>
-                      {submitting
-                        ? "Opening Dashboard..."
-                        : `Sign In to ${currentRole.roleTitle}`}
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-
-                {/* Public Gateway Quick Access */}
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                  <Link href="/register/school" className="hover:text-blue-600 flex items-center gap-1 font-medium">
-                    <Building2 className="w-3 h-3 text-blue-600" />
-                    <span>School Registration</span>
-                  </Link>
-                  <span>•</span>
-                  <Link href="/verify/DEMO-CARD-TOKEN-881" className="hover:text-emerald-600 flex items-center gap-1 font-medium">
-                    <QrCode className="w-3 h-3 text-emerald-600" />
-                    <span>Card QR Verification</span>
-                  </Link>
+                        <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${isSelected ? role.color : ""}`} />
+                        <span className="text-[10px] sm:text-[11px] font-bold leading-tight">
+                          {role.label}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
+
+              {/* Selected Role Summary Card */}
+              <div className={`p-3.5 sm:p-4 rounded-2xl border text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${currentRole.accent}`}>
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold text-sm">{currentRole.roleTitle}</div>
+                  <div className="text-xs opacity-85 mt-0.5 leading-snug">{currentRole.desc}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleToggleDemoMode}
+                  className={`text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${isDemoMode
+                    ? "bg-slate-900 text-white"
+                    : "bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-xs"
+                    }`}
+                >
+                  {isDemoMode ? "Demo Mode ON" : "Fill Demo Info"}
+                </button>
+              </div>
+
+              {/* Credentials Form */}
+              <form onSubmit={handleSignIn} className="space-y-4 text-xs sm:text-sm">
+                <div>
+                  <label className="block font-semibold text-slate-700 mb-1.5">
+                    Email / User Identifier
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Enter your registered email address"
+                      className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="font-semibold text-slate-700">Password</label>
+                    <Link
+                      href="/auth/reset-password"
+                      className="text-xs text-blue-600 hover:underline font-medium"
+                    >
+                      Forgot Password?
+                    </Link>
+                  </div>
+                  <div className="relative">
+                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••••••"
+                      className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3 px-5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-lg shadow-slate-900/10 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm disabled:opacity-50 cursor-pointer mt-2"
+                >
+                  <span>
+                    {submitting
+                      ? "Opening Dashboard..."
+                      : `Sign In to ${currentRole.roleTitle}`}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
+
+              {/* Public Gateway Quick Access */}
+              <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs text-slate-500">
+                <Link href="/register/school" className="hover:text-blue-600 flex items-center gap-1.5 font-medium transition-colors">
+                  <Building2 className="w-4 h-4 text-blue-600" />
+                  <span>School Registration</span>
+                </Link>
+                <span className="hidden sm:inline">•</span>
+                <Link href="/verify/DEMO-CARD-TOKEN-881" className="hover:text-emerald-600 flex items-center gap-1.5 font-medium transition-colors">
+                  <QrCode className="w-4 h-4 text-emerald-600" />
+                  <span>Card QR Verification</span>
+                </Link>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Visual Workflow Section */}
-      <section id="how-it-works" className="py-14 sm:py-20 border-b border-slate-800 bg-slate-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
-              Step-by-Step Architecture
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              The Complete School ID Card Lifecycle
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              How ID Cardo orchestrates data collection, template design, institutional sign-off,
-              and plant fulfillment in one continuous workflow.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {workflowSteps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.step}
-                  className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 relative group hover:border-slate-700 transition-colors"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-slate-800 text-blue-400 flex items-center justify-center font-bold">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="font-mono text-xs font-bold text-slate-500">
-                      STEP {step.step}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-white mb-2">{step.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">{step.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Stakeholder Benefits Section */}
-      <section id="benefits" className="py-14 sm:py-20 border-b border-slate-800 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
-              Stakeholder Value
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Built for Every Partner in the Ecosystem
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Clear responsibilities, shared visibility, and zero operational friction.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {stakeholderBenefits.map((stakeholder) => {
-              const Icon = stakeholder.icon;
-              return (
-                <div
-                  key={stakeholder.role}
-                  className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 space-y-4"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${stakeholder.bgColor}`}>
-                      <Icon className={`w-5 h-5 ${stakeholder.color}`} />
-                    </div>
-                    <h3 className="text-base font-bold text-white">{stakeholder.role}</h3>
-                  </div>
-
-                  <ul className="space-y-2.5 text-xs text-slate-300">
-                    {stakeholder.benefits.map((benefit, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span className="leading-relaxed">{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
@@ -559,27 +552,8 @@ export default function LandingAndSignInPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-800 bg-slate-950/90 py-6 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div>
-            © 2026-27 ID Cardo Technologies Pvt Ltd. All rights reserved. Registered Indian SaaS Platform.
-          </div>
-          <div className="flex items-center gap-4 text-[11px]">
-            <Link href="/maintenance" className="hover:text-slate-300">
-              System Telemetry
-            </Link>
-            <span>•</span>
-            <Link href="/register/school" className="hover:text-slate-300">
-              School Sign-Up
-            </Link>
-            <span>•</span>
-            <Link href="/verify/DEMO-CARD-TOKEN-881" className="hover:text-slate-300">
-              QR Verification Demo
-            </Link>
-          </div>
-        </div>
-      </footer>
+      {/* Dithered Footer with Electric Blue field and site data */}
+      <DitheredFooter accent="#00d2ff" />
     </div>
   );
 }
