@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="crestGold" x1="18" y1="12" x2="102" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="crestNavy" x1="20" y1="16" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0a1945"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer gold seal rim -->
+  <circle cx="60" cy="60" r="56" fill="url(#crestGold)"/>
+  <circle cx="60" cy="60" r="51" fill="url(#crestNavy)"/>
+  <circle cx="60" cy="60" r="46" stroke="url(#crestGold)" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+  <!-- Inner shield -->
+  <path d="M60 22 L88 33 V58 C88 76 74 88 60 95 C46 88 32 76 32 58 V33 L60 22 Z" fill="#0f296b" stroke="url(#crestGold)" stroke-width="2"/>
+  <!-- Torch / Flame -->
+  <path d="M60 31 C63.5 36 64.5 40 62 43.5 C61 45 59 45 58 43.5 C55.5 40 56.5 36 60 31 Z" fill="#fbbf24"/>
+  <rect x="57.5" y="45" width="5" height="11" rx="1.5" fill="url(#crestGold)"/>
+  <!-- Open Book -->
+  <path d="M40 62 C47 59 54 60 60 64 C66 60 73 59 80 62 V75 C73 72 66 73 60 77 C54 73 47 72 40 75 Z" fill="#ffffff" fill-opacity="0.95"/>
+  <path d="M60 64 V77" stroke="#1e3a8a" stroke-width="1.5"/>
+  <!-- School monogram accent -->
+  <path d="M45 84 H75" stroke="url(#crestGold)" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="60" cy="14" r="2.2" fill="#fef3c7"/>
+  <circle cx="60" cy="106" r="2.2" fill="#fef3c7"/>
+</svg>

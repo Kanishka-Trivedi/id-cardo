@@ -8,6 +8,7 @@ import LifecycleFlow from "@/components/landing/LifecycleFlow";
 import EcosystemBento from "@/components/landing/EcosystemBento";
 import RadialBurst from "@/components/landing/RadialBurst";
 import DitheredFooter from "@/components/landing/DitheredFooter";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import { cn } from "@/lib/utils";
 import {
   Shield,
@@ -226,13 +227,23 @@ export default function LandingAndSignInPage() {
             >
               Sign in
             </a>
-            <Link
-              href="/register/school"
-              className="bg-[#22c55e] hover:bg-[#16a34a] text-white text-[13px] font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-sm hover:shadow transition-all cursor-pointer whitespace-nowrap"
-            >
-              <span>Register</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <LiquidGlassButton
+              label="Register"
+              link="/register"
+              material="tinted"
+              surface="light"
+              tint="#16a34a"
+              tintStrength={0.74}
+              textColor="#FFFFFF"
+              textShadow="0 1px 2px rgba(0, 0, 0, 0.25)"
+              focusColor="#16a34a"
+              icon="arrow"
+              padding="8px 18px"
+              minHeight={38}
+              gap="6px"
+              font={{ fontSize: "13px", fontWeight: 600 }}
+              glass={{ blur: 5, shoulder: 9, refraction: 75 }}
+            />
           </div>
         </div>
 
@@ -310,14 +321,24 @@ export default function LandingAndSignInPage() {
                 >
                   Sign in
                 </a>
-                <Link
-                  href="/register/school"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="bg-[#22c55e] hover:bg-[#16a34a] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
-                >
-                  <span>Register</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <LiquidGlassButton
+                  label="Register"
+                  link="/register"
+                  onTap={() => setMobileMenuOpen(false)}
+                  material="tinted"
+                  surface="light"
+                  tint="#16a34a"
+                  tintStrength={0.74}
+                  textColor="#FFFFFF"
+                  textShadow="0 1px 2px rgba(0, 0, 0, 0.25)"
+                  focusColor="#16a34a"
+                  icon="arrow"
+                  padding="9px 20px"
+                  minHeight={40}
+                  gap="6px"
+                  font={{ fontSize: "13px", fontWeight: 600 }}
+                  glass={{ blur: 5, shoulder: 9, refraction: 75 }}
+                />
               </div>
             </div>
           </div>
@@ -344,15 +365,21 @@ export default function LandingAndSignInPage() {
               Manage student information, approvals, card production and delivery — all through one connected platform.
             </p>
 
-            {/* Hero CTA - Try now taking to sign in */}
-            <div className="pt-1 sm:pt-2">
-              <a
-                href="#signin"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-full shadow-md shadow-blue-600/30 transition-all cursor-pointer pointer-events-auto"
-              >
-                <span>Try now</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+            {/* Hero CTA - Liquid Glass Try now button taking to sign in */}
+            <div className="pt-1 sm:pt-2 pointer-events-auto">
+              <LiquidGlassButton
+                label="Try now"
+                link="#signin"
+                material="tinted"
+                surface="dark"
+                tint="#3b82f6"
+                textColor="#FFFFFF"
+                icon="arrow"
+                padding="12px 24px"
+                gap="8px"
+                font={{ fontSize: "14px", fontWeight: 600 }}
+                glass={{ blur: 3, shoulder: 10, refraction: 75 }}
+              />
             </div>
           </div>
         </div>
@@ -522,9 +549,13 @@ export default function LandingAndSignInPage() {
 
               {/* Public Gateway Quick Access */}
               <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs text-slate-500">
-                <Link href="/register/school" className="hover:text-blue-600 flex items-center gap-1.5 font-medium transition-colors">
+                <Link href="/register" className="hover:text-blue-600 flex items-center gap-1.5 font-semibold text-blue-600 transition-colors">
                   <Building2 className="w-4 h-4 text-blue-600" />
-                  <span>School Registration</span>
+                  <span>Create / Register Account</span>
+                </Link>
+                <span className="hidden sm:inline">•</span>
+                <Link href="/register/school" className="hover:text-slate-900 font-medium transition-colors">
+                  <span>School Wizard</span>
                 </Link>
                 <span className="hidden sm:inline">•</span>
                 <Link href="/verify/DEMO-CARD-TOKEN-881" className="hover:text-emerald-600 flex items-center gap-1.5 font-medium transition-colors">

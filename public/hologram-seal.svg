@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="holoGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#a5b4fc" stop-opacity="0.9"/>
+      <stop offset="52%" stop-color="#f0abfc" stop-opacity="0.85"/>
+      <stop offset="76%" stop-color="#bbf7d0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="holoCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.15"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" stroke="url(#holoGrad)" stroke-width="2" fill="url(#holoCore)"/>
+  <circle cx="60" cy="60" r="47" stroke="url(#holoGrad)" stroke-width="1" stroke-dasharray="3 2.5"/>
+  <circle cx="60" cy="60" r="38" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Guilloche petals -->
+  <ellipse cx="60" cy="60" rx="30" ry="12" stroke="url(#holoGrad)" stroke-width="1" transform="rotate(0 60 60)"/>
+  <ellipse cx="60" cy="60" rx="30" ry="12" stroke="url(#holoGrad)" stroke-width="1" transform="rotate(45 60 60)"/>
+  <ellipse cx="60" cy="60" rx="30" ry="12" stroke="url(#holoGrad)" stroke-width="1" transform="rotate(90 60 60)"/>
+  <ellipse cx="60" cy="60" rx="30" ry="12" stroke="url(#holoGrad)" stroke-width="1" transform="rotate(135 60 60)"/>
+  <!-- Security shield core -->
+  <path d="M60 39 L74 45 V59 C74 68.5 67.5 75.5 60 79 C52.5 75.5 46 68.5 46 59 V45 L60 39 Z" fill="#ffffff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5"/>
+  <path d="M54.5 59 L58.5 63 L66 54.5" stroke="#0369a1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
