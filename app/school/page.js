@@ -5,30 +5,20 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
-import StatusChip from "@/components/ui/StatusChip";
+import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
 import { schoolService } from "@/services/schoolService";
 import {
-  Users,
-  Layers,
-  ShieldCheck,
-  Package,
-  Store,
   Plus,
   FileSpreadsheet,
-  FileCheck2,
-  Share2,
-  Sparkles,
-  ArrowRight,
-  Phone,
-  Mail,
   CheckCircle2,
-  Clock,
-  AlertCircle,
-  Building2,
-  Camera,
   Info,
 } from "lucide-react";
+import {
+  UsersThreeIcon,
+  SealCheckIcon,
+  CameraIcon,
+  FactoryIcon,
+} from "@phosphor-icons/react";
 import Link from "next/link";
 
 export default function SchoolOverviewPage() {
@@ -57,17 +47,6 @@ export default function SchoolOverviewPage() {
       <PageContainer
         title="School Administrative Command Center"
         subtitle="Manage student datasets, supervise teacher submissions, verify parent DPDP consents, and coordinate ID card manufacturing with your assigned partner."
-        badge={
-          <div className="flex items-center gap-2">
-            <RoleBadge role="school" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
-              UDISE: {profile.udise}
-            </span>
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 hidden sm:inline">
-              {profile.currentAcademicYear}
-            </span>
-          </div>
-        }
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/school/import">
@@ -109,231 +88,184 @@ export default function SchoolOverviewPage() {
           </div>
         )}
 
-        {/* 1. Key Metrics Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <Card className="p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase">Total Enrollment</span>
-              <div className="p-1.5 rounded-lg bg-blue-50 text-blue-600 border border-blue-200">
-                <Users className="w-3.5 h-3.5" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-slate-900 mt-1">{profile.totalStudents}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Across {classes.length} grades & sections</div>
-          </Card>
-
-          <Card className="p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase">Parent Consent</span>
-              <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200">
-                <ShieldCheck className="w-3.5 h-3.5" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-emerald-600 mt-1">{consentPercentage}%</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">DPDP Act digital & paper verified</div>
-          </Card>
-
-          <Card className="p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase">Photos QC Approved</span>
-              <div className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-200">
-                <Camera className="w-3.5 h-3.5" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-indigo-600 mt-1">{photoPercentage}%</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Passes 300 DPI pre-press check</div>
-          </Card>
-
-          <Card className="p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase">Live Manufacturing</span>
-              <div className="p-1.5 rounded-lg bg-amber-50 text-amber-600 border border-amber-200">
-                <Package className="w-3.5 h-3.5" />
-              </div>
-            </div>
-            <div className="text-2xl font-bold text-slate-900 mt-1">1 Batch</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Order #ORD-2026-0089 at plant</div>
-          </Card>
-        </div>
-
-        {/* 2. Assigned Reseller Partner Card (§1.1 / §4 Architecture) */}
-        <Card className="border-blue-200 bg-gradient-to-br from-blue-50/30 via-white to-white">
-          <Card.Header>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">
-                  <Store className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <Card.Title>Assigned Authorized Reseller Partner (§4.1)</Card.Title>
-                    <span className="text-[10px] font-mono font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
-                      {profile.assignedReseller.id}
-                    </span>
-                  </div>
-                  <Card.Description>
-                    Deterministic territory match: Exclusive partner servicing your school under platform service-level agreement.
-                  </Card.Description>
-                </div>
-              </div>
-
-              <Link href="/school/sharing">
-                <Button variant="secondary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
-                  Manage Data Sharing Grants
-                </Button>
-              </Link>
-            </div>
-          </Card.Header>
-
-          <Card.Body className="pt-0">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-white border border-slate-200 rounded-xl text-xs">
-              <div>
-                <div className="text-slate-400 font-semibold uppercase text-[10px]">Partner Agency</div>
-                <div className="font-bold text-slate-900 text-sm mt-0.5">{profile.assignedReseller.name}</div>
-                <div className="text-[11px] text-slate-500">Contact: {profile.assignedReseller.contactPerson}</div>
-              </div>
-
-              <div>
-                <div className="text-slate-400 font-semibold uppercase text-[10px]">Direct Communications</div>
-                <div className="font-medium text-slate-800 mt-0.5 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-slate-400" />
-                  {profile.assignedReseller.phone}
-                </div>
-                <div className="font-medium text-slate-800 mt-0.5 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
-                  {profile.assignedReseller.email}
-                </div>
-              </div>
-
-              <div>
-                <div className="text-slate-400 font-semibold uppercase text-[10px]">Territory Priority Rule</div>
-                <div className="font-mono text-blue-700 font-semibold mt-0.5">
-                  {profile.assignedReseller.matchType}
-                </div>
-                <div className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1 mt-1">
-                  <CheckCircle2 className="w-3 h-3" />
-                  DPA Verified & SLA Active
-                </div>
-              </div>
-            </div>
-          </Card.Body>
-        </Card>
-
-        {/* 3. Class Progress Grid & Quick Actions */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Class ID Progress List */}
-          <Card className="lg:col-span-2">
-            <Card.Header>
-              <div className="flex items-center justify-between">
-                <div>
-                  <Card.Title>Grade & Class ID Card Readiness</Card.Title>
-                  <Card.Description>Status of student data verification, proof sign-off, and manufacturing.</Card.Description>
-                </div>
-                <Link href="/school/classes">
-                  <Button variant="ghost" size="sm" className="text-xs text-blue-600">
-                    View All Grades
-                  </Button>
-                </Link>
-              </div>
-            </Card.Header>
-
-            <Card.Body className="p-0">
-              <div className="divide-y divide-slate-100">
-                {classes.map((cls) => (
-                  <div key={cls.id} className="p-4 flex items-center justify-between hover:bg-slate-50/60 transition-colors text-xs">
-                    <div className="space-y-0.5">
-                      <div className="font-bold text-slate-900 text-sm">{cls.grade}</div>
-                      <div className="text-slate-500">
-                        Sections: {cls.sections.join(", ")} · Teacher: <strong>{cls.classTeacher}</strong>
-                      </div>
-                    </div>
-
-                    <div className="text-right space-y-1">
-                      <span className="font-mono text-xs font-bold text-slate-700">{cls.totalStudents} Students</span>
-                      <div>
-                        <span className="font-medium text-[11px] text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-                          {cls.idCardStatus}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Card.Body>
-          </Card>
-
-          {/* Quick Operations Sidebar */}
-          <div className="space-y-4">
-            <Card>
-              <Card.Header>
-                <Card.Title>Quick Actions</Card.Title>
-                <Card.Description>Common administrative operations.</Card.Description>
-              </Card.Header>
-
-              <Card.Body className="space-y-2 p-4 pt-0">
-                <Link href="/school/students" className="block">
-                  <div className="p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 flex items-center justify-between transition-colors cursor-pointer text-xs">
-                    <div className="flex items-center gap-2.5">
-                      <Users className="w-4 h-4 text-blue-600" />
-                      <span className="font-semibold text-slate-800">Student Roster</span>
-                    </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                </Link>
-
-                <Link href="/school/form-builder" className="block">
-                  <div className="p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 flex items-center justify-between transition-colors cursor-pointer text-xs">
-                    <div className="flex items-center gap-2.5">
-                      <Sparkles className="w-4 h-4 text-violet-600" />
-                      <span className="font-semibold text-slate-800">Dynamic Form Studio</span>
-                    </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                </Link>
-
-                <Link href="/school/proofs" className="block">
-                  <div className="p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 flex items-center justify-between transition-colors cursor-pointer text-xs">
-                    <div className="flex items-center gap-2.5">
-                      <FileCheck2 className="w-4 h-4 text-emerald-600" />
-                      <span className="font-semibold text-slate-800">Proof Approvals</span>
-                    </div>
-                    <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded">
-                      1 Pending
-                    </span>
-                  </div>
-                </Link>
-
-                <Link href="/school/orders" className="block">
-                  <div className="p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 flex items-center justify-between transition-colors cursor-pointer text-xs">
-                    <div className="flex items-center gap-2.5">
-                      <Package className="w-4 h-4 text-amber-600" />
-                      <span className="font-semibold text-slate-800">Track Dispatches</span>
-                    </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                </Link>
-              </Card.Body>
-            </Card>
-
-            {/* School Audit Stream */}
-            <Card>
-              <Card.Header>
-                <Card.Title>Recent Institutional Events</Card.Title>
-              </Card.Header>
-              <Card.Body className="p-4 pt-0 divide-y divide-slate-100 text-xs">
-                {auditLogs.slice(0, 3).map((l) => (
-                  <div key={l.id} className="py-2.5 space-y-0.5">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
-                      <span>{l.actor}</span>
-                      <span>{l.time}</span>
-                    </div>
-                    <p className="text-slate-700 leading-snug">{l.details}</p>
-                  </div>
-                ))}
-              </Card.Body>
-            </Card>
-          </div>
-        </div>
+        <BentoDashboardTemplate
+          kpis={[
+            {
+              category: "Enrollment",
+              title: "Total Students",
+              metricLabel: `Across ${classes.length} grades & sections`,
+              value: String(profile.totalStudents),
+              delta: "+4.2% verified",
+              tone: "blue",
+              icon: UsersThreeIcon,
+              iconSize: 32,
+              href: "/school/students",
+            },
+            {
+              category: "Compliance",
+              title: "Parent Consent",
+              metricLabel: "DPDP Act digital & paper",
+              value: `${consentPercentage}%`,
+              delta: `${verifiedConsentCount}/${students.length || 0} signed`,
+              tone: "emerald",
+              icon: SealCheckIcon,
+              iconSize: 32,
+              href: "/school/students",
+            },
+            {
+              category: "Pre-Press",
+              title: "Photos Approved",
+              metricLabel: "300 DPI portrait check",
+              value: `${photoPercentage}%`,
+              delta: `${approvedPhotosCount} ready`,
+              tone: "violet",
+              icon: CameraIcon,
+              iconSize: 32,
+              href: "/school/photos",
+            },
+            {
+              category: "Manufacturing",
+              title: "Active Plant Orders",
+              metricLabel: "ORD-2026-0089 at plant",
+              value: "1 Batch",
+              delta: "Assigned: " + (profile.assignedReseller?.id || "ICR-RS-000001"),
+              tone: "amber",
+              icon: FactoryIcon,
+              iconSize: 32,
+              href: "/school/orders",
+            },
+          ]}
+          performance={{
+            title: "Campus ID Readiness",
+            defaultPeriod: "Today",
+            periods: {
+              Today: {
+                metrics: [
+                  { value: String(classes.length), label: "Active Grades", trend: "Roster synced", trendTone: "emerald" },
+                  { value: `${consentPercentage}%`, label: "DPDP Consent", trend: "Act Sec 9 OK", trendTone: "emerald" },
+                  { value: `${photoPercentage}%`, label: "Photo QC Pass", trend: "300 DPI check", trendTone: "blue" },
+                ],
+                progressLabel: "Campus Submission Progress",
+                progressPercent: Math.round((consentPercentage + photoPercentage) / 2),
+              },
+              "This Week": {
+                metrics: [
+                  { value: String(students.length), label: "Records Audited", trend: "+18 added", trendTone: "emerald" },
+                  { value: "1", label: "Proofs Pending", trend: "Class 6 Batch", trendTone: "amber" },
+                  { value: "100%", label: "Reseller Grant SLA", trend: profile.assignedReseller?.name, trendTone: "emerald" },
+                ],
+                progressLabel: "Weekly Sign-off Readiness",
+                progressPercent: 88,
+              },
+              "This Month": {
+                metrics: [
+                  { value: String(profile.totalStudents), label: "Target Enrollment", trend: "Session 26-27", trendTone: "emerald" },
+                  { value: "94%", label: "Verification Rate", trend: "+6.2% MoM", trendTone: "emerald" },
+                  { value: "1", label: "Dispatched Batches", trend: "BlueDart Active", trendTone: "emerald" },
+                ],
+                progressLabel: "Academic Cycle Completion",
+                progressPercent: 91,
+              },
+            },
+            activities: auditLogs.slice(0, 3).map((l) => ({
+              text: `${l.actor}: ${l.details}`,
+              badge: l.time,
+              tone: "blue",
+            })),
+            secondaryAction: {
+              label: "Data Sharing Grants",
+              href: "/school/sharing",
+            },
+            primaryAction: {
+              label: "Review & Freeze Proofs",
+              href: "/school/proofs",
+            },
+          }}
+          allocation={{
+            title: "Grade Data Readiness",
+            tone: "emerald",
+            periods: {
+              week: { percent: photoPercentage, delta: "+5.1% portrait completion", footerValue: profile.assignedReseller?.name || "Apex ID Solutions" },
+              month: { percent: consentPercentage, delta: "+8.4% DPDP consent rate", footerValue: profile.assignedReseller?.matchType || "PIN Match 110022" },
+              year: { percent: 94, delta: "Academic Cycle 2026-27", footerValue: `${profile.totalStudents} Students` },
+            },
+            footerLabel: "Assigned Partner",
+            avatars: ["SR", "MK", "RS"],
+            membersLabel: "Principal & Staff",
+          }}
+          breakdown={{
+            title: "Student Consent & Photo Mix",
+            periods: {
+              week: {
+                centerLabel: "Students",
+                centerValue: String(profile.totalStudents),
+                segments: [
+                  { label: "Consent Verified", displayValue: `${consentPercentage}%`, share: `${consentPercentage}%`, rawValue: consentPercentage, tone: "emerald" },
+                  { label: "300 DPI Photos Approved", displayValue: `${photoPercentage}%`, share: `${photoPercentage}%`, rawValue: photoPercentage, tone: "blue" },
+                  { label: "Pending Review", displayValue: `${Math.max(4, 100 - photoPercentage)}%`, share: `${Math.max(4, 100 - photoPercentage)}%`, rawValue: Math.max(4, 100 - photoPercentage), tone: "amber" },
+                ],
+              },
+              month: {
+                centerLabel: "Students",
+                centerValue: String(profile.totalStudents),
+                segments: [
+                  { label: "Digital Parent Consent", displayValue: "82%", share: "82%", rawValue: 82, tone: "emerald" },
+                  { label: "Paper Signed Consent", displayValue: "12%", share: "12%", rawValue: 12, tone: "blue" },
+                  { label: "Awaiting Guardian", displayValue: "6%", share: "6%", rawValue: 6, tone: "amber" },
+                ],
+              },
+              year: {
+                centerLabel: "Cycle",
+                centerValue: "2026-27",
+                segments: [
+                  { label: "Ready for Print", displayValue: "86%", share: "86%", rawValue: 86, tone: "emerald" },
+                  { label: "In Proof Sign-off", displayValue: "9%", share: "9%", rawValue: 9, tone: "blue" },
+                  { label: "Data Corrections", displayValue: "5%", share: "5%", rawValue: 5, tone: "amber" },
+                ],
+              },
+            },
+          }}
+          queue={{
+            title: "Grade & Class ID Card Queue",
+            recordLabel: "grades",
+            searchPlaceholder: "Search grade, teacher, or status...",
+            primaryAction: {
+              label: "Manage Classes",
+              href: "/school/classes",
+            },
+            secondaryHref: "/school/approvals",
+            secondaryLabel: "Teacher Approvals",
+            columns: ["Class ID", "Grade & Teacher", "Sections", "Readiness", "Flow Stage", "Students", "Status"],
+            statusOptions: [
+              { value: "ready", label: "Approved / Ready" },
+              { value: "progress", label: "In Progress" },
+            ],
+            rows: classes.map((cls) => {
+              const readyLike = /approved|ready|print/i.test(cls.idCardStatus || "");
+              return {
+                id: cls.id,
+                code: cls.id.toUpperCase(),
+                subCode: `PIN ${profile.pincode || "110022"}`,
+                entity: cls.grade,
+                entitySub: `Lead: ${cls.classTeacher}`,
+                avatar: cls.grade.slice(0, 2).toUpperCase(),
+                scope: cls.sections.join(", "),
+                scopeSub: `${cls.sections.length} sections`,
+                stage: cls.idCardStatus || "Collecting Data",
+                progress: readyLike ? 95 : 68,
+                stageTone: readyLike ? "emerald" : "blue",
+                tag: "Cohort",
+                tagTone: "blue",
+                metric: `${cls.totalStudents} Students`,
+                statusKey: readyLike ? "ready" : "progress",
+                statusLabel: readyLike ? "Ready" : "Active",
+                statusTone: readyLike ? "emerald" : "amber",
+                statusSub: "Academic 26-27",
+                href: "/school/classes",
+              };
+            }),
+          }}
+        />
       </PageContainer>
     </AppShell>
   );

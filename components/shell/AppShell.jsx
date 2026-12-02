@@ -10,7 +10,7 @@ function AppShellInner({ children }) {
   const { isMobileNavOpen, setIsMobileNavOpen } = useRole();
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-900">
+    <div className="flex h-screen overflow-hidden bg-[#FAD4C0] text-slate-900 lg:p-2.5 lg:gap-2.5">
       {/* Desktop Fixed/Collapsible Sidebar (lg:flex) */}
       <Sidebar isMobile={false} />
 
@@ -24,7 +24,7 @@ function AppShellInner({ children }) {
         >
           {/* Backdrop blur overlay */}
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-900/45 backdrop-blur-xs transition-opacity"
             onClick={() => setIsMobileNavOpen(false)}
             aria-hidden="true"
           />
@@ -36,13 +36,13 @@ function AppShellInner({ children }) {
         </div>
       )}
 
-      {/* Main View Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      {/* Main Inset Page Sheet (#FEE9E1) */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#FEE9E1] lg:rounded-2xl lg:border lg:border-[#E5B49A]/85 lg:shadow-xs">
         {/* Top Navigation Bar */}
         <TopBar onOpenMobileNav={() => setIsMobileNavOpen(true)} />
 
         {/* Page Content Viewport */}
-        <main className="flex-1 flex flex-col min-h-0 overflow-hidden">
+        <main className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#FEE9E1]">
           {children}
         </main>
       </div>
@@ -58,7 +58,7 @@ export default function AppShell({ children, role, initialRole = "school" }) {
   return (
     <React.Suspense
       fallback={
-        <div className="h-screen w-full bg-slate-50 flex items-center justify-center text-xs text-slate-400">
+        <div className="h-screen w-full bg-[#FAD4C0] flex items-center justify-center text-xs font-medium text-slate-700">
           Loading ID Cardo workspace...
         </div>
       }

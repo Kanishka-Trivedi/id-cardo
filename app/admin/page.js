@@ -6,30 +6,25 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
-import AdminKpiGrid from "@/components/admin/AdminKpiGrid";
-import SchoolVerificationQueue from "@/components/admin/SchoolVerificationQueue";
-import ResellerNetworkSummary from "@/components/admin/ResellerNetworkSummary";
-import TerritoryAllocationWidget from "@/components/admin/TerritoryAllocationWidget";
-import TwoPersonApprovalsCard from "@/components/admin/TwoPersonApprovalsCard";
-import RecentAuditStream from "@/components/admin/RecentAuditStream";
-import AdminQuickActions from "@/components/admin/AdminQuickActions";
+import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
 import {
-  Shield,
   RefreshCw,
   Download,
   Calendar,
-  Sparkles,
   MapPin,
   Building2,
   AlertTriangle,
   CheckCircle2,
   X,
-  Layers,
-  Activity,
   SlidersHorizontal,
 } from "lucide-react";
+import {
+  IdentificationCardIcon,
+  BuildingIcon,
+  StorefrontIcon,
+  GpsFixIcon,
+} from "@phosphor-icons/react";
 import { UNASSIGNED_SCHOOLS_QUEUE, ZONE_DATA } from "@/data/mockAdminData";
 
 export default function AdminOverviewDashboardPage() {
@@ -127,14 +122,6 @@ export default function AdminOverviewDashboardPage() {
       <PageContainer
         title="Platform Operations & National Governance"
         subtitle="Master command overview: Nationwide institution verification, deterministic territory allocation, reseller network load, and manufacturing pipeline oversight."
-        badge={
-          <div className="flex items-center gap-2">
-            <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Session 2026-27
-            </span>
-          </div>
-        }
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {/* Zone Filter */}
@@ -178,36 +165,6 @@ export default function AdminOverviewDashboardPage() {
           </div>
         }
       >
-        {/* Interactive UI State Testing Controller (§8 Requirements) */}
-        <div className="p-3 bg-violet-50/60 border border-violet-200/80 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-violet-600 shrink-0" />
-            <span className="font-semibold text-violet-950">
-              Dashboard State Switcher (Functional Testing §8):
-            </span>
-            <span className="text-slate-500 hidden md:inline">
-              Test normal operational view, loading skeleton, empty state, and error handling.
-            </span>
-          </div>
-
-          <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
-            {["normal", "loading", "empty", "error"].map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setDashboardState(st)}
-                className={`px-2.5 py-1 rounded-md capitalize font-medium transition-colors cursor-pointer text-xs ${
-                  dashboardState === st
-                    ? "bg-violet-600 text-white font-bold"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {st}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Global Toast Alert with Success & Error Support */}
         {toast && (
           <div
@@ -311,72 +268,206 @@ export default function AdminOverviewDashboardPage() {
           />
         )}
 
-        {/* NORMAL FULL DASHBOARD VIEW (PT-1 Master Overview) */}
+        {/* NORMAL FULL DASHBOARD VIEW (Bento Template) */}
         {dashboardState === "normal" && (
-          <div className="space-y-6">
-            {/* 1. Key Platform Statistics (§2 Deliverable) */}
-            <AdminKpiGrid
-              kpis={currentZoneData.kpis}
-              onCardClick={(kpi) => {
-                setToast({
-                  type: "success",
-                  text: `Inspecting detailed operational telemetry for metric: "${kpi.label}" (${kpi.value}).`,
-                });
-                setTimeout(() => setToast(null), 4000);
-              }}
-            />
-
-            {/* 2. Quick Actions Bar (§8 Deliverable) */}
-            <AdminQuickActions
-              onSimulateTrigger={() => {
-                const el = document.getElementById("territory-simulator");
-                el?.scrollIntoView({ behavior: "smooth" });
-              }}
-              onInspectUnassigned={() => setIsUnassignedModalOpen(true)}
-            />
-
-            {/* 3. School Registration & Verification Overview (§3 Deliverable) */}
-            <SchoolVerificationQueue
-              schools={currentZoneData.schools}
-              zoneName={selectedZone}
-              unassignedCount={currentZoneData.unassignedCount}
-            />
-
-            {/* 4. Reseller Network Overview (§4 Deliverable) */}
-            <ResellerNetworkSummary
-              resellers={currentZoneData.resellers}
-              zoneName={selectedZone}
-              totalCount={currentZoneData.totalResellers}
-            />
-
-            {/* 5. Territory Allocation Engine Simulator (§5 Deliverable) */}
-            <div id="territory-simulator">
-              <TerritoryAllocationWidget
-                defaultPin={currentZoneData.defaultPin}
-                selectedZone={selectedZone}
-              />
-            </div>
-
-            {/* Two-Column Bottom Grid: Separation of Duties & Audit Activity */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* 7. Pending Two-Person Approvals (§7 Deliverable) */}
-              <TwoPersonApprovalsCard
-                onApproved={(item) => {
-                  setToast({
-                    type: "success",
-                    text: `Dual-custody approval registered for ${item.actionType}. Tamper-evident audit ledger updated.`,
-                  });
-                  setTimeout(() => setToast(null), 4000);
-                }}
-              />
-
-              {/* 6. Recent Platform Activity Stream (§6 Deliverable) */}
-              <RecentAuditStream
-                logs={currentZoneData.auditLogs}
-                zoneName={selectedZone}
-              />
-            </div>
-          </div>
+          <BentoDashboardTemplate
+            kpis={[
+              {
+                category: "Production",
+                title: currentZoneData.kpis[0]?.label || "Cards Manufactured",
+                metricLabel: currentZoneData.kpis[0]?.period || "Annual Session",
+                value: currentZoneData.kpis[0]?.value || "2,418,500",
+                delta: currentZoneData.kpis[0]?.change || "+14.2%",
+                tone: "violet",
+                icon: IdentificationCardIcon,
+                iconSize: 32,
+                href: "/admin/orders",
+              },
+              {
+                category: "Institutions",
+                title: currentZoneData.kpis[1]?.label || "Verified Schools",
+                metricLabel: currentZoneData.kpis[1]?.metricMeta || "Across states",
+                value: currentZoneData.kpis[1]?.value || "1,420",
+                delta: currentZoneData.kpis[1]?.change || "+28 this week",
+                tone: "blue",
+                icon: BuildingIcon,
+                iconSize: 32,
+                href: "/admin/schools",
+              },
+              {
+                category: "Partners",
+                title: currentZoneData.kpis[2]?.label || "Authorized Resellers",
+                metricLabel: currentZoneData.kpis[2]?.metricMeta || "Exclusive territory",
+                value: currentZoneData.kpis[2]?.value || "18",
+                delta: currentZoneData.kpis[2]?.change || "100% active",
+                tone: "amber",
+                icon: StorefrontIcon,
+                iconSize: 32,
+                href: "/admin/resellers",
+              },
+              {
+                category: "Territory Engine",
+                title: currentZoneData.kpis[3]?.label || "Auto-Allocation Rate",
+                metricLabel: currentZoneData.kpis[3]?.metricMeta || "Deterministic PIN",
+                value: currentZoneData.kpis[3]?.value || "97.8%",
+                delta: currentZoneData.kpis[3]?.change || "+1.4%",
+                tone: "emerald",
+                icon: GpsFixIcon,
+                iconSize: 32,
+                href: "/admin/territories/simulate",
+              },
+            ]}
+            performance={{
+              title: "National Governance Performance",
+              defaultPeriod: "Today",
+              periods: {
+                Today: {
+                  metrics: [
+                    { value: String(currentZoneData.schools?.length || 4), label: "Pending Verifications", trend: "Queue Active", trendTone: "amber" },
+                    { value: currentZoneData.kpis[3]?.value || "97.8%", label: "PIN Auto-Match", trend: "+1.4% vs plan", trendTone: "emerald" },
+                    { value: String(unassignedList.length), label: "Unassigned Fallback", trend: "Never random", trendTone: "rose" },
+                  ],
+                  progressLabel: "Verification & Allocation SLA",
+                  progressPercent: 94,
+                },
+                "This Week": {
+                  metrics: [
+                    { value: "28", label: "Schools Verified", trend: "+12% WoW", trendTone: "emerald" },
+                    { value: "98.1%", label: "PIN Auto-Match", trend: "+0.8 pts", trendTone: "emerald" },
+                    { value: String(unassignedList.length), label: "Manual Review Queue", trend: "Rule §2.3", trendTone: "amber" },
+                  ],
+                  progressLabel: "Weekly Governance Target",
+                  progressPercent: 91,
+                },
+                "This Month": {
+                  metrics: [
+                    { value: currentZoneData.totalInstitutions || "1,420", label: "Verified Institutions", trend: "+6.4% MoM", trendTone: "emerald" },
+                    { value: "97.8%", label: "Territory Accuracy", trend: "+1.4 pts", trendTone: "emerald" },
+                    { value: "100%", label: "DPA Audit Coverage", trend: "CERT-In Ready", trendTone: "emerald" },
+                  ],
+                  progressLabel: "Monthly Governance SLA",
+                  progressPercent: 96,
+                },
+              },
+              activities: (currentZoneData.auditLogs || []).slice(0, 3).map((log) => ({
+                text: log.details,
+                badge: log.type ? log.type.toUpperCase() : "AUDIT",
+                tone: log.type === "security" ? "rose" : log.type === "privacy" ? "blue" : "emerald",
+              })),
+              secondaryAction: {
+                label: `Fallback Queue (${unassignedList.length})`,
+                onClick: () => setIsUnassignedModalOpen(true),
+              },
+              primaryAction: {
+                label: "Territory Simulator",
+                href: "/admin/territories/simulate",
+              },
+            }}
+            allocation={{
+              title: "Territory Partner Coverage",
+              tone: "emerald",
+              periods: {
+                week: { percent: 94, delta: "+2.1% vs weekly target", footerValue: `${currentZoneData.totalResellers || 18} Active Partners` },
+                month: { percent: 97, delta: "+3.4% vs last month", footerValue: `${currentZoneData.totalInstitutions || "1,420"} Covered Schools` },
+                year: { percent: 98, delta: "+4.6% annual SLA", footerValue: "28 States & UTs" },
+              },
+              footerLabel: "Network Coverage",
+              avatars: ["VM", "RS", "AK"],
+              membersLabel: "Governance Ops",
+            }}
+            breakdown={{
+              title: "Routing Resolution Mix",
+              periods: {
+                week: {
+                  centerLabel: "Matched",
+                  centerValue: "97.8%",
+                  segments: [
+                    { label: "Level 1: Exact PIN Match", displayValue: "84.2%", share: "84.2%", rawValue: 84.2, tone: "emerald" },
+                    { label: "Level 2: District Fallback", displayValue: "13.6%", share: "13.6%", rawValue: 13.6, tone: "blue" },
+                    { label: "Level 4: Manual Admin Queue", displayValue: "2.2%", share: "2.2%", rawValue: 2.2, tone: "amber" },
+                  ],
+                },
+                month: {
+                  centerLabel: "Matched",
+                  centerValue: "98.1%",
+                  segments: [
+                    { label: "Level 1: Exact PIN Match", displayValue: "86.0%", share: "86.0%", rawValue: 86, tone: "emerald" },
+                    { label: "Level 2: District Fallback", displayValue: "12.1%", share: "12.1%", rawValue: 12.1, tone: "blue" },
+                    { label: "Level 4: Manual Admin Queue", displayValue: "1.9%", share: "1.9%", rawValue: 1.9, tone: "amber" },
+                  ],
+                },
+                year: {
+                  centerLabel: "Matched",
+                  centerValue: "97.4%",
+                  segments: [
+                    { label: "Level 1: Exact PIN Match", displayValue: "82.5%", share: "82.5%", rawValue: 82.5, tone: "emerald" },
+                    { label: "Level 2: District Fallback", displayValue: "14.9%", share: "14.9%", rawValue: 14.9, tone: "blue" },
+                    { label: "Level 4: Manual Admin Queue", displayValue: "2.6%", share: "2.6%", rawValue: 2.6, tone: "amber" },
+                  ],
+                },
+              },
+            }}
+            queue={{
+              title: "School Verification & Territory Queue",
+              recordLabel: "institutions",
+              searchPlaceholder: "Search school, UDISE, PIN, or reseller...",
+              primaryAction: {
+                label: "Review All Schools",
+                href: "/admin/schools",
+              },
+              secondaryHref: "/admin/audit",
+              secondaryLabel: "Audit Ledger",
+              columns: ["Institution ID", "School & Principal", "Location", "Onboarding", "Match Rule", "Students", "Status"],
+              statusOptions: [
+                { value: "pending", label: "Pending Review" },
+                { value: "unassigned", label: "Unassigned Hold" },
+              ],
+              rows: [
+                ...(currentZoneData.schools || []).map((s) => ({
+                  id: s.id,
+                  code: s.id,
+                  subCode: `UDISE ${s.udise}`,
+                  entity: s.name,
+                  entitySub: s.contactEmail,
+                  avatar: s.name.slice(0, 2).toUpperCase(),
+                  scope: `${s.district}, ${s.state}`,
+                  scopeSub: `PIN ${s.pincode}`,
+                  stage: "UDISE Review",
+                  progress: 68,
+                  stageTone: "blue",
+                  tag: s.autoAssignedReseller?.matchType?.split("(")[0]?.trim() || "Exact PIN",
+                  tagTone: "violet",
+                  metric: `${s.studentCount}`,
+                  statusKey: "pending",
+                  statusLabel: "Pending Review",
+                  statusTone: "amber",
+                  statusSub: s.registeredAt,
+                  href: "/admin/schools",
+                })),
+                ...unassignedList.map((u) => ({
+                  id: u.id,
+                  code: u.id,
+                  subCode: `Queued ${u.daysInQueue}d`,
+                  entity: u.name,
+                  entitySub: u.reason,
+                  avatar: u.name.slice(0, 2).toUpperCase(),
+                  scope: `${u.district}, ${u.state}`,
+                  scopeSub: `PIN ${u.pincode}`,
+                  stage: "Manual Queue",
+                  progress: 25,
+                  stageTone: "rose",
+                  tag: "Level 4 Hold",
+                  tagTone: "rose",
+                  metric: `${u.studentCount}`,
+                  statusKey: "unassigned",
+                  statusLabel: "Unassigned",
+                  statusTone: "rose",
+                  statusSub: "Needs Partner",
+                  onAction: () => setIsUnassignedModalOpen(true),
+                })),
+              ],
+            }}
+          />
         )}
       </PageContainer>
 

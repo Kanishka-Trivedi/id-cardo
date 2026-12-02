@@ -246,36 +246,6 @@ export default function ResellerManagementPage() {
           </div>
         }
       >
-        {/* Interactive UI State Testing Controller (§8 Requirements) */}
-        <div className="p-3 bg-violet-50/60 border border-violet-200/80 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-violet-600 shrink-0" />
-            <span className="font-semibold text-violet-950">
-              UI State Switcher (Functional Testing §8):
-            </span>
-            <span className="text-slate-500 hidden md:inline">
-              Test normal operational list, loading skeleton, empty state, error replica failure, and 403 access control.
-            </span>
-          </div>
-
-          <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
-            {["normal", "loading", "empty", "error", "no-permission"].map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setDashboardState(st)}
-                className={`px-2.5 py-1 rounded-md capitalize font-medium transition-colors cursor-pointer text-xs ${
-                  dashboardState === st
-                    ? "bg-violet-600 text-white font-bold"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {st}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Global Toast Alert */}
         {toast && (
           <div

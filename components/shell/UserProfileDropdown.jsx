@@ -1,7 +1,19 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { User, LogOut, Settings, HelpCircle, ChevronDown, Check, Shield, Building2, GraduationCap, Store, Factory } from "lucide-react";
+import {
+  SignOutIcon,
+  GearSixIcon,
+  BookOpenIcon,
+  CaretDownIcon,
+  CheckIcon,
+  ShieldCheckIcon,
+  BuildingsIcon,
+  ChalkboardTeacherIcon,
+  StorefrontIcon,
+  FactoryIcon,
+  UserCircleIcon,
+} from "@phosphor-icons/react";
 import { useRole } from "@/context/RoleContext";
 import { ROLE_DEFINITIONS } from "@/config/navigation";
 
@@ -22,11 +34,11 @@ export default function UserProfileDropdown() {
   }, []);
 
   const rolesList = [
-    { key: "admin", label: "Platform Admin", icon: Shield, colorClass: "text-violet-600 bg-violet-50 hover:bg-violet-100" },
-    { key: "school", label: "School Admin", icon: Building2, colorClass: "text-blue-600 bg-blue-50 hover:bg-blue-100" },
-    { key: "teacher", label: "Teacher / Dept", icon: GraduationCap, colorClass: "text-cyan-600 bg-cyan-50 hover:bg-cyan-100" },
-    { key: "reseller", label: "Reseller Partner", icon: Store, colorClass: "text-amber-600 bg-amber-50 hover:bg-amber-100" },
-    { key: "plant", label: "Plant Operator", icon: Factory, colorClass: "text-emerald-600 bg-emerald-50 hover:bg-emerald-100" },
+    { key: "admin", label: "Platform Admin", icon: ShieldCheckIcon, colorClass: "text-violet-600 bg-violet-50 hover:bg-violet-100" },
+    { key: "school", label: "School Admin", icon: BuildingsIcon, colorClass: "text-blue-600 bg-blue-50 hover:bg-blue-100" },
+    { key: "teacher", label: "Teacher / Dept", icon: ChalkboardTeacherIcon, colorClass: "text-cyan-600 bg-cyan-50 hover:bg-cyan-100" },
+    { key: "reseller", label: "Reseller Partner", icon: StorefrontIcon, colorClass: "text-amber-600 bg-amber-50 hover:bg-amber-100" },
+    { key: "plant", label: "Plant Operator", icon: FactoryIcon, colorClass: "text-emerald-600 bg-emerald-50 hover:bg-emerald-100" },
   ];
 
   return (
@@ -38,9 +50,7 @@ export default function UserProfileDropdown() {
         aria-label="User Profile and Role Menu"
         aria-expanded={isOpen}
       >
-        <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs select-none shadow-xs">
-          {currentUser?.avatarInitials || "IC"}
-        </div>
+        <UserCircleIcon size={32} className="text-slate-700 shrink-0" />
         <div className="hidden md:flex flex-col text-left">
           <span className="text-xs font-semibold text-slate-900 leading-tight truncate max-w-[120px]">
             {currentUser?.name || "User Profile"}
@@ -49,7 +59,7 @@ export default function UserProfileDropdown() {
             {roleMeta?.name}
           </span>
         </div>
-        <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+        <CaretDownIcon size={14} className="text-slate-500" />
       </button>
 
       {isOpen && (
@@ -57,13 +67,16 @@ export default function UserProfileDropdown() {
           {/* User Info Header */}
           <div className="p-4 bg-slate-50/80 border-b border-slate-100">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm select-none">
-                {currentUser?.avatarInitials || "IC"}
-              </div>
+              <UserCircleIcon size={32} className="text-slate-700 shrink-0" />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-bold text-slate-900 truncate">{currentUser?.name}</div>
                 <div className="text-xs text-slate-500 truncate">{currentUser?.email}</div>
                 <div className="text-[11px] font-medium text-blue-600 truncate mt-0.5">{currentUser?.organization}</div>
+                {roleMeta?.defaultIdentifier && (
+                  <div className="text-[11px] font-medium text-slate-600 truncate mt-0.5">
+                    {roleMeta.defaultIdentifier}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -92,10 +105,10 @@ export default function UserProfileDropdown() {
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <Icon className={`w-3.5 h-3.5 ${isCurrent ? "text-white" : ""}`} />
+                      <Icon size={17} weight="duotone" className={isCurrent ? "text-white" : ""} />
                       <span>{r.label}</span>
                     </div>
-                    {isCurrent && <Check className="w-3.5 h-3.5 text-blue-400" />}
+                    {isCurrent && <CheckIcon size={15} weight="bold" className="text-blue-400" />}
                   </button>
                 );
               })}
@@ -108,14 +121,14 @@ export default function UserProfileDropdown() {
               href="#preferences"
               className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors"
             >
-              <Settings className="w-3.5 h-3.5 text-slate-400" />
+              <GearSixIcon size={16} weight="duotone" className="text-slate-600" />
               <span>Workspace Preferences</span>
             </a>
             <a
               href="#docs"
               className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors"
             >
-              <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
+              <BookOpenIcon size={16} weight="duotone" className="text-slate-600" />
               <span>Compliance & Documentation</span>
             </a>
           </div>
@@ -127,8 +140,8 @@ export default function UserProfileDropdown() {
               onClick={() => alert("Mock sign out: In production, sessions expire and revoke access server-side.")}
               className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-rose-600 hover:bg-rose-50 font-medium transition-colors cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Sign Out (Session Invalidation)</span>
+              <SignOutIcon size={16} weight="duotone" />
+              <span>Sign Out</span>
             </button>
           </div>
         </div>

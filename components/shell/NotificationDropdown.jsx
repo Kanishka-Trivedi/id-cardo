@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Bell, Check, Clock, ShieldCheck, FileCheck, Package, Store, AlertCircle } from "lucide-react";
+import { Check, Clock, ShieldCheck, FileCheck, Package, Store, AlertCircle } from "lucide-react";
+import { BellIcon } from "@phosphor-icons/react";
 import { useRole } from "@/context/RoleContext";
 
 const ROLE_NOTIFICATIONS = {
@@ -144,7 +145,7 @@ export default function NotificationDropdown() {
         aria-label="Open notifications"
         aria-expanded={isOpen}
       >
-        <Bell className="w-4.5 h-4.5" />
+        <BellIcon size={19} className="text-slate-700" />
         {unreadCount > 0 && (
           <span className="w-2.5 h-2.5 rounded-full bg-blue-600 absolute top-1.5 right-1.5 ring-2 ring-white" />
         )}

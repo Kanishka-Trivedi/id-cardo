@@ -49,7 +49,13 @@ export default function RoleBadge({
   customLabel,
   showIcon = true,
   className = "",
+  variant = "page",
 }) {
+  // Displayed centrally in the Sidebar workspace card rather than repeated in page headers
+  if (variant !== "sidebar") {
+    return null;
+  }
+
   const normalizedKey = (role || "").toLowerCase();
   const config = ROLE_CONFIGS[normalizedKey] || ROLE_CONFIGS.school;
   const IconComponent = config.icon;
@@ -57,10 +63,10 @@ export default function RoleBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${config.badgeClasses} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap ${config.badgeClasses} ${className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${config.dotClass}`} />
-      {showIcon && IconComponent && <IconComponent className="w-3.5 h-3.5" />}
+      {showIcon && IconComponent && <IconComponent className="w-3.5 h-3.5 shrink-0" />}
       <span>{displayText}</span>
     </span>
   );

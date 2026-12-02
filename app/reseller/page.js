@@ -6,25 +6,18 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
+import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
 import resellerService from "@/services/resellerService";
 import {
-  Store,
-  Building2,
-  Share2,
   Palette,
   Layers,
-  Package,
-  Receipt,
-  Truck,
-  BarChart3,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Clock,
-  AlertCircle,
-  FileText,
 } from "lucide-react";
+import {
+  BriefcaseIcon,
+  IdentificationCardIcon,
+  FactoryIcon,
+  MoneyIcon,
+} from "@phosphor-icons/react";
 
 export default function ResellerOverviewPage() {
   const [stats, setStats] = useState(null);
@@ -85,242 +78,225 @@ export default function ResellerOverviewPage() {
           </div>
         }
       >
-        {/* TERRITORY STATUS BANNER */}
-        <div className="mb-6 p-4 bg-amber-50/70 border border-amber-200 rounded-xl shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                DEL
-              </div>
-              <div>
-                <span className="font-bold text-amber-900 uppercase tracking-wider text-[11px] block">
-                  Exclusive Territory Allocation (§2.2)
-                </span>
-                <span className="text-slate-700">
-                  {stats?.territory} • Mapped to Reseller ID:{" "}
-                  <strong className="font-mono text-slate-900">
-                    ICR-RS-000001
-                  </strong>
-                </span>
-              </div>
-            </div>
-            <StatusChip status="active" label="Territory Active (Primary)" />
-          </div>
-        </div>
-
-        {/* METRICS GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              Assigned Schools
-            </div>
-            <div className="text-2xl font-bold text-slate-900 mt-1">
-              {stats?.assignedSchools} Schools
-            </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              8 in Delhi PIN territory
-            </div>
-          </div>
-
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              Active Batches
-            </div>
-            <div className="text-2xl font-bold text-amber-600 mt-1">
-              {stats?.activeBatches} Batches
-            </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              In design & proof review
-            </div>
-          </div>
-
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              Live Plant Orders
-            </div>
-            <div className="text-2xl font-bold text-cyan-600 mt-1">
-              {stats?.liveOrders} Orders
-            </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              Under thermal printing / transit
-            </div>
-          </div>
-
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              Settled Revenue YTD
-            </div>
-            <div className="text-2xl font-bold text-emerald-600 mt-1">
-              {stats?.revenueSettled}
-            </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              Direct settlement payout
-            </div>
-          </div>
-        </div>
-
-        {/* QUICK SHORTCUTS */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6 text-xs">
-          <Link
-            href="/reseller/schools"
-            className="p-3 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 flex items-center gap-3 transition-colors shadow-xs"
-          >
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-              <Building2 className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="font-bold text-slate-800">Assigned Schools</div>
-              <div className="text-[10px] text-slate-400">View Client Portfolio</div>
-            </div>
-          </Link>
-
-          <Link
-            href="/reseller/groups"
-            className="p-3 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 flex items-center gap-3 transition-colors shadow-xs"
-          >
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
-              <Share2 className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="font-bold text-slate-800">Shared Data</div>
-              <div className="text-[10px] text-slate-400">Scoped Student Data</div>
-            </div>
-          </Link>
-
-          <Link
-            href="/reseller/batches/new"
-            className="p-3 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 flex items-center gap-3 transition-colors shadow-xs"
-          >
-            <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center shrink-0">
-              <Layers className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="font-bold text-slate-800">Batch Generator</div>
-              <div className="text-[10px] text-slate-400">Wizard Studio</div>
-            </div>
-          </Link>
-
-          <Link
-            href="/reseller/tracking"
-            className="p-3 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 flex items-center gap-3 transition-colors shadow-xs"
-          >
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-              <Truck className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="font-bold text-slate-800">BlueDart Logistics</div>
-              <div className="text-[10px] text-slate-400">Live AWB Tracking</div>
-            </div>
-          </Link>
-        </div>
-
-        {/* TWO-COLUMN WORKFLOW SECTION */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* ACTIVE CLIENT SCHOOLS */}
-          <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">
-                Assigned Schools in Territory
-              </h3>
-              <Link
-                href="/reseller/schools"
-                className="text-xs text-amber-700 font-bold hover:underline flex items-center gap-1"
-              >
-                <span>View All ({schools.length})</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="divide-y divide-slate-100 text-xs">
-              {schools.slice(0, 4).map((school) => (
-                <div
-                  key={school.id}
-                  className="p-4 hover:bg-slate-50 flex items-center justify-between"
-                >
-                  <div>
-                    <h4 className="font-bold text-slate-900">{school.name}</h4>
-                    <span className="text-[11px] text-slate-500 font-mono">
-                      UDISE: {school.udiseNumber} • PIN: {school.pinCode}
-                    </span>
-                    <div className="mt-1 flex gap-2">
-                      <span className="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] text-slate-600">
-                        {school.totalStudents} Students
-                      </span>
-                      <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-semibold border border-blue-100">
-                        {school.activeSharingGrants} Shared Grant(s)
-                      </span>
-                    </div>
-                  </div>
-
-                  <Link
-                    href={`/reseller/schools/${school.id}`}
-                    className="px-2.5 py-1 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 shadow-2xs"
-                  >
-                    Open School
-                  </Link>
+        <BentoDashboardTemplate
+          banner={
+            <div className="p-4 bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                  DEL
                 </div>
-              ))}
+                <div>
+                  <span className="font-bold text-amber-900 uppercase tracking-wider text-[11px] block">
+                    Exclusive Territory Allocation
+                  </span>
+                  <span className="text-slate-700">
+                    {stats?.territory} • Reseller ID: <strong className="text-slate-950">ICR-RS-000001</strong>
+                  </span>
+                </div>
+              </div>
+              <StatusChip status="active" label="Territory Active (Primary)" />
             </div>
-          </div>
-
-          {/* ACTIVE BATCHES & PROOFS */}
-          <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">
-                Active Card Batches & Proofs
-              </h3>
-              <Link
-                href="/reseller/batches"
-                className="text-xs text-amber-700 font-bold hover:underline flex items-center gap-1"
-              >
-                <span>View All ({batches.length})</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="divide-y divide-slate-100 text-xs">
-              {batches.map((batch) => {
+          }
+          kpis={[
+            {
+              category: "Portfolio",
+              title: "Assigned Schools",
+              metricLabel: "Delhi PIN territory",
+              value: `${stats?.assignedSchools || schools.length}`,
+              delta: "Exclusive partner",
+              tone: "amber",
+              icon: BriefcaseIcon,
+              iconSize: 32,
+              href: "/reseller/schools",
+            },
+            {
+              category: "Design & Proofs",
+              title: "Active Batches",
+              metricLabel: "In design & proof review",
+              value: `${stats?.activeBatches || batches.length}`,
+              delta: `${batches.filter((b) => b.status === "proof_approved").length} approved`,
+              tone: "violet",
+              icon: IdentificationCardIcon,
+              iconSize: 32,
+              href: "/reseller/batches",
+            },
+            {
+              category: "Fulfillment",
+              title: "Live Plant Orders",
+              metricLabel: "Printing / express transit",
+              value: `${stats?.liveOrders || orders.length}`,
+              delta: "BlueDart active",
+              tone: "blue",
+              icon: FactoryIcon,
+              iconSize: 32,
+              href: "/reseller/tracking",
+            },
+            {
+              category: "Settlements",
+              title: "Settled Revenue YTD",
+              metricLabel: "Direct settlement payout",
+              value: stats?.revenueSettled || "₹4,82,000",
+              delta: "+11.4% QoQ",
+              tone: "emerald",
+              icon: MoneyIcon,
+              iconSize: 32,
+              href: "/reseller/quotes",
+            },
+          ]}
+          performance={{
+            title: "Partner Fulfillment Performance",
+            defaultPeriod: "Today",
+            periods: {
+              Today: {
+                metrics: [
+                  { value: String(schools.length), label: "Territory Schools", trend: "PIN 110001-25", trendTone: "emerald" },
+                  { value: String(batches.length), label: "Active Card Batches", trend: "Proof stage", trendTone: "amber" },
+                  { value: String(orders.length), label: "In Production", trend: "NCR-NOIDA-01", trendTone: "blue" },
+                ],
+                progressLabel: "Proof-to-Plant Conversion",
+                progressPercent: 82,
+              },
+              "This Week": {
+                metrics: [
+                  { value: "4", label: "Proofs Generated", trend: "+2 vs last wk", trendTone: "emerald" },
+                  { value: "96%", label: "DPI Preflight Pass", trend: "300 DPI clean", trendTone: "emerald" },
+                  { value: "1", label: "Pending Principal Freeze", trend: "DPS R.K. Puram", trendTone: "amber" },
+                ],
+                progressLabel: "Weekly Dispatch SLA",
+                progressPercent: 89,
+              },
+              "This Month": {
+                metrics: [
+                  { value: "4,850", label: "Cards Dispatched", trend: "+14.5% MoM", trendTone: "emerald" },
+                  { value: "99.1%", label: "Delivery Accuracy", trend: "BlueDart Air", trendTone: "emerald" },
+                  { value: stats?.revenueSettled || "₹4,82,000", label: "Cleared Payouts", trend: "Settled", trendTone: "emerald" },
+                ],
+                progressLabel: "Monthly Territory Target",
+                progressPercent: 93,
+              },
+            },
+            activities: batches.slice(0, 3).map((b) => ({
+              text: `${b.batchName} (${b.schoolName}) — ${b.cardCount} cards`,
+              badge: b.status === "proof_approved" ? "Approved" : "Review",
+              tone: b.status === "proof_approved" ? "emerald" : "amber",
+            })),
+            secondaryAction: {
+              label: "View Client Schools",
+              href: "/reseller/schools",
+            },
+            primaryAction: {
+              label: "Launch Batch Wizard",
+              href: "/reseller/batches/new",
+            },
+          }}
+          allocation={{
+            title: "Territory School Coverage",
+            tone: "emerald",
+            periods: {
+              week: { percent: 88, delta: "+4.2% active grants", footerValue: `${schools.length} Assigned Schools` },
+              month: { percent: 92, delta: "+7.5% batch readiness", footerValue: `${batches.length} Active Batches` },
+              year: { percent: 96, delta: "Exclusive PIN Zone", footerValue: "PINs 110001 - 110025" },
+            },
+            footerLabel: "Partner Portfolio",
+            avatars: ["RS", "DP", "AX"],
+            membersLabel: "Apex ID Team",
+          }}
+          breakdown={{
+            title: "Batch Pipeline Breakdown",
+            periods: {
+              week: {
+                centerLabel: "Batches",
+                centerValue: String(batches.length),
+                segments: [
+                  { label: "School Approved", displayValue: String(batches.filter((b) => b.status === "proof_approved").length), share: "50%", rawValue: Math.max(1, batches.filter((b) => b.status === "proof_approved").length), tone: "emerald" },
+                  { label: "Proof Review Pending", displayValue: String(batches.filter((b) => b.status !== "proof_approved").length), share: "35%", rawValue: Math.max(1, batches.filter((b) => b.status !== "proof_approved").length), tone: "amber" },
+                  { label: "Live Plant Orders", displayValue: String(orders.length), share: "15%", rawValue: Math.max(1, orders.length), tone: "blue" },
+                ],
+              },
+              month: {
+                centerLabel: "Orders",
+                centerValue: String(orders.length),
+                segments: [
+                  { label: "Approved & Frozen", displayValue: "62%", share: "62%", rawValue: 62, tone: "emerald" },
+                  { label: "Under Design", displayValue: "24%", share: "24%", rawValue: 24, tone: "blue" },
+                  { label: "Corrections", displayValue: "14%", share: "14%", rawValue: 14, tone: "amber" },
+                ],
+              },
+              year: {
+                centerLabel: "Payouts",
+                centerValue: "98%",
+                segments: [
+                  { label: "Fresh Academic Batches", displayValue: "78%", share: "78%", rawValue: 78, tone: "emerald" },
+                  { label: "Lost Card Reprints", displayValue: "14%", share: "14%", rawValue: 14, tone: "blue" },
+                  { label: "Staff / Faculty IDs", displayValue: "8%", share: "8%", rawValue: 8, tone: "violet" },
+                ],
+              },
+            },
+          }}
+          queue={{
+            title: "Assigned Schools & Active Batches Queue",
+            recordLabel: "items",
+            searchPlaceholder: "Search school, UDISE, batch name...",
+            primaryAction: {
+              label: "New Batch Wizard",
+              href: "/reseller/batches/new",
+            },
+            secondaryHref: "/reseller/batches",
+            secondaryLabel: "All Batches",
+            columns: ["Batch / ID", "School Institution", "Territory PIN", "Stage", "Data Grant", "Volume", "Status"],
+            statusOptions: [
+              { value: "approved", label: "School Approved" },
+              { value: "pending", label: "Proof Pending" },
+            ],
+            rows: [
+              ...batches.map((batch) => {
                 const isApproved = batch.status === "proof_approved";
-
-                return (
-                  <div
-                    key={batch.id}
-                    className="p-4 hover:bg-slate-50 flex items-center justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-900">
-                          {batch.batchName}
-                        </span>
-                        <StatusChip
-                          status={isApproved ? "approved" : "pending"}
-                          label={
-                            isApproved
-                              ? "School Approved"
-                              : "Proof Review Pending"
-                          }
-                        />
-                      </div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
-                        {batch.schoolName} • {batch.cardCount} Cards
-                      </div>
-                      <div className="text-[10px] font-mono text-slate-400 mt-1 truncate max-w-xs">
-                        Hash: {batch.hashDigest}
-                      </div>
-                    </div>
-
-                    <Link
-                      href={`/reseller/batches/${batch.id}/proof`}
-                      className="px-2.5 py-1 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded shadow-2xs whitespace-nowrap"
-                    >
-                      Inspect Proof
-                    </Link>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+                return {
+                  id: batch.id,
+                  code: batch.id,
+                  subCode: "Batch Proof",
+                  entity: batch.batchName,
+                  entitySub: batch.schoolName,
+                  avatar: batch.schoolName.slice(0, 2).toUpperCase(),
+                  scope: "Delhi Territory",
+                  scopeSub: "CR80 PVC",
+                  stage: isApproved ? "Print Frozen" : "Proof Sign-off",
+                  progress: isApproved ? 100 : 65,
+                  stageTone: isApproved ? "emerald" : "amber",
+                  tag: "Batch",
+                  tagTone: "violet",
+                  metric: `${batch.cardCount} Cards`,
+                  statusKey: isApproved ? "approved" : "pending",
+                  statusLabel: isApproved ? "Approved" : "Pending Proof",
+                  statusTone: isApproved ? "emerald" : "amber",
+                  statusSub: "Inspect Proof",
+                  href: `/reseller/batches/${batch.id}/proof`,
+                };
+              }),
+              ...schools.map((school) => ({
+                id: school.id,
+                code: school.id,
+                subCode: `UDISE ${school.udiseNumber}`,
+                entity: school.name,
+                entitySub: `PIN ${school.pinCode}`,
+                avatar: school.name.slice(0, 2).toUpperCase(),
+                scope: `PIN ${school.pinCode}`,
+                scopeSub: `${school.activeSharingGrants} active grant(s)`,
+                stage: "Grant Active",
+                progress: 85,
+                stageTone: "blue",
+                tag: "Client School",
+                tagTone: "amber",
+                metric: `${school.totalStudents} Students`,
+                statusKey: "approved",
+                statusLabel: "Active Partner",
+                statusTone: "emerald",
+                statusSub: "Shared Roster",
+                href: `/reseller/schools/${school.id}`,
+              })),
+            ],
+          }}
+        />
       </PageContainer>
     </AppShell>
   );
