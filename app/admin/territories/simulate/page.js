@@ -78,9 +78,6 @@ export default function TerritoryAllocationSimulatorPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screens A-05 / A-06
-            </span>
             <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
               Deterministic (Zero Random Allocation)
             </span>
@@ -125,13 +122,13 @@ export default function TerritoryAllocationSimulatorPage() {
           </div>
         )}
 
-        {/* 1. Allocation Simulator Widget (A-06) */}
+        {/* 1. Allocation Simulator Widget */}
         <Card className="border-violet-200/90 bg-gradient-to-br from-violet-50/30 via-white to-white">
           <Card.Header>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2">
-                  <Card.Title>Live Territory Allocation Simulator (§2.3)</Card.Title>
+                  <Card.Title>Live Territory Allocation Simulator</Card.Title>
                   <span className="text-[10px] font-mono uppercase bg-violet-100 text-violet-800 px-2 py-0.5 rounded font-bold">
                     Interactive Engine
                   </span>
@@ -267,12 +264,12 @@ export default function TerritoryAllocationSimulatorPage() {
           </Card.Body>
         </Card>
 
-        {/* 2. Registered Territory Configurations Table (A-05) */}
+        {/* 2. Registered Territory Configurations Table */}
         <Card>
           <Card.Header>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <Card.Title>Active Territory Boundaries & Conflict Ledger (§2.3 / A-05)</Card.Title>
+                <Card.Title>Active Territory Boundaries & Conflict Ledger</Card.Title>
                 <Card.Description>
                   List of exclusive geographic boundaries mapped to authorized resellers. System prevents overlapping PINs.
                 </Card.Description>

@@ -65,11 +65,8 @@ export default function AdminOrdersPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screens A-12 / A-13
-            </span>
             <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Centralized Plant (§1.1)
+              Centralized Plant
             </span>
           </div>
         }
@@ -220,7 +217,7 @@ export default function AdminOrdersPage() {
         </div>
       </PageContainer>
 
-      {/* Order Detail Drawer (A-13) */}
+      {/* Order Detail Drawer */}
       {isDrawerOpen && selectedOrder && (
         <div
           className="fixed inset-0 z-50 overflow-hidden bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"

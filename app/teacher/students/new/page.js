@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import teacherService from "@/services/teacherService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   UserPlus,
   ArrowLeft,
@@ -16,12 +17,16 @@ import {
 
 export default function AddStudentPage() {
   const router = useRouter();
+  const { workflowState, addRosterStudent } = useWorkflow();
+  const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
+  const customClasses = workflowState?.customClasses || [];
+  const defaultClass = customClasses[0];
 
   const [formData, setFormData] = useState({
     name: "",
-    classId: "class-6a",
-    classGrade: "Class 6",
-    section: "A",
+    classId: defaultClass?.id || "class-6a",
+    classGrade: defaultClass?.grade || "Class 6",
+    section: defaultClass?.sections?.[0] || "A",
     rollNo: "",
     dob: "",
     gender: "Male",
@@ -37,6 +42,16 @@ export default function AddStudentPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    if (isCustomSchool) {
+      const newStu = addRosterStudent(formData);
+      setIsSubmitting(false);
+      setSuccessToast(`Student ${newStu.name} added to ${newStu.classGrade}-${newStu.section}!`);
+      setTimeout(() => {
+        router.push("/teacher/students");
+      }, 900);
+      return;
+    }
+
     teacherService.createStudent(formData).then((newStu) => {
       setIsSubmitting(false);
       setSuccessToast(`Student ${newStu.name} added to ${newStu.classGrade}-${newStu.section}!`);
@@ -101,16 +116,37 @@ export default function AddStudentPage() {
                   value={formData.classId}
                   onChange={(e) => {
                     const val = e.target.value;
-                    setFormData({
-                      ...formData,
-                      classId: val,
-                      section: val === "class-6a" ? "A" : "B",
-                    });
+                    if (isCustomSchool && customClasses.length > 0) {
+                      const matched = customClasses.find((c) => c.id === val) || customClasses[0];
+                      setFormData({
+                        ...formData,
+                        classId: matched.id,
+                        classGrade: matched.grade,
+                        section: matched.sections?.[0] || "A",
+                      });
+                    } else {
+                      setFormData({
+                        ...formData,
+                        classId: val,
+                        classGrade: "Class 6",
+                        section: val === "class-6a" ? "A" : "B",
+                      });
+                    }
                   }}
                   className="w-full p-2.5 border border-slate-300 rounded-lg bg-white"
                 >
-                  <option value="class-6a">Class 6 - Section A (Assigned)</option>
-                  <option value="class-6b">Class 6 - Section B (Assigned)</option>
+                  {isCustomSchool && customClasses.length > 0 ? (
+                    customClasses.map((cls) => (
+                      <option key={cls.id} value={cls.id}>
+                        {cls.grade} - Section {cls.sections?.[0] || "A"} (Assigned)
+                      </option>
+                    ))
+                  ) : (
+                    <>
+                      <option value="class-6a">Class 6 - Section A (Assigned)</option>
+                      <option value="class-6b">Class 6 - Section B (Assigned)</option>
+                    </>
+                  )}
                 </select>
               </div>
 

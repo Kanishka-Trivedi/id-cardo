@@ -253,7 +253,7 @@ export const TWO_PERSON_APPROVAL_QUEUE = [
     entity: "Order #ORD-2026-068 · ₹42,500",
     initiatedBy: "Ananya Sen (Finance Desk)",
     initiatedAt: "Yesterday, 15:30",
-    details: "Cancellation prior to plate exposure in plant. Refund amount verified against paper and setup deductions policy (§4.11).",
+    details: "Cancellation prior to plate exposure in plant. Refund amount verified against paper and setup deductions policy.",
     status: "pending_secondary",
     severity: "warning",
   },

@@ -6,6 +6,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import schoolService from "@/services/schoolService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   CheckCircle2,
   Clock,
@@ -72,13 +73,53 @@ const MOCK_TEACHER_BATCHES = [
 ];
 
 export default function TeacherApprovalsPage() {
+  const { workflowState, advanceOrderStage } = useWorkflow();
+  const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
   const [batches, setBatches] = useState(MOCK_TEACHER_BATCHES);
   const [selectedBatch, setSelectedBatch] = useState(null);
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [rejectReason, setRejectReason] = useState("");
   const [successToast, setSuccessToast] = useState("");
 
+  useEffect(() => {
+    if (!isCustomSchool) {
+      setBatches(MOCK_TEACHER_BATCHES);
+      return;
+    }
+    const awaiting = (workflowState?.orders || []).filter(
+      (o) => o.currentStageKey === "school_data_approved"
+    );
+    const invitedTeacher = (workflowState?.customStaff || []).find((s) => s.role !== "School Admin");
+    const customList = awaiting.map((ord) => ({
+      id: ord.batchId || ord.id,
+      classGrade: (ord.classes || [])[0] || "Configured Cohort",
+      section: "All",
+      teacherName: invitedTeacher?.name || "Class Teacher",
+      teacherEmail: invitedTeacher?.email || "teacher@school.edu.in",
+      submittedAt: ord.createdAt || "Just now",
+      totalStudents: ord.studentCount || (workflowState?.customStudents || []).length || 1,
+      consentVerifiedCount: ord.studentCount || 1,
+      consentPendingCount: 0,
+      photosApprovedCount: ord.studentCount || 1,
+      photosPendingCount: 0,
+      status: "ready_for_approval",
+      notes: `Submitted for order ${ord.id} (${ord.orderName}). Cost: ${ord.formattedTotal || "Calculated"}.`,
+    }));
+    setBatches(customList);
+  }, [isCustomSchool, workflowState?.orders, workflowState?.customStaff, workflowState?.customStudents]);
+
   const handleApproveBatch = (batchId) => {
+    const principalLabel =
+      workflowState?.schoolOnboardingDraft?.principalName || "Dr. Sunita Rao";
+    const awaiting = (workflowState.orders || []).find((o) => o.currentStageKey === "school_data_approved");
+    if (awaiting) {
+      advanceOrderStage(
+        awaiting.id,
+        "data_sharing_authorized",
+        `${principalLabel} (School Admin)`,
+        `Approved classroom batch ${batchId}; ready to authorize reseller data grant`
+      );
+    }
     setBatches((prev) =>
       prev.map((b) =>
         b.id === batchId

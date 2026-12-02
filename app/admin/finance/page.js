@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 
 export default function AdminFinancePage() {
-  const [activeTab, setActiveTab] = useState("invoices"); // 'invoices' (A-15) | 'settlements' (A-16) | 'refunds' (A-17)
+  const [activeTab, setActiveTab] = useState("invoices"); // 'invoices' | 'settlements' | 'refunds'
   const [financeData, setFinanceData] = useState(null);
   const [toast, setToast] = useState(null);
 
@@ -51,11 +51,8 @@ export default function AdminFinancePage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screens A-14 · A-15 · A-16 · A-17
-            </span>
             <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Direct Billing Model (D3 Confirmed)
+              Direct Billing Model
             </span>
           </div>
         }
@@ -101,13 +98,13 @@ export default function AdminFinancePage() {
           </div>
         )}
 
-        {/* 1. Finance Overview Strip (A-14) */}
+        {/* 1. Finance Overview Strip */}
         {stats && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
             <Card className="p-4">
               <div className="text-xs font-semibold text-slate-500 uppercase">Gross Billing (Session)</div>
               <div className="text-2xl font-bold text-slate-900 mt-1">{stats.grossBillingSession}</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Direct to schools (D3)</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Direct to schools</div>
             </Card>
 
             <Card className="p-4">
@@ -140,7 +137,7 @@ export default function AdminFinancePage() {
                 activeTab === "invoices" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              School Invoices (A-15)
+              School Invoices
             </button>
             <button
               type="button"
@@ -149,7 +146,7 @@ export default function AdminFinancePage() {
                 activeTab === "settlements" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              Reseller Settlements (A-16)
+              Reseller Settlements
             </button>
             <button
               type="button"
@@ -158,18 +155,18 @@ export default function AdminFinancePage() {
                 activeTab === "refunds" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              Dual-Custody Refunds (A-17)
+              Dual-Custody Refunds
             </button>
           </div>
         </div>
 
-        {/* TAB 1: School Invoices (A-15) */}
+        {/* TAB 1: School Invoices */}
         {activeTab === "invoices" && (
           <Card>
             <Card.Header>
               <div className="flex items-center justify-between">
                 <div>
-                  <Card.Title>Commercial School Invoices (§8 / D3)</Card.Title>
+                  <Card.Title>Commercial School Invoices</Card.Title>
                   <Card.Description>
                     ID Cardo directly invoices educational institutions. Invoices include verified 18% GST and student count breakdown.
                   </Card.Description>
@@ -232,13 +229,13 @@ export default function AdminFinancePage() {
           </Card>
         )}
 
-        {/* TAB 2: Reseller Margin Settlements (A-16) */}
+        {/* TAB 2: Reseller Margin Settlements */}
         {activeTab === "settlements" && (
           <Card>
             <Card.Header>
               <div className="flex items-center justify-between">
                 <div>
-                  <Card.Title>Reseller Partner Settlements (A-16)</Card.Title>
+                  <Card.Title>Reseller Partner Settlements</Card.Title>
                   <Card.Description>
                     Commercial margins earned by authorized resellers. Settled via NEFT into verified bank accounts post school delivery confirmation.
                   </Card.Description>
@@ -325,12 +322,12 @@ export default function AdminFinancePage() {
           </Card>
         )}
 
-        {/* TAB 3: Dual-Custody Refunds (A-17) */}
+        {/* TAB 3: Dual-Custody Refunds */}
         {activeTab === "refunds" && (
           <Card className="border-amber-200">
             <Card.Header>
               <div>
-                <Card.Title>Commercial Refund Authorizations (A-17 / §4.11)</Card.Title>
+                <Card.Title>Commercial Refund Authorizations</Card.Title>
                 <Card.Description>
                   Two-person approval rule: Creator cannot unilaterally approve commercial refunds. Requires secondary officer validation against paper & plate setup policy.
                 </Card.Description>

@@ -8,6 +8,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
 import manufacturerService from "@/services/manufacturerService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   CheckSquare,
   ArrowLeft,
@@ -30,6 +31,7 @@ import {
 function PrepressValidationContent() {
   const params = useParams();
   const router = useRouter();
+  const { workflowState, advanceOrderStage, flagOrderException } = useWorkflow();
   const orderId = params.orderId;
 
   const [order, setOrder] = useState(null);
@@ -62,7 +64,25 @@ function PrepressValidationContent() {
         setChecklist(data.prepressChecklist);
       }
     } catch (err) {
-      console.error("Order not found:", err);
+      const wfOrd = (workflowState?.orders || []).find((o) => o.id === orderId);
+      if (wfOrd) {
+        setOrder({
+          id: wfOrd.id,
+          batchId: wfOrd.batchId,
+          batchName: wfOrd.orderName,
+          schoolName: wfOrd.schoolName,
+          resellerName: wfOrd.resellerName,
+          cardType: wfOrd.templateName,
+          totalQuantity: wfOrd.studentCount || 1,
+          receivedAt: wfOrd.createdAt || "Just now",
+          stage: "incoming",
+          fileHash: "sha256-verified-freeze-bundle",
+          classesBreakdown: (wfOrd.classes || []).map((c) => ({
+            classGrade: c,
+            count: wfOrd.studentCount || 1,
+          })),
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -76,7 +96,13 @@ function PrepressValidationContent() {
 
   const handlePassPrepress = async () => {
     try {
-      await manufacturerService.passPrepress(orderId, assignedLine);
+      await manufacturerService.passPrepress(orderId, assignedLine).catch(() => null);
+      advanceOrderStage(
+        orderId,
+        "printing_in_progress",
+        "Okhla Manufacturing Plant",
+        `Passed 6-point 300 DPI pre-press validation and assigned ${assignedLine}`
+      );
       setActionSuccess(`Pre-press approved! Order ${orderId} scheduled on ${assignedLine}.`);
       setTimeout(() => {
         router.push("/plant/queue");
@@ -92,6 +118,18 @@ function PrepressValidationContent() {
     try {
       await manufacturerService.holdOrder(orderId, queryText);
       await manufacturerService.sendClarificationMessage(orderId, queryText);
+      flagOrderException(
+        orderId,
+        {
+          type: "prepress_clarification",
+          title: "Pre-Press Clarification Requested by Plant",
+          reason: queryText,
+          responsibleRole: "reseller",
+          actionLabel: "Resolve Clarification & Re-upload Files",
+          actionRoute: "/reseller/batches",
+        },
+        "Okhla Manufacturing Plant"
+      );
       setQueryModalOpen(false);
       setActionSuccess("Order placed on hold. Clarification query transmitted to reseller.");
       setTimeout(() => {

@@ -42,7 +42,7 @@ function AppShellInner({ children }) {
         <TopBar onOpenMobileNav={() => setIsMobileNavOpen(true)} />
 
         {/* Page Content Viewport */}
-        <main className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#FEE9E1]">
+        <main className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#FEE9E1] app-warm-surface">
           {children}
         </main>
       </div>

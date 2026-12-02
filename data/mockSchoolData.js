@@ -55,7 +55,7 @@ export const MOCK_ACADEMIC_YEARS = [
   { id: "AY-2024-25", name: "2024-25", startDate: "01 Apr 2024", endDate: "31 Mar 2025", isCurrent: false, status: "archived", enrolledCount: 3280 },
 ];
 
-// 2. CLASSES & SECTIONS (S-04)
+// 2. CLASSES & SECTIONS
 export const MOCK_CLASSES = [
   { id: "CLS-06", grade: "Class 6", sections: ["A", "B", "C", "D"], totalStudents: 168, classTeacher: "Mrs. Anjali Mehta", idCardStatus: "Data In Progress (85%)" },
   { id: "CLS-07", grade: "Class 7", sections: ["A", "B", "C"], totalStudents: 124, classTeacher: "Mr. Pradeep Rawat", idCardStatus: "Proof Pending Review" },
@@ -292,7 +292,7 @@ export const MOCK_STUDENTS = [
   },
 ];
 
-// 5. DYNAMIC FORM BUILDER FIELDS (S-09)
+// 5. DYNAMIC FORM BUILDER FIELDS
 export const MOCK_FORM_FIELDS = [
   { id: "f-adm", label: "Admission Number", key: "admissionNo", type: "text", required: true, printOnCard: true, schoolAdminOnly: true, isSystem: true },
   { id: "f-name", label: "Student Full Name", key: "name", type: "text", required: true, printOnCard: true, schoolAdminOnly: false, isSystem: true },
@@ -449,7 +449,7 @@ export const MOCK_REPRINT_REQUESTS = [
   },
 ];
 
-// 10. SCHOOL ACTIVITY & AUDIT LOG (S-22)
+// 10. SCHOOL ACTIVITY & AUDIT LOG
 export const MOCK_SCHOOL_AUDIT_LOGS = [
   {
     id: "LOG-01",

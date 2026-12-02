@@ -87,6 +87,7 @@ export const ROLE_DEFINITIONS = {
         title: "Core Setup",
         items: [
           { label: "Overview", path: "/school", icon: "LayoutDashboard" },
+          { label: "Guided Setup", path: "/school/onboarding", icon: "Sparkles" },
           { label: "School Profile", path: "/school/profile", icon: "Building2" },
           { label: "Classes & Sections", path: "/school/classes", icon: "Layers" },
           { label: "Staff & Teachers", path: "/school/staff", icon: "UserCheck" },
@@ -102,6 +103,7 @@ export const ROLE_DEFINITIONS = {
           { label: "Teacher Approvals", path: "/school/approvals", icon: "CheckSquare", badge: "2 Pending", badgeColor: "bg-amber-500/20 text-amber-300" },
           { label: "Data Sharing", path: "/school/sharing", icon: "Share2" },
           { label: "Templates & Proofs", path: "/school/proofs", icon: "FileCheck2", badge: "1 Proof", badgeColor: "bg-blue-500/20 text-blue-300" },
+          { label: "New ID Card Order", path: "/school/orders/new", icon: "Layers" },
           { label: "Orders & Delivery", path: "/school/orders", icon: "Package" },
           { label: "Activity & Audit", path: "/school/activity", icon: "History" },
         ],

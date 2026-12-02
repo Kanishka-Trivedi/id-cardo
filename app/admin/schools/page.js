@@ -10,6 +10,7 @@ import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
 import { platformService } from "@/services/platformService";
 import { MOCK_RESELLERS } from "@/data/mockResellersData";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Building2,
   Search,
@@ -31,7 +32,8 @@ import {
 } from "lucide-react";
 
 export default function AdminSchoolsPage() {
-  const [activeTab, setActiveTab] = useState("all"); // 'all' (A-07) | 'verification' (A-08) | 'unassigned' (A-10)
+  const { workflowState, adminApproveVerification } = useWorkflow();
+  const [activeTab, setActiveTab] = useState("all"); // 'all' | 'verification' | 'unassigned'
   const [schools, setSchools] = useState([]);
   const [search, setSearch] = useState("");
   const [zoneFilter, setZoneFilter] = useState("all");
@@ -43,12 +45,21 @@ export default function AdminSchoolsPage() {
   const [toast, setToast] = useState(null);
 
   const fetchSchools = () => {
-    platformService.getSchools().then((data) => setSchools(data));
+    platformService.getSchools().then((data) => {
+      const regList =
+        workflowState?.registeredSchools?.length > 0
+          ? workflowState.registeredSchools
+          : workflowState?.registeredSchoolRecord
+          ? [workflowState.registeredSchoolRecord]
+          : [];
+      const uniqueReg = regList.filter((reg) => reg && !data.some((s) => s.id === reg.id));
+      setSchools([...uniqueReg, ...data]);
+    });
   };
 
   useEffect(() => {
     fetchSchools();
-  }, []);
+  }, [workflowState?.registeredSchools, workflowState?.registeredSchoolRecord]);
 
   // Filtered lists
   const filteredSchools = useMemo(() => {
@@ -82,8 +93,33 @@ export default function AdminSchoolsPage() {
     return { total, verified, pending, unassigned };
   }, [schools]);
 
-  const handleVerify = (schoolId, approved) => {
+  const handleVerify = async (schoolId, approved) => {
+    const regList =
+      workflowState?.registeredSchools?.length > 0
+        ? workflowState.registeredSchools
+        : workflowState?.registeredSchoolRecord
+        ? [workflowState.registeredSchoolRecord]
+        : [];
+    if (regList.some((s) => s.id === schoolId)) {
+      await adminApproveVerification(
+        approved,
+        approved ? "" : "Returned from Platform Admin verification queue",
+        null,
+        schoolId
+      );
+      setIsDossierOpen(false);
+      setToast({
+        type: "success",
+        text: approved
+          ? "Newly registered school verified! Territory auto-allocation confirmed and School Admin unlocked."
+          : "Institution verification rejected. Notification sent to institution principal.",
+      });
+      setTimeout(() => setToast(null), 4000);
+      return;
+    }
+
     platformService.verifySchool(schoolId, approved).then(() => {
+      adminApproveVerification(approved, approved ? "" : "Returned from Platform Admin verification queue");
       fetchSchools();
       setIsDossierOpen(false);
       setToast({
@@ -96,9 +132,42 @@ export default function AdminSchoolsPage() {
     });
   };
 
-  const handleReassignSubmit = (e) => {
+  const handleReassignSubmit = async (e) => {
     e.preventDefault();
     if (!reassignResellerId || !reassignReason.trim()) return;
+
+    const regList =
+      workflowState?.registeredSchools?.length > 0
+        ? workflowState.registeredSchools
+        : workflowState?.registeredSchoolRecord
+        ? [workflowState.registeredSchoolRecord]
+        : [];
+    if (regList.some((s) => s.id === reassignModalTarget?.id)) {
+      const selectedReseller = MOCK_RESELLERS.find((r) => r.id === reassignResellerId);
+      await adminApproveVerification(
+        true,
+        "",
+        selectedReseller
+          ? {
+              matched: true,
+              resellerId: selectedReseller.id,
+              resellerName: selectedReseller.name,
+              zone: selectedReseller.primaryZone || "Regional Territory",
+              level: `Manual Administrative Allocation (${reassignReason.trim()})`,
+            }
+          : null,
+        reassignModalTarget.id
+      );
+      setReassignModalTarget(null);
+      setReassignResellerId("");
+      setReassignReason("");
+      setToast({
+        type: "success",
+        text: `School verified & allocated to ${selectedReseller?.name || reassignResellerId}.`,
+      });
+      setTimeout(() => setToast(null), 5000);
+      return;
+    }
 
     platformService
       .reassignSchool(reassignModalTarget.id, reassignResellerId, reassignReason.trim())
@@ -109,7 +178,7 @@ export default function AdminSchoolsPage() {
         setReassignReason("");
         setToast({
           type: "success",
-          text: `School reassigned successfully. Assignment history logged in immutable audit trail (§2.4 / Flow 14).`,
+          text: `School reassigned successfully. Assignment history logged in immutable audit trail.`,
         });
         setTimeout(() => setToast(null), 5000);
       });
@@ -123,9 +192,6 @@ export default function AdminSchoolsPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screens A-07 · A-08 · A-10 · A-11
-            </span>
           </div>
         }
         actions={
@@ -200,7 +266,7 @@ export default function AdminSchoolsPage() {
             }`}
             onClick={() => setActiveTab("unassigned")}
           >
-            <div className="text-xs font-semibold text-slate-500 uppercase">Unassigned Queue (§2.3)</div>
+            <div className="text-xs font-semibold text-slate-500 uppercase">Unassigned Queue</div>
             <div className="text-2xl font-bold text-rose-600 mt-1">{stats.unassigned}</div>
             <div className="text-[11px] text-slate-400 mt-0.5">Manual allocation required</div>
           </Card>
@@ -419,7 +485,7 @@ export default function AdminSchoolsPage() {
         </div>
       </PageContainer>
 
-      {/* School Detail Dossier Drawer (A-09) */}
+      {/* School Detail Dossier Drawer */}
       {isDossierOpen && selectedSchool && (
         <div
           className="fixed inset-0 z-50 overflow-hidden bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
@@ -477,7 +543,7 @@ export default function AdminSchoolsPage() {
                 <div className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-2">
                   <div className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-violet-600" />
-                    Territory Allocation (§2.3)
+                    Territory Allocation
                   </div>
                   <div className="text-xs text-slate-600">
                     Assigned Partner: <strong className="text-slate-900">{selectedSchool.assignedResellerName}</strong>
@@ -501,12 +567,12 @@ export default function AdminSchoolsPage() {
                   </div>
                 </div>
 
-                {/* Pending Verification Actions (A-08) */}
+                {/* Pending Verification Actions */}
                 {selectedSchool.verificationStatus === "pending_verification" && (
                   <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 space-y-3">
                     <div className="font-bold text-amber-900 text-xs flex items-center gap-1.5">
                       <Clock className="w-4 h-4 text-amber-700" />
-                      Pending Administrative Sign-Off (§4.2)
+                      Pending Administrative Sign-Off
                     </div>
                     <p className="text-xs text-amber-800 leading-relaxed">
                       Confirming verification activates the school account and authorizes deterministic territory allocation.
@@ -565,7 +631,7 @@ export default function AdminSchoolsPage() {
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
-                  {reassignModalTarget.verificationStatus === "unassigned" ? "Allocate Reseller Partner" : "Reassign School Partner (Flow 14)"}
+                  {reassignModalTarget.verificationStatus === "unassigned" ? "Allocate Reseller Partner" : "Reassign School Partner"}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Institution: <strong>{reassignModalTarget.name}</strong> ({reassignModalTarget.city}, {reassignModalTarget.state})
@@ -582,7 +648,7 @@ export default function AdminSchoolsPage() {
 
             <form onSubmit={handleReassignSubmit} className="space-y-3.5 text-xs sm:text-sm">
               <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed">
-                Per Flow 14 governance rule: Administrative reassignments record previous reseller, new reseller, timestamp, and mandatory operational justification in the immutable assignment audit ledger.
+                Administrative reassignments record previous reseller, new reseller, timestamp, and mandatory operational justification in the immutable assignment audit ledger.
               </div>
 
               <div className="space-y-1">

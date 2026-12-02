@@ -7,6 +7,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
 import manufacturerService from "@/services/manufacturerService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   CheckSquare,
   Search,
@@ -21,6 +22,7 @@ import {
 } from "lucide-react";
 
 export default function PrepressOverviewPage() {
+  const { workflowState } = useWorkflow();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -28,11 +30,25 @@ export default function PrepressOverviewPage() {
   useEffect(() => {
     async function load() {
       const data = await manufacturerService.getOrders();
-      setOrders(data);
+      const wfOrders = (workflowState?.orders || [])
+        .filter((o) =>
+          ["released_to_plant", "prepress_validated"].includes(o.currentStageKey)
+        )
+        .filter((o) => !data.some((d) => d.id === o.id))
+        .map((o) => ({
+          id: o.id,
+          receivedAt: o.createdAt || "Just now",
+          schoolName: o.schoolName,
+          batchName: o.orderName,
+          cardType: o.templateName,
+          totalQuantity: o.studentCount || 1,
+          stage: o.blocker ? "clarification" : "incoming",
+        }));
+      setOrders([...wfOrders, ...data]);
       setLoading(false);
     }
     load();
-  }, []);
+  }, [workflowState?.orders]);
 
   const prepressOrders = orders.filter((o) =>
     o.stage === "incoming" || o.stage === "prepress_review" || o.stage === "clarification"

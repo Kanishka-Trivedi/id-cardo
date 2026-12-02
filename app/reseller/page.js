@@ -7,6 +7,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
 import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
+import NextActionBanner from "@/components/guided/NextActionBanner";
 import resellerService from "@/services/resellerService";
 import {
   Palette,
@@ -80,21 +81,24 @@ export default function ResellerOverviewPage() {
       >
         <BentoDashboardTemplate
           banner={
-            <div className="p-4 bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                  DEL
+            <div className="space-y-4">
+              <NextActionBanner role="reseller" />
+              <div className="p-4 bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                    DEL
+                  </div>
+                  <div>
+                    <span className="font-bold text-amber-900 uppercase tracking-wider text-[11px] block">
+                      Exclusive Territory Allocation
+                    </span>
+                    <span className="text-slate-700">
+                      {stats?.territory} • Reseller ID: <strong className="text-slate-950">ICR-RS-000001</strong>
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <span className="font-bold text-amber-900 uppercase tracking-wider text-[11px] block">
-                    Exclusive Territory Allocation
-                  </span>
-                  <span className="text-slate-700">
-                    {stats?.territory} • Reseller ID: <strong className="text-slate-950">ICR-RS-000001</strong>
-                  </span>
-                </div>
+                <StatusChip status="active" label="Territory Active (Primary)" />
               </div>
-              <StatusChip status="active" label="Territory Active (Primary)" />
             </div>
           }
           kpis={[

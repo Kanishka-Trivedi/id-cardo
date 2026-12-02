@@ -6,6 +6,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import schoolService from "@/services/schoolService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   FileCheck,
   CheckCircle2,
@@ -22,6 +23,7 @@ import {
 } from "lucide-react";
 
 export default function ProofApprovalsPage() {
+  const { workflowState, advanceOrderStage } = useWorkflow();
   const [proofs, setProofs] = useState([]);
   const [selectedProof, setSelectedProof] = useState(null);
   const [cardSide, setCardSide] = useState("front"); // "front" or "back"
@@ -31,14 +33,65 @@ export default function ProofApprovalsPage() {
 
   useEffect(() => {
     schoolService.getProofs().then((data) => {
-      setProofs(data);
-      if (data.length > 0) setSelectedProof(data[0]);
+      const wfProofOrders = (workflowState?.orders || [])
+        .filter((o) => o.currentStageKey === "proof_approved")
+        .filter((o) => !data.some((p) => p.orderId === o.id))
+        .map((o) => ({
+          id: o.proofId || `PRF-${o.id.slice(-4)}`,
+          orderId: o.id,
+          batchName: o.orderName,
+          resellerName: o.resellerName,
+          templateName: o.templateName,
+          totalCards: o.studentCount || 1,
+          dimensions: "85.60 × 53.98 mm (CR80)",
+          status: "pending_approval",
+          submittedAt: o.createdAt || "Just now",
+          isWorkflowVirtual: true,
+        }));
+      const merged =
+        workflowState?.scenario !== "existing_school"
+          ? wfProofOrders
+          : [...wfProofOrders, ...data];
+      setProofs(merged);
+      if (merged.length > 0) setSelectedProof(merged[0]);
     });
-  }, []);
+  }, [workflowState?.orders, workflowState?.scenario]);
 
   const handleApproveProof = () => {
     if (!selectedProof) return;
+    const principalLabel =
+      workflowState?.schoolOnboardingDraft?.principalName || "Dr. Sunita Rao";
+
+    if (selectedProof.isWorkflowVirtual) {
+      advanceOrderStage(
+        selectedProof.orderId,
+        "prepress_validated",
+        `${principalLabel} (School Admin)`,
+        `Signed off digital proof ${selectedProof.id}; snapshot frozen and released directly to Manufacturing Plant`
+      );
+      const updated = { ...selectedProof, status: "approved" };
+      setProofs((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+      setSelectedProof(updated);
+      setShowSignoffModal(false);
+      setSuccessToast(
+        `Digital proof ${updated.id} signed off! Batch dispatched to Manufacturing Plant pre-press queue.`
+      );
+      setTimeout(() => setSuccessToast(""), 4000);
+      return;
+    }
+
     schoolService.approveProof(selectedProof.id).then((updated) => {
+      const targetOrd =
+        (workflowState.orders || []).find((o) => o.id === updated.orderId || o.currentStageKey === "proof_approved") ||
+        null;
+      if (targetOrd) {
+        advanceOrderStage(
+          targetOrd.id,
+          "prepress_validated",
+          `${principalLabel} (School Admin)`,
+          `Signed off digital proof ${updated.id}; snapshot frozen and released directly to Manufacturing Plant`
+        );
+      }
       setProofs((prev) =>
         prev.map((p) => (p.id === updated.id ? updated : p))
       );
@@ -70,7 +123,7 @@ export default function ProofApprovalsPage() {
             <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div className="text-xs text-amber-900 leading-relaxed">
               <strong className="font-semibold">
-                Production Snapshot Freeze (§1.1):
+                Production Snapshot Freeze:
               </strong>{" "}
               Digital proof authorization by the Head of Institution is a legally
               binding print sign-off. Approving this proof freezes all student

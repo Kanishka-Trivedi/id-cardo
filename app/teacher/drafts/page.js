@@ -70,7 +70,7 @@ export default function TeacherDraftsPage() {
           <Database className="w-5 h-5 text-cyan-600 shrink-0 mt-0.5" />
           <div className="text-xs text-slate-600 leading-relaxed">
             <strong className="text-slate-800 font-semibold">
-              IndexedDB Client-Side Resilience (§7.8):
+              IndexedDB Client-Side Resilience:
             </strong>{" "}
             During classroom data collection when campus Wi-Fi drops, student
             forms and camera captures are safely stored locally in encrypted

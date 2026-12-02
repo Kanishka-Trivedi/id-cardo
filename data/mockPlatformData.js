@@ -282,7 +282,7 @@ export const MOCK_SCHOOLS = [
     classesCount: 8,
     verificationStatus: "unassigned",
     assignedResellerId: null,
-    assignedResellerName: "Held in Central Fallback Queue (§2.3)",
+    assignedResellerName: "Held in Central Fallback Queue",
     allocationType: "No Matching Territory Rule Found",
     allocatedAt: null,
     activeOrders: 0,
@@ -312,7 +312,7 @@ export const MOCK_SCHOOLS = [
     classesCount: 6,
     verificationStatus: "unassigned",
     assignedResellerId: null,
-    assignedResellerName: "Held in Central Fallback Queue (§2.3)",
+    assignedResellerName: "Held in Central Fallback Queue",
     allocationType: "No Matching Territory Rule Found",
     allocatedAt: null,
     activeOrders: 0,
@@ -324,7 +324,7 @@ export const MOCK_SCHOOLS = [
   },
 ];
 
-// 3. PLATFORM USERS & ROLES (A-18)
+// 3. PLATFORM USERS & ROLES
 export const MOCK_ADMIN_USERS = [
   {
     id: "USR-ADM-01",
@@ -583,7 +583,7 @@ export const MOCK_RESELLER_SETTLEMENTS = [
   },
 ];
 
-// 6. SUPPORT & DISPUTES (A-20)
+// 6. SUPPORT & DISPUTES
 export const MOCK_SUPPORT_TICKETS = [
   {
     id: "TCK-2026-018",
@@ -620,7 +620,7 @@ export const MOCK_SUPPORT_TICKETS = [
   },
 ];
 
-// 7. PLATFORM SETTINGS & GOVERNANCE RULES (A-21)
+// 7. PLATFORM SETTINGS & GOVERNANCE RULES
 export const MOCK_PLATFORM_SETTINGS = {
   resellerIdPrefix: "ICR-RS-",
   resellerIdDigits: 6,
@@ -643,7 +643,7 @@ export const MOCK_PLATFORM_SETTINGS = {
       { name: "Tier 2 - Standard", baseRate: "₹18.00 - ₹19.00 / card", minQuantity: 500 },
       { name: "Tier 3 - Low Volume", baseRate: "₹20.00 / card", minQuantity: 50 },
     ],
-    invoicingModel: "ID Cardo Direct to Institution (D3 Confirmed)",
+    invoicingModel: "ID Cardo Direct to Institution",
     defaultResellerMargin: "11.5% - 13.0%",
   },
 };

@@ -7,6 +7,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
 import manufacturerService from "@/services/manufacturerService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Layers,
   PlayCircle,
@@ -24,18 +25,34 @@ import {
 } from "lucide-react";
 
 export default function ProductionQueuePage() {
+  const { workflowState, advanceOrderStage } = useWorkflow();
   const [queueOrders, setQueueOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [actionSuccess, setActionSuccess] = useState(null);
 
   useEffect(() => {
     loadQueue();
-  }, []);
+  }, [workflowState?.orders]);
 
   const loadQueue = async () => {
     try {
       const data = await manufacturerService.getQueue();
-      setQueueOrders(data);
+      const wfQueue = (workflowState?.orders || [])
+        .filter((o) =>
+          ["printing_in_progress", "qc_passed"].includes(o.currentStageKey)
+        )
+        .filter((o) => !data.some((d) => d.id === o.id))
+        .map((o) => ({
+          id: o.id,
+          batchId: o.batchId,
+          batchName: o.orderName,
+          schoolName: o.schoolName,
+          cardType: o.templateName,
+          totalQuantity: o.studentCount || 1,
+          stage: o.currentStageKey === "qc_passed" ? "qc_pending" : "queued",
+          assignedLine: "Press Line #1",
+        }));
+      setQueueOrders([...wfQueue, ...data]);
     } catch (err) {
       console.error("Failed to load queue:", err);
     } finally {
@@ -44,8 +61,17 @@ export default function ProductionQueuePage() {
   };
 
   const handleStartPrint = async (orderId) => {
+    const isWfOnly = (workflowState?.orders || []).some((o) => o.id === orderId);
     try {
-      await manufacturerService.startPrinting(orderId);
+      await manufacturerService.startPrinting(orderId).catch(() => null);
+      if (isWfOnly) {
+        advanceOrderStage(
+          orderId,
+          "qc_passed",
+          "Okhla Manufacturing Plant",
+          "Print run completed on Press Line #1; queued for optical QC inspection"
+        );
+      }
       setActionSuccess(`Press line engaged! Order ${orderId} is now printing on the floor.`);
       loadQueue();
       setTimeout(() => setActionSuccess(null), 3500);
@@ -112,7 +138,7 @@ export default function ProductionQueuePage() {
           ))}
         </div>
 
-        {/* Scheduled Print Jobs Table (P-04) */}
+        {/* Scheduled Print Jobs Table */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">

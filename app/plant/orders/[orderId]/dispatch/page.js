@@ -8,6 +8,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
 import manufacturerService from "@/services/manufacturerService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Truck,
   ArrowLeft,
@@ -25,6 +26,7 @@ import {
 function DispatchManifestContent() {
   const params = useParams();
   const router = useRouter();
+  const { workflowState, advanceOrderStage } = useWorkflow();
   const orderId = params.orderId;
 
   const [order, setOrder] = useState(null);
@@ -48,7 +50,18 @@ function DispatchManifestContent() {
       setAwbNumber(data.dispatchDetails?.trackingAwb || `BLD-${Math.floor(10000000 + Math.random() * 90000000)}`);
       setShippingAddress(data.dispatchDetails?.shippingAddress || `${data.schoolName}, Main Campus Administration`);
     } catch (err) {
-      console.error("Order not found:", err);
+      const wfOrd = (workflowState?.orders || []).find((o) => o.id === orderId);
+      if (wfOrd) {
+        setOrder({
+          id: wfOrd.id,
+          batchId: wfOrd.batchId,
+          batchName: wfOrd.orderName,
+          schoolName: wfOrd.schoolName,
+          totalQuantity: wfOrd.studentCount || 1,
+        });
+        setAwbNumber(`BLD-${Math.floor(10000000 + Math.random() * 90000000)}`);
+        setShippingAddress(`${wfOrd.schoolName}, Main Campus Administration`);
+      }
     } finally {
       setLoading(false);
     }
@@ -62,7 +75,13 @@ function DispatchManifestContent() {
         trackingAwb: awbNumber,
         estimatedDelivery,
         shippingAddress,
-      });
+      }).catch(() => null);
+      advanceOrderStage(
+        orderId,
+        "delivered",
+        "Okhla Manufacturing Plant",
+        `Dispatched via ${carrier} (AWB: ${awbNumber}) to ${shippingAddress}`
+      );
       setActionSuccess(`Consignment ${awbNumber} dispatched! School and reseller tracking telemetry updated.`);
       setTimeout(() => {
         router.push("/plant/dispatch");

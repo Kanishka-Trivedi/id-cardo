@@ -7,6 +7,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
 import manufacturerService from "@/services/manufacturerService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Truck,
   Search,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 
 export default function DispatchOverviewPage() {
+  const { workflowState } = useWorkflow();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -25,11 +27,24 @@ export default function DispatchOverviewPage() {
   useEffect(() => {
     async function load() {
       const data = await manufacturerService.getOrders();
-      setOrders(data);
+      const wfDispatch = (workflowState?.orders || [])
+        .filter((o) =>
+          ["qc_passed", "packaged_dispatched", "delivered"].includes(o.currentStageKey)
+        )
+        .filter((o) => !data.some((d) => d.id === o.id))
+        .map((o) => ({
+          id: o.id,
+          schoolName: o.schoolName,
+          batchName: o.orderName,
+          totalQuantity: o.studentCount || 1,
+          stage: o.currentStageKey === "delivered" ? "dispatched" : "packing_ready",
+          dispatchDetails: o.trackingNumber ? { trackingAwb: o.trackingNumber } : undefined,
+        }));
+      setOrders([...wfDispatch, ...data]);
       setLoading(false);
     }
     load();
-  }, []);
+  }, [workflowState?.orders]);
 
   const dispatchOrders = orders.filter((o) =>
     o.stage === "dispatched" || o.stage === "packing_ready" || o.stage === "qc_pending"

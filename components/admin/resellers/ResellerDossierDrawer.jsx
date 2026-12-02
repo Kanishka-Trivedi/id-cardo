@@ -173,7 +173,7 @@ export default function ResellerDossierDrawer({
                 <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    Statutory & KYC Verification (§4)
+                    Statutory & KYC Verification
                   </h3>
 
                   <div className="grid grid-cols-2 gap-3 text-xs">
@@ -220,7 +220,7 @@ export default function ResellerDossierDrawer({
                   <div className="flex items-center justify-between">
                     <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-violet-600" />
-                      Assigned Exclusive Territory (§2.3)
+                      Assigned Exclusive Territory
                     </h3>
                     <span className="text-[11px] font-semibold text-violet-700 bg-violet-100 px-2 py-0.5 rounded">
                       {reseller.primaryZone}
@@ -266,7 +266,7 @@ export default function ResellerDossierDrawer({
                   <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-950 space-y-1">
                     <div className="font-bold flex items-center gap-1.5 text-xs text-rose-700">
                       <AlertTriangle className="w-4 h-4" />
-                      Flow 13 Suspension Active:
+                      Suspension Active:
                     </div>
                     <p className="text-xs text-slate-700 leading-relaxed">
                       {reseller.kyc.suspensionReason}
@@ -322,7 +322,7 @@ export default function ResellerDossierDrawer({
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                     <CreditCard className="w-4 h-4 text-violet-600" />
-                    Commercial & Settlement Framework (D3 / OD-10)
+                    Commercial & Settlement Framework
                   </h3>
 
                   <div className="grid grid-cols-2 gap-3 text-xs">
@@ -335,7 +335,7 @@ export default function ResellerDossierDrawer({
                       <div className="font-semibold text-emerald-700 mt-0.5">{reseller.commissionRate}</div>
                     </div>
                     <div className="p-2.5 bg-white border border-slate-200 rounded-lg col-span-2 space-y-1">
-                      <div className="text-slate-400 font-medium">Invoicing & Settlement Rule (D3 Confirmed):</div>
+                      <div className="text-slate-400 font-medium">Invoicing & Settlement Rule:</div>
                       <p className="text-slate-600 text-xs leading-relaxed">
                         ID Cardo invoices the school directly for all manufactured cards. The reseller earns the agreed commercial margin settled into their verified bank account post school delivery confirmation.
                       </p>
@@ -351,7 +351,7 @@ export default function ResellerDossierDrawer({
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                     <UserCheck className="w-4 h-4 text-violet-600" />
-                    Separation of Duties & Dual-Custody Audit Trail (§4)
+                    Separation of Duties & Dual-Custody Audit Trail
                   </h3>
 
                   <p className="text-xs text-slate-600 leading-relaxed">

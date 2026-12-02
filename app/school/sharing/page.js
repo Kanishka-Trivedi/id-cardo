@@ -6,6 +6,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import schoolService from "@/services/schoolService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Share2,
   Plus,
@@ -23,6 +24,7 @@ import {
 } from "lucide-react";
 
 export default function DataSharingPage() {
+  const { workflowState, advanceOrderStage } = useWorkflow();
   const [groups, setGroups] = useState([]);
   const [selectedGroup, setSelectedGroup] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -62,6 +64,17 @@ export default function DataSharingPage() {
     };
 
     schoolService.createSharingGroup(payload).then((created) => {
+      const awaitingGrant = (workflowState.orders || []).find(
+        (o) => o.currentStageKey === "data_sharing_authorized"
+      );
+      if (awaitingGrant) {
+        advanceOrderStage(
+          awaitingGrant.id,
+          "reseller_data_received",
+          "Dr. Sunita Rao (School Admin)",
+          `Authorized scoped reseller data grant (${created.name}) for ${created.recipientPartner}`
+        );
+      }
       setGroups((prev) => [created, ...prev]);
       setShowCreateModal(false);
       setNewGroup({
@@ -104,7 +117,7 @@ export default function DataSharingPage() {
             <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
             <div className="text-xs text-slate-600 leading-relaxed">
               <strong className="text-slate-800 font-semibold">
-                Principle of Purpose Limitation (§1.1):
+                Principle of Purpose Limitation:
               </strong>{" "}
               Reseller partners do not receive permanent database access. All
               data access is granted via single-use, scoped API tokens restricted
@@ -217,7 +230,7 @@ export default function DataSharingPage() {
           })}
         </div>
 
-        {/* CREATE SHARING GRANT MODAL (S-15) */}
+        {/* CREATE SHARING GRANT MODAL */}
         {showCreateModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
             <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 animate-in fade-in duration-200">
@@ -317,7 +330,7 @@ export default function DataSharingPage() {
           </div>
         )}
 
-        {/* TOKEN ACCESS AUDIT DRAWER (S-16) */}
+        {/* TOKEN ACCESS AUDIT DRAWER */}
         {showAuditDrawer && selectedGroup && (
           <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs">
             <div className="bg-white w-full max-w-md h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200">

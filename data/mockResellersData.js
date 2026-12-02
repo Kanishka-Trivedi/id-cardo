@@ -743,7 +743,7 @@ export const MOCK_RESELLERS = [
       createdBy: "Vikram Malhotra (Lead Admin)",
       approvedBy: "Ananya Sen (Finance Desk)",
       approvedAt: "10 Mar 2024",
-      suspensionReason: "Suspended per Flow 13: Data sharing audit non-compliance. Student data sharing grants revoked immediately. 14 institutions queued for administrative reassignment.",
+      suspensionReason: "Suspended: Data sharing audit non-compliance. Student data sharing grants revoked immediately. 14 institutions queued for administrative reassignment.",
     },
     pricingTier: "Tier 2 - Standard (₹18.50 / card)",
     commissionRate: "11.0% Margin per delivered batch",
@@ -793,7 +793,7 @@ export function filterResellers(resellers, { search = "", status = "all", zone =
 }
 
 /**
- * Next permanent sequential ID generator (§1.1 / §14)
+ * Next permanent sequential ID generator
  */
 export function generateNextResellerId(currentList = MOCK_RESELLERS) {
   const ids = currentList

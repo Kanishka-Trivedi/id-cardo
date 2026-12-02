@@ -46,6 +46,8 @@ const SEGMENT_LABELS = {
   packing: "Packaging Verification",
   dispatch: "Dispatch & Tracking",
   history: "Production History",
+  onboarding: "Guided Setup",
+  new: "Create New Order",
 };
 
 export default function Breadcrumbs({ customCrumbs, className = "" }) {

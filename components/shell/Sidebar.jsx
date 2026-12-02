@@ -89,6 +89,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
   const {
     currentRole,
     roleMeta,
+    currentUser,
     isSidebarCollapsed,
     setIsSidebarCollapsed,
     setIsCommandPaletteOpen,
@@ -104,7 +105,6 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
   const topStripeClass = roleMeta?.topStripeClass || "bg-blue-600";
   const defaultIdentifier = roleMeta?.defaultIdentifier || "ID: UNKNOWN";
   const partnerCard = roleMeta?.partnerCard;
-  const currentUser = roleMeta?.sampleUser;
 
   const activeIconPalette = {
     admin: "text-violet-700",

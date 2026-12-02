@@ -168,7 +168,7 @@ export default function ResellerManagementPage() {
 
     const actionText =
       targetStatus === "suspended"
-        ? `Partner "${resellerId}" suspended. Immediate revocation of student data sharing grants triggered per Flow 13.`
+        ? `Partner "${resellerId}" suspended. Immediate revocation of student data sharing grants triggered.`
         : `Secondary approval registered for "${resellerId}". Territory allocation activated.`;
 
     setToast({
@@ -182,7 +182,7 @@ export default function ResellerManagementPage() {
     setResellers((prev) => [newPartner, ...prev]);
     setToast({
       type: "success",
-      text: `Partner "${newPartner.name}" registered with permanent ID ${newPartner.id}. Queued for secondary KYC sign-off per Flow 1.`,
+      text: `Partner "${newPartner.name}" registered with permanent ID ${newPartner.id}. Queued for secondary KYC sign-off.`,
     });
     setTimeout(() => setToast(null), 5000);
   };
@@ -202,9 +202,6 @@ export default function ResellerManagementPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screen A-02
-            </span>
             <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200 hidden sm:inline">
               Dual-Custody Enabled
             </span>
@@ -275,7 +272,7 @@ export default function ResellerManagementPage() {
           </div>
         )}
 
-        {/* LOADING STATE (§8) */}
+        {/* LOADING STATE */}
         {dashboardState === "loading" && (
           <div className="space-y-4 animate-pulse">
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
@@ -288,7 +285,7 @@ export default function ResellerManagementPage() {
           </div>
         )}
 
-        {/* ERROR STATE (§8) */}
+        {/* ERROR STATE */}
         {dashboardState === "error" && (
           <Card className="p-8 text-center border-rose-200 bg-rose-50/20">
             <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
@@ -311,7 +308,7 @@ export default function ResellerManagementPage() {
           </Card>
         )}
 
-        {/* NO-PERMISSION STATE (§8) */}
+        {/* NO-PERMISSION STATE */}
         {dashboardState === "no-permission" && (
           <Card className="p-8 text-center border-slate-200 bg-slate-50">
             <div className="w-12 h-12 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center mx-auto mb-3">
@@ -333,7 +330,7 @@ export default function ResellerManagementPage() {
           </Card>
         )}
 
-        {/* EMPTY STATE (§8) */}
+        {/* EMPTY STATE */}
         {dashboardState === "empty" && (
           <EmptyState
             icon={Store}

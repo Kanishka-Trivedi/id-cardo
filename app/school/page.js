@@ -6,6 +6,8 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import Button from "@/components/ui/Button";
 import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
+import NextActionBanner from "@/components/guided/NextActionBanner";
+import { useWorkflow } from "@/context/WorkflowContext";
 import { schoolService } from "@/services/schoolService";
 import {
   Plus,
@@ -22,6 +24,7 @@ import {
 import Link from "next/link";
 
 export default function SchoolOverviewPage() {
+  const { workflowState } = useWorkflow();
   const [profile, setProfile] = useState(null);
   const [classes, setClasses] = useState([]);
   const [students, setStudents] = useState([]);
@@ -37,16 +40,69 @@ export default function SchoolOverviewPage() {
 
   if (!profile) return null;
 
-  const verifiedConsentCount = students.filter((s) => s.consentStatus === "verified" || s.consentStatus === "paper_signed").length;
-  const consentPercentage = students.length > 0 ? Math.round((verifiedConsentCount / students.length) * 100) : 94;
-  const approvedPhotosCount = students.filter((s) => s.photoStatus === "approved").length;
-  const photoPercentage = students.length > 0 ? Math.round((approvedPhotosCount / students.length) * 100) : 85;
+  const isCustomNewSchool = workflowState && workflowState.scenario !== "existing_school";
+  const draft = workflowState?.schoolOnboardingDraft || {};
+  const regSchool = workflowState?.registeredSchoolRecord || {};
+
+  const effectiveProfile = isCustomNewSchool
+    ? {
+        ...profile,
+        name: draft.schoolName || regSchool.name || "New School Campus",
+        totalStudents: 0,
+        assignedReseller: {
+          id: regSchool.assignedResellerId || draft.previewReseller?.resellerId || "PENDING",
+          name: regSchool.assignedResellerName || draft.previewReseller?.resellerName || "Pending Admin Allocation",
+          matchType: regSchool.allocationType || draft.previewReseller?.level || "Awaiting Verification",
+        },
+      }
+    : profile;
+
+  const effectiveClasses = isCustomNewSchool ? (workflowState?.customClasses || []) : classes;
+  const effectiveStudents = isCustomNewSchool ? (workflowState?.customStudents || []) : students;
+  const customTotalStudents = isCustomNewSchool ? effectiveStudents.length : profile.totalStudents;
+  const effectiveProfileFinal = isCustomNewSchool
+    ? {
+        ...effectiveProfile,
+        totalStudents: customTotalStudents,
+      }
+    : effectiveProfile;
+  const effectiveLogs = isCustomNewSchool
+    ? (workflowState?.auditTrail || []).map((a) => ({
+        actor: a.actor,
+        details: a.action,
+        time: a.timestamp,
+      }))
+    : auditLogs;
+
+  const activeOrdersList = workflowState?.orders || [];
+  const verifiedConsentCount = effectiveStudents.filter(
+    (s) => s.consentStatus === "verified" || s.consentStatus === "paper_signed"
+  ).length;
+  const consentPercentage = isCustomNewSchool
+    ? effectiveStudents.length > 0
+      ? Math.round((verifiedConsentCount / effectiveStudents.length) * 100)
+      : 0
+    : effectiveStudents.length > 0
+    ? Math.round((verifiedConsentCount / effectiveStudents.length) * 100)
+    : 94;
+  const approvedPhotosCount = effectiveStudents.filter((s) => s.photoStatus === "approved").length;
+  const photoPercentage = isCustomNewSchool
+    ? effectiveStudents.length > 0
+      ? Math.round((approvedPhotosCount / effectiveStudents.length) * 100)
+      : 0
+    : effectiveStudents.length > 0
+    ? Math.round((approvedPhotosCount / effectiveStudents.length) * 100)
+    : 85;
 
   return (
     <AppShell initialRole="school">
       <PageContainer
-        title="School Administrative Command Center"
-        subtitle="Manage student datasets, supervise teacher submissions, verify parent DPDP consents, and coordinate ID card manufacturing with your assigned partner."
+        title={isCustomNewSchool ? `${effectiveProfile.name} Command Center` : "School Administrative Command Center"}
+        subtitle={
+          isCustomNewSchool
+            ? `UDISE: ${draft.udise || "New Campus"} • Assigned Partner: ${effectiveProfile.assignedReseller.name}. Complete your guided setup to begin collecting student records and launching ID card orders.`
+            : "Manage student datasets, supervise teacher submissions, verify parent DPDP consents, and coordinate ID card manufacturing with your assigned partner."
+        }
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/school/import">
@@ -89,24 +145,25 @@ export default function SchoolOverviewPage() {
         )}
 
         <BentoDashboardTemplate
+          banner={<NextActionBanner role="school" />}
           kpis={[
             {
               category: "Enrollment",
               title: "Total Students",
-              metricLabel: `Across ${classes.length} grades & sections`,
-              value: String(profile.totalStudents),
-              delta: "+4.2% verified",
+              metricLabel: `Across ${effectiveClasses.length} grades & sections`,
+              value: String(effectiveProfileFinal.totalStudents),
+              delta: isCustomNewSchool ? (effectiveStudents.length > 0 ? "Roster synced" : "Awaiting setup") : "+4.2% verified",
               tone: "blue",
               icon: UsersThreeIcon,
               iconSize: 32,
-              href: "/school/students",
+              href: effectiveStudents.length > 0 || !isCustomNewSchool ? "/school/students" : "/school/onboarding",
             },
             {
               category: "Compliance",
               title: "Parent Consent",
               metricLabel: "DPDP Act digital & paper",
               value: `${consentPercentage}%`,
-              delta: `${verifiedConsentCount}/${students.length || 0} signed`,
+              delta: `${verifiedConsentCount}/${effectiveStudents.length || 0} signed`,
               tone: "emerald",
               icon: SealCheckIcon,
               iconSize: 32,
@@ -126,9 +183,11 @@ export default function SchoolOverviewPage() {
             {
               category: "Manufacturing",
               title: "Active Plant Orders",
-              metricLabel: "ORD-2026-0089 at plant",
-              value: "1 Batch",
-              delta: "Assigned: " + (profile.assignedReseller?.id || "ICR-RS-000001"),
+              metricLabel: isCustomNewSchool
+                ? "Complete setup to launch order"
+                : "ORD-2026-0089 at plant",
+              value: isCustomNewSchool ? `${activeOrdersList.length} Batches` : "1 Batch",
+              delta: "Assigned: " + (effectiveProfile.assignedReseller?.id || "PENDING"),
               tone: "amber",
               icon: FactoryIcon,
               iconSize: 32,
@@ -141,8 +200,8 @@ export default function SchoolOverviewPage() {
             periods: {
               Today: {
                 metrics: [
-                  { value: String(classes.length), label: "Active Grades", trend: "Roster synced", trendTone: "emerald" },
-                  { value: `${consentPercentage}%`, label: "DPDP Consent", trend: "Act Sec 9 OK", trendTone: "emerald" },
+                  { value: String(effectiveClasses.length), label: "Active Grades", trend: isCustomNewSchool ? "Configure classes" : "Roster synced", trendTone: isCustomNewSchool ? "amber" : "emerald" },
+                  { value: `${consentPercentage}%`, label: "DPDP Consent", trend: isCustomNewSchool ? "Not started" : "Act Sec 9 OK", trendTone: isCustomNewSchool ? "amber" : "emerald" },
                   { value: `${photoPercentage}%`, label: "Photo QC Pass", trend: "300 DPI check", trendTone: "blue" },
                 ],
                 progressLabel: "Campus Submission Progress",
@@ -150,24 +209,24 @@ export default function SchoolOverviewPage() {
               },
               "This Week": {
                 metrics: [
-                  { value: String(students.length), label: "Records Audited", trend: "+18 added", trendTone: "emerald" },
-                  { value: "1", label: "Proofs Pending", trend: "Class 6 Batch", trendTone: "amber" },
-                  { value: "100%", label: "Reseller Grant SLA", trend: profile.assignedReseller?.name, trendTone: "emerald" },
+                  { value: String(effectiveStudents.length), label: "Records Audited", trend: isCustomNewSchool ? "No records yet" : "+18 added", trendTone: isCustomNewSchool ? "amber" : "emerald" },
+                  { value: isCustomNewSchool ? "0" : "1", label: "Proofs Pending", trend: isCustomNewSchool ? "Setup stage" : "Class 6 Batch", trendTone: "amber" },
+                  { value: isCustomNewSchool ? "Verified" : "100%", label: "Reseller Partner", trend: effectiveProfile.assignedReseller?.name, trendTone: "emerald" },
                 ],
                 progressLabel: "Weekly Sign-off Readiness",
-                progressPercent: 88,
+                progressPercent: isCustomNewSchool ? 33 : 88,
               },
               "This Month": {
                 metrics: [
-                  { value: String(profile.totalStudents), label: "Target Enrollment", trend: "Session 26-27", trendTone: "emerald" },
-                  { value: "94%", label: "Verification Rate", trend: "+6.2% MoM", trendTone: "emerald" },
-                  { value: "1", label: "Dispatched Batches", trend: "BlueDart Active", trendTone: "emerald" },
+                  { value: String(effectiveProfile.totalStudents), label: "Target Enrollment", trend: "Session 26-27", trendTone: "emerald" },
+                  { value: isCustomNewSchool ? "Pending" : "94%", label: "Verification Rate", trend: isCustomNewSchool ? "New onboarding" : "+6.2% MoM", trendTone: "emerald" },
+                  { value: String(activeOrdersList.length), label: "Active Batches", trend: isCustomNewSchool ? "No dispatch yet" : "BlueDart Active", trendTone: "emerald" },
                 ],
                 progressLabel: "Academic Cycle Completion",
-                progressPercent: 91,
+                progressPercent: isCustomNewSchool ? 33 : 91,
               },
             },
-            activities: auditLogs.slice(0, 3).map((l) => ({
+            activities: effectiveLogs.slice(0, 3).map((l) => ({
               text: `${l.actor}: ${l.details}`,
               badge: l.time,
               tone: "blue",
@@ -177,20 +236,20 @@ export default function SchoolOverviewPage() {
               href: "/school/sharing",
             },
             primaryAction: {
-              label: "Review & Freeze Proofs",
-              href: "/school/proofs",
+              label: isCustomNewSchool ? "Continue Setup" : "Review & Freeze Proofs",
+              href: isCustomNewSchool ? "/school/onboarding" : "/school/proofs",
             },
           }}
           allocation={{
             title: "Grade Data Readiness",
             tone: "emerald",
             periods: {
-              week: { percent: photoPercentage, delta: "+5.1% portrait completion", footerValue: profile.assignedReseller?.name || "Apex ID Solutions" },
-              month: { percent: consentPercentage, delta: "+8.4% DPDP consent rate", footerValue: profile.assignedReseller?.matchType || "PIN Match 110022" },
-              year: { percent: 94, delta: "Academic Cycle 2026-27", footerValue: `${profile.totalStudents} Students` },
+              week: { percent: photoPercentage, delta: isCustomNewSchool ? "Setup in progress" : "+5.1% portrait completion", footerValue: effectiveProfile.assignedReseller?.name || "Awaiting Partner" },
+              month: { percent: consentPercentage, delta: isCustomNewSchool ? "Awaiting consent policy" : "+8.4% DPDP consent rate", footerValue: effectiveProfile.assignedReseller?.matchType || "PIN Match" },
+              year: { percent: isCustomNewSchool ? 33 : 94, delta: "Academic Cycle 2026-27", footerValue: `${effectiveProfile.totalStudents} Students` },
             },
             footerLabel: "Assigned Partner",
-            avatars: ["SR", "MK", "RS"],
+            avatars: ["SA", "TE", "RS"],
             membersLabel: "Principal & Staff",
           }}
           breakdown={{
@@ -198,30 +257,39 @@ export default function SchoolOverviewPage() {
             periods: {
               week: {
                 centerLabel: "Students",
-                centerValue: String(profile.totalStudents),
-                segments: [
-                  { label: "Consent Verified", displayValue: `${consentPercentage}%`, share: `${consentPercentage}%`, rawValue: consentPercentage, tone: "emerald" },
-                  { label: "300 DPI Photos Approved", displayValue: `${photoPercentage}%`, share: `${photoPercentage}%`, rawValue: photoPercentage, tone: "blue" },
-                  { label: "Pending Review", displayValue: `${Math.max(4, 100 - photoPercentage)}%`, share: `${Math.max(4, 100 - photoPercentage)}%`, rawValue: Math.max(4, 100 - photoPercentage), tone: "amber" },
-                ],
+                centerValue: String(effectiveProfile.totalStudents),
+                segments: isCustomNewSchool
+                  ? [
+                      { label: "Onboarding Setup", displayValue: "33%", share: "33%", rawValue: 33, tone: "blue" },
+                      { label: "Pending Config", displayValue: "67%", share: "67%", rawValue: 67, tone: "amber" },
+                    ]
+                  : [
+                      { label: "Consent Verified", displayValue: `${consentPercentage}%`, share: `${consentPercentage}%`, rawValue: consentPercentage, tone: "emerald" },
+                      { label: "300 DPI Photos Approved", displayValue: `${photoPercentage}%`, share: `${photoPercentage}%`, rawValue: photoPercentage, tone: "blue" },
+                      { label: "Pending Review", displayValue: `${Math.max(4, 100 - photoPercentage)}%`, share: `${Math.max(4, 100 - photoPercentage)}%`, rawValue: Math.max(4, 100 - photoPercentage), tone: "amber" },
+                    ],
               },
               month: {
                 centerLabel: "Students",
-                centerValue: String(profile.totalStudents),
-                segments: [
-                  { label: "Digital Parent Consent", displayValue: "82%", share: "82%", rawValue: 82, tone: "emerald" },
-                  { label: "Paper Signed Consent", displayValue: "12%", share: "12%", rawValue: 12, tone: "blue" },
-                  { label: "Awaiting Guardian", displayValue: "6%", share: "6%", rawValue: 6, tone: "amber" },
-                ],
+                centerValue: String(effectiveProfile.totalStudents),
+                segments: isCustomNewSchool
+                  ? [{ label: "Awaiting Student Roster", displayValue: "0", share: "100%", rawValue: 100, tone: "amber" }]
+                  : [
+                      { label: "Digital Parent Consent", displayValue: "82%", share: "82%", rawValue: 82, tone: "emerald" },
+                      { label: "Paper Signed Consent", displayValue: "12%", share: "12%", rawValue: 12, tone: "blue" },
+                      { label: "Awaiting Guardian", displayValue: "6%", share: "6%", rawValue: 6, tone: "amber" },
+                    ],
               },
               year: {
                 centerLabel: "Cycle",
                 centerValue: "2026-27",
-                segments: [
-                  { label: "Ready for Print", displayValue: "86%", share: "86%", rawValue: 86, tone: "emerald" },
-                  { label: "In Proof Sign-off", displayValue: "9%", share: "9%", rawValue: 9, tone: "blue" },
-                  { label: "Data Corrections", displayValue: "5%", share: "5%", rawValue: 5, tone: "amber" },
-                ],
+                segments: isCustomNewSchool
+                  ? [{ label: "Initial Campus Setup", displayValue: "Active", share: "100%", rawValue: 100, tone: "blue" }]
+                  : [
+                      { label: "Ready for Print", displayValue: "86%", share: "86%", rawValue: 86, tone: "emerald" },
+                      { label: "In Proof Sign-off", displayValue: "9%", share: "9%", rawValue: 9, tone: "blue" },
+                      { label: "Data Corrections", displayValue: "5%", share: "5%", rawValue: 5, tone: "amber" },
+                    ],
               },
             },
           }}
@@ -230,8 +298,8 @@ export default function SchoolOverviewPage() {
             recordLabel: "grades",
             searchPlaceholder: "Search grade, teacher, or status...",
             primaryAction: {
-              label: "Manage Classes",
-              href: "/school/classes",
+              label: isCustomNewSchool ? "Complete Guided Setup" : "Manage Classes",
+              href: isCustomNewSchool ? "/school/onboarding" : "/school/classes",
             },
             secondaryHref: "/school/approvals",
             secondaryLabel: "Teacher Approvals",
@@ -240,12 +308,12 @@ export default function SchoolOverviewPage() {
               { value: "ready", label: "Approved / Ready" },
               { value: "progress", label: "In Progress" },
             ],
-            rows: classes.map((cls) => {
+            rows: effectiveClasses.map((cls) => {
               const readyLike = /approved|ready|print/i.test(cls.idCardStatus || "");
               return {
                 id: cls.id,
                 code: cls.id.toUpperCase(),
-                subCode: `PIN ${profile.pincode || "110022"}`,
+                subCode: `PIN ${draft.pincode || effectiveProfile.pincode || "110022"}`,
                 entity: cls.grade,
                 entitySub: `Lead: ${cls.classTeacher}`,
                 avatar: cls.grade.slice(0, 2).toUpperCase(),

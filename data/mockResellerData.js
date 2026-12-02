@@ -354,7 +354,7 @@ export const MOCK_RESELLER_QUOTES = [
     status: "sent_to_school",
     sentAt: "28 Nov 2026",
     validTill: "15 Dec 2026",
-    directInvoicingNotice: "Base card printing (₹45/card) is billed directly by ID Cardo under D3 policy.",
+    directInvoicingNotice: "Base card printing (₹45/card) is billed directly by ID Cardo under direct billing policy.",
   },
   {
     id: "QUO-2026-440",
@@ -372,7 +372,7 @@ export const MOCK_RESELLER_QUOTES = [
     status: "accepted",
     sentAt: "24 Nov 2026",
     validTill: "10 Dec 2026",
-    directInvoicingNotice: "Base card printing (₹45/card) is billed directly by ID Cardo under D3 policy.",
+    directInvoicingNotice: "Base card printing (₹45/card) is billed directly by ID Cardo under direct billing policy.",
   },
 ];
 

@@ -71,3 +71,32 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Uniform warm cream/beige bento card surfaces across all authenticated AppShell sections (excludes Landing & Auth pages) */
+@layer utilities {
+  .app-warm-surface :is(div, section, article, aside, form, table, nav).bg-white,
+  .app-warm-surface :is(div, section, article, aside, form).bg-white\/95,
+  .app-warm-surface :is(div, section, article, aside, form).bg-white\/90,
+  .app-warm-surface :is(div, section, article, aside, form).bg-white\/85,
+  .app-warm-surface :is(div, section, article, aside, form).bg-white\/80 {
+    background-color: #FAF6F0;
+  }
+
+  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50,
+  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50\/80,
+  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50\/70,
+  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50\/60,
+  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50\/50 {
+    background-color: #F5EFE6;
+  }
+
+  .app-warm-surface :is(div, section, article, aside, form, table).border-slate-200 {
+    border-color: #E6DACB;
+  }
+
+  .app-warm-surface :is(div, section, article, aside, form, thead, tbody, tr, th, td).border-slate-100,
+  .app-warm-surface :is(tbody).divide-slate-100 > :not(:last-child),
+  .app-warm-surface :is(div, ul).divide-slate-100 > :not(:last-child) {
+    border-color: #EDE3D6;
+  }
+}

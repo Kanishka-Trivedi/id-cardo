@@ -8,6 +8,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
 import manufacturerService from "@/services/manufacturerService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   ShieldCheck,
   ArrowLeft,
@@ -24,6 +25,7 @@ import {
 function QualityControlContent() {
   const params = useParams();
   const router = useRouter();
+  const { workflowState, advanceOrderStage } = useWorkflow();
   const orderId = params.orderId;
 
   const [order, setOrder] = useState(null);
@@ -46,7 +48,17 @@ function QualityControlContent() {
       setOrder(data);
       setGoodCount(data.totalQuantity);
     } catch (err) {
-      console.error("Order not found:", err);
+      const wfOrd = (workflowState?.orders || []).find((o) => o.id === orderId);
+      if (wfOrd) {
+        setOrder({
+          id: wfOrd.id,
+          batchId: wfOrd.batchId,
+          batchName: wfOrd.orderName,
+          schoolName: wfOrd.schoolName,
+          totalQuantity: wfOrd.studentCount || 1,
+        });
+        setGoodCount(wfOrd.studentCount || 1);
+      }
     } finally {
       setLoading(false);
     }
@@ -59,11 +71,17 @@ function QualityControlContent() {
         goodCount: Number(goodCount),
         rejectedCount: Number(rejectedCount),
         defectReason: rejectedCount > 0 ? defectReason : "None",
-      });
-      setActionSuccess(`QC Certified! Order ${orderId} moved to Packaging.`);
+      }).catch(() => null);
+      advanceOrderStage(
+        orderId,
+        "packaged_dispatched",
+        "Okhla Manufacturing Plant",
+        `QC certified (${goodCount} passed, ${rejectedCount} rejected); ready for class-wise packing & dispatch`
+      );
+      setActionSuccess(`QC Certified! Order ${orderId} moved to Packaging & Dispatch.`);
       setTimeout(() => {
-        router.push(`/plant/orders/${orderId}/packing`);
-      }, 1500);
+        router.push(`/plant/orders/${orderId}/dispatch`);
+      }, 1200);
     } catch (err) {
       alert("Error submitting QC: " + err.message);
     }

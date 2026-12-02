@@ -22,6 +22,7 @@ import {
 import { Boxes } from "@/components/ui/background-boxes";
 import platformService from "@/services/platformService";
 import { submitMockRegistration } from "@/services/registrationService";
+import { useWorkflow } from "@/context/WorkflowContext";
 
 const ROLES = [
   {
@@ -100,6 +101,8 @@ const INITIAL_FORMS = {
     adminDesignation: "Principal",
     adminEmail: "",
     adminPhone: "",
+    password: "",
+    confirmPassword: "",
   },
   teacher: {
     schoolIdOrCode: "",
@@ -109,6 +112,8 @@ const INITIAL_FORMS = {
     designation: "Class Teacher",
     assignedClass: "",
     department: "",
+    password: "",
+    confirmPassword: "",
   },
   reseller: {
     businessName: "",
@@ -120,6 +125,8 @@ const INITIAL_FORMS = {
     state: "",
     district: "",
     pincode: "",
+    password: "",
+    confirmPassword: "",
   },
   plant: {
     plantName: "",
@@ -130,6 +137,8 @@ const INITIAL_FORMS = {
     dailyCapacity: "",
     printTechnology: "300 DPI CMYK Retransfer + Thermal PVC Lamination",
     supportedSubstrates: "",
+    password: "",
+    confirmPassword: "",
   },
 };
 
@@ -147,6 +156,8 @@ const SAMPLE_FORMS = {
     adminDesignation: "Principal & Head of Institution",
     adminEmail: "principal@bbpsgr.edu.in",
     adminPhone: "+91 98112 44019",
+    password: "DemoUser@2026",
+    confirmPassword: "DemoUser@2026",
   },
   teacher: {
     schoolIdOrCode: "SCH-000101 (DPS R.K. Puram)",
@@ -156,6 +167,8 @@ const SAMPLE_FORMS = {
     designation: "Class Teacher",
     assignedClass: "Class 6 - Section A",
     department: "Middle School Humanities",
+    password: "DemoUser@2026",
+    confirmPassword: "DemoUser@2026",
   },
   reseller: {
     businessName: "Apex ID Solutions Pvt Ltd",
@@ -167,6 +180,8 @@ const SAMPLE_FORMS = {
     state: "Delhi NCR",
     district: "South Delhi",
     pincode: "110019",
+    password: "DemoUser@2026",
+    confirmPassword: "DemoUser@2026",
   },
   plant: {
     plantName: "ID Cardo NCR Central Print Hub",
@@ -177,6 +192,8 @@ const SAMPLE_FORMS = {
     dailyCapacity: "15,000 – 25,000 CR80 Cards / Day",
     printTechnology: "300 DPI CMYK Retransfer + Dual-Side Thermal Lamination",
     supportedSubstrates: "0.76mm Solid PVC, MIFARE RFID, Foil Holograms",
+    password: "DemoUser@2026",
+    confirmPassword: "DemoUser@2026",
   },
 };
 
@@ -263,10 +280,20 @@ function validateStepFields(roleId, step, values) {
     }
   }
 
+  if (step === 2) {
+    const pw = String(values.password || "");
+    const cpw = String(values.confirmPassword || "");
+    if (!pw) errs.password = "Create an account password (min 8 characters).";
+    else if (pw.length < 8) errs.password = "Password must be at least 8 characters.";
+    if (!cpw) errs.confirmPassword = "Please confirm your password.";
+    else if (pw && cpw !== pw) errs.confirmPassword = "Passwords do not match.";
+  }
+
   return errs;
 }
 
 export default function MultiRoleRegistration({ initialRole = "school" }) {
+  const { switchScenario, submitVerificationForAdmin, registerUserAccount } = useWorkflow();
   const [selectedRole, setSelectedRole] = useState(
     ROLES.some((r) => r.id === initialRole) ? initialRole : "school"
   );
@@ -366,6 +393,42 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
     setSubmitting(true);
     try {
       const result = await submitMockRegistration(selectedRole, currentValues);
+      const accountEmail =
+        currentValues.adminEmail ||
+        currentValues.officialEmail ||
+        currentValues.businessEmail ||
+        currentValues.schoolEmail;
+      if (accountEmail && currentValues.password) {
+        registerUserAccount({
+          role: selectedRole,
+          email: accountEmail,
+          password: currentValues.password,
+          name:
+            currentValues.adminName ||
+            currentValues.fullName ||
+            currentValues.ownerName ||
+            currentValues.authorizedContact,
+          schoolName: currentValues.schoolName || "",
+        });
+      }
+      if (selectedRole === "school") {
+        switchScenario("new_school");
+        await submitVerificationForAdmin({
+          schoolName: currentValues.schoolName,
+          udise: currentValues.affiliationNumber,
+          board: "CBSE",
+          address: currentValues.address,
+          pincode: currentValues.pincode,
+          city: currentValues.district,
+          district: currentValues.district,
+          state: currentValues.state,
+          principalName: currentValues.adminName,
+          principalEmail: currentValues.adminEmail,
+          principalPhone: currentValues.adminPhone,
+          termsAccepted: true,
+          verificationDocName: "Registration_Application_Document.pdf",
+        });
+      }
       setReceipt(result);
     } finally {
       setSubmitting(false);
@@ -585,7 +648,7 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                   <span className="font-bold text-slate-900">{currentRole.roleTitle}</span>
                 </div>
                 {Object.entries(receipt.payload)
-                  .filter(([, val]) => String(val || "").trim() !== "")
+                  .filter(([key, val]) => key !== "password" && key !== "confirmPassword" && String(val || "").trim() !== "")
                   .slice(0, 6)
                   .map(([key, val]) => (
                     <div key={key} className="flex justify-between gap-4">
@@ -614,13 +677,37 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                <Link
-                  href="/#signin"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-sm transition-colors"
-                >
-                  <span>Proceed to Sign In Portal</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                {selectedRole === "school" ? (
+                  <>
+                    <Link
+                      href="/school/onboarding"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-colors"
+                    >
+                      <span>Start School Guided Setup</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <Link
+                      href="/admin/schools"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-xl shadow-sm transition-colors"
+                    >
+                      <span>Approve in Platform Admin Queue</span>
+                    </Link>
+                    <Link
+                      href="/#signin"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors"
+                    >
+                      <span>Sign In with Created Password</span>
+                    </Link>
+                  </>
+                ) : (
+                  <Link
+                    href="/#signin"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-sm transition-colors"
+                  >
+                    <span>Proceed to Sign In Portal</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={handleReset}
@@ -729,6 +816,36 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                   errors={errors}
                   onChange={handleFieldChange}
                 />
+              )}
+
+              {/* Account Password Setup on Step 2 */}
+              {step === 2 && (
+                <div className="pt-4 border-t border-slate-100 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                    <Lock className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Set Account Login Credentials</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Field
+                      label="Create Password (min 8 chars)"
+                      name="password"
+                      type="password"
+                      value={currentValues.password}
+                      onChange={handleFieldChange}
+                      error={errors.password}
+                      placeholder="••••••••••••"
+                    />
+                    <Field
+                      label="Confirm Password"
+                      name="confirmPassword"
+                      type="password"
+                      value={currentValues.confirmPassword}
+                      onChange={handleFieldChange}
+                      error={errors.confirmPassword}
+                      placeholder="••••••••••••"
+                    />
+                  </div>
+                </div>
               )}
 
               {/* Demo Mode Notice */}

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import schoolService from "@/services/schoolService";
+import GuidedOrdersOverview from "@/components/guided/GuidedOrdersOverview";
 import {
   Package,
   Truck,
@@ -80,12 +82,18 @@ export default function SchoolOrdersPage() {
         subtitle="Track physical card manufacturing orders, live BlueDart dispatch logistics, and lost ID card reprint requests."
         actions={
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => setShowPlaceOrderModal(true)}
+            <Link
+              href="/school/orders/new"
               className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-xs transition-colors"
             >
               <Plus className="w-4 h-4" />
-              Place Manufacturing Order
+              Create New ID Card Order
+            </Link>
+            <button
+              onClick={() => setShowPlaceOrderModal(true)}
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-xs transition-colors"
+            >
+              Quick Direct Order
             </button>
           </div>
         }
@@ -123,9 +131,10 @@ export default function SchoolOrdersPage() {
           </button>
         </div>
 
-        {/* TAB 1: ORDERS & TRACKING (S-20) */}
+        {/* TAB 1: ORDERS & TRACKING */}
         {activeTab === "orders" && (
-          <div className="space-y-4">
+          <div className="space-y-6">
+            <GuidedOrdersOverview viewerRole="school" />
             {orders.map((order) => {
               const isDelivered = order.status === "delivered";
               const isTransit = order.status === "dispatched";
@@ -171,7 +180,7 @@ export default function SchoolOrdersPage() {
 
                     <div className="text-right">
                       <div className="text-xs font-semibold text-slate-800">
-                        Direct Invoicing (D3 Rule):
+                        Direct Invoicing:
                       </div>
                       <div className="font-mono text-sm font-bold text-blue-700">
                         {order.totalAmount}
@@ -229,7 +238,7 @@ export default function SchoolOrdersPage() {
           </div>
         )}
 
-        {/* TAB 2: REPRINTS QUEUE (S-21) */}
+        {/* TAB 2: REPRINTS QUEUE */}
         {activeTab === "reprints" && (
           <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
             <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
@@ -313,7 +322,7 @@ export default function SchoolOrdersPage() {
           </div>
         )}
 
-        {/* PLACE MANUFACTURING ORDER MODAL (S-19) */}
+        {/* PLACE MANUFACTURING ORDER MODAL */}
         {showPlaceOrderModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
             <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 animate-in fade-in duration-200">

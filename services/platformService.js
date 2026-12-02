@@ -11,6 +11,7 @@ import {
   MOCK_ADMIN_ORDERS,
   MOCK_INVOICES,
   MOCK_RESELLER_SETTLEMENTS,
+  MOCK_FINANCE_STATS,
   MOCK_SUPPORT_TICKETS,
   MOCK_PLATFORM_SETTINGS,
 } from "@/data/mockPlatformData";
@@ -74,7 +75,7 @@ class PlatformService {
     // 3. Unassigned fallback
     return Promise.resolve({
       matched: false,
-      level: "Level 4: Central Fallback Queue (§2.3)",
+      level: "Level 4: Central Fallback Queue",
       resellerId: null,
       resellerName: "Central Unassigned Fallback Queue",
       territoryId: null,

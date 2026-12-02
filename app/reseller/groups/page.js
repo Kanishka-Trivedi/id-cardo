@@ -46,7 +46,7 @@ export default function ResellerSharedGroupsPage() {
           <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="text-xs text-slate-600 leading-relaxed">
             <strong className="text-slate-800 font-semibold">
-              Principle of Data Minimization (§1.1 DPDP Act 2023):
+              Principle of Data Minimization (DPDP Act 2023):
             </strong>{" "}
             You only receive access to the fields strictly necessary to design
             and print the approved physical ID card. Unnecessary sensitive

@@ -414,7 +414,7 @@ export default function ResellerPortfolioPage() {
                 </div>
 
                 <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl">
-                  <span className="font-semibold text-amber-900">Direct Invoicing (Decision D3):</span>
+                  <span className="font-semibold text-amber-900">Direct Invoicing:</span>
                   <p className="text-amber-800 mt-1">
                     Card manufacturing is billed directly to the school by ID Cardo at ₹45/card base. You invoice the school directly for customized lanyards, holders, and RFID programming.
                   </p>

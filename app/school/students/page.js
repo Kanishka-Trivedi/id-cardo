@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
+import { useWorkflow } from "@/context/WorkflowContext";
 import { schoolService } from "@/services/schoolService";
 import {
   Users,
@@ -29,6 +30,8 @@ import {
 import Link from "next/link";
 
 export default function SchoolStudentsPage() {
+  const { workflowState, addRosterStudent } = useWorkflow();
+  const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
   const [students, setStudents] = useState([]);
   const [classes, setClasses] = useState([]);
   const [search, setSearch] = useState("");
@@ -50,13 +53,18 @@ export default function SchoolStudentsPage() {
   const [toast, setToast] = useState(null);
 
   const fetchStudents = () => {
-    schoolService.getStudents().then((data) => setStudents(data));
-    schoolService.getClasses().then((data) => setClasses(data));
+    if (isCustomSchool) {
+      setStudents(workflowState.customStudents || []);
+      setClasses(workflowState.customClasses || []);
+    } else {
+      schoolService.getStudents().then((data) => setStudents(data));
+      schoolService.getClasses().then((data) => setClasses(data));
+    }
   };
 
   useEffect(() => {
     fetchStudents();
-  }, []);
+  }, [isCustomSchool, workflowState?.customStudents, workflowState?.customClasses]);
 
   const filteredStudents = useMemo(() => {
     return students.filter((s) => {
@@ -77,17 +85,37 @@ export default function SchoolStudentsPage() {
     e.preventDefault();
     if (!formData.name.trim()) return;
 
+    const payload = {
+      name: formData.name.trim(),
+      classGrade: formData.classGrade,
+      section: formData.section,
+      rollNo: formData.rollNo.trim() || "1",
+      dob: formData.dob || "15 Aug 2014",
+      bloodGroup: formData.bloodGroup,
+      emergencyContact: formData.emergencyContact.trim() || "+91 98110 00000",
+      fatherName: formData.fatherName.trim() || "Parent Name",
+    };
+
+    if (isCustomSchool) {
+      const newStu = addRosterStudent(payload);
+      setIsAddModalOpen(false);
+      setFormData({
+        name: "",
+        classGrade: classes[0]?.grade || "Class 6",
+        section: classes[0]?.sections?.[0] || "A",
+        rollNo: "",
+        dob: "",
+        bloodGroup: "B+",
+        emergencyContact: "",
+        fatherName: "",
+      });
+      setToast(`Student "${newStu.name}" enrolled successfully with ID ${newStu.admissionNo}.`);
+      setTimeout(() => setToast(null), 5000);
+      return;
+    }
+
     schoolService
-      .createStudent({
-        name: formData.name.trim(),
-        classGrade: formData.classGrade,
-        section: formData.section,
-        rollNo: formData.rollNo.trim() || "1",
-        dob: formData.dob || "15 Aug 2014",
-        bloodGroup: formData.bloodGroup,
-        emergencyContact: formData.emergencyContact.trim() || "+91 98110 00000",
-        fatherName: formData.fatherName.trim() || "Parent Name",
-      })
+      .createStudent(payload)
       .then((newStu) => {
         fetchStudents();
         setIsAddModalOpen(false);
@@ -114,9 +142,6 @@ export default function SchoolStudentsPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="school" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
-              Screens S-07 · S-08
-            </span>
           </div>
         }
         actions={
@@ -235,7 +260,7 @@ export default function SchoolStudentsPage() {
                 <tr className="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wide">
                   <th className="py-3 px-4">Student & Admission No</th>
                   <th className="py-3 px-4">Class & Roll</th>
-                  <th className="py-3 px-4">Parent DPDP Consent (§1.1)</th>
+                  <th className="py-3 px-4">Parent DPDP Consent</th>
                   <th className="py-3 px-4 text-center">Photo QC</th>
                   <th className="py-3 px-4 text-center">Print Status</th>
                   <th className="py-3 px-4 text-right">Actions</th>
@@ -339,7 +364,7 @@ export default function SchoolStudentsPage() {
         </div>
       </PageContainer>
 
-      {/* Student Detail Dossier Drawer (S-08) */}
+      {/* Student Detail Dossier Drawer */}
       {isDrawerOpen && selectedStudent && (
         <div
           className="fixed inset-0 z-50 overflow-hidden bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
@@ -394,7 +419,7 @@ export default function SchoolStudentsPage() {
                 <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-1.5">
                   <div className="font-bold text-emerald-950 text-xs flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    Parent Consent Audit Trail (DPDP Act §1.1)
+                    Parent Consent Audit Trail (DPDP Act)
                   </div>
                   <div className="text-xs text-slate-700">Verification Mechanism: <strong>{selectedStudent.consentType}</strong></div>
                   <div className="text-[11px] text-slate-500">Record Version: v{selectedStudent.version} · Last validated {selectedStudent.lastUpdated}</div>
@@ -404,7 +429,7 @@ export default function SchoolStudentsPage() {
                   <div className="p-3.5 bg-slate-100 rounded-xl border border-slate-200 space-y-1 text-xs text-slate-700">
                     <div className="font-bold flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 text-slate-600" />
-                      Production Snapshot Frozen (§1.1):
+                      Production Snapshot Frozen:
                     </div>
                     <p className="text-[11px] text-slate-600 leading-relaxed">
                       This student profile is included in an approved production batch. Any source edits will create a new draft version and will not modify the frozen print file.

@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import teacherService from "@/services/teacherService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Send,
   ArrowLeft,
@@ -18,6 +19,7 @@ import {
 function SubmitClassForApprovalContent() {
   const params = useParams();
   const router = useRouter();
+  const { workflowState, advanceOrderStage } = useWorkflow();
   const classId = params?.classId || "class-6a";
 
   const [cohort, setCohort] = useState(null);
@@ -33,16 +35,45 @@ function SubmitClassForApprovalContent() {
   const [successToast, setSuccessToast] = useState("");
 
   useEffect(() => {
+    const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
+    if (isCustomSchool) {
+      const customCls =
+        (workflowState.customClasses || []).find((c) => c.id === classId) ||
+        (workflowState.customClasses || [])[0];
+      const stuCount = (workflowState.customStudents || []).length;
+      if (customCls) {
+        setCohort({
+          id: customCls.id,
+          grade: customCls.grade,
+          section: customCls.sections?.[0] || "A",
+          totalStudents: customCls.totalStudents || stuCount || 1,
+          completedCount: customCls.completedCount || stuCount || 1,
+          photoCount: customCls.photoCount || stuCount || 1,
+        });
+        return;
+      }
+    }
     teacherService.getAssignedClasses().then((classes) => {
       const cls = classes.find((c) => c.id === classId) || classes[0];
       setCohort(cls);
     });
-  }, [classId]);
+  }, [classId, workflowState?.scenario, workflowState?.customClasses, workflowState?.customStudents]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     teacherService.submitClassForApproval(classId, teacherNotes).then(() => {
+      const pendingOrder = (workflowState.orders || []).find(
+        (o) => o.currentStageKey === "teacher_data_entry" || o.currentStageKey === "teacher_submitted"
+      );
+      if (pendingOrder) {
+        advanceOrderStage(
+          pendingOrder.id,
+          "school_data_approved",
+          "Class Teacher",
+          `Submitted ${cohort?.grade || "Class"}-${cohort?.section || ""} roster to School Admin for verification`
+        );
+      }
       setIsSubmitting(false);
       setSuccessToast(
         `Cohort ${cohort.grade}-${cohort.section} submitted to School Admin approval queue!`
@@ -218,7 +249,7 @@ function SubmitClassForApprovalContent() {
 
             <div className="pt-4 border-t border-slate-200 flex justify-between items-center">
               <span className="text-[11px] text-slate-400">
-                Enforces §1.1 Two-Tier Approval Model
+                Enforces Two-Tier Approval Model
               </span>
 
               <button

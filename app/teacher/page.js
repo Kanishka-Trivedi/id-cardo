@@ -6,7 +6,9 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
+import NextActionBanner from "@/components/guided/NextActionBanner";
 import teacherService from "@/services/teacherService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Camera,
   WifiOff,
@@ -20,6 +22,8 @@ import {
 } from "@phosphor-icons/react";
 
 export default function TeacherDashboardPage() {
+  const { workflowState } = useWorkflow();
+  const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
   const [profile, setProfile] = useState(null);
   const [assignedClasses, setAssignedClasses] = useState([]);
   const [incompleteCount, setIncompleteCount] = useState(0);
@@ -35,14 +39,30 @@ export default function TeacherDashboardPage() {
       teacherService.getCorrections(),
       teacherService.getSyncQueue(),
     ]).then(([prof, classes, incomplete, corrections, sync]) => {
-      setProfile(prof);
-      setAssignedClasses(classes);
-      setIncompleteCount(incomplete.length);
-      setCorrectionsCount(corrections.filter((c) => c.status === "pending_correction").length);
+      if (isCustomSchool) {
+        const invited = (workflowState.customStaff || []).find((s) => s.role !== "School Admin");
+        const schoolTitle =
+          workflowState.schoolOnboardingDraft?.schoolName ||
+          workflowState.registeredSchoolRecord?.name ||
+          "New School Campus";
+        setProfile({
+          ...prof,
+          name: invited?.name || "Assigned Class Teacher",
+          schoolName: schoolTitle,
+        });
+        setAssignedClasses(workflowState.customClasses || []);
+        setIncompleteCount(0);
+        setCorrectionsCount(0);
+      } else {
+        setProfile(prof);
+        setAssignedClasses(classes);
+        setIncompleteCount(incomplete.length);
+        setCorrectionsCount(corrections.filter((c) => c.status === "pending_correction").length);
+      }
       setIsOffline(sync.isOffline);
       setIsLoading(false);
     });
-  }, []);
+  }, [isCustomSchool, workflowState?.customClasses, workflowState?.customStaff, workflowState?.schoolOnboardingDraft?.schoolName, workflowState?.registeredSchoolRecord?.name]);
 
   const handleToggleOfflineSimulation = () => {
     teacherService.toggleOfflineMode(!isOffline).then((state) => {
@@ -100,14 +120,21 @@ export default function TeacherDashboardPage() {
         )}
 
         {(() => {
-          const totalStudents = assignedClasses.reduce((acc, c) => acc + c.totalStudents, 0);
-          const totalCompleted = assignedClasses.reduce((acc, c) => acc + c.completedCount, 0);
-          const totalPhotos = assignedClasses.reduce((acc, c) => acc + c.photoCount, 0);
-          const readyPercent = totalStudents > 0 ? Math.round((totalCompleted / totalStudents) * 100) : 84;
-          const photoPercent = totalStudents > 0 ? Math.round((totalPhotos / totalStudents) * 100) : 88;
+          const totalStudents = isCustomSchool
+            ? (workflowState.customStudents || []).length
+            : assignedClasses.reduce((acc, c) => acc + c.totalStudents, 0);
+          const totalCompleted = isCustomSchool
+            ? (workflowState.customStudents || []).length
+            : assignedClasses.reduce((acc, c) => acc + c.completedCount, 0);
+          const totalPhotos = isCustomSchool
+            ? (workflowState.customStudents || []).filter((s) => s.photoStatus === "approved").length
+            : assignedClasses.reduce((acc, c) => acc + c.photoCount, 0);
+          const readyPercent = totalStudents > 0 ? Math.round((totalCompleted / totalStudents) * 100) : isCustomSchool ? 0 : 84;
+          const photoPercent = totalStudents > 0 ? Math.round((totalPhotos / totalStudents) * 100) : isCustomSchool ? 0 : 88;
 
           return (
             <BentoDashboardTemplate
+              banner={<NextActionBanner role="teacher" />}
               kpis={[
                 {
                   category: "Assignments",

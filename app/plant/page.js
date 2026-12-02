@@ -5,6 +5,7 @@ import Link from "next/link";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
+import NextActionBanner from "@/components/guided/NextActionBanner";
 import manufacturerService from "@/services/manufacturerService";
 import {
   Layers,
@@ -110,6 +111,7 @@ export default function PlantDashboardPage() {
           </div>
         ) : (
           <BentoDashboardTemplate
+            banner={<NextActionBanner role="plant" />}
             kpis={[
               {
                 category: "Pre-Press",

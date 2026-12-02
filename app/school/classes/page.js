@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
+import { useWorkflow } from "@/context/WorkflowContext";
 import { schoolService } from "@/services/schoolService";
 import {
   Layers,
@@ -20,30 +21,47 @@ import {
 } from "lucide-react";
 
 export default function SchoolClassesPage() {
+  const { workflowState, addSchoolClass } = useWorkflow();
+  const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
   const [classes, setClasses] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formData, setFormData] = useState({ grade: "", sectionsInput: "A, B", classTeacher: "" });
   const [toast, setToast] = useState(null);
 
   const fetchClasses = () => {
-    schoolService.getClasses().then((data) => setClasses(data));
+    if (isCustomSchool) {
+      setClasses(workflowState.customClasses || []);
+    } else {
+      schoolService.getClasses().then((data) => setClasses(data));
+    }
   };
 
   useEffect(() => {
     fetchClasses();
-  }, []);
+  }, [isCustomSchool, workflowState?.customClasses]);
 
   const handleCreateClass = (e) => {
     e.preventDefault();
     if (!formData.grade.trim()) return;
 
     const sections = formData.sectionsInput.split(",").map((s) => s.trim()).filter(Boolean);
+    const payload = {
+      grade: formData.grade.trim(),
+      sections: sections.length > 0 ? sections : ["A"],
+      classTeacher: formData.classTeacher.trim() || "Assigned Class Teacher",
+    };
+
+    if (isCustomSchool) {
+      const cls = addSchoolClass(payload);
+      setIsModalOpen(false);
+      setFormData({ grade: "", sectionsInput: "A, B", classTeacher: "" });
+      setToast(`Class "${cls.grade}" with sections ${sections.join(", ")} created successfully.`);
+      setTimeout(() => setToast(null), 4000);
+      return;
+    }
+
     schoolService
-      .createClass({
-        grade: formData.grade.trim(),
-        sections,
-        classTeacher: formData.classTeacher.trim() || "Unassigned",
-      })
+      .createClass(payload)
       .then((cls) => {
         fetchClasses();
         setIsModalOpen(false);
@@ -61,9 +79,6 @@ export default function SchoolClassesPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="school" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
-              Screen S-04
-            </span>
           </div>
         }
         actions={

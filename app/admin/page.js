@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
+import NextActionBanner from "@/components/guided/NextActionBanner";
 import {
   RefreshCw,
   Download,
@@ -112,7 +113,7 @@ export default function AdminOverviewDashboardPage() {
     setIsUnassignedModalOpen(false);
     setToast({
       type: "success",
-      text: "School allocated manually. Reason and administrator ID recorded in immutable assignment history (§2.4).",
+      text: "School allocated manually. Reason and administrator ID recorded in immutable assignment history.",
     });
     setTimeout(() => setToast(null), 5000);
   };
@@ -213,7 +214,7 @@ export default function AdminOverviewDashboardPage() {
           </div>
         )}
 
-        {/* SKELETON LOADING STATE (§8) */}
+        {/* SKELETON LOADING STATE */}
         {dashboardState === "loading" && (
           <div className="space-y-6 animate-pulse">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -229,7 +230,7 @@ export default function AdminOverviewDashboardPage() {
           </div>
         )}
 
-        {/* ERROR STATE (§8) */}
+        {/* ERROR STATE */}
         {dashboardState === "error" && (
           <Card className="p-8 text-center border-red-200 bg-red-50/20">
             <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
@@ -252,7 +253,7 @@ export default function AdminOverviewDashboardPage() {
           </Card>
         )}
 
-        {/* EMPTY STATE (§8) */}
+        {/* EMPTY STATE */}
         {dashboardState === "empty" && (
           <EmptyState
             icon={Building2}
@@ -271,6 +272,7 @@ export default function AdminOverviewDashboardPage() {
         {/* NORMAL FULL DASHBOARD VIEW (Bento Template) */}
         {dashboardState === "normal" && (
           <BentoDashboardTemplate
+            banner={<NextActionBanner role="admin" />}
             kpis={[
               {
                 category: "Production",
@@ -334,7 +336,7 @@ export default function AdminOverviewDashboardPage() {
                   metrics: [
                     { value: "28", label: "Schools Verified", trend: "+12% WoW", trendTone: "emerald" },
                     { value: "98.1%", label: "PIN Auto-Match", trend: "+0.8 pts", trendTone: "emerald" },
-                    { value: String(unassignedList.length), label: "Manual Review Queue", trend: "Rule §2.3", trendTone: "amber" },
+                    { value: String(unassignedList.length), label: "Manual Review Queue", trend: "Manual Review", trendTone: "amber" },
                   ],
                   progressLabel: "Weekly Governance Target",
                   progressPercent: 91,
@@ -483,7 +485,7 @@ export default function AdminOverviewDashboardPage() {
               <div className="flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-amber-400" />
                 <h3 className="font-bold text-sm sm:text-base">
-                  Unassigned School Fallback Queue (§2.3 Rule 4)
+                  Unassigned School Fallback Queue
                 </h3>
               </div>
               <button

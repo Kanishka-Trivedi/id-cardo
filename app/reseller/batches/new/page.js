@@ -8,6 +8,7 @@ import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
 import resellerService from "@/services/resellerService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Layers,
   ArrowRight,
@@ -44,6 +45,7 @@ const STEPS = [
 
 export default function ResellerBatchGeneratorWizard() {
   const router = useRouter();
+  const { workflowState, advanceOrderStage } = useWorkflow();
   const [currentStep, setCurrentStep] = useState(1);
   const [schools, setSchools] = useState([]);
   const [groups, setGroups] = useState([]);
@@ -75,12 +77,35 @@ export default function ResellerBatchGeneratorWizard() {
         resellerService.getSharedGroups(),
         resellerService.getTemplates(),
       ]);
-      setSchools(sList);
+      const customSchools = (workflowState?.registeredSchools || []).map((s) => ({
+        id: s.id,
+        name: s.name,
+        city: s.city,
+        pincode: s.pincode,
+      }));
+      const combinedSchools = [
+        ...customSchools.filter((cs) => !sList.some((s) => s.id === cs.id)),
+        ...sList,
+      ];
+      setSchools(combinedSchools);
       setGroups(gList);
       setTemplates(tList);
+
+      const awaitingOrder = (workflowState?.orders || []).find((o) =>
+        ["reseller_data_received", "proof_generated", "proof_submitted"].includes(o.currentStageKey)
+      );
+      if (awaitingOrder) {
+        if (awaitingOrder.schoolId && combinedSchools.some((s) => s.id === awaitingOrder.schoolId)) {
+          setSelectedSchoolId(awaitingOrder.schoolId);
+        }
+        setBatchName(awaitingOrder.orderName);
+        if (awaitingOrder.studentCount) setStudentsCount(awaitingOrder.studentCount);
+      } else if (customSchools[0]) {
+        setSelectedSchoolId(customSchools[0].id);
+      }
     }
     loadData();
-  }, []);
+  }, [workflowState?.registeredSchools, workflowState?.orders]);
 
   const handleCreateBatch = async () => {
     setIsGenerating(true);
@@ -98,6 +123,17 @@ export default function ResellerBatchGeneratorWizard() {
       };
 
       const result = await resellerService.createBatch(batchData);
+      const awaitingProof = (workflowState.orders || []).find((o) =>
+        ["reseller_data_received", "proof_generated", "proof_submitted"].includes(o.currentStageKey)
+      );
+      if (awaitingProof) {
+        advanceOrderStage(
+          awaitingProof.id,
+          "proof_approved",
+          awaitingProof.resellerName || "Authorized Reseller",
+          `Compiled batch ${result.id || batchName} and submitted digital proof to Principal for freeze sign-off`
+        );
+      }
       setCreatedBatch(result);
       setCurrentStep(10);
     } catch (err) {

@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
+import { useWorkflow } from "@/context/WorkflowContext";
 import { schoolService } from "@/services/schoolService";
 import {
   UserCheck,
@@ -21,36 +22,53 @@ import {
 } from "lucide-react";
 
 export default function SchoolStaffPage() {
+  const { workflowState, inviteTeacherStaff } = useWorkflow();
+  const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
   const [staff, setStaff] = useState([]);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", role: "Class Teacher", scope: "Class 6A" });
   const [toast, setToast] = useState(null);
 
   const fetchStaff = () => {
-    schoolService.getStaff().then((data) => setStaff(data));
+    if (isCustomSchool) {
+      setStaff(workflowState.customStaff || []);
+    } else {
+      schoolService.getStaff().then((data) => setStaff(data));
+    }
   };
 
   useEffect(() => {
     fetchStaff();
-  }, []);
+  }, [isCustomSchool, workflowState?.customStaff]);
 
   const handleInviteSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email) return;
 
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      role: formData.role,
+      scope: formData.scope,
+      assignedClasses: [formData.scope],
+    };
+
+    if (isCustomSchool) {
+      const stf = inviteTeacherStaff(payload);
+      setIsInviteModalOpen(false);
+      setFormData({ name: "", email: "", role: "Class Teacher", scope: "Class 6A" });
+      setToast(`Invitation dispatched to ${stf.email}. Class scope restricted to ${stf.scope} (Teacher login enabled).`);
+      setTimeout(() => setToast(null), 5000);
+      return;
+    }
+
     schoolService
-      .inviteStaff({
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        role: formData.role,
-        scope: formData.scope,
-        assignedClasses: [formData.scope],
-      })
+      .inviteStaff(payload)
       .then((stf) => {
         fetchStaff();
         setIsInviteModalOpen(false);
         setFormData({ name: "", email: "", role: "Class Teacher", scope: "Class 6A" });
-        setToast(`Invitation dispatched to ${stf.email}. Class scope restricted to ${stf.scope} per PERMISSION_MATRIX.md.`);
+        setToast(`Invitation dispatched to ${stf.email}. Class scope restricted to ${stf.scope} per institutional policy.`);
         setTimeout(() => setToast(null), 5000);
       });
   };
@@ -63,9 +81,6 @@ export default function SchoolStaffPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="school" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
-              Screens S-05 · S-06
-            </span>
           </div>
         }
         actions={
@@ -112,7 +127,7 @@ export default function SchoolStaffPage() {
         <div className="p-4 bg-blue-50/70 border border-blue-200/90 rounded-xl flex items-start gap-3 text-xs text-blue-950">
           <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
           <div>
-            <span className="font-bold">Class Scoping Invariant (§1.1 / PERMISSION_MATRIX.md):</span>
+            <span className="font-bold">Class Scoping Invariant:</span>
             <p className="text-slate-600 text-xs leading-relaxed mt-0.5">
               Class Teachers and Department Operators are strictly isolated to their assigned classes. They cannot browse, search, or view student records outside their authorized sections.
             </p>

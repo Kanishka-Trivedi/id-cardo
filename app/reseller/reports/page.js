@@ -121,7 +121,7 @@ export default function ResellerReportsPage() {
             <div className="text-xl font-bold text-amber-800 mt-1">
               {reports?.revenueSettledYTD || "₹4,15,125"}
             </div>
-            <div className="text-[10px] text-amber-600 mt-0.5">Direct accessory billing (D3)</div>
+            <div className="text-[10px] text-amber-600 mt-0.5">Direct accessory billing</div>
           </div>
 
           <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">

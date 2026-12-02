@@ -20,7 +20,7 @@ class TeacherService {
     this.isOfflineMode = false;
   }
 
-  // --- TEACHER PROFILE & ASSIGNED CLASSES (T-01) ---
+  // --- TEACHER PROFILE & ASSIGNED CLASSES ---
   getProfile() {
     return Promise.resolve({ ...this.profile });
   }
@@ -29,9 +29,9 @@ class TeacherService {
     return Promise.resolve([...this.profile.assignedClasses]);
   }
 
-  // --- CLASS STUDENT ROSTER (T-02) ---
+  // --- CLASS STUDENT ROSTER ---
   getStudentsByClass(classId = "class-6a", filters = {}) {
-    // Strict class boundary enforcement (§1.1)
+    // Strict class boundary enforcement
     let list = this.students.filter((s) => s.classId === classId);
 
     if (filters.search) {
@@ -201,7 +201,7 @@ class TeacherService {
     return Promise.resolve(list);
   }
 
-  // --- SUBMIT FOR APPROVAL (T-10) ---
+  // --- SUBMIT FOR APPROVAL ---
   submitClassForApproval(classId, notes = "") {
     const cls = this.profile.assignedClasses.find((c) => c.id === classId);
     if (cls) {
@@ -214,7 +214,7 @@ class TeacherService {
     return Promise.reject(new Error("Class not found."));
   }
 
-  // --- CORRECTION REQUESTS (T-11) ---
+  // --- CORRECTION REQUESTS ---
   getCorrections() {
     return Promise.resolve([...this.corrections]);
   }
@@ -239,7 +239,7 @@ class TeacherService {
     return Promise.reject(new Error("Correction request not found."));
   }
 
-  // --- OFFLINE SYNC ENGINE (T-12) ---
+  // --- OFFLINE SYNC ENGINE ---
   getSyncQueue() {
     return Promise.resolve({
       isOffline: this.isOfflineMode,

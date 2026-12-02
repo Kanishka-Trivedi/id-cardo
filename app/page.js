@@ -10,6 +10,7 @@ import RadialBurst from "@/components/landing/RadialBurst";
 import DitheredFooter from "@/components/landing/DitheredFooter";
 import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import { cn } from "@/lib/utils";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Shield,
   Building2,
@@ -36,9 +37,11 @@ import {
 
 export default function LandingAndSignInPage() {
   const router = useRouter();
+  const { workflowState, activateSchoolByEmail } = useWorkflow();
   const [selectedRole, setSelectedRole] = useState("school");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [authError, setAuthError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -135,6 +138,20 @@ export default function LandingAndSignInPage() {
 
   const handleSignIn = (e) => {
     e.preventDefault();
+    setAuthError("");
+    const registeredList = workflowState?.registeredAccounts || [];
+    const matchedAcc = registeredList.find(
+      (acc) => acc.email.toLowerCase() === email.trim().toLowerCase() && acc.role === selectedRole
+    );
+    if (matchedAcc && matchedAcc.password !== password) {
+      setAuthError("Incorrect password for your newly registered account. Please try again.");
+      return;
+    }
+
+    if (selectedRole === "school" && email.trim()) {
+      activateSchoolByEmail(email.trim());
+    }
+
     setSubmitting(true);
     setTimeout(() => {
       router.push(currentRole.targetUrl);
@@ -532,6 +549,12 @@ export default function LandingAndSignInPage() {
                     />
                   </div>
                 </div>
+
+                {authError && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-800">
+                    {authError}
+                  </div>
+                )}
 
                 <button
                   type="submit"

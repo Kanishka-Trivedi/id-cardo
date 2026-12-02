@@ -52,9 +52,6 @@ export default function AdminSupportPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screen A-20
-            </span>
           </div>
         }
       >
@@ -175,7 +172,7 @@ export default function AdminSupportPage() {
                       <span className="text-slate-400 font-normal">28 Nov 2026, 11:15 IST</span>
                     </div>
                     <p className="text-xs text-slate-700 leading-relaxed">
-                      Territory boundaries have been verified against the deterministic PIN simulator (§2.3). Rule 1 applies exact PIN priority. No overlap exists under current 2026.4 rule version.
+                      Territory boundaries have been verified against the deterministic PIN simulator. Rule 1 applies exact PIN priority. No overlap exists under current 2026.4 rule version.
                     </p>
                   </div>
                 </Card.Body>

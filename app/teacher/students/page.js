@@ -6,6 +6,7 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import teacherService from "@/services/teacherService";
+import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Users,
   Search,
@@ -17,19 +18,38 @@ import {
 } from "lucide-react";
 
 export default function TeacherStudentsPage() {
-  const [selectedClass, setSelectedClass] = useState("class-6a");
+  const { workflowState } = useWorkflow();
+  const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
+  const customClasses = workflowState?.customClasses || [];
+  const [selectedClass, setSelectedClass] = useState("all");
   const [students, setStudents] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
   useEffect(() => {
+    if (isCustomSchool) {
+      const list = (workflowState?.customStudents || []).filter((s) => {
+        const matchCls = selectedClass === "all" || s.classGrade === selectedClass;
+        const matchSearch =
+          !searchQuery.trim() ||
+          s.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          s.admissionNo?.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchStatus =
+          statusFilter === "all" || s.completionStatus === statusFilter;
+        return matchCls && matchSearch && matchStatus;
+      });
+      setStudents(list);
+      return;
+    }
+
+    const legacyClass = selectedClass === "all" ? "class-6a" : selectedClass;
     teacherService
-      .getStudentsByClass(selectedClass, {
+      .getStudentsByClass(legacyClass, {
         search: searchQuery,
         status: statusFilter,
       })
       .then((data) => setStudents(data));
-  }, [selectedClass, searchQuery, statusFilter]);
+  }, [isCustomSchool, workflowState?.customStudents, selectedClass, searchQuery, statusFilter]);
 
   return (
     <AppShell role="teacher">
@@ -61,27 +81,57 @@ export default function TeacherStudentsPage() {
             <span className="text-xs font-bold text-slate-700 whitespace-nowrap">
               Cohort:
             </span>
-            <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
-              <button
-                onClick={() => setSelectedClass("class-6a")}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
-                  selectedClass === "class-6a"
-                    ? "bg-white text-cyan-800 shadow-xs font-bold"
-                    : "text-slate-600"
-                }`}
-              >
-                Class 6 - Section A
-              </button>
-              <button
-                onClick={() => setSelectedClass("class-6b")}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
-                  selectedClass === "class-6b"
-                    ? "bg-white text-cyan-800 shadow-xs font-bold"
-                    : "text-slate-600"
-                }`}
-              >
-                Class 6 - Section B
-              </button>
+            <div className="inline-flex flex-wrap rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+              {isCustomSchool ? (
+                <>
+                  <button
+                    onClick={() => setSelectedClass("all")}
+                    className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
+                      selectedClass === "all"
+                        ? "bg-white text-cyan-800 shadow-xs font-bold"
+                        : "text-slate-600"
+                    }`}
+                  >
+                    All Configured Classes ({workflowState?.customStudents?.length || 0})
+                  </button>
+                  {customClasses.map((cls) => (
+                    <button
+                      key={cls.id}
+                      onClick={() => setSelectedClass(cls.grade)}
+                      className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
+                        selectedClass === cls.grade
+                          ? "bg-white text-cyan-800 shadow-xs font-bold"
+                          : "text-slate-600"
+                      }`}
+                    >
+                      {cls.grade}
+                    </button>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setSelectedClass("class-6a")}
+                    className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
+                      selectedClass === "class-6a" || selectedClass === "all"
+                        ? "bg-white text-cyan-800 shadow-xs font-bold"
+                        : "text-slate-600"
+                    }`}
+                  >
+                    Class 6 - Section A
+                  </button>
+                  <button
+                    onClick={() => setSelectedClass("class-6b")}
+                    className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
+                      selectedClass === "class-6b"
+                        ? "bg-white text-cyan-800 shadow-xs font-bold"
+                        : "text-slate-600"
+                    }`}
+                  >
+                    Class 6 - Section B
+                  </button>
+                </>
+              )}
             </div>
           </div>
 
@@ -104,7 +154,10 @@ export default function TeacherStudentsPage() {
               Enrolled Students ({students.length})
             </h3>
             <span className="text-xs text-slate-500">
-              Assigned Class Teacher: Mrs. Meera Krishnan
+              Assigned Class Teacher:{" "}
+              {isCustomSchool
+                ? (workflowState?.customStaff || []).find((s) => s.role !== "School Admin")?.name || "Assigned Teacher"
+                : "Mrs. Meera Krishnan"}
             </span>
           </div>
 
@@ -149,7 +202,7 @@ export default function TeacherStudentsPage() {
                       {student.emergencyContact}
                     </td>
                     <td className="py-3 px-3">
-                      {student.photoUrl ? (
+                      {student.photoUrl || student.photoStatus === "approved" ? (
                         <span className="text-emerald-700 font-medium text-[11px] flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                           Attached

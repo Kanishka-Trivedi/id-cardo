@@ -97,7 +97,7 @@ function StudentDetailContent() {
               {errorMsg || "Record Not Found"}
             </h3>
             <p className="text-xs text-slate-500 mb-4">
-              Under strict role-based class boundary isolation (§1.1), teachers
+              Under strict role-based class boundary isolation, teachers
               cannot access records outside their assigned cohorts.
             </p>
             <Link

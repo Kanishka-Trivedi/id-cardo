@@ -150,7 +150,7 @@ export default function RegisterResellerModal({
             </div>
             <div>
               <h3 className="font-bold text-sm sm:text-base">
-                Register New Reseller Partner (§4.1)
+                Register New Reseller Partner
               </h3>
               <p className="text-[11px] text-slate-400">
                 Permanent ID will be permanently assigned: <span className="font-mono text-violet-300 font-bold">{nextId}</span>
@@ -174,7 +174,7 @@ export default function RegisterResellerModal({
             <div className="p-3 bg-violet-50/70 border border-violet-200 rounded-lg flex items-start gap-2.5 text-xs text-violet-950">
               <ShieldCheck className="w-4 h-4 text-violet-700 shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold">Separation of Duties & Dual-Custody Rule (§4 / Flow 1):</span>
+                <span className="font-semibold">Separation of Duties & Dual-Custody Rule:</span>
                 <p className="text-[11px] text-slate-600 leading-relaxed mt-0.5">
                   Registering a partner reserves their permanent ID and saves credentials in <strong>Pending KYC</strong> status. Per governance policy, a second administrator must review and approve before territory allocation becomes operational.
                 </p>

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 
 export default function SchoolProfilePage() {
-  const [activeTab, setActiveTab] = useState("profile"); // 'profile' (S-02) | 'academic-years' (S-03)
+  const [activeTab, setActiveTab] = useState("profile"); // 'profile' | 'academic-years'
   const [profile, setProfile] = useState(null);
   const [academicYears, setAcademicYears] = useState([]);
   const [toast, setToast] = useState(null);
@@ -47,9 +47,6 @@ export default function SchoolProfilePage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="school" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
-              Screens S-02 · S-03
-            </span>
           </div>
         }
       >
@@ -89,7 +86,7 @@ export default function SchoolProfilePage() {
                 activeTab === "profile" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              School Profile & UDISE (S-02)
+              School Profile & UDISE
             </button>
             <button
               type="button"
@@ -98,12 +95,12 @@ export default function SchoolProfilePage() {
                 activeTab === "academic-years" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              Academic Year Sessions (S-03)
+              Academic Year Sessions
             </button>
           </div>
         </div>
 
-        {/* TAB 1: School Profile (S-02) */}
+        {/* TAB 1: School Profile */}
         {activeTab === "profile" && (
           <form onSubmit={handleSaveProfile} className="space-y-4">
             <Card>
@@ -174,13 +171,13 @@ export default function SchoolProfilePage() {
           </form>
         )}
 
-        {/* TAB 2: Academic Years (S-03) */}
+        {/* TAB 2: Academic Years */}
         {activeTab === "academic-years" && (
           <Card>
             <Card.Header>
               <div className="flex items-center justify-between">
                 <div>
-                  <Card.Title>Academic Year Management (§1.1 / S-03)</Card.Title>
+                  <Card.Title>Academic Year Management</Card.Title>
                   <Card.Description>Only one active academic year at a time; students enroll once per year.</Card.Description>
                 </div>
                 <Button variant="secondary" size="sm" leftIcon={<Plus className="w-3.5 h-3.5" />}>

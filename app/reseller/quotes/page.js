@@ -112,7 +112,7 @@ export default function ResellerQuotesPage() {
     <AppShell currentRole="reseller">
       <PageContainer
         title="Quotations & Accessory Margins"
-        subtitle="Commercial proposals for value-added school accessories (Lanyards, RFID encoding, Smart Holders) under Decision D3"
+        subtitle="Commercial proposals for value-added school accessories (Lanyards, RFID encoding, Smart Holders) under direct billing policy"
         actions={
           <button
             onClick={() => setIsModalOpen(true)}
@@ -135,7 +135,7 @@ export default function ResellerQuotesPage() {
         <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-start gap-3">
           <Info className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
           <div className="text-xs text-amber-900 leading-relaxed">
-            <span className="font-semibold">Direct Institutional Invoicing Policy (Decision D3):</span> Base PVC card printing (₹45/card base + 18% GST) is billed directly to the school by ID Cardo Technologies Pvt Ltd. As an authorized reseller, you issue these supplementary quotes to bill the school directly for customized woven lanyards, RFID encoding keys, metal clips, and design customization margins.
+            <span className="font-semibold">Direct Institutional Invoicing Policy:</span> Base PVC card printing (₹45/card base + 18% GST) is billed directly to the school by ID Cardo Technologies Pvt Ltd. As an authorized reseller, you issue these supplementary quotes to bill the school directly for customized woven lanyards, RFID encoding keys, metal clips, and design customization margins.
           </div>
         </div>
 

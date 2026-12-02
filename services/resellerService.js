@@ -2,7 +2,7 @@
  * ID Cardo - Reseller Frontend Service Layer
  * Reusable abstraction layer for Authorized Reseller Partner operations.
  * Enforces assigned-school boundaries, data-sharing scopes, proposed-correction rules,
- * proof watermarking (Decision D2), and direct invoicing policies (Decision D3).
+ * proof watermarking (Decision D2), and direct invoicing policies.
  */
 
 import {
@@ -226,7 +226,7 @@ class ResellerService {
       status: "sent_to_school",
       sentAt: "Just now",
       validTill: "15 Days from Issue",
-      directInvoicingNotice: "Base card printing (₹45/card) is billed directly by ID Cardo under D3 policy.",
+      directInvoicingNotice: "Base card printing (₹45/card) is billed directly by ID Cardo under direct billing policy.",
       ...quoteData,
     };
     this.quotes.unshift(newQuote);

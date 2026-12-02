@@ -88,11 +88,8 @@ export default function AdminAuditLogPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screen A-19
-            </span>
             <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Cryptographically Signed (§10 / §13)
+              Cryptographically Signed
             </span>
           </div>
         }

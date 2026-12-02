@@ -7,7 +7,7 @@ import Button from "./Button";
 /**
  * Reusable ConfirmDialog
  * Severity: medium (amber) | danger (red)
- * Features complete keyboard accessibility & focus management (§1):
+ * Features complete keyboard accessibility & focus management:
  * - Focus is trapped within dialog during open state
  * - Initial focus targets the Cancel button (safest action)
  * - Restores focus to previous active element upon close

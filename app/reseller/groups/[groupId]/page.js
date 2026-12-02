@@ -258,7 +258,7 @@ function GroupDetailContent() {
           </div>
         </div>
 
-        {/* PROPOSE CORRECTION MODAL (R-07) */}
+        {/* PROPOSE CORRECTION MODAL */}
         {showPropModal && selectedStudent && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
             <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 text-xs space-y-4">

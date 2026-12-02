@@ -29,7 +29,7 @@ export default function ResellerStatusDialog({
     title = `Suspend Reseller "${reseller.name}"?`;
     severity = "danger";
     confirmLabel = "Confirm Suspension & Revoke Grants";
-    description = `Per Flow 13 (Exception Protocol): Suspending ${reseller.name} (${reseller.id}) immediately:
+    description = `Suspending ${reseller.name} (${reseller.id}) immediately:
 1. Blocks all new school auto-allocations in assigned territories.
 2. Revokes all active student data sharing grants with immediate effect.
 3. Queues ${reseller.assignedSchoolsCount} assigned schools for administrative reassignment.
@@ -38,7 +38,7 @@ Please document the administrative reason below:`;
     title = `Secondary Approval for "${reseller.name}"`;
     severity = "medium";
     confirmLabel = "Approve & Activate Partner";
-    description = `Secondary Officer Sign-Off (Dual Custody §4):
+    description = `Secondary Officer Sign-Off (Dual Custody):
 Confirming credential inspection for ${reseller.name} (${reseller.id}).
 GSTIN (${reseller.kyc.gstin}), PAN, and Bank details verified.
 Upon approval, territory allocation for ${reseller.primaryZone} will become operational.`;

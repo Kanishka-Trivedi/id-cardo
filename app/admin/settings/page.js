@@ -52,12 +52,6 @@ export default function AdminSettingsPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screen A-21
-            </span>
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Configurable Open Decisions (OD-07 / OD-10)
-            </span>
           </div>
         }
         actions={
@@ -101,10 +95,10 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
-        {/* 1. Permanent Reseller ID Configuration (OD-07) */}
+        {/* 1. Permanent Reseller ID Configuration */}
         <Card>
           <Card.Header>
-            <Card.Title>Reseller Identity & Numbering Architecture (OD-07)</Card.Title>
+            <Card.Title>Reseller Identity & Numbering Architecture</Card.Title>
             <Card.Description>
               Enforces the permanent immutable identifier format. Reseller IDs are never reused even after deactivation.
             </Card.Description>
@@ -144,10 +138,10 @@ export default function AdminSettingsPage() {
           </Card.Body>
         </Card>
 
-        {/* 2. Deterministic Allocation Priority Hierarchy (§2.3) */}
+        {/* 2. Deterministic Allocation Priority Hierarchy */}
         <Card>
           <Card.Header>
-            <Card.Title>Deterministic Territory Allocation Hierarchy (§2.3)</Card.Title>
+            <Card.Title>Deterministic Territory Allocation Hierarchy</Card.Title>
             <Card.Description>
               Enforces 4-level deterministic priority. Unmatched institutions enter the unassigned queue; zero random assignments.
             </Card.Description>
@@ -177,7 +171,7 @@ export default function AdminSettingsPage() {
           </Card.Body>
         </Card>
 
-        {/* 3. DPDP Act Privacy Safeguards & Compliance (§1.1 / §10) */}
+        {/* 3. DPDP Act Privacy Safeguards & Compliance */}
         <Card>
           <Card.Header>
             <Card.Title>Data Privacy & Statutory Safeguards (DPDP Act 2023)</Card.Title>
@@ -189,7 +183,7 @@ export default function AdminSettingsPage() {
           <Card.Body className="space-y-3 text-xs">
             <div className="p-3.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-slate-900">Block Aadhaar Number Collection (§1.1 Core Rule)</div>
+                <div className="font-bold text-slate-900">Block Aadhaar Number Collection</div>
                 <div className="text-slate-500 text-[11px]">
                   The school form builder strictly forbids creating Aadhaar fields or storing 12-digit UIDAI data.
                 </div>
@@ -201,7 +195,7 @@ export default function AdminSettingsPage() {
 
             <div className="p-3.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-slate-900">Verifiable Parental Consent Mandatory (§1.1)</div>
+                <div className="font-bold text-slate-900">Verifiable Parental Consent Mandatory</div>
                 <div className="text-slate-500 text-[11px]">
                   Under-18 student profiles cannot enter manufacturing datasets without digital or paper consent sign-off.
                 </div>
@@ -213,7 +207,7 @@ export default function AdminSettingsPage() {
 
             <div className="p-3.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-slate-900">Automatic Revocation of Data Grants on Reseller Suspension (Flow 13)</div>
+                <div className="font-bold text-slate-900">Automatic Revocation of Data Grants on Reseller Suspension</div>
                 <div className="text-slate-500 text-[11px]">
                   Suspending any partner immediately revokes token grants across all shared batches.
                 </div>

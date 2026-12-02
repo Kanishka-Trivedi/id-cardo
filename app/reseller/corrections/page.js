@@ -44,7 +44,7 @@ export default function ResellerCorrectionsPage() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div className="text-xs text-amber-900 leading-relaxed">
-              <strong>Statutory Record Protection (§1.1):</strong> As an external
+              <strong>Statutory Record Protection:</strong> As an external
               printing partner, reseller proposals never silently mutate the
               school&apos;s authoritative student database. Changes must be
               authorized by School Admin or the assigned Class Teacher.

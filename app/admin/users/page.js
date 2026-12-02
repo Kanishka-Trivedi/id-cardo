@@ -83,11 +83,8 @@ export default function AdminUsersPage() {
         badge={
           <div className="flex items-center gap-2">
             <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200">
-              Screen A-18
-            </span>
             <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-              MFA Mandatory (§1.1)
+              MFA Mandatory
             </span>
           </div>
         }
@@ -136,7 +133,7 @@ export default function AdminUsersPage() {
           <ShieldCheck className="w-5 h-5 text-violet-600 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h4 className="font-bold text-sm text-slate-900">
-              Separation of Duties & Dual-Custody Governance Policy (§4)
+              Separation of Duties & Dual-Custody Governance Policy
             </h4>
             <p className="text-slate-600 leading-relaxed">
               No single administrator can simultaneously create and activate a reseller partner, nor approve a financial refund unilaterally. Secondary sign-off is cryptographically logged in the tamper-evident audit ledger.

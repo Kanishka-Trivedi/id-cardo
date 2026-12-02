@@ -1,14 +1,16 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ROLE_DEFINITIONS } from "@/config/navigation";
+import { useWorkflow } from "@/context/WorkflowContext";
 
 const RoleContext = createContext(null);
 
 export function RoleProvider({ children, initialRole = "school" }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { workflowState } = useWorkflow();
 
   // Determine initial role from URL if matching known prefix
   const getRoleFromPath = (path) => {
@@ -74,7 +76,76 @@ export function RoleProvider({ children, initialRole = "school" }) {
     }
   };
 
-  const roleMeta = ROLE_DEFINITIONS[currentRole] || ROLE_DEFINITIONS.school;
+  const baseRoleMeta = ROLE_DEFINITIONS[currentRole] || ROLE_DEFINITIONS.school;
+
+  const { roleMeta, currentUser } = useMemo(() => {
+    const isCustomSchoolSession =
+      workflowState && workflowState.scenario !== "existing_school";
+    if (!isCustomSchoolSession) {
+      return {
+        roleMeta: baseRoleMeta,
+        currentUser: baseRoleMeta.sampleUser,
+      };
+    }
+
+    const draft = workflowState.schoolOnboardingDraft || {};
+    const reg = workflowState.registeredSchoolRecord || {};
+
+    if (currentRole === "teacher") {
+      const invitedTeacher = (workflowState.customStaff || []).find((s) => s.role !== "School Admin");
+      const firstClass = (workflowState.customClasses || [])[0];
+      const teacherUser = {
+        ...baseRoleMeta.sampleUser,
+        name: invitedTeacher?.name || "Assigned Class Teacher",
+        email: invitedTeacher?.email || baseRoleMeta.sampleUser.email,
+        organization: draft.schoolName || reg.name || "New School Campus",
+      };
+      return {
+        roleMeta: {
+          ...baseRoleMeta,
+          partnerCard: {
+            type: "Assigned Scope",
+            name: invitedTeacher?.scope || (firstClass ? `${firstClass.grade} - ${firstClass.sections?.[0] || "A"}` : "Assigned Cohort"),
+          },
+          sampleUser: teacherUser,
+        },
+        currentUser: teacherUser,
+      };
+    }
+
+    if (currentRole !== "school") {
+      return {
+        roleMeta: baseRoleMeta,
+        currentUser: baseRoleMeta.sampleUser,
+      };
+    }
+    const resellerName =
+      reg.assignedResellerName ||
+      draft.previewReseller?.resellerName ||
+      "Pending Admin Allocation";
+
+    const dynamicUser = {
+      ...baseRoleMeta.sampleUser,
+      name: draft.principalName || reg.principalName || "School Administrator",
+      email: draft.principalEmail || reg.email || baseRoleMeta.sampleUser.email,
+      organization: draft.schoolName || reg.name || "New School Campus",
+    };
+
+    const dynamicMeta = {
+      ...baseRoleMeta,
+      defaultIdentifier: draft.udise ? `UDISE: ${draft.udise}` : "NEW CAMPUS",
+      partnerCard: {
+        type: "Assigned Reseller",
+        name: resellerName,
+      },
+      sampleUser: dynamicUser,
+    };
+
+    return {
+      roleMeta: dynamicMeta,
+      currentUser: dynamicUser,
+    };
+  }, [currentRole, baseRoleMeta, workflowState]);
 
   return (
     <RoleContext.Provider
@@ -83,7 +154,7 @@ export function RoleProvider({ children, initialRole = "school" }) {
         setCurrentRole,
         switchRole,
         roleMeta,
-        currentUser: roleMeta.sampleUser,
+        currentUser,
         isMobileNavOpen,
         setIsMobileNavOpen,
         isSidebarCollapsed,
