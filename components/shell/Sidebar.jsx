@@ -121,35 +121,55 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#E9DFCF] text-[#2B2118] select-none overflow-hidden">
       {/* Brand Header */}
-      <div className="px-3.5 py-3 flex items-center justify-between shrink-0">
-        <Link href={`/${currentRole}`} className="flex items-center gap-2.5 overflow-hidden cursor-pointer">
-          <div className="bg-[#FBF8F3] rounded-lg px-2 py-1 flex items-center justify-center shrink-0 border border-[#D9CDB8] shadow-2xs">
-            <img
-              src={
-                currentRole === "admin"
-                  ? "/brand/iCardo Console Logo.svg"
-                  : currentRole === "reseller"
-                  ? "/brand/iCardo Partner Logo.svg"
-                  : currentRole === "plant"
-                  ? "/brand/iCardo ERP Logo.svg"
-                  : "/brand/iCardo Campus Logo.svg"
-              }
-              alt={
-                currentRole === "admin"
-                  ? "iCardo Console"
-                  : currentRole === "reseller"
-                  ? "iCardo Partner"
-                  : currentRole === "plant"
-                  ? "iCardo ERP"
-                  : "iCardo Campus"
-              }
-              className={
-                isCollapsed
-                  ? "h-6 w-6 object-contain object-left"
-                  : "h-6 w-auto max-w-[155px] object-contain"
-              }
-            />
-          </div>
+      <div
+        className={`py-3 flex shrink-0 ${
+          isCollapsed
+            ? "flex-col items-center gap-2 px-2"
+            : "px-3.5 items-center justify-between"
+        }`}
+      >
+        <Link
+          href={`/${currentRole}`}
+          className="flex items-center justify-center overflow-hidden cursor-pointer shrink-0"
+          title={
+            currentRole === "admin"
+              ? "iCardo Console"
+              : currentRole === "reseller"
+              ? "iCardo Partner"
+              : currentRole === "plant"
+              ? "iCardo ERP"
+              : "iCardo Campus"
+          }
+        >
+          {isCollapsed ? (
+            <div className="w-9 h-9 rounded-xl bg-[#FBF8F3] border border-[#D9CDB8] shadow-2xs flex items-center justify-center font-extrabold text-sm tracking-tight text-[#2B2118]">
+              <span className="text-[#8A5A2B]">i</span>C
+            </div>
+          ) : (
+            <div className="bg-[#FBF8F3] rounded-lg px-2 py-1 flex items-center justify-center shrink-0 border border-[#D9CDB8] shadow-2xs">
+              <img
+                src={
+                  currentRole === "admin"
+                    ? "/brand/iCardo Console Logo.svg"
+                    : currentRole === "reseller"
+                    ? "/brand/iCardo Partner Logo.svg"
+                    : currentRole === "plant"
+                    ? "/brand/iCardo ERP Logo.svg"
+                    : "/brand/iCardo Campus Logo.svg"
+                }
+                alt={
+                  currentRole === "admin"
+                    ? "iCardo Console"
+                    : currentRole === "reseller"
+                    ? "iCardo Partner"
+                    : currentRole === "plant"
+                    ? "iCardo ERP"
+                    : "iCardo Campus"
+                }
+                className="h-6 w-auto max-w-[155px] object-contain"
+              />
+            </div>
+          )}
         </Link>
 
         {/* Mobile Close Button OR Desktop Collapse Toggle */}

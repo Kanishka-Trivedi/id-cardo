@@ -3,22 +3,22 @@ import { Check } from 'lucide-react';
 
 const ROLES = [
   {
-    name: 'Schools & Principals', color: '#3b82f6', image: '/imgs/school.jpg',
+    name: 'Schools & Principals', color: '#3b82f6', image: '/imgs/school.jpg', pos: 'center 42%',
     caption: 'Schools replace spreadsheet chaos with proofs they approve and data they control.',
     points: ['Eliminate error-prone manual spreadsheets and photo mix-ups.', 'Review and approve digital card proofs before mass printing.', 'Maintain strict control over student data sharing permissions.']
   },
   {
-    name: 'Teachers & Staff', color: '#22d3ee', image: '/imgs/teachers.jpg',
+    name: 'Teachers & Staff', color: '#22d3ee', image: '/imgs/teachers.jpg', pos: 'center center',
     caption: 'Teachers capture passport-perfect photos and finish class rosters, even offline.',
     points: ['Mobile camera studio with built-in 3:4 passport alignment guides.', 'Quick class roster management with missing field indicators.', 'Offline draft saving for seamless classroom data collection.']
   },
   {
-    name: 'Reseller Partners', color: '#f59e0b', image: '/imgs/reseller.jpg',
+    name: 'Reseller Partners', color: '#f59e0b', image: '/imgs/reseller.jpg?v=2', pos: 'center 45%',
     caption: 'Resellers own their territory, design in the studio, and track every order to the plant.',
     points: ['Protected territorial assignments to prevent duplicate outreach.', 'Powerful drag-and-drop template editor and 10-step batch generator.', 'Transparent order tracking, margin views, and direct plant routing.']
   },
   {
-    name: 'Manufacturing Plants', color: '#10b981', image: '/imgs/manufacturingplant.jpg',
+    name: 'Manufacturing Plants', color: '#10b981', image: '/imgs/manufacturingplant.jpg?v=2', pos: 'center center',
     caption: 'Plants receive print-ready batches, schedule the floor, and ship carton-packed by class.',
     points: ['Automated 6-point pre-press validation (DPI, bleed, CMYK, barcodes).', 'Clear floor queue scheduling across high-speed press lines.', 'Systematic class-wise carton packing and shipping label generation.']
   },
@@ -41,7 +41,7 @@ export default function EcosystemBento() {
           return (
             <article key={r.name} className={`eb-card c${i + 1}`} style={{ '--c': r.color }} tabIndex={0}>
               <div className="eb-img">
-                <img src={r.image} alt={r.name} loading="eager" />
+                <img src={r.image} alt={r.name} loading="eager" style={{ objectPosition: r.pos }} />
                 <div className="eb-shade" aria-hidden="true" />
                 <div className="eb-over">
                   <ul>{r.points.map((p) => <li key={p}><Check size={16} strokeWidth={2.2} />{p}</li>)}</ul>
