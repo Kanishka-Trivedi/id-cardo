@@ -76,7 +76,7 @@ export default function GuidedOrdersOverview({ viewerRole = "school" }) {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="p-8 rounded-xl bg-white border border-dashed border-[#DFD2C1] text-center text-xs text-slate-500">
+            <div className="p-8 rounded-xl bg-[#FBF8F3] border border-dashed border-[#D9CDB8] text-center text-xs text-[#7A6A58]">
               No orders match the &ldquo;{filter.replace(/_/g, " ")}&rdquo; filter.
             </div>
           ) : (
@@ -90,7 +90,7 @@ export default function GuidedOrdersOverview({ viewerRole = "school" }) {
                 return (
                   <div
                     key={ord.id}
-                    className="p-4 rounded-xl bg-white border border-[#DFD2C1] hover:border-[#CBBBA6] transition-colors space-y-3"
+                    className="p-4 rounded-xl bg-[#FBF8F3] border border-[#D9CDB8] hover:border-[#8A5A2B]/60 transition-colors space-y-3"
                   >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                       <div className="space-y-1">

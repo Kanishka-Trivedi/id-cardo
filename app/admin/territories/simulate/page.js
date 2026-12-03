@@ -123,13 +123,13 @@ export default function TerritoryAllocationSimulatorPage() {
         )}
 
         {/* 1. Allocation Simulator Widget */}
-        <Card className="border-violet-200/90 bg-gradient-to-br from-violet-50/30 via-white to-white">
+        <Card className="border-[#D9CDB8] bg-[#FBF8F3]">
           <Card.Header>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2">
                   <Card.Title>Live Territory Allocation Simulator</Card.Title>
-                  <span className="text-[10px] font-mono uppercase bg-violet-100 text-violet-800 px-2 py-0.5 rounded font-bold">
+                  <span className="text-[10px] font-mono uppercase bg-[#E9DFCF] text-[#8A5A2B] border border-[#D9CDB8] px-2 py-0.5 rounded font-bold">
                     Interactive Engine
                   </span>
                 </div>
@@ -137,7 +137,7 @@ export default function TerritoryAllocationSimulatorPage() {
                   Enter an Indian postal PIN code and district to preview deterministic allocation outcome under current rule config.
                 </Card.Description>
               </div>
-              <span className="text-xs font-mono text-slate-400">Rule Version: 2026.4-FINAL</span>
+              <span className="text-xs font-mono text-[#7A6A58]">Rule Version: 2026.4-FINAL</span>
             </div>
           </Card.Header>
 
@@ -145,24 +145,24 @@ export default function TerritoryAllocationSimulatorPage() {
             {/* Input Row */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#2B2118] mb-1">
                   Postal PIN Code (6 Digits)
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <MapPin className="w-4 h-4 text-[#7A6A58] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     maxLength={6}
                     value={inputPin}
                     onChange={(e) => setInputPin(e.target.value)}
                     placeholder="e.g. 273001"
-                    className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-mono focus:ring-2 focus:ring-violet-500 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#F6F1E9] text-xs sm:text-sm font-mono focus:ring-2 focus:ring-[#8A5A2B] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#2B2118] mb-1">
                   District / Sub-Division
                 </label>
                 <input
@@ -170,14 +170,14 @@ export default function TerritoryAllocationSimulatorPage() {
                   value={inputDistrict}
                   onChange={(e) => setInputDistrict(e.target.value)}
                   placeholder="e.g. Gorakhpur"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:ring-2 focus:ring-violet-500 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#F6F1E9] text-xs sm:text-sm focus:ring-2 focus:ring-[#8A5A2B] focus:outline-none"
                 />
               </div>
 
               <div className="flex items-end">
                 <Button
                   variant="primary"
-                  className="w-full bg-violet-600 hover:bg-violet-700"
+                  className="w-full"
                   isLoading={isSimulating}
                   onClick={() => handleSimulate()}
                   leftIcon={<Sparkles className="w-4 h-4" />}
@@ -189,7 +189,7 @@ export default function TerritoryAllocationSimulatorPage() {
 
             {/* Quick Test Presets */}
             <div className="pt-2 flex items-center gap-1.5 flex-wrap text-xs">
-              <span className="text-slate-400 font-semibold mr-1">Quick Presets:</span>
+              <span className="text-[#7A6A58] font-semibold mr-1">Quick Presets:</span>
               {presets.map((p, idx) => (
                 <button
                   key={idx}
@@ -201,8 +201,8 @@ export default function TerritoryAllocationSimulatorPage() {
                   }}
                   className={`px-2.5 py-1 rounded-md border text-xs font-medium transition-colors cursor-pointer ${
                     inputPin === p.pin
-                      ? "bg-violet-600 text-white border-violet-600 font-bold"
-                      : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                      ? "bg-[#8A5A2B] text-[#FBF8F3] border-[#8A5A2B] font-bold"
+                      : "bg-[#E9DFCF]/70 text-[#2B2118] border-[#D9CDB8] hover:bg-[#E9DFCF]"
                   }`}
                 >
                   {p.label}
@@ -243,8 +243,8 @@ export default function TerritoryAllocationSimulatorPage() {
                     </div>
                   </div>
                   <div>
-                    <span className="text-slate-500">Permanent ID:</span>
-                    <div className="font-mono font-bold text-violet-700 mt-0.5">
+                    <span className="text-[#7A6A58]">Permanent ID:</span>
+                    <div className="font-mono font-bold text-[#8A5A2B] mt-0.5">
                       {simulationResult.resellerId || "None (Held in Queue)"}
                     </div>
                   </div>
@@ -310,16 +310,16 @@ export default function TerritoryAllocationSimulatorPage() {
                   {filteredTerritories.map((t) => (
                     <tr key={t.id} className="hover:bg-slate-50/60 transition-colors">
                       <td className="py-3.5 px-4">
-                        <div className="font-bold text-slate-900 text-xs sm:text-sm">{t.name}</div>
-                        <div className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
-                          <MapPin className="w-3 h-3 text-violet-500" />
+                        <div className="font-bold text-[#2B2118] text-xs sm:text-sm">{t.name}</div>
+                        <div className="text-[11px] text-[#7A6A58] flex items-center gap-1 mt-0.5">
+                          <MapPin className="w-3 h-3 text-[#8A5A2B]" />
                           {t.districts.join(", ")}, {t.state}
                         </div>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <div className="font-semibold text-slate-800 text-xs sm:text-sm">{t.resellerName}</div>
-                        <div className="font-mono text-[11px] font-bold text-violet-700 bg-violet-50 px-1.5 py-0.2 rounded w-fit mt-0.5">
+                        <div className="font-semibold text-[#2B2118] text-xs sm:text-sm">{t.resellerName}</div>
+                        <div className="font-mono text-[11px] font-bold text-[#8A5A2B] bg-[#E9DFCF] px-1.5 py-0.2 rounded w-fit mt-0.5">
                           {t.resellerId}
                         </div>
                       </td>
@@ -327,7 +327,7 @@ export default function TerritoryAllocationSimulatorPage() {
                       <td className="py-3.5 px-4 max-w-xs">
                         <div className="flex flex-wrap gap-1 font-mono text-[10px]">
                           {t.pins.map((pin) => (
-                            <span key={pin} className="px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded border border-slate-200">
+                            <span key={pin} className="px-1.5 py-0.5 bg-[#E9DFCF] text-[#2B2118] rounded border border-[#D9CDB8]">
                               {pin}
                             </span>
                           ))}
@@ -335,11 +335,11 @@ export default function TerritoryAllocationSimulatorPage() {
                       </td>
 
                       <td className="py-3.5 px-4 text-center">
-                        <span className="font-bold text-slate-800 text-xs sm:text-sm">{t.schoolsAllocated}</span>
+                        <span className="font-bold text-[#2B2118] text-xs sm:text-sm">{t.schoolsAllocated}</span>
                       </td>
 
                       <td className="py-3.5 px-4 text-center">
-                        <span className="font-mono font-semibold px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 text-xs">
+                        <span className="font-mono font-semibold px-2 py-0.5 rounded-full bg-[#E9DFCF] text-[#8A5A2B] text-xs">
                           {t.activeOrderBatches}
                         </span>
                       </td>

@@ -11,24 +11,24 @@ export default function TopBar({ onOpenMobileNav }) {
   const { currentRole, setIsCommandPaletteOpen } = useRole();
 
   const rolePillConfigs = {
-    admin: { bg: "bg-violet-50 text-violet-700 border-violet-200" },
-    school: { bg: "bg-blue-50 text-blue-700 border-blue-200" },
-    teacher: { bg: "bg-cyan-50 text-cyan-700 border-cyan-200" },
-    reseller: { bg: "bg-amber-50 text-amber-700 border-amber-200" },
-    plant: { bg: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+    admin: { bg: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]" },
+    school: { bg: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]" },
+    teacher: { bg: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]" },
+    reseller: { bg: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]" },
+    plant: { bg: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]" },
   };
 
   const currentPill = rolePillConfigs[currentRole] || rolePillConfigs.school;
 
   return (
-    <header className="h-14 px-4 sm:px-6 bg-[#FEE9E1]/95 backdrop-blur-xs border-b border-[#EBBFA9]/75 flex items-center justify-between shrink-0 z-20 sticky top-0">
+    <header className="h-14 px-4 sm:px-6 bg-[#F6F1E9]/95 backdrop-blur-xs border-b border-[#D9CDB8] flex items-center justify-between shrink-0 z-20 sticky top-0">
       {/* Left Section: Mobile Menu Button & Breadcrumbs */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 overflow-hidden mr-2">
         {/* Mobile Hamburger Drawer Trigger */}
         <button
           type="button"
           onClick={onOpenMobileNav}
-          className="lg:hidden p-1.5 sm:p-2 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-[#FAD4C0]/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B49A] shrink-0"
+          className="lg:hidden p-1.5 sm:p-2 rounded-lg text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#E9DFCF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5A2B] shrink-0"
           aria-label="Open navigation menu drawer"
         >
           <ListIcon size={20} />
@@ -46,18 +46,18 @@ export default function TopBar({ onOpenMobileNav }) {
         <button
           type="button"
           onClick={() => setIsCommandPaletteOpen(true)}
-          className="hidden md:flex items-center gap-2.5 w-60 lg:w-80 px-3.5 py-1.5 text-xs text-slate-600 bg-white/80 hover:bg-white border border-[#E5B49A]/85 rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 shadow-2xs"
+          className="hidden md:flex items-center gap-2.5 w-60 lg:w-80 px-3.5 py-1.5 text-xs text-[#7A6A58] bg-[#FBF8F3] hover:bg-[#E9DFCF]/60 border border-[#D9CDB8] rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5A2B] shadow-2xs"
           aria-label="Global search command palette"
         >
-          <MagnifyingGlassIcon size={15} className="text-slate-500 shrink-0" />
-          <span className="text-slate-600 font-medium truncate">Search schools, students, orders...</span>
+          <MagnifyingGlassIcon size={15} className="text-[#7A6A58] shrink-0" />
+          <span className="text-[#7A6A58] font-medium truncate">Search schools, students, orders...</span>
         </button>
 
         {/* Mobile Search Icon Only */}
         <button
           type="button"
           onClick={() => setIsCommandPaletteOpen(true)}
-          className="md:hidden p-2 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-[#FAD4C0]/60"
+          className="md:hidden p-2 rounded-lg text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#E9DFCF]"
           aria-label="Global search"
         >
           <MagnifyingGlassIcon size={18} />

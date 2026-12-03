@@ -119,7 +119,7 @@ export default function PackagingOverviewPage() {
                       <td className="py-3.5 px-4 text-right">
                         <Link
                           href={`/plant/orders/${ord.id}/packing`}
-                          className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm"
+                          className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] rounded-lg shadow-sm"
                         >
                           <Box className="w-3.5 h-3.5" />
                           <span>Pack & Seal</span>

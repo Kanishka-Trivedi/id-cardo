@@ -120,8 +120,8 @@ export default function AdminFinancePage() {
             </Card>
 
             <Card className="p-4">
-              <div className="text-xs font-semibold text-slate-500 uppercase">Average Reseller Margin</div>
-              <div className="text-2xl font-bold text-violet-600 mt-1">{stats.averageGrossMargin}</div>
+              <div className="text-xs font-semibold text-[#7A6A58] uppercase">Average Reseller Margin</div>
+              <div className="text-2xl font-bold text-[#8A5A2B] mt-1">{stats.averageGrossMargin}</div>
               <div className="text-[11px] text-slate-400 mt-0.5">Across active partner tiers</div>
             </Card>
           </div>
@@ -195,7 +195,7 @@ export default function AdminFinancePage() {
                     {invoices.map((inv) => (
                       <tr key={inv.id} className="hover:bg-slate-50/60 transition-colors">
                         <td className="py-3.5 px-4 font-mono">
-                          <div className="font-bold text-violet-700 text-xs sm:text-sm">{inv.id}</div>
+                          <div className="font-bold text-[#8A5A2B] text-xs sm:text-sm">{inv.id}</div>
                           <div className="text-[11px] text-slate-400">{inv.orderId} · {inv.date}</div>
                         </td>
 
@@ -268,8 +268,8 @@ export default function AdminFinancePage() {
                         </td>
 
                         <td className="py-3.5 px-4 text-xs">
-                          <div className="font-semibold text-slate-900">{set.resellerName}</div>
-                          <div className="font-mono text-[10px] text-violet-700 bg-violet-50 px-1 py-0.2 rounded w-fit mt-0.5">
+                          <div className="font-semibold text-[#2B2118]">{set.resellerName}</div>
+                          <div className="font-mono text-[10px] text-[#8A5A2B] bg-[#E9DFCF] px-1.5 py-0.2 rounded w-fit mt-0.5">
                             {set.resellerId}
                           </div>
                         </td>

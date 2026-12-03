@@ -38,33 +38,33 @@ function CardVerificationContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-between p-4 selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-[#F6F1E9] text-[#2B2118] flex flex-col justify-between p-4 selection:bg-[#8A5A2B] selection:text-[#FBF8F3]">
       {/* Top Header */}
-      <header className="max-w-md mx-auto w-full pt-4 flex items-center justify-between border-b border-slate-800 pb-3">
+      <header className="max-w-md mx-auto w-full pt-4 flex items-center justify-between border-b border-[#D9CDB8] pb-3">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center text-xs">
+          <div className="w-7 h-7 rounded-lg bg-[#8A5A2B] text-[#FBF8F3] font-bold flex items-center justify-center text-xs">
             ✓
           </div>
-          <span className="font-extrabold text-sm text-white">ID Cardo Public Trust Ledger</span>
+          <span className="font-extrabold text-sm text-[#2B2118]">ID Cardo Public Trust Ledger</span>
         </div>
-        <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800">
+        <span className="text-[10px] font-mono font-bold text-[#4E6E58] bg-[#E9DFCF] px-2 py-0.5 rounded border border-[#D9CDB8]">
           SECURE SCAN
         </span>
       </header>
 
       {/* Main Scanned Credential Card (PUB-07) */}
       <main className="max-w-md mx-auto w-full py-6 flex-1">
-        <div className="bg-white text-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 space-y-6">
+        <div className="bg-[#FBF8F3] text-[#2B2118] rounded-3xl p-6 shadow-xl border border-[#D9CDB8] space-y-6">
           {/* Authentic Verification Stamp Banner */}
-          <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+          <div className="p-3.5 bg-[#E9DFCF] border border-[#D9CDB8] rounded-2xl flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-[#4E6E58] text-[#FBF8F3] flex items-center justify-center flex-shrink-0 shadow-sm">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-black text-emerald-950 uppercase tracking-wide">
+              <div className="text-xs font-black text-[#2B2118] uppercase tracking-wide">
                 AUTHENTIC ENROLLED STUDENT
               </div>
-              <div className="text-[10px] text-emerald-800 font-medium">
+              <div className="text-[10px] text-[#7A6A58] font-medium">
                 Cryptographically certified by institution & manufacturing plant
               </div>
             </div>
@@ -76,52 +76,52 @@ function CardVerificationContent() {
               <img
                 src={credential.photoUrl}
                 alt={credential.studentName}
-                className="w-24 h-28 mx-auto rounded-2xl object-cover border-4 border-slate-100 shadow-md"
+                className="w-24 h-28 mx-auto rounded-2xl object-cover border-4 border-[#E9DFCF] shadow-md"
               />
-              <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md border-2 border-white">
+              <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-[#4E6E58] text-[#FBF8F3] flex items-center justify-center shadow-md border-2 border-[#FBF8F3]">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
             </div>
 
             <div>
-              <h1 className="text-lg font-black text-slate-900">{credential.studentName}</h1>
-              <div className="text-xs font-bold text-blue-700">{credential.classGrade}</div>
-              <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+              <h1 className="text-lg font-black text-[#2B2118]">{credential.studentName}</h1>
+              <div className="text-xs font-bold text-[#8A5A2B]">{credential.classGrade}</div>
+              <div className="text-[11px] text-[#7A6A58] font-medium mt-0.5">
                 {credential.schoolName} (UDISE: {credential.udiseNumber})
               </div>
             </div>
           </div>
 
           {/* Details Table */}
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2 text-xs">
+          <div className="p-4 bg-[#E9DFCF]/60 border border-[#D9CDB8] rounded-2xl space-y-2 text-xs">
             <div className="flex justify-between">
-              <span className="text-slate-500">Admission No:</span>
-              <span className="font-mono font-bold text-slate-900">{credential.admissionNo}</span>
+              <span className="text-[#7A6A58]">Admission No:</span>
+              <span className="font-mono font-bold text-[#2B2118]">{credential.admissionNo}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Roll Number:</span>
-              <span className="font-semibold text-slate-800">{credential.rollNo}</span>
+              <span className="text-[#7A6A58]">Roll Number:</span>
+              <span className="font-semibold text-[#2B2118]">{credential.rollNo}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Academic Year:</span>
-              <span className="font-semibold text-slate-800">{credential.academicCycle}</span>
+              <span className="text-[#7A6A58]">Academic Year:</span>
+              <span className="font-semibold text-[#2B2118]">{credential.academicCycle}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Card Expiration:</span>
-              <span className="font-semibold text-emerald-700">{credential.validTill}</span>
+              <span className="text-[#7A6A58]">Card Expiration:</span>
+              <span className="font-semibold text-[#4E6E58]">{credential.validTill}</span>
             </div>
-            <div className="flex justify-between pt-1 border-t border-slate-200">
-              <span className="text-slate-500">Production Hub:</span>
-              <span className="text-slate-700 text-[11px] truncate max-w-[200px]">{credential.plantRef}</span>
+            <div className="flex justify-between pt-1 border-t border-[#D9CDB8]">
+              <span className="text-[#7A6A58]">Production Hub:</span>
+              <span className="text-[#2B2118] text-[11px] truncate max-w-[200px]">{credential.plantRef}</span>
             </div>
           </div>
 
           {/* Cryptographic SHA-256 Digest Tag */}
-          <div className="p-3 bg-slate-900 text-white rounded-xl space-y-1 text-center">
-            <div className="text-[10px] text-slate-400 uppercase font-semibold">
+          <div className="p-3 bg-[#2B2118] text-[#FBF8F3] rounded-xl space-y-1 text-center">
+            <div className="text-[10px] text-[#D9CDB8] uppercase font-semibold">
               Tamper-Evident SHA-256 Digest
             </div>
-            <div className="font-mono text-[9px] text-emerald-400 break-all select-all">
+            <div className="font-mono text-[9px] text-[#E9DFCF] break-all select-all">
               {credential.sha256Digest}
             </div>
           </div>
@@ -129,16 +129,16 @@ function CardVerificationContent() {
           {/* School Help Contact */}
           <a
             href={`tel:${credential.schoolPhone}`}
-            className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 px-4 bg-[#E9DFCF] hover:bg-[#D9CDB8] text-[#2B2118] font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition-colors border border-[#D9CDB8]"
           >
-            <Phone className="w-3.5 h-3.5 text-slate-500" />
+            <Phone className="w-3.5 h-3.5 text-[#8A5A2B]" />
             <span>Call School Administrative Desk ({credential.schoolPhone})</span>
           </a>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="text-center text-[10px] text-slate-500 py-3 border-t border-slate-800">
+      <footer className="text-center text-[10px] text-[#7A6A58] py-3 border-t border-[#D9CDB8]">
         ID Cardo Public Authentication Gateway • Scanned via physical CR80 dynamic QR code
       </footer>
     </div>
@@ -149,7 +149,7 @@ export default function CardVerificationPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen bg-slate-900 flex items-center justify-center text-xs text-slate-400">
+        <div className="min-h-screen bg-[#F6F1E9] flex items-center justify-center text-xs text-[#7A6A58]">
           Verifying security signature...
         </div>
       }

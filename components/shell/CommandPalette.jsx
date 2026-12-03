@@ -99,7 +99,7 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 p-2.5 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 p-2.5 sm:p-4 bg-[#2B2118]/50 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsCommandPaletteOpen(false);
       }}
@@ -107,10 +107,10 @@ export default function CommandPalette() {
       aria-modal="true"
       aria-label="Global Search and Command Palette"
     >
-      <div className="w-full max-w-xl max-h-[85vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="w-full max-w-xl max-h-[85vh] flex flex-col bg-[#FBF8F3] rounded-2xl shadow-2xl border border-[#D9CDB8] overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3 sm:py-3.5 border-b border-slate-200 bg-white shrink-0">
-          <Search className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-slate-400 shrink-0 mr-2.5 sm:mr-3" />
+        <div className="flex items-center px-4 py-3 sm:py-3.5 border-b border-[#D9CDB8] bg-[#FBF8F3] shrink-0">
+          <Search className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#7A6A58] shrink-0 mr-2.5 sm:mr-3" />
           <input
             ref={inputRef}
             type="text"
@@ -120,12 +120,12 @@ export default function CommandPalette() {
               setSelectedIndex(0);
             }}
             placeholder="Search pages or workflows... (e.g. 'orders', 'form')"
-            className="flex-1 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent"
+            className="flex-1 text-xs sm:text-sm text-[#2B2118] placeholder:text-[#7A6A58]/70 focus:outline-none bg-transparent"
           />
           <button
             type="button"
             onClick={() => setIsCommandPaletteOpen(false)}
-            className="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+            className="p-1 rounded-md text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#E9DFCF]"
             aria-label="Close search"
           >
             <X className="w-4 h-4" />
@@ -133,9 +133,9 @@ export default function CommandPalette() {
         </div>
 
         {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-2 divide-y divide-slate-100">
+        <div className="flex-1 overflow-y-auto p-2 divide-y divide-[#D9CDB8]/60">
           {filteredItems.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-400">
+            <div className="py-8 text-center text-xs text-[#7A6A58]">
               No matching pages or actions found for "{query}"
             </div>
           ) : (
@@ -147,21 +147,21 @@ export default function CommandPalette() {
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`flex items-center justify-between px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs cursor-pointer transition-colors ${
-                    isSelected ? "bg-blue-50 text-blue-900 font-medium" : "text-slate-700 hover:bg-slate-50"
+                    isSelected ? "bg-[#E9DFCF] text-[#2B2118] font-medium" : "text-[#2B2118] hover:bg-[#F6F1E9]"
                   }`}
                 >
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 mr-2">
-                    <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider w-20 sm:w-24 shrink-0 truncate">
+                    <span className="text-[10px] uppercase font-semibold text-[#7A6A58] tracking-wider w-20 sm:w-24 shrink-0 truncate">
                       {item.category}
                     </span>
-                    <span className="font-medium text-xs sm:text-sm text-slate-900 truncate">{item.label}</span>
+                    <span className="font-medium text-xs sm:text-sm text-[#2B2118] truncate">{item.label}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-slate-100 text-slate-500">
+                    <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-[#E9DFCF] text-[#7A6A58]">
                       {item.badge}
                     </span>
-                    {isSelected && <CornerDownLeft className="w-3.5 h-3.5 text-blue-600" />}
+                    {isSelected && <CornerDownLeft className="w-3.5 h-3.5 text-[#8A5A2B]" />}
                   </div>
                 </div>
               );
@@ -170,13 +170,13 @@ export default function CommandPalette() {
         </div>
 
         {/* Palette Footer */}
-        <div className="px-4 py-2 sm:py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+        <div className="px-4 py-2 sm:py-2.5 bg-[#E9DFCF]/60 border-t border-[#D9CDB8] flex items-center justify-between text-[11px] text-[#7A6A58] shrink-0">
           <div className="hidden sm:flex items-center gap-3">
-            <span><kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono">↑↓</kbd> navigate</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono">↵</kbd> select</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono">esc</kbd> close</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[#FBF8F3] border border-[#D9CDB8] text-[#2B2118] font-mono">↑↓</kbd> navigate</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[#FBF8F3] border border-[#D9CDB8] text-[#2B2118] font-mono">↵</kbd> select</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[#FBF8F3] border border-[#D9CDB8] text-[#2B2118] font-mono">esc</kbd> close</span>
           </div>
-          <span className="font-mono text-[10px] sm:text-[11px] text-slate-500">ID Cardo Command Palette</span>
+          <span className="font-mono text-[10px] sm:text-[11px] text-[#7A6A58]">ID Cardo Command Palette</span>
         </div>
       </div>
     </div>

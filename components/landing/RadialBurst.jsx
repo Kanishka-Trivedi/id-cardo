@@ -115,7 +115,7 @@ export default function RadialBurst({ height, className = '', style }) {
 
   return (
     <div ref={wrapRef} className={className}
-      style={{ position: 'relative', width: '100%', ...(height ? { height } : {}), background: '#fff', overflow: 'hidden', ...style }}>
+      style={{ position: 'relative', width: '100%', ...(height ? { height } : {}), background: '#F6F1E9', overflow: 'hidden', ...style }}>
       <canvas ref={cvRef} style={{ width: '100%', height: '100%', display: 'block' }} />
     </div>
   );

@@ -14,32 +14,32 @@ import { Shield, Building2, GraduationCap, Store, Factory } from "lucide-react";
 const ROLE_CONFIGS = {
   admin: {
     label: "Platform Admin",
-    badgeClasses: "bg-violet-50 text-violet-700 border-violet-200",
-    dotClass: "bg-violet-600",
+    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+    dotClass: "bg-[#8A5A2B]",
     icon: Shield,
   },
   school: {
     label: "School Admin",
-    badgeClasses: "bg-blue-50 text-blue-700 border-blue-200",
-    dotClass: "bg-blue-600",
+    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+    dotClass: "bg-[#8A5A2B]",
     icon: Building2,
   },
   teacher: {
     label: "Teacher / Dept",
-    badgeClasses: "bg-cyan-50 text-cyan-700 border-cyan-200",
-    dotClass: "bg-cyan-600",
+    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+    dotClass: "bg-[#B5651D]",
     icon: GraduationCap,
   },
   reseller: {
     label: "Reseller Partner",
-    badgeClasses: "bg-amber-50 text-amber-700 border-amber-200",
-    dotClass: "bg-amber-600",
+    badgeClasses: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]",
+    dotClass: "bg-[#B5651D]",
     icon: Store,
   },
   plant: {
     label: "Plant Operator",
-    badgeClasses: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    dotClass: "bg-emerald-600",
+    badgeClasses: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
+    dotClass: "bg-[#4E6E58]",
     icon: Factory,
   },
 };

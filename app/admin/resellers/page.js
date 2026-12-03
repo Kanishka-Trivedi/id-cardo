@@ -213,7 +213,7 @@ export default function ResellerManagementPage() {
             <Button
               variant="secondary"
               size="sm"
-              leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-violet-600" : ""}`} />}
+              leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-[#8A5A2B]" : ""}`} />}
               onClick={handleRefresh}
               title={`Last synchronized: ${lastRefreshed}`}
             >
@@ -234,7 +234,6 @@ export default function ResellerManagementPage() {
             <Button
               variant="primary"
               size="sm"
-              className="bg-violet-600 hover:bg-violet-700"
               leftIcon={<Plus className="w-3.5 h-3.5" />}
               onClick={() => setIsRegisterModalOpen(true)}
             >
@@ -300,7 +299,6 @@ export default function ResellerManagementPage() {
             <Button
               variant="primary"
               size="sm"
-              className="bg-violet-600 hover:bg-violet-700"
               onClick={() => setDashboardState("normal")}
             >
               Retry Database Connection

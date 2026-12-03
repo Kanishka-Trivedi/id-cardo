@@ -119,8 +119,8 @@ Upon approval, territory allocation for ${reseller.primaryZone} will become oper
             disabled={isSubmitting || (isSuspending && !reason.trim())}
             className={`px-4 py-1.5 rounded-lg text-xs font-bold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
               isSuspending
-                ? "bg-rose-600 hover:bg-rose-700"
-                : "bg-violet-600 hover:bg-violet-700"
+                ? "bg-[#A84A3A] hover:bg-[#8E3C2E]"
+                : "bg-[#8A5A2B] hover:bg-[#B5651D]"
             }`}
           >
             {isSubmitting ? "Processing..." : confirmLabel}

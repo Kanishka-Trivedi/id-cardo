@@ -126,7 +126,7 @@ function BatchDetailContent() {
             {batch.plantOrderId && (
               <Link
                 href={`/reseller/orders/${batch.plantOrderId}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#FBF8F3] bg-[#8A5A2B] rounded-lg hover:bg-[#B5651D] shadow-sm transition-colors"
               >
                 <Package className="w-3.5 h-3.5" />
                 <span>Plant Order {batch.plantOrderId}</span>

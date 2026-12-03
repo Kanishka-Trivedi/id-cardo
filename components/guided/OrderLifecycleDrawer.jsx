@@ -130,26 +130,26 @@ export default function OrderLifecycleDrawer({
 
         <div className="py-4 space-y-5 flex-1">
           {/* Progress */}
-          <div className="p-3.5 rounded-xl bg-white border border-[#DFD2C1] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#FBF8F3] border border-[#D9CDB8] space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-700">
+              <span className="font-semibold text-[#7A6A58]">
                 Order Lifecycle ({prog.index + 1} / {prog.total} stages)
               </span>
-              <span className="font-bold text-slate-950 tabular-nums">{prog.percent}%</span>
+              <span className="font-bold text-[#2B2118] tabular-nums">{prog.percent}%</span>
             </div>
             <Progress value={prog.percent} />
-            <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-slate-600">
+            <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-[#7A6A58]">
               <div>
-                <span className="text-slate-400 block">Template Version</span>
-                <strong className="text-slate-900">{order.templateName} ({order.templateVersion})</strong>
+                <span className="text-[#7A6A58] block">Template Version</span>
+                <strong className="text-[#2B2118]">{order.templateName} ({order.templateVersion})</strong>
               </div>
               <div>
-                <span className="text-slate-400 block">Dataset Snapshot</span>
-                <strong className="text-slate-900">{order.datasetVersion}</strong>
+                <span className="text-[#7A6A58] block">Dataset Snapshot</span>
+                <strong className="text-[#2B2118]">{order.datasetVersion}</strong>
               </div>
               <div>
-                <span className="text-slate-400 block">Order Total (GST incl.)</span>
-                <strong className="text-slate-950">
+                <span className="text-[#7A6A58] block">Order Total (GST incl.)</span>
+                <strong className="text-[#2B2118]">
                   {order.formattedTotal || `₹${((order.studentCount || 0) * (order.unitPrice || 45) * 1.18).toFixed(0)}`}
                 </strong>
               </div>

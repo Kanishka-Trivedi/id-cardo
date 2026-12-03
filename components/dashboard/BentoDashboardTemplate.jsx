@@ -18,41 +18,41 @@ import {
 } from "@phosphor-icons/react";
 
 const TONE_BADGES = {
-  emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  blue: "bg-blue-50 text-blue-700 border-blue-200",
-  amber: "bg-amber-50 text-amber-800 border-amber-200",
-  violet: "bg-violet-50 text-violet-700 border-violet-200",
-  cyan: "bg-cyan-50 text-cyan-800 border-cyan-200",
-  rose: "bg-rose-50 text-rose-700 border-rose-200",
-  slate: "bg-slate-100 text-slate-700 border-slate-200",
+  emerald: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
+  blue: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+  amber: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]",
+  violet: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+  cyan: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+  rose: "bg-[#F5E4E1] text-[#A84A3A] border-[#E0C2BC]",
+  slate: "bg-[#E9DFCF] text-[#7A6A58] border-[#D9CDB8]",
 };
 
 const ICON_TONES = {
-  emerald: "text-emerald-700",
-  blue: "text-blue-700",
-  amber: "text-amber-700",
-  violet: "text-violet-700",
-  cyan: "text-cyan-700",
-  rose: "text-rose-700",
-  slate: "text-slate-800",
+  emerald: "text-[#4E6E58]",
+  blue: "text-[#8A5A2B]",
+  amber: "text-[#B5651D]",
+  violet: "text-[#8A5A2B]",
+  cyan: "text-[#8A5A2B]",
+  rose: "text-[#A84A3A]",
+  slate: "text-[#2B2118]",
 };
 
 const SEGMENT_COLORS = {
-  emerald: "#10B981",
-  blue: "#3B82F6",
-  amber: "#F59E0B",
-  violet: "#8B5CF6",
-  cyan: "#06B6D4",
-  rose: "#F43F5E",
+  emerald: "#4E6E58",
+  blue: "#8A5A2B",
+  amber: "#B5651D",
+  violet: "#6D4322",
+  cyan: "#C89F72",
+  rose: "#A84A3A",
 };
 
 const DOT_CLASSES = {
-  emerald: "bg-emerald-500",
-  blue: "bg-blue-500",
-  amber: "bg-amber-500",
-  violet: "bg-violet-500",
-  cyan: "bg-cyan-500",
-  rose: "bg-rose-500",
+  emerald: "bg-[#4E6E58]",
+  blue: "bg-[#8A5A2B]",
+  amber: "bg-[#B5651D]",
+  violet: "bg-[#6D4322]",
+  cyan: "bg-[#C89F72]",
+  rose: "bg-[#A84A3A]",
 };
 
 /**
@@ -99,8 +99,8 @@ function DonutBreakdownChart({ segments = [], centerLabel = "Total", centerValue
         })}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-        <span className="text-[10px] font-medium text-slate-500 leading-none">{centerLabel}</span>
-        <span className="text-sm font-bold text-slate-950 mt-1 tabular-nums">{centerValue}</span>
+        <span className="text-[10px] font-medium text-[#7A6A58] leading-none">{centerLabel}</span>
+        <span className="text-sm font-bold text-[#2B2118] mt-1 tabular-nums">{centerValue}</span>
       </div>
     </div>
   );
@@ -120,7 +120,7 @@ function SegmentedCapacityBars({ percent = 75, tone = "emerald" }) {
         <span
           key={idx}
           className={`h-6 rounded-full transition-colors ${
-            idx < filledBars ? activeColor : "bg-[#EBE2D5]"
+            idx < filledBars ? activeColor : "bg-[#E9DFCF]"
           }`}
         />
       ))}
@@ -132,8 +132,8 @@ function ActionButton({ config, variant = "secondary" }) {
   if (!config) return null;
   const baseClasses =
     variant === "primary"
-      ? "flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors text-center cursor-pointer shadow-2xs"
-      : "flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-800 bg-[#FEE9E1]/70 hover:bg-[#FEE9E1] border border-[#E5B49A]/85 transition-colors text-center cursor-pointer";
+      ? "flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] transition-colors text-center cursor-pointer shadow-2xs"
+      : "flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-[#2B2118] bg-[#E9DFCF]/70 hover:bg-[#E9DFCF] border border-[#D9CDB8] transition-colors text-center cursor-pointer";
 
   if (config.href) {
     return (
@@ -243,19 +243,19 @@ export default function BentoDashboardTemplate({
           const iconClass = ICON_TONES[kpi.tone] || ICON_TONES.blue;
           const deltaTone =
             kpi.deltaTone === "rose"
-              ? "text-rose-600"
+              ? "text-[#A84A3A]"
               : kpi.deltaTone === "amber"
-              ? "text-amber-700"
-              : "text-emerald-600";
+              ? "text-[#B5651D]"
+              : "text-[#4E6E58]";
 
           const content = (
-            <div className="bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl p-4 shadow-2xs hover:border-[#D5C6B4] transition-colors h-full flex flex-col justify-between gap-4">
+            <div className="bg-[#FBF8F3] border border-[#D9CDB8] rounded-2xl p-4 shadow-2xs hover:border-[#8A5A2B]/60 transition-colors h-full flex flex-col justify-between gap-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-medium text-slate-500 truncate">
+                  <div className="text-[11px] font-medium text-[#7A6A58] truncate">
                     {kpi.category}
                   </div>
-                  <div className="text-sm font-bold text-slate-950 truncate mt-0.5">
+                  <div className="text-sm font-bold text-[#2B2118] truncate mt-0.5">
                     {kpi.title}
                   </div>
                 </div>
@@ -267,9 +267,9 @@ export default function BentoDashboardTemplate({
               </div>
 
               <div>
-                <div className="text-[11px] text-slate-500 mb-0.5">{kpi.metricLabel}</div>
+                <div className="text-[11px] text-[#7A6A58] mb-0.5">{kpi.metricLabel}</div>
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-bold text-slate-950 tabular-nums tracking-tight">
+                  <span className="text-2xl font-bold text-[#2B2118] tabular-nums tracking-tight">
                     {kpi.value}
                   </span>
                   {kpi.delta && (
@@ -296,11 +296,11 @@ export default function BentoDashboardTemplate({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left Tall Card: Operations / Shift Performance */}
         {activePerf && (
-          <div className="lg:col-span-6 bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-5">
+          <div className="lg:col-span-6 bg-[#FBF8F3] border border-[#D9CDB8] rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-5">
             <div className="space-y-5">
               {/* Header */}
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm sm:text-base font-bold text-slate-950">
+                <h2 className="text-sm sm:text-base font-bold text-[#2B2118]">
                   {activePerf.title}
                 </h2>
                 <div className="relative">
@@ -308,7 +308,7 @@ export default function BentoDashboardTemplate({
                     value={perfPeriod}
                     onChange={(e) => setPerfPeriod(e.target.value)}
                     aria-label="Performance timeframe"
-                    className="appearance-none bg-[#F3ECE1] hover:bg-[#EAE1D3] border border-[#DFD2C1] text-slate-800 text-xs font-semibold rounded-lg pl-3 pr-7 py-1 cursor-pointer focus:outline-none"
+                    className="appearance-none bg-[#E9DFCF] hover:bg-[#DFD2BD] border border-[#D9CDB8] text-[#2B2118] text-xs font-semibold rounded-lg pl-3 pr-7 py-1 cursor-pointer focus:outline-none"
                   >
                     {(activePerf.periodOptions || ["Today", "This Week", "This Month"]).map((opt) => (
                       <option key={opt} value={opt}>
@@ -316,7 +316,7 @@ export default function BentoDashboardTemplate({
                       </option>
                     ))}
                   </select>
-                  <CaretDownIcon size={14} className="text-slate-600 pointer-events-none absolute right-2 top-1.5" />
+                  <CaretDownIcon size={14} className="text-[#7A6A58] pointer-events-none absolute right-2 top-1.5" />
                 </div>
               </div>
 
@@ -324,20 +324,20 @@ export default function BentoDashboardTemplate({
               <div className="grid grid-cols-3 gap-3">
                 {(activePerf.metrics || []).map((m, idx) => (
                   <div key={idx} className="min-w-0">
-                    <div className="text-lg sm:text-xl font-bold text-slate-950 tabular-nums truncate">
+                    <div className="text-lg sm:text-xl font-bold text-[#2B2118] tabular-nums truncate">
                       {m.value}
                     </div>
-                    <div className="text-[11px] font-medium text-slate-500 truncate mt-0.5">
+                    <div className="text-[11px] font-medium text-[#7A6A58] truncate mt-0.5">
                       {m.label}
                     </div>
                     {m.trend && (
                       <div
                         className={`text-[11px] font-semibold mt-1 ${
                           m.trendTone === "rose"
-                            ? "text-rose-600"
+                            ? "text-[#A84A3A]"
                             : m.trendTone === "amber"
-                            ? "text-amber-700"
-                            : "text-emerald-600"
+                            ? "text-[#B5651D]"
+                            : "text-[#4E6E58]"
                         }`}
                       >
                         {m.trend}
@@ -350,24 +350,24 @@ export default function BentoDashboardTemplate({
               {/* Pipeline Progress */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-700">
+                  <span className="font-semibold text-[#7A6A58]">
                     {activePerf.progressLabel || "Pipeline Progress"}
                   </span>
-                  <span className="font-bold text-slate-950 tabular-nums">
+                  <span className="font-bold text-[#2B2118] tabular-nums">
                     {activePerf.progressPercent}%
                   </span>
                 </div>
-                <div className="h-2 rounded-full bg-[#EBE2D5] overflow-hidden">
+                <div className="h-2 rounded-full bg-[#E9DFCF] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-slate-900 transition-all duration-300"
+                    className="h-full rounded-full bg-[#8A5A2B] transition-all duration-300"
                     style={{ width: `${Math.min(100, Math.max(0, activePerf.progressPercent || 0))}%` }}
                   />
                 </div>
               </div>
 
               {/* Recent Activity */}
-              <div className="space-y-2.5 pt-1 border-t border-[#EDE3D6]">
-                <div className="text-xs font-bold text-slate-800 pt-1">
+              <div className="space-y-2.5 pt-1 border-t border-[#D9CDB8]">
+                <div className="text-xs font-bold text-[#2B2118] pt-1">
                   {activePerf.activityTitle || "Recent Activity"}
                 </div>
                 <div className="space-y-2">
@@ -377,13 +377,13 @@ export default function BentoDashboardTemplate({
                       <div key={idx} className="flex items-center justify-between gap-2.5 text-xs">
                         <div className="flex items-center gap-2 min-w-0">
                           {act.tone === "amber" || act.tone === "rose" ? (
-                            <WarningIcon size={15} weight="duotone" className="text-amber-600 shrink-0" />
+                            <WarningIcon size={15} weight="duotone" className="text-[#B5651D] shrink-0" />
                           ) : act.tone === "blue" ? (
-                            <ClockIcon size={15} weight="duotone" className="text-blue-600 shrink-0" />
+                            <ClockIcon size={15} weight="duotone" className="text-[#8A5A2B] shrink-0" />
                           ) : (
-                            <CheckCircleIcon size={15} weight="duotone" className="text-emerald-600 shrink-0" />
+                            <CheckCircleIcon size={15} weight="duotone" className="text-[#4E6E58] shrink-0" />
                           )}
-                          <span className="text-slate-700 truncate">{act.text}</span>
+                          <span className="text-[#2B2118] truncate">{act.text}</span>
                         </div>
                         <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border shrink-0 ${pillClass}`}>
                           {act.badge}
@@ -407,15 +407,15 @@ export default function BentoDashboardTemplate({
         <div className="lg:col-span-6 flex flex-col gap-4">
           {/* Top Card: Segmented Bar Meter */}
           {activeAlloc && (
-            <div className="bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
+            <div className="bg-[#FBF8F3] border border-[#D9CDB8] rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <h2 className="text-sm sm:text-base font-bold text-slate-950">
+                  <h2 className="text-sm sm:text-base font-bold text-[#2B2118]">
                     {activeAlloc.title}
                   </h2>
-                  <InfoIcon size={14} className="text-slate-400" />
+                  <InfoIcon size={14} className="text-[#7A6A58]" />
                 </div>
-                <div className="inline-flex rounded-lg bg-[#F3ECE1] border border-[#DFD2C1] p-0.5 text-[11px] font-semibold">
+                <div className="inline-flex rounded-lg bg-[#E9DFCF] border border-[#D9CDB8] p-0.5 text-[11px] font-semibold">
                   {["week", "month", "year"].map((p) => (
                     <button
                       key={p}
@@ -423,8 +423,8 @@ export default function BentoDashboardTemplate({
                       onClick={() => setAllocPeriod(p)}
                       className={`px-2 py-0.5 rounded-md capitalize cursor-pointer transition-colors ${
                         allocPeriod === p
-                          ? "bg-white text-slate-950 shadow-2xs"
-                          : "text-slate-600 hover:text-slate-900"
+                          ? "bg-[#FBF8F3] text-[#2B2118] shadow-2xs"
+                          : "text-[#7A6A58] hover:text-[#2B2118]"
                       }`}
                     >
                       {p}
@@ -434,33 +434,33 @@ export default function BentoDashboardTemplate({
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-bold text-slate-950 tabular-nums">
+                <span className="text-2xl font-bold text-[#2B2118] tabular-nums">
                   {activeAlloc.percent}%
                 </span>
-                <span className="text-xs font-semibold text-emerald-600">
+                <span className="text-xs font-semibold text-[#4E6E58]">
                   {activeAlloc.delta}
                 </span>
               </div>
 
               <SegmentedCapacityBars percent={activeAlloc.percent} tone={activeAlloc.tone} />
 
-              <div className="flex items-center justify-between gap-2 text-xs pt-1 border-t border-[#EDE3D6]">
-                <span className="text-slate-600">
+              <div className="flex items-center justify-between gap-2 text-xs pt-1 border-t border-[#D9CDB8]">
+                <span className="text-[#7A6A58]">
                   {activeAlloc.footerLabel}:{" "}
-                  <strong className="text-slate-950">{activeAlloc.footerValue}</strong>
+                  <strong className="text-[#2B2118]">{activeAlloc.footerValue}</strong>
                 </span>
                 <div className="flex items-center gap-2">
                   <div className="flex -space-x-1.5">
                     {(activeAlloc.avatars || ["A", "S", "R"]).map((initials, i) => (
                       <span
                         key={i}
-                        className="w-6 h-6 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white"
+                        className="w-6 h-6 rounded-full bg-[#2B2118] text-[#FBF8F3] text-[10px] font-bold flex items-center justify-center border-2 border-[#FBF8F3]"
                       >
                         {initials}
                       </span>
                     ))}
                   </div>
-                  <span className="text-[11px] font-medium text-slate-600">
+                  <span className="text-[11px] font-medium text-[#7A6A58]">
                     {activeAlloc.membersLabel}
                   </span>
                 </div>
@@ -470,15 +470,15 @@ export default function BentoDashboardTemplate({
 
           {/* Bottom Card: Donut Flow Breakdown */}
           {activeBreak && (
-            <div className="bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl p-5 shadow-2xs flex-1 flex flex-col justify-between gap-4">
+            <div className="bg-[#FBF8F3] border border-[#D9CDB8] rounded-2xl p-5 shadow-2xs flex-1 flex flex-col justify-between gap-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <h2 className="text-sm sm:text-base font-bold text-slate-950">
+                  <h2 className="text-sm sm:text-base font-bold text-[#2B2118]">
                     {activeBreak.title}
                   </h2>
-                  <InfoIcon size={14} className="text-slate-400" />
+                  <InfoIcon size={14} className="text-[#7A6A58]" />
                 </div>
-                <div className="inline-flex rounded-lg bg-[#F3ECE1] border border-[#DFD2C1] p-0.5 text-[11px] font-semibold">
+                <div className="inline-flex rounded-lg bg-[#E9DFCF] border border-[#D9CDB8] p-0.5 text-[11px] font-semibold">
                   {["week", "month", "year"].map((p) => (
                     <button
                       key={p}
@@ -486,8 +486,8 @@ export default function BentoDashboardTemplate({
                       onClick={() => setBreakPeriod(p)}
                       className={`px-2 py-0.5 rounded-md capitalize cursor-pointer transition-colors ${
                         breakPeriod === p
-                          ? "bg-white text-slate-950 shadow-2xs"
-                          : "text-slate-600 hover:text-slate-900"
+                          ? "bg-[#FBF8F3] text-[#2B2118] shadow-2xs"
+                          : "text-[#7A6A58] hover:text-[#2B2118]"
                       }`}
                     >
                       {p}
@@ -512,11 +512,11 @@ export default function BentoDashboardTemplate({
                             DOT_CLASSES[seg.tone] || DOT_CLASSES.blue
                           }`}
                         />
-                        <span className="font-medium text-slate-800 truncate">{seg.label}</span>
+                        <span className="font-medium text-[#2B2118] truncate">{seg.label}</span>
                       </div>
                       <div className="flex items-center gap-3 shrink-0 tabular-nums">
-                        <span className="font-bold text-slate-950">{seg.displayValue}</span>
-                        <span className="text-slate-500 w-10 text-right">{seg.share}</span>
+                        <span className="font-bold text-[#2B2118]">{seg.displayValue}</span>
+                        <span className="text-[#7A6A58] w-10 text-right">{seg.share}</span>
                       </div>
                     </div>
                   ))}
@@ -529,12 +529,12 @@ export default function BentoDashboardTemplate({
 
       {/* Row 3: Full-Width Exception / Operations Queue Table */}
       {queue && (
-        <div className="bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl shadow-2xs overflow-hidden">
+        <div className="bg-[#FBF8F3] border border-[#D9CDB8] rounded-2xl shadow-2xs overflow-hidden">
           {/* Table Top Header */}
-          <div className="p-4 sm:px-5 border-b border-[#EDE3D6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 sm:px-5 border-b border-[#D9CDB8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-slate-950">{queue.title}</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-sm sm:text-base font-bold text-[#2B2118]">{queue.title}</h2>
+              <p className="text-xs text-[#7A6A58] mt-0.5">
                 {filteredRows.length} of {allRows.length} {queue.recordLabel || "records"}
               </p>
             </div>
@@ -543,7 +543,7 @@ export default function BentoDashboardTemplate({
               (queue.primaryAction.href ? (
                 <Link
                   href={queue.primaryAction.href}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] transition-colors self-start sm:self-auto"
                 >
                   <PlusIcon size={14} weight="bold" />
                   <span>{queue.primaryAction.label}</span>
@@ -552,7 +552,7 @@ export default function BentoDashboardTemplate({
                 <button
                   type="button"
                   onClick={queue.primaryAction.onClick}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors self-start sm:self-auto cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] transition-colors self-start sm:self-auto cursor-pointer"
                 >
                   <PlusIcon size={14} weight="bold" />
                   <span>{queue.primaryAction.label}</span>
@@ -561,10 +561,10 @@ export default function BentoDashboardTemplate({
           </div>
 
           {/* Search & Status Toolbar */}
-          <div className="px-4 sm:px-5 py-3 border-b border-[#EDE3D6] bg-[#F5EFE6]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="px-4 sm:px-5 py-3 border-b border-[#D9CDB8] bg-[#E9DFCF]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 flex-1">
               <div className="relative w-full sm:w-64">
-                <MagnifyingGlassIcon size={14} className="text-slate-400 absolute left-3 top-2.5" />
+                <MagnifyingGlassIcon size={14} className="text-[#7A6A58] absolute left-3 top-2.5" />
                 <input
                   type="text"
                   value={searchTerm}
@@ -573,7 +573,7 @@ export default function BentoDashboardTemplate({
                     setCurrentPage(1);
                   }}
                   placeholder={queue.searchPlaceholder || "Search records..."}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-[#E5B49A]/85 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#FBF8F3] border border-[#D9CDB8] rounded-lg text-[#2B2118] placeholder:text-[#7A6A58]/70 focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
                 />
               </div>
 
@@ -584,7 +584,7 @@ export default function BentoDashboardTemplate({
                   setCurrentPage(1);
                 }}
                 aria-label="Filter queue status"
-                className="px-2.5 py-1.5 text-xs font-medium bg-white border border-[#E5B49A]/85 rounded-lg text-slate-700 focus:outline-none cursor-pointer"
+                className="px-2.5 py-1.5 text-xs font-medium bg-[#FBF8F3] border border-[#D9CDB8] rounded-lg text-[#2B2118] focus:outline-none cursor-pointer"
               >
                 <option value="all">Status: All</option>
                 {(queue.statusOptions || []).map((opt) => (
@@ -598,7 +598,7 @@ export default function BentoDashboardTemplate({
             {queue.secondaryHref && (
               <Link
                 href={queue.secondaryHref}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-[#E5B49A]/85 rounded-lg hover:bg-[#FEE9E1] transition-colors self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#2B2118] bg-[#FBF8F3] border border-[#D9CDB8] rounded-lg hover:bg-[#E9DFCF] transition-colors self-start sm:self-auto"
               >
                 <DotsThreeIcon size={16} weight="bold" />
                 <span>{queue.secondaryLabel || "View All"}</span>
@@ -610,7 +610,7 @@ export default function BentoDashboardTemplate({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#EDE3D6] bg-[#F5EFE6]/70 text-[11px] font-semibold text-slate-600">
+                <tr className="border-b border-[#D9CDB8] bg-[#E9DFCF]/70 text-[11px] font-semibold text-[#7A6A58]">
                   <th className="py-2.5 pl-4 pr-2 w-8">
                     <input
                       type="checkbox"
@@ -620,7 +620,7 @@ export default function BentoDashboardTemplate({
                       }
                       onChange={toggleSelectAllPage}
                       aria-label="Select all visible rows"
-                      className="rounded border-slate-300 cursor-pointer"
+                      className="rounded border-[#D9CDB8] cursor-pointer"
                     />
                   </th>
                   {(queue.columns || ["Record", "Owner", "Scope", "Stage", "Category", "Volume", "Status"]).map(
@@ -633,10 +633,10 @@ export default function BentoDashboardTemplate({
                   <th className="py-2.5 pr-4 pl-2 text-right w-10" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EDE3D6]">
+              <tbody className="divide-y divide-[#D9CDB8]/70">
                 {pageRows.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="p-0 bg-[#FEE9E1]/50">
+                    <td colSpan={9} className="p-0 bg-[#F6F1E9]/70">
                       <EmptyState
                         title="Your record space is empty"
                         description="No matching records found for the current filters. Clear your search or add a new record to continue."
@@ -683,7 +683,7 @@ export default function BentoDashboardTemplate({
                         {/* Col 2: Avatar + Entity + Sub */}
                         <td className="py-3 px-3 min-w-[180px]">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-full bg-[#FAD4C0] text-slate-900 font-bold text-[11px] flex items-center justify-center shrink-0">
+                            <div className="w-7 h-7 rounded-full bg-[#E9DFCF] text-[#2B2118] font-bold text-[11px] flex items-center justify-center shrink-0">
                               {row.avatar || (row.entity || "?").slice(0, 2).toUpperCase()}
                             </div>
                             <div className="min-w-0">
@@ -753,7 +753,7 @@ export default function BentoDashboardTemplate({
                           {row.href ? (
                             <Link
                               href={row.href}
-                              className="inline-flex p-1.5 rounded-lg text-slate-500 hover:text-slate-950 hover:bg-[#FEE9E1] transition-colors"
+                              className="inline-flex p-1.5 rounded-lg text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#E9DFCF] transition-colors"
                               aria-label={`Open ${row.code}`}
                             >
                               <DotsThreeIcon size={18} weight="bold" />
@@ -762,7 +762,7 @@ export default function BentoDashboardTemplate({
                             <button
                               type="button"
                               onClick={row.onAction}
-                              className="inline-flex p-1.5 rounded-lg text-slate-500 hover:text-slate-950 hover:bg-[#FEE9E1] transition-colors cursor-pointer"
+                              className="inline-flex p-1.5 rounded-lg text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#E9DFCF] transition-colors cursor-pointer"
                               aria-label={`Inspect ${row.code}`}
                             >
                               <DotsThreeIcon size={18} weight="bold" />
@@ -778,7 +778,7 @@ export default function BentoDashboardTemplate({
           </div>
 
           {/* Pagination Footer */}
-          <div className="px-4 sm:px-5 py-3 border-t border-[#EDE3D6] bg-[#F5EFE6]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+          <div className="px-4 sm:px-5 py-3 border-t border-[#D9CDB8] bg-[#E9DFCF]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#7A6A58]">
             <div className="flex items-center gap-2">
               <span>Rows per page</span>
               <select
@@ -788,7 +788,7 @@ export default function BentoDashboardTemplate({
                   setCurrentPage(1);
                 }}
                 aria-label="Rows per page"
-                className="bg-white border border-[#E5B49A] rounded-md px-2 py-0.5 text-xs font-semibold text-slate-800 cursor-pointer"
+                className="bg-[#FBF8F3] border border-[#D9CDB8] rounded-md px-2 py-0.5 text-xs font-semibold text-[#2B2118] cursor-pointer"
               >
                 <option value={5}>5</option>
                 <option value={10}>10</option>
@@ -805,19 +805,19 @@ export default function BentoDashboardTemplate({
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="p-1 rounded-md border border-[#E5B49A] bg-white hover:bg-[#FEE9E1] disabled:opacity-40 cursor-pointer"
+                  className="p-1 rounded-md border border-[#D9CDB8] bg-[#FBF8F3] hover:bg-[#E9DFCF] disabled:opacity-40 cursor-pointer"
                   aria-label="Previous page"
                 >
                   <CaretLeftIcon size={14} />
                 </button>
-                <span className="px-2 py-0.5 rounded-md bg-slate-900 text-white font-semibold tabular-nums">
+                <span className="px-2 py-0.5 rounded-md bg-[#2B2118] text-[#FBF8F3] font-semibold tabular-nums">
                   {safePage}
                 </span>
                 <button
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className="p-1 rounded-md border border-[#E5B49A] bg-white hover:bg-[#FEE9E1] disabled:opacity-40 cursor-pointer"
+                  className="p-1 rounded-md border border-[#D9CDB8] bg-[#FBF8F3] hover:bg-[#E9DFCF] disabled:opacity-40 cursor-pointer"
                   aria-label="Next page"
                 >
                   <CaretRightIcon size={14} />

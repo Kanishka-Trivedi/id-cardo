@@ -784,8 +784,8 @@ export default function SchoolOnboardingWizard() {
                 }}
                 className={`w-full text-left px-3 py-2 rounded-xl border text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                   isActive
-                    ? "bg-white border-blue-400 shadow-2xs text-slate-950"
-                    : "bg-transparent border-transparent hover:bg-white/60 text-slate-700"
+                    ? "bg-[#FBF8F3] border-[#8A5A2B] shadow-2xs text-[#2B2118]"
+                    : "bg-transparent border-transparent hover:bg-[#FBF8F3]/70 text-[#7A6A58]"
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">

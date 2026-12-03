@@ -98,8 +98,8 @@ export default function AdminSupportPage() {
                     onClick={() => setSelectedTicket(t)}
                     className={`p-4 transition-colors cursor-pointer space-y-1 ${
                       selectedTicket?.id === t.id
-                        ? "bg-violet-50/80 border-l-4 border-violet-600"
-                        : "hover:bg-slate-50/70"
+                        ? "bg-[#E9DFCF]/70 border-l-4 border-[#8A5A2B]"
+                        : "hover:bg-[#E9DFCF]/35"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs">
@@ -138,7 +138,7 @@ export default function AdminSupportPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded border border-violet-200">
+                        <span className="font-mono text-xs font-bold text-[#8A5A2B] bg-[#E9DFCF] px-2 py-0.5 rounded border border-[#D9CDB8]">
                           {selectedTicket.id}
                         </span>
                         <span className="text-xs text-slate-400 capitalize">
@@ -166,31 +166,30 @@ export default function AdminSupportPage() {
                     </p>
                   </div>
 
-                  <div className="p-3.5 bg-violet-50/80 rounded-xl border border-violet-200 space-y-1 ml-6">
-                    <div className="flex items-center justify-between text-xs font-semibold text-violet-950">
+                  <div className="p-3.5 bg-[#E9DFCF]/70 rounded-xl border border-[#D9CDB8] space-y-1 ml-6">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#2B2118]">
                       <span>Vikram Malhotra (Platform Lead Admin)</span>
-                      <span className="text-slate-400 font-normal">28 Nov 2026, 11:15 IST</span>
+                      <span className="text-[#7A6A58] font-normal">28 Nov 2026, 11:15 IST</span>
                     </div>
-                    <p className="text-xs text-slate-700 leading-relaxed">
+                    <p className="text-xs text-[#2B2118] leading-relaxed">
                       Territory boundaries have been verified against the deterministic PIN simulator. Rule 1 applies exact PIN priority. No overlap exists under current 2026.4 rule version.
                     </p>
                   </div>
                 </Card.Body>
 
-                <div className="p-3.5 bg-white border-t border-slate-200 shrink-0">
+                <div className="p-3.5 bg-[#FBF8F3] border-t border-[#D9CDB8] shrink-0">
                   <form onSubmit={handleSendReply} className="flex items-center gap-2">
                     <input
                       type="text"
                       placeholder="Type official administrative reply or resolution..."
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
-                      className="flex-1 px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                      className="flex-1 px-3 py-2 text-xs sm:text-sm rounded-lg border border-[#D9CDB8] bg-[#F6F1E9] focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
                     />
                     <Button
                       variant="primary"
                       size="sm"
                       type="submit"
-                      className="bg-violet-600 hover:bg-violet-700"
                       leftIcon={<Send className="w-3.5 h-3.5" />}
                     >
                       Send

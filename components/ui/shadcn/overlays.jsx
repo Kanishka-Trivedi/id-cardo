@@ -18,7 +18,7 @@ export function TooltipContent({ className, sideOffset = 6, ...props }) {
       <TooltipPrimitive.Content
         sideOffset={sideOffset}
         className={cn(
-          "z-50 overflow-hidden rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-medium text-white shadow-md",
+          "z-50 overflow-hidden rounded-lg bg-[#2B2118] px-3 py-1.5 text-[11px] font-medium text-[#FBF8F3] shadow-md",
           className
         )}
         {...props}
@@ -37,7 +37,7 @@ export function PopoverContent({ className, align = "center", sideOffset = 6, ..
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-72 rounded-2xl border border-[#DFD2C1] bg-white p-4 text-slate-900 shadow-xl outline-none",
+          "z-50 w-72 rounded-2xl border border-[#D9CDB8] bg-[#FBF8F3] p-4 text-[#2B2118] shadow-xl outline-none",
           className
         )}
         {...props}
@@ -59,7 +59,7 @@ export function AvatarFallback({ className, ...props }) {
   return (
     <AvatarPrimitive.Fallback
       className={cn(
-        "flex h-full w-full items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white",
+        "flex h-full w-full items-center justify-center rounded-full bg-[#2B2118] text-xs font-bold text-[#FBF8F3]",
         className
       )}
       {...props}
@@ -73,7 +73,7 @@ export function Breadcrumb({ ...props }) {
 
 export function BreadcrumbList({ className, ...props }) {
   return (
-    <ol className={cn("flex flex-wrap items-center gap-1.5 text-xs text-slate-600", className)} {...props} />
+    <ol className={cn("flex flex-wrap items-center gap-1.5 text-xs text-[#7A6A58]", className)} {...props} />
   );
 }
 

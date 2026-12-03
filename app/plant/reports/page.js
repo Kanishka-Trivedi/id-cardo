@@ -117,12 +117,12 @@ export default function ProductionReportsPage() {
             <div className="text-[10px] text-amber-600 mt-0.5">0.6% Net Defect Scrap Rate</div>
           </div>
 
-          <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
-            <div className="text-[11px] font-semibold text-indigo-700 uppercase">On-Time Dispatch</div>
-            <div className="text-xl font-bold text-indigo-800 mt-1">
+          <div className="p-4 bg-[#FBF8F3] border border-[#D9CDB8] rounded-xl shadow-sm">
+            <div className="text-[11px] font-semibold text-[#8A5A2B] uppercase">On-Time Dispatch</div>
+            <div className="text-xl font-bold text-[#2B2118] mt-1">
               {reports?.onTimeDispatchRate || "98.8%"}
             </div>
-            <div className="text-[10px] text-indigo-600 mt-0.5">Express BlueDart Air Transit</div>
+            <div className="text-[10px] text-[#7A6A58] mt-0.5">Express BlueDart Air Transit</div>
           </div>
         </div>
 

@@ -24,11 +24,11 @@ export default function Button({
   const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99]";
 
   const variantStyles = {
-    primary: "bg-blue-600 hover:bg-blue-700 text-white shadow-xs focus-visible:ring-blue-500 focus-visible:ring-offset-white border border-transparent",
-    secondary: "bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-xs focus-visible:ring-slate-400 focus-visible:ring-offset-white",
-    ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-slate-400 border border-transparent",
-    danger: "bg-red-600 hover:bg-red-700 text-white shadow-xs focus-visible:ring-red-500 focus-visible:ring-offset-white border border-transparent",
-    warning: "bg-amber-600 hover:bg-amber-700 text-white shadow-xs focus-visible:ring-amber-500 focus-visible:ring-offset-white border border-transparent",
+    primary: "bg-[#8A5A2B] hover:bg-[#B5651D] text-[#FBF8F3] shadow-xs focus-visible:ring-[#8A5A2B] focus-visible:ring-offset-[#F6F1E9] border border-transparent",
+    secondary: "bg-[#FBF8F3] hover:bg-[#E9DFCF] text-[#2B2118] border border-[#D9CDB8] shadow-xs focus-visible:ring-[#8A5A2B] focus-visible:ring-offset-[#F6F1E9]",
+    ghost: "text-[#7A6A58] hover:bg-[#E9DFCF] hover:text-[#2B2118] focus-visible:ring-[#8A5A2B] border border-transparent",
+    danger: "bg-[#A84A3A] hover:bg-[#8E3C2E] text-[#FBF8F3] shadow-xs focus-visible:ring-[#A84A3A] focus-visible:ring-offset-[#F6F1E9] border border-transparent",
+    warning: "bg-[#B5651D] hover:bg-[#8A5A2B] text-[#FBF8F3] shadow-xs focus-visible:ring-[#B5651D] focus-visible:ring-offset-[#F6F1E9] border border-transparent",
   };
 
   const sizeStyles = {

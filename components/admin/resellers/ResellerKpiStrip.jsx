@@ -48,7 +48,7 @@ export default function ResellerKpiStrip({ stats, onFilterStatus }) {
       value: `${stats.avgCapacity}%`,
       subtext: `${stats.totalActiveOrders} live production batches`,
       icon: Cpu,
-      accent: "text-violet-700 bg-violet-50 border-violet-200",
+      accent: "text-[#8A5A2B] bg-[#E9DFCF] border-[#D9CDB8]",
       statusKey: null,
     },
   ];

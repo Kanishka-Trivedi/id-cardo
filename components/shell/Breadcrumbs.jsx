@@ -55,16 +55,16 @@ export default function Breadcrumbs({ customCrumbs, className = "" }) {
 
   if (customCrumbs && customCrumbs.length > 0) {
     return (
-      <nav aria-label="Breadcrumb" className={`flex items-center gap-1.5 text-xs text-slate-500 font-medium ${className}`}>
+      <nav aria-label="Breadcrumb" className={`flex items-center gap-1.5 text-xs text-[#7A6A58] font-medium ${className}`}>
         {customCrumbs.map((crumb, idx) => {
           const isLast = idx === customCrumbs.length - 1;
           return (
             <React.Fragment key={idx}>
-              {idx > 0 && <CaretRightIcon size={13} className="text-slate-400 shrink-0" />}
+              {idx > 0 && <CaretRightIcon size={13} className="text-[#7A6A58] shrink-0" />}
               {isLast || !crumb.path ? (
-                <span className="text-slate-900 font-semibold truncate max-w-[160px] sm:max-w-xs">{crumb.label}</span>
+                <span className="text-[#2B2118] font-semibold truncate max-w-[160px] sm:max-w-xs">{crumb.label}</span>
               ) : (
-                <Link href={crumb.path} className="hover:text-slate-800 transition-colors truncate max-w-[120px]">
+                <Link href={crumb.path} className="hover:text-[#2B2118] transition-colors truncate max-w-[120px]">
                   {crumb.label}
                 </Link>
               )}
@@ -80,8 +80,8 @@ export default function Breadcrumbs({ customCrumbs, className = "" }) {
 
   if (segments.length === 0) {
     return (
-      <nav aria-label="Breadcrumb" className={`flex items-center gap-1.5 text-xs text-slate-500 font-medium ${className}`}>
-        <span className="text-slate-900 font-semibold">ID Cardo Hub</span>
+      <nav aria-label="Breadcrumb" className={`flex items-center gap-1.5 text-xs text-[#7A6A58] font-medium ${className}`}>
+        <span className="text-[#2B2118] font-semibold">ID Cardo Hub</span>
       </nav>
     );
   }
@@ -90,9 +90,9 @@ export default function Breadcrumbs({ customCrumbs, className = "" }) {
   const roleMeta = ROLE_DEFINITIONS[roleKey];
 
   return (
-    <nav aria-label="Breadcrumb" className={`flex items-center gap-1 sm:gap-1.5 text-xs text-slate-600 font-medium min-w-0 overflow-hidden ${className}`}>
-      <Link href={`/${roleKey}`} className="flex items-center gap-1 hover:text-slate-950 transition-colors shrink-0">
-        <HouseIcon size={14} className="text-slate-600" />
+    <nav aria-label="Breadcrumb" className={`flex items-center gap-1 sm:gap-1.5 text-xs text-[#7A6A58] font-medium min-w-0 overflow-hidden ${className}`}>
+      <Link href={`/${roleKey}`} className="flex items-center gap-1 hover:text-[#2B2118] transition-colors shrink-0">
+        <HouseIcon size={14} className="text-[#7A6A58]" />
         <span className="hidden sm:inline">ID Cardo</span>
       </Link>
 
@@ -103,13 +103,13 @@ export default function Breadcrumbs({ customCrumbs, className = "" }) {
 
         return (
           <React.Fragment key={subPath}>
-            <CaretRightIcon size={13} className="text-slate-500 shrink-0" />
+            <CaretRightIcon size={13} className="text-[#7A6A58] shrink-0" />
             {isLast ? (
-              <span className="text-slate-950 font-semibold truncate max-w-[110px] sm:max-w-[180px] md:max-w-xs shrink-0 sm:shrink">
+              <span className="text-[#2B2118] font-semibold truncate max-w-[110px] sm:max-w-[180px] md:max-w-xs shrink-0 sm:shrink">
                 {label}
               </span>
             ) : (
-              <Link href={subPath} className="hover:text-slate-950 transition-colors truncate max-w-[80px] sm:max-w-[120px] shrink-0 sm:shrink">
+              <Link href={subPath} className="hover:text-[#2B2118] transition-colors truncate max-w-[80px] sm:max-w-[120px] shrink-0 sm:shrink">
                 {label}
               </Link>
             )}

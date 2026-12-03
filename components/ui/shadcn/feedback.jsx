@@ -12,7 +12,7 @@ export function Progress({ className, indicatorClassName, value = 0, ...props })
     <ProgressPrimitive.Root
       data-slot="progress"
       className={cn(
-        "relative h-2 w-full overflow-hidden rounded-full bg-[#EBE2D5]",
+        "relative h-2 w-full overflow-hidden rounded-full bg-[#E9DFCF]",
         className
       )}
       {...props}
@@ -20,7 +20,7 @@ export function Progress({ className, indicatorClassName, value = 0, ...props })
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className={cn(
-          "h-full w-full flex-1 bg-slate-900 transition-all duration-300",
+          "h-full w-full flex-1 bg-[#8A5A2B] transition-all duration-300",
           indicatorClassName
         )}
         style={{ transform: `translateX(-${100 - clamped}%)` }}
@@ -36,7 +36,7 @@ export function Separator({ className, orientation = "horizontal", decorative = 
       decorative={decorative}
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-[#E6DACB]",
+        "shrink-0 bg-[#D9CDB8]",
         orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
         className
       )}
@@ -49,7 +49,7 @@ export function Skeleton({ className, ...props }) {
   return (
     <div
       data-slot="skeleton"
-      className={cn("animate-pulse rounded-xl bg-[#EBE2D5]/80", className)}
+      className={cn("animate-pulse rounded-xl bg-[#E9DFCF]/80", className)}
       {...props}
     />
   );
@@ -60,11 +60,11 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#FAF6F0] border-[#DFD2C1] text-slate-900",
-        info: "bg-blue-50/90 border-blue-200 text-blue-950",
-        success: "bg-emerald-50/90 border-emerald-200 text-emerald-950",
-        warning: "bg-amber-50/90 border-amber-200 text-amber-950",
-        destructive: "bg-rose-50/90 border-rose-200 text-rose-950",
+        default: "bg-[#FBF8F3] border-[#D9CDB8] text-[#2B2118]",
+        info: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
+        success: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
+        warning: "bg-[#E9DFCF] border-[#B5651D]/40 text-[#2B2118]",
+        destructive: "bg-[#F5E4E1] border-[#E0C2BC] text-[#A84A3A]",
       },
     },
     defaultVariants: {

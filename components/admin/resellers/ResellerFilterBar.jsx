@@ -30,7 +30,7 @@ export default function ResellerFilterBar({
             placeholder="Search by name, ID (e.g. ICR-RS-000001), owner, or PIN..."
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full text-xs sm:text-sm pl-9 pr-3 py-2 rounded-lg border border-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all bg-slate-50/50 focus:bg-white"
+            className="w-full text-xs sm:text-sm pl-9 pr-3 py-2 rounded-lg border border-[#D9CDB8] placeholder:text-[#7A6A58]/70 focus:outline-none focus:ring-2 focus:ring-[#8A5A2B] focus:border-[#8A5A2B] transition-all bg-[#F6F1E9] focus:bg-[#FBF8F3]"
             aria-label="Search resellers"
           />
           {search && (
@@ -118,7 +118,7 @@ export default function ResellerFilterBar({
           <strong className="text-slate-900 font-semibold">{totalPartners}</strong> authorized reseller organizations
         </div>
         {isFiltered && (
-          <span className="text-violet-600 font-medium text-[11px]">
+          <span className="text-[#8A5A2B] font-medium text-[11px]">
             Filtered View Active
           </span>
         )}

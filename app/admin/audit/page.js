@@ -52,12 +52,12 @@ export default function AdminAuditLogPage() {
   }, [logs, categoryFilter, search]);
 
   const typeColorMap = {
-    governance: "bg-violet-100 text-violet-800 border-violet-200",
-    network: "bg-blue-100 text-blue-800 border-blue-200",
-    privacy: "bg-indigo-100 text-indigo-800 border-indigo-200",
-    production: "bg-amber-100 text-amber-800 border-amber-200",
-    fulfilment: "bg-emerald-100 text-emerald-800 border-emerald-200",
-    security: "bg-slate-100 text-slate-800 border-slate-200",
+    governance: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+    network: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+    privacy: "bg-[#E9DFCF] text-[#2B2118] border-[#D9CDB8]",
+    production: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]",
+    fulfilment: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
+    security: "bg-[#E9DFCF] text-[#7A6A58] border-[#D9CDB8]",
   };
 
   const handleExportAudit = () => {
@@ -142,7 +142,7 @@ export default function AdminAuditLogPage() {
                 placeholder="Search audit trail by actor, event code, or details..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full text-xs sm:text-sm pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full text-xs sm:text-sm pl-9 pr-3 py-1.5 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
               />
             </div>
 
@@ -259,9 +259,9 @@ export default function AdminAuditLogPage() {
                 <p className="text-slate-600 text-xs leading-relaxed mt-1">{selectedLog.details}</p>
               </div>
 
-              <div className="p-3 bg-violet-50/70 border border-violet-200 rounded-lg space-y-1 font-mono text-[11px] text-violet-950">
+              <div className="p-3 bg-[#E9DFCF]/70 border border-[#D9CDB8] rounded-lg space-y-1 font-mono text-[11px] text-[#2B2118]">
                 <div className="font-bold uppercase text-[10px]">Cryptographic Tamper-Evident Hash</div>
-                <div className="truncate text-violet-800 font-bold">
+                <div className="truncate text-[#8A5A2B] font-bold">
                   SHA256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069
                 </div>
                 <div className="text-[10px] text-emerald-700 flex items-center gap-1 mt-1">

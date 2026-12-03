@@ -19,8 +19,8 @@ function EmptyActionButton({ action, variant = "primary" }) {
 
   const classes =
     variant === "primary"
-      ? "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer shadow-2xs"
-      : "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#FAF6F0] text-slate-900 border border-[#E6DACB] hover:bg-[#F3ECE1] transition-colors cursor-pointer shadow-2xs";
+      ? "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#8A5A2B] text-[#FBF8F3] hover:bg-[#B5651D] transition-colors cursor-pointer shadow-2xs"
+      : "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#FBF8F3] text-[#2B2118] border border-[#D9CDB8] hover:bg-[#E9DFCF] transition-colors cursor-pointer shadow-2xs";
 
   const content = (
     <>
@@ -64,24 +64,24 @@ export default function EmptyState({
     >
       {/* Stacked layered card graphic */}
       <div className="w-44 mx-auto mb-6 select-none" aria-hidden="true">
-        <div className="w-[74%] h-2.5 mx-auto rounded-t-lg bg-[#EFE7DB] border border-b-0 border-[#DFD2C1]" />
-        <div className="w-[87%] h-2.5 mx-auto rounded-t-lg bg-[#F5EFE6] border border-b-0 border-[#DFD2C1]" />
-        <div className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD2C1] p-3 shadow-2xs flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#EDE4D7] text-slate-700 flex items-center justify-center shrink-0">
+        <div className="w-[74%] h-2.5 mx-auto rounded-t-lg bg-[#E9DFCF] border border-b-0 border-[#D9CDB8]" />
+        <div className="w-[87%] h-2.5 mx-auto rounded-t-lg bg-[#F6F1E9] border border-b-0 border-[#D9CDB8]" />
+        <div className="w-full rounded-xl bg-[#FBF8F3] border border-[#D9CDB8] p-3 shadow-2xs flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-[#E9DFCF] text-[#8A5A2B] flex items-center justify-center shrink-0">
             <Icon size={20} weight="duotone" />
           </div>
           <div className="flex-1 space-y-2">
-            <div className="h-2.5 w-4/5 rounded-full bg-[#E3D7C7]" />
-            <div className="h-2 w-1/2 rounded-full bg-[#ECE2D4]" />
+            <div className="h-2.5 w-4/5 rounded-full bg-[#D9CDB8]" />
+            <div className="h-2 w-1/2 rounded-full bg-[#E9DFCF]" />
           </div>
         </div>
       </div>
 
       {/* Headline & 2-line description */}
-      <h3 className="text-base sm:text-lg font-bold text-slate-950 tracking-tight mb-1.5">
+      <h3 className="text-base sm:text-lg font-bold text-[#2B2118] tracking-tight mb-1.5">
         {title}
       </h3>
-      <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed mb-6">
+      <p className="text-xs sm:text-sm text-[#7A6A58] max-w-md mx-auto leading-relaxed mb-6">
         {description}
       </p>
 
@@ -96,7 +96,7 @@ export default function EmptyState({
       {/* Bottom Quick Guides Strip */}
       {showGuides && guides && guides.length > 0 && (
         <div className="mt-10 w-full max-w-md mx-auto text-left">
-          <div className="text-xs font-semibold text-slate-600 mb-2.5">
+          <div className="text-xs font-semibold text-[#7A6A58] mb-2.5">
             Quick guides
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -105,12 +105,12 @@ export default function EmptyState({
               const inner = (
                 <>
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <GuideIcon size={17} weight="duotone" className="text-slate-700 shrink-0" />
-                    <span className="text-xs font-semibold text-slate-900 truncate">
+                    <GuideIcon size={17} weight="duotone" className="text-[#8A5A2B] shrink-0" />
+                    <span className="text-xs font-semibold text-[#2B2118] truncate">
                       {guide.label}
                     </span>
                   </div>
-                  <CaretRightIcon size={14} className="text-slate-500 shrink-0" />
+                  <CaretRightIcon size={14} className="text-[#7A6A58] shrink-0" />
                 </>
               );
 
@@ -120,7 +120,7 @@ export default function EmptyState({
                     key={idx}
                     type="button"
                     onClick={guide.onClick}
-                    className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] hover:bg-[#F3ECE1] border border-[#E6DACB] transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] hover:bg-[#E9DFCF] border border-[#D9CDB8] transition-colors cursor-pointer text-left"
                   >
                     {inner}
                   </button>
@@ -131,7 +131,7 @@ export default function EmptyState({
                 <Link
                   key={idx}
                   href={guide.href || "#"}
-                  className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] hover:bg-[#F3ECE1] border border-[#E6DACB] transition-colors"
+                  className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#FBF8F3] hover:bg-[#E9DFCF] border border-[#D9CDB8] transition-colors"
                 >
                   {inner}
                 </Link>

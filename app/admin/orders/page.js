@@ -120,7 +120,7 @@ export default function AdminOrdersPage() {
               placeholder="Search by order ID, school, or reseller..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full text-xs sm:text-sm pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full text-xs sm:text-sm pl-9 pr-3 py-1.5 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
             />
           </div>
 
@@ -169,7 +169,7 @@ export default function AdminOrdersPage() {
                     }}
                   >
                     <td className="py-3.5 px-4">
-                      <div className="font-mono font-bold text-violet-700 text-xs sm:text-sm">
+                      <div className="font-mono font-bold text-[#8A5A2B] text-xs sm:text-sm">
                         {ord.orderNumber}
                       </div>
                       <div className="text-[11px] text-slate-600 font-medium mt-0.5">{ord.batchName}</div>
@@ -226,33 +226,33 @@ export default function AdminOrdersPage() {
         >
           <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
             <div className="w-screen max-w-xl bg-white shadow-2xl border-l border-slate-200 flex flex-col animate-in slide-in-from-right duration-200">
-              <div className="px-6 py-5 bg-slate-900 text-white shrink-0 flex items-start justify-between gap-4">
+              <div className="px-6 py-5 bg-[#2B2118] text-[#FBF8F3] shrink-0 flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="font-mono text-xs font-bold text-violet-300 bg-violet-950/80 px-2 py-0.5 rounded border border-violet-700/80">
+                  <span className="font-mono text-xs font-bold text-[#E9DFCF] bg-[#8A5A2B] px-2 py-0.5 rounded border border-[#B5651D]/50">
                     {selectedOrder.orderNumber}
                   </span>
-                  <h2 className="text-lg font-bold text-white tracking-tight">{selectedOrder.batchName}</h2>
-                  <div className="text-xs text-slate-400">{selectedOrder.schoolName}</div>
+                  <h2 className="text-lg font-bold text-[#FBF8F3] tracking-tight">{selectedOrder.batchName}</h2>
+                  <div className="text-xs text-[#D9CDB8]">{selectedOrder.schoolName}</div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#D9CDB8] hover:text-[#FBF8F3] hover:bg-[#8A5A2B] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               <div className="flex-1 overflow-y-auto p-6 space-y-4 text-xs sm:text-sm">
-                <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                <div className="p-3.5 bg-[#E9DFCF]/60 rounded-xl border border-[#D9CDB8] space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Manufacturing Plant:</span>
-                    <span className="font-bold text-slate-900">ID Cardo Central Press (Noida)</span>
+                    <span className="text-[#7A6A58]">Manufacturing Plant:</span>
+                    <span className="font-bold text-[#2B2118]">ID Cardo Central Press (Noida)</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Commercial Amount:</span>
-                    <span className="font-bold text-violet-700">{selectedOrder.totalAmount} ({selectedOrder.paymentStatus.toUpperCase()})</span>
+                    <span className="text-[#7A6A58]">Commercial Amount:</span>
+                    <span className="font-bold text-[#8A5A2B]">{selectedOrder.totalAmount} ({selectedOrder.paymentStatus.toUpperCase()})</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-500">Invoice Reference:</span>

@@ -14,7 +14,7 @@ const ROLE_NOTIFICATIONS = {
       time: "10 mins ago",
       unread: true,
       icon: ShieldCheck,
-      iconColor: "text-violet-600 bg-violet-50",
+      iconColor: "text-[#8A5A2B] bg-[#E9DFCF]",
     },
     {
       id: "N-A2",
@@ -23,7 +23,7 @@ const ROLE_NOTIFICATIONS = {
       time: "1 hour ago",
       unread: true,
       icon: AlertCircle,
-      iconColor: "text-amber-600 bg-amber-50",
+      iconColor: "text-[#B5651D] bg-[#E9DFCF]",
     },
   ],
   school: [
@@ -34,7 +34,7 @@ const ROLE_NOTIFICATIONS = {
       time: "25 mins ago",
       unread: true,
       icon: FileCheck,
-      iconColor: "text-blue-600 bg-blue-50",
+      iconColor: "text-[#8A5A2B] bg-[#E9DFCF]",
     },
     {
       id: "N-S2",
@@ -43,7 +43,7 @@ const ROLE_NOTIFICATIONS = {
       time: "2 hours ago",
       unread: false,
       icon: ShieldCheck,
-      iconColor: "text-emerald-600 bg-emerald-50",
+      iconColor: "text-[#4E6E58] bg-[#E9DFCF]",
     },
   ],
   teacher: [
@@ -54,7 +54,7 @@ const ROLE_NOTIFICATIONS = {
       time: "15 mins ago",
       unread: true,
       icon: FileCheck,
-      iconColor: "text-cyan-600 bg-cyan-50",
+      iconColor: "text-[#8A5A2B] bg-[#E9DFCF]",
     },
     {
       id: "N-T2",
@@ -63,7 +63,7 @@ const ROLE_NOTIFICATIONS = {
       time: "3 hours ago",
       unread: false,
       icon: AlertCircle,
-      iconColor: "text-amber-600 bg-amber-50",
+      iconColor: "text-[#B5651D] bg-[#E9DFCF]",
     },
   ],
   reseller: [
@@ -74,7 +74,7 @@ const ROLE_NOTIFICATIONS = {
       time: "35 mins ago",
       unread: true,
       icon: Store,
-      iconColor: "text-amber-600 bg-amber-50",
+      iconColor: "text-[#B5651D] bg-[#E9DFCF]",
     },
     {
       id: "N-R2",
@@ -83,7 +83,7 @@ const ROLE_NOTIFICATIONS = {
       time: "4 hours ago",
       unread: false,
       icon: Package,
-      iconColor: "text-emerald-600 bg-emerald-50",
+      iconColor: "text-[#4E6E58] bg-[#E9DFCF]",
     },
   ],
   plant: [
@@ -94,7 +94,7 @@ const ROLE_NOTIFICATIONS = {
       time: "12 mins ago",
       unread: true,
       icon: Package,
-      iconColor: "text-emerald-600 bg-emerald-50",
+      iconColor: "text-[#4E6E58] bg-[#E9DFCF]",
     },
     {
       id: "N-P2",
@@ -103,7 +103,7 @@ const ROLE_NOTIFICATIONS = {
       time: "1 hour ago",
       unread: false,
       icon: ShieldCheck,
-      iconColor: "text-blue-600 bg-blue-50",
+      iconColor: "text-[#8A5A2B] bg-[#E9DFCF]",
     },
   ],
 };
@@ -141,23 +141,23 @@ export default function NotificationDropdown() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
+        className="p-2 rounded-lg text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#E9DFCF] transition-colors relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5A2B]"
         aria-label="Open notifications"
         aria-expanded={isOpen}
       >
-        <BellIcon size={19} className="text-slate-700" />
+        <BellIcon size={19} className="text-[#2B2118]" />
         {unreadCount > 0 && (
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-600 absolute top-1.5 right-1.5 ring-2 ring-white" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#B5651D] absolute top-1.5 right-1.5 ring-2 ring-[#F6F1E9]" />
         )}
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
-          <div className="px-4 py-3 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-[#FBF8F3] rounded-2xl shadow-xl border border-[#D9CDB8] overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
+          <div className="px-4 py-3 bg-[#E9DFCF]/70 border-b border-[#D9CDB8] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">Notifications</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#2B2118]">Notifications</span>
               {unreadCount > 0 && (
-                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-700">
+                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-[#E9DFCF] text-[#8A5A2B] border border-[#D9CDB8]">
                   {unreadCount} New
                 </span>
               )}
@@ -167,24 +167,24 @@ export default function NotificationDropdown() {
               <button
                 type="button"
                 onClick={markAllRead}
-                className="text-[11px] text-blue-600 hover:text-blue-800 font-medium cursor-pointer"
+                className="text-[11px] text-[#8A5A2B] hover:text-[#B5651D] font-medium cursor-pointer"
               >
                 Mark all read
               </button>
             )}
           </div>
 
-          <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+          <div className="max-h-72 overflow-y-auto divide-y divide-[#D9CDB8]/60">
             {notifications.length === 0 ? (
-              <div className="py-8 text-center text-xs text-slate-400">No notifications</div>
+              <div className="py-8 text-center text-xs text-[#7A6A58]">No notifications</div>
             ) : (
               notifications.map((n) => {
                 const Icon = n.icon;
                 return (
                   <div
                     key={n.id}
-                    className={`p-3.5 transition-colors cursor-pointer hover:bg-slate-50 flex items-start gap-3 ${
-                      n.unread ? "bg-blue-50/30" : ""
+                    className={`p-3.5 transition-colors cursor-pointer hover:bg-[#E9DFCF]/45 flex items-start gap-3 ${
+                      n.unread ? "bg-[#E9DFCF]/25" : ""
                     }`}
                   >
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${n.iconColor}`}>
@@ -192,13 +192,13 @@ export default function NotificationDropdown() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1 mb-0.5">
-                        <span className="text-xs font-semibold text-slate-900 truncate">{n.title}</span>
-                        <span className="text-[10px] text-slate-400 shrink-0 flex items-center gap-1 font-mono">
+                        <span className="text-xs font-semibold text-[#2B2118] truncate">{n.title}</span>
+                        <span className="text-[10px] text-[#7A6A58] shrink-0 flex items-center gap-1 font-mono">
                           <Clock className="w-3 h-3" />
                           {n.time}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-relaxed line-clamp-2">{n.desc}</p>
+                      <p className="text-[11px] text-[#7A6A58] leading-relaxed line-clamp-2">{n.desc}</p>
                     </div>
                   </div>
                 );
@@ -206,8 +206,8 @@ export default function NotificationDropdown() {
             )}
           </div>
 
-          <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 text-center">
-            <span className="text-[11px] text-slate-500 font-medium hover:text-slate-800 cursor-pointer">
+          <div className="px-4 py-2.5 bg-[#E9DFCF]/60 border-t border-[#D9CDB8] text-center">
+            <span className="text-[11px] text-[#7A6A58] font-medium hover:text-[#2B2118] cursor-pointer">
               View all notification history →
             </span>
           </div>

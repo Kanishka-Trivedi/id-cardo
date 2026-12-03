@@ -93,7 +93,6 @@ export default function AdminUsersPage() {
             <Button
               variant="primary"
               size="sm"
-              className="bg-violet-600 hover:bg-violet-700"
               leftIcon={<UserPlus className="w-3.5 h-3.5" />}
               onClick={() => setIsInviteModalOpen(true)}
             >
@@ -129,13 +128,13 @@ export default function AdminUsersPage() {
         )}
 
         {/* Separation of Duties Policy Banner */}
-        <div className="p-4 bg-violet-50/70 border border-violet-200/90 rounded-xl flex items-start gap-3 text-xs text-violet-950">
-          <ShieldCheck className="w-5 h-5 text-violet-600 shrink-0 mt-0.5" />
+        <div className="p-4 bg-[#E9DFCF]/70 border border-[#D9CDB8] rounded-xl flex items-start gap-3 text-xs text-[#2B2118]">
+          <ShieldCheck className="w-5 h-5 text-[#8A5A2B] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h4 className="font-bold text-sm text-slate-900">
+            <h4 className="font-bold text-sm text-[#2B2118]">
               Separation of Duties & Dual-Custody Governance Policy
             </h4>
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-[#7A6A58] leading-relaxed">
               No single administrator can simultaneously create and activate a reseller partner, nor approve a financial refund unilaterally. Secondary sign-off is cryptographically logged in the tamper-evident audit ledger.
             </p>
           </div>
@@ -176,7 +175,7 @@ export default function AdminUsersPage() {
                       <td className="py-3.5 px-4">
                         <div className="font-bold text-slate-900 text-xs sm:text-sm">{u.name}</div>
                         <div className="text-[11px] font-mono text-slate-500 mt-0.5 flex items-center gap-1.5">
-                          <span className="font-semibold text-violet-700 bg-violet-50 px-1.5 py-0.2 rounded border border-violet-200">
+                          <span className="font-semibold text-[#8A5A2B] bg-[#E9DFCF] px-1.5 py-0.2 rounded border border-[#D9CDB8]">
                             {u.id}
                           </span>
                           <span>· {u.email}</span>
@@ -242,29 +241,29 @@ export default function AdminUsersPage() {
                   placeholder="e.g. Alok Mathur"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 text-xs">Headquarters Email *</label>
+                <label className="font-semibold text-[#2B2118] text-xs">Headquarters Email *</label>
                 <input
                   type="email"
                   required
                   placeholder="e.g. a.mathur@idcardo.internal"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-semibold text-slate-700 text-xs">Platform Role</label>
+                  <label className="font-semibold text-[#2B2118] text-xs">Platform Role</label>
                   <select
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white"
+                    className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] text-xs bg-[#FBF8F3]"
                   >
                     <option value="Super Admin">Super Admin</option>
                     <option value="Operations Officer">Operations Officer</option>
@@ -274,21 +273,21 @@ export default function AdminUsersPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-semibold text-slate-700 text-xs">Department</label>
+                  <label className="font-semibold text-[#2B2118] text-xs">Department</label>
                   <input
                     type="text"
                     value={formData.department}
                     onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                    className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] text-xs"
                   />
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#D9CDB8]">
                 <Button variant="ghost" size="sm" type="button" onClick={() => setIsInviteModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button variant="primary" size="sm" type="submit" className="bg-violet-600 hover:bg-violet-700">
+                <Button variant="primary" size="sm" type="submit">
                   Send Invitation
                 </Button>
               </div>

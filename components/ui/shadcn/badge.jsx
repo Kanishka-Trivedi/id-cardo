@@ -7,15 +7,15 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-slate-900 bg-slate-900 text-white",
-        secondary: "border-[#DFD2C1] bg-[#F3ECE1] text-slate-800",
-        outline: "border-[#DFD2C1] bg-white text-slate-700",
-        success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-        warning: "border-amber-200 bg-amber-50 text-amber-800",
-        destructive: "border-rose-200 bg-rose-50 text-rose-800",
-        info: "border-blue-200 bg-blue-50 text-blue-800",
-        violet: "border-violet-200 bg-violet-50 text-violet-800",
-        cyan: "border-cyan-200 bg-cyan-50 text-cyan-800",
+        default: "border-[#2B2118] bg-[#2B2118] text-[#FBF8F3]",
+        secondary: "border-[#D9CDB8] bg-[#E9DFCF] text-[#2B2118]",
+        outline: "border-[#D9CDB8] bg-[#FBF8F3] text-[#7A6A58]",
+        success: "border-[#D9CDB8] bg-[#E9DFCF] text-[#4E6E58]",
+        warning: "border-[#D9CDB8] bg-[#E9DFCF] text-[#B5651D]",
+        destructive: "border-[#E0C2BC] bg-[#F5E4E1] text-[#A84A3A]",
+        info: "border-[#D9CDB8] bg-[#E9DFCF] text-[#8A5A2B]",
+        violet: "border-[#D9CDB8] bg-[#E9DFCF] text-[#8A5A2B]",
+        cyan: "border-[#D9CDB8] bg-[#E9DFCF] text-[#8A5A2B]",
       },
     },
     defaultVariants: {

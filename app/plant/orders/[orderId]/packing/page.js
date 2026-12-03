@@ -141,9 +141,9 @@ function PackagingVerificationContent() {
         )}
 
         {/* Packaging Protocol Alert */}
-        <div className="p-4 bg-indigo-500/10 border border-indigo-500/20 rounded-xl flex items-start gap-3">
-          <Box className="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" />
-          <div className="text-xs text-indigo-950 leading-relaxed">
+        <div className="p-4 bg-[#E9DFCF] border border-[#D9CDB8] rounded-xl flex items-start gap-3">
+          <Box className="w-5 h-5 text-[#8A5A2B] flex-shrink-0 mt-0.5" />
+          <div className="text-xs text-[#2B2118] leading-relaxed">
             <span className="font-semibold">School & Cohort Packaging Protocol:</span> Cards must be grouped by class and section in sequential roll order inside protective inner sleeves. Scan the bundle barcode on each class sleeve to verify 100% itemization before applying the numbered tamper-evident seal tape.
           </div>
         </div>
@@ -232,49 +232,49 @@ function PackagingVerificationContent() {
                   type="text"
                   value={boxId}
                   onChange={(e) => setBoxId(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-900 font-bold focus:ring-1 focus:ring-indigo-500"
+                  className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 font-mono text-[#2B2118] font-bold focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/40"
                   required
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[#2B2118] mb-1">
                   Tamper-Evident Security Seal Tape ID:
                 </label>
                 <input
                   type="text"
                   value={sealId}
                   onChange={(e) => setSealId(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-900 font-bold focus:ring-1 focus:ring-indigo-500"
+                  className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 font-mono text-[#2B2118] font-bold focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/40"
                   required
                 />
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[10px] text-[#7A6A58]">
                   Serialized red holographic security tape applied over box flaps.
                 </span>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl space-y-1.5 border border-slate-200 text-slate-600">
+              <div className="p-3 bg-[#E9DFCF]/60 rounded-xl space-y-1.5 border border-[#D9CDB8] text-[#7A6A58]">
                 <div className="flex justify-between font-medium">
                   <span>Destination Institution:</span>
-                  <span className="font-semibold text-slate-800">{order.schoolName}</span>
+                  <span className="font-semibold text-[#2B2118]">{order.schoolName}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Total Master Box Cards:</span>
-                  <span className="font-bold text-indigo-700 font-mono">{order.totalQuantity} Cards</span>
+                  <span className="font-bold text-[#8A5A2B] font-mono">{order.totalQuantity} Cards</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Sorting Status:</span>
-                  <span className={`font-bold ${allScanned ? "text-emerald-700" : "text-amber-700"}`}>
+                  <span className={`font-bold ${allScanned ? "text-[#4E6E58]" : "text-[#B5651D]"}`}>
                     {allScanned ? "All Cohorts Verified" : "Pending Scanning"}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+            <div className="pt-4 border-t border-[#D9CDB8] flex items-center justify-end gap-2">
               <Link
                 href="/plant"
-                className="px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg"
+                className="px-3.5 py-2 text-xs font-medium text-[#7A6A58] hover:bg-[#E9DFCF] rounded-lg"
               >
                 Cancel
               </Link>
@@ -282,7 +282,7 @@ function PackagingVerificationContent() {
                 type="button"
                 onClick={handleSealBox}
                 disabled={!allScanned}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] rounded-lg shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>Apply Security Seal & Route to Dispatch</span>

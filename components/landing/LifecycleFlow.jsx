@@ -216,7 +216,7 @@ export default function LifecycleFlow() {
           defaults: { ease: 'power2.inOut' },
           scrollTrigger: {
             trigger: pinEl,
-            start: 'top top',
+            start: 'top 76px',
             end: `+=${scrollLength}`,
             pin: true,
             pinSpacing: true,
@@ -829,9 +829,9 @@ function StaticCardStage({ stageIndex }) {
 
 const css = `
 .lfj-section {
-  background: #ffffff;
+  background: #F6F1E9;
   color: #003399;
-  border-bottom: 1px solid #e0f2fe;
+  border-bottom: 1px solid #D9CDB8;
   position: relative;
   overflow-x: clip;
 }
@@ -841,10 +841,10 @@ const css = `
   text-align: center;
   max-width: 860px;
   margin: 0 auto;
-  padding: 64px 20px 20px;
+  padding: 28px 20px 8px;
 }
 @media (min-width: 768px) {
-  .lfj-head { padding: 84px 24px 28px; }
+  .lfj-head { padding: 36px 24px 12px; }
 }
 .lfj-head h2 {
   font-family: 'Boska', Georgia, serif;
@@ -852,8 +852,8 @@ const css = `
   font-size: clamp(28px, 4.2vw, 46px);
   letter-spacing: -0.015em;
   color: #003399;
-  margin: 0 0 14px;
-  line-height: 1.18;
+  margin: 0 0 10px;
+  line-height: 1.15;
 }
 .lfj-head h2 .lfj-lifecycle {
   font-family: 'Atavian', 'Boska', Georgia, serif;
@@ -865,7 +865,7 @@ const css = `
   font-family: 'Atavian', Georgia, serif;
   color: #475569;
   font-size: clamp(14.5px, 1.6vw, 17.5px);
-  line-height: 1.6;
+  line-height: 1.55;
   margin: 0 auto;
   max-width: 680px;
 }
@@ -873,30 +873,29 @@ const css = `
 /* Pinned Stage */
 .lfj-pin-stage {
   width: 100%;
-  height: 100dvh;
-  min-height: 100dvh;
-  max-height: 100dvh;
-  padding-top: 62px;
-  padding-bottom: 10px;
+  height: auto;
+  min-height: min(500px, 72dvh);
+  padding-top: 12px;
+  padding-bottom: 28px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  background: #ffffff;
+  background: #F6F1E9;
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
 }
 @media (min-width: 1024px) {
   .lfj-pin-stage {
-    padding-top: 68px;
-    padding-bottom: 16px;
-    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 40px;
+    align-items: flex-start;
   }
 }
 .lfj-stage-inner {
   width: 100%;
   max-width: 1260px;
-  margin: auto 0;
+  margin: 0 auto;
   padding: 4px 14px;
   display: grid;
   grid-template-columns: 1fr;
@@ -911,7 +910,7 @@ const css = `
     margin: 0 auto;
     padding: 0 36px;
     grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
-    gap: 52px;
+    gap: 44px;
   }
 }
 
@@ -925,9 +924,9 @@ const css = `
   min-height: 0;
   padding: 12px 10px 18px;
   border-radius: 22px;
-  background: radial-gradient(85% 80% at 50% 48%, #eff6ff 0%, #f8fafc 60%, #ffffff 100%);
-  border: 1px solid #e2e8f0;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 20px 50px -30px rgba(0, 51, 153, 0.14);
+  background: radial-gradient(85% 80% at 50% 48%, #E9DFCF 0%, #FBF8F3 62%, #F6F1E9 100%);
+  border: 1px solid #D9CDB8;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 20px 50px -30px rgba(43, 33, 24, 0.14);
   overflow: hidden;
 }
 @media (min-width: 640px) {
@@ -936,8 +935,8 @@ const css = `
 @media (min-width: 1024px) {
   .lfj-visual-col {
     border-radius: 28px;
-    min-height: min(490px, 74dvh);
-    padding: clamp(22px, 4dvh, 46px) 32px;
+    min-height: min(410px, 60dvh);
+    padding: clamp(18px, 2.5dvh, 32px) 28px;
   }
 }
 
@@ -978,10 +977,10 @@ const css = `
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #dbeafe;
-  color: #0f172a;
-  box-shadow: 0 8px 22px -6px rgba(0, 51, 153, 0.16);
+  background: rgba(251, 248, 243, 0.94);
+  border: 1px solid #D9CDB8;
+  color: #2B2118;
+  box-shadow: 0 8px 22px -6px rgba(43, 33, 24, 0.14);
   backdrop-filter: blur(8px);
 }
 @media (min-width: 640px) {
@@ -1665,9 +1664,9 @@ const css = `
   gap: 6px;
   padding: 6px 8px;
   border-radius: 9px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #64748b;
+  border: 1px solid #D9CDB8;
+  background: #FBF8F3;
+  color: #7A6A58;
   font-size: 10.5px;
   font-weight: 600;
   text-align: left;

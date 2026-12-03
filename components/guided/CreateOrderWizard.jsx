@@ -341,7 +341,7 @@ export default function CreateOrderWizard() {
                     <label
                       key={cls.id}
                       className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer text-xs ${
-                        checked ? "bg-white border-blue-400" : "bg-white/60 border-[#DFD2C1]"
+                        checked ? "bg-[#FBF8F3] border-[#8A5A2B]" : "bg-[#FBF8F3]/60 border-[#D9CDB8]"
                       }`}
                     >
                       <Checkbox checked={checked} onCheckedChange={() => toggleClass(cls.id)} className="mt-0.5" />
@@ -491,7 +491,7 @@ export default function CreateOrderWizard() {
                 <label
                   key={tpl.id}
                   className={`p-3.5 rounded-xl border flex items-start justify-between gap-3 cursor-pointer text-xs ${
-                    selectedTemplateId === tpl.id ? "bg-white border-blue-400" : "bg-white/60 border-[#DFD2C1]"
+                    selectedTemplateId === tpl.id ? "bg-[#FBF8F3] border-[#8A5A2B] ring-1 ring-[#8A5A2B]/30" : "bg-[#FBF8F3]/60 border-[#D9CDB8]"
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -599,9 +599,9 @@ export default function CreateOrderWizard() {
                     <span className="font-semibold text-slate-900 tabular-nums">{orderCost.formattedGst}</span>
                   </div>
                   <Separator />
-                  <div className="flex justify-between text-sm font-bold text-slate-950">
+                  <div className="flex justify-between text-sm font-bold text-[#2B2118]">
                     <span>Total Order Payable</span>
-                    <span className="text-blue-700 tabular-nums">{orderCost.formattedTotal}</span>
+                    <span className="text-[#8A5A2B] tabular-nums">{orderCost.formattedTotal}</span>
                   </div>
                 </div>
               </div>

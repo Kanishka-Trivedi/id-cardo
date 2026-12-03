@@ -13,7 +13,7 @@ export function TabsList({ className, ...props }) {
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        "inline-flex items-center gap-1 rounded-xl bg-[#EFE7DB] border border-[#DFD2C1] p-1 text-slate-600",
+        "inline-flex items-center gap-1 rounded-xl bg-[#E9DFCF] border border-[#D9CDB8] p-1 text-[#7A6A58]",
         className
       )}
       {...props}
@@ -26,7 +26,7 @@ export function TabsTrigger({ className, ...props }) {
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer data-[state=active]:bg-white data-[state=active]:text-slate-950 data-[state=active]:shadow-2xs",
+        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer data-[state=active]:bg-[#FBF8F3] data-[state=active]:text-[#2B2118] data-[state=active]:shadow-2xs",
         className
       )}
       {...props}
@@ -50,7 +50,7 @@ export function AccordionItem({ className, ...props }) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b border-[#E6DACB]", className)}
+      className={cn("border-b border-[#D9CDB8]", className)}
       {...props}
     />
   );
@@ -61,13 +61,13 @@ export function AccordionTrigger({ className, children, ...props }) {
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "flex flex-1 items-center justify-between py-3 text-xs sm:text-sm font-semibold text-slate-900 text-left transition-all hover:text-blue-700 cursor-pointer [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 items-center justify-between py-3 text-xs sm:text-sm font-semibold text-[#2B2118] text-left transition-all hover:text-[#8A5A2B] cursor-pointer [&[data-state=open]>svg]:rotate-180",
           className
         )}
         {...props}
       >
         {children}
-        <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200" />
+        <ChevronDown className="h-4 w-4 shrink-0 text-[#7A6A58] transition-transform duration-200" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

@@ -146,7 +146,7 @@ export default function AdminOverviewDashboardPage() {
             <Button
               variant="secondary"
               size="sm"
-              leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-violet-600" : ""}`} />}
+              leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-[#8A5A2B]" : ""}`} />}
               onClick={handleRefresh}
               title={`Last synchronized: ${lastRefreshed}`}
             >
@@ -157,7 +157,6 @@ export default function AdminOverviewDashboardPage() {
             <Button
               variant="primary"
               size="sm"
-              className="bg-violet-600 hover:bg-violet-700"
               leftIcon={<Download className="w-3.5 h-3.5" />}
               onClick={handleExportReport}
             >
@@ -197,9 +196,9 @@ export default function AdminOverviewDashboardPage() {
 
         {/* Active Scope Filter Indicator */}
         {selectedZone !== "All India (National)" && dashboardState === "normal" && (
-          <div className="px-4 py-2 bg-violet-50/80 border border-violet-200/90 rounded-lg flex items-center justify-between text-xs text-violet-900">
+          <div className="px-4 py-2 bg-[#E9DFCF] border border-[#D9CDB8] rounded-lg flex items-center justify-between text-xs text-[#2B2118]">
             <div className="flex items-center gap-2">
-              <MapPin className="w-3.5 h-3.5 text-violet-600 shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-[#8A5A2B] shrink-0" />
               <span>
                 Displaying filtered operational telemetry for: <strong>{selectedZone}</strong>
               </span>
@@ -207,7 +206,7 @@ export default function AdminOverviewDashboardPage() {
             <button
               type="button"
               onClick={() => setSelectedZone("All India (National)")}
-              className="text-violet-700 hover:text-violet-900 font-semibold underline cursor-pointer text-[11px]"
+              className="text-[#8A5A2B] hover:text-[#B5651D] font-semibold underline cursor-pointer text-[11px]"
             >
               Reset to All India
             </button>
@@ -245,7 +244,6 @@ export default function AdminOverviewDashboardPage() {
             <Button
               variant="primary"
               size="sm"
-              className="bg-violet-600 hover:bg-violet-700"
               onClick={() => setDashboardState("normal")}
             >
               Retry Connection

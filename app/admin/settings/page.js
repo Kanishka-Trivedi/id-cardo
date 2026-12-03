@@ -59,7 +59,6 @@ export default function AdminSettingsPage() {
             <Button
               variant="primary"
               size="sm"
-              className="bg-violet-600 hover:bg-violet-700"
               leftIcon={<Save className="w-3.5 h-3.5" />}
               isLoading={isSaving}
               onClick={handleSave}
@@ -112,26 +111,26 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.resellerIdPrefix}
                   onChange={(e) => setSettings({ ...settings, resellerIdPrefix: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
                 />
-                <p className="text-[11px] text-slate-400">Current standard prefix: ICR-RS-</p>
+                <p className="text-[11px] text-[#7A6A58]">Current standard prefix: ICR-RS-</p>
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 text-xs">Numeric Sequence Length</label>
+                <label className="font-semibold text-[#2B2118] text-xs">Numeric Sequence Length</label>
                 <input
                   type="number"
                   value={settings.resellerIdDigits}
                   onChange={(e) => setSettings({ ...settings, resellerIdDigits: parseInt(e.target.value, 10) || 6 })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
                 />
-                <p className="text-[11px] text-slate-400">6 digits yields 1,000,000 unique permanent IDs</p>
+                <p className="text-[11px] text-[#7A6A58]">6 digits yields 1,000,000 unique permanent IDs</p>
               </div>
             </div>
 
-            <div className="p-3 bg-slate-50 rounded-lg text-xs font-mono text-slate-700 flex items-center justify-between">
+            <div className="p-3 bg-[#E9DFCF]/60 rounded-lg text-xs font-mono text-[#2B2118] flex items-center justify-between border border-[#D9CDB8]">
               <span>Example Generated Identifier:</span>
-              <span className="font-bold text-violet-700 bg-white px-2 py-0.5 rounded border border-slate-200">
+              <span className="font-bold text-[#8A5A2B] bg-[#FBF8F3] px-2 py-0.5 rounded border border-[#D9CDB8]">
                 {settings.resellerIdPrefix}000019
               </span>
             </div>
@@ -151,10 +150,10 @@ export default function AdminSettingsPage() {
             {settings.deterministicHierarchy.map((rule) => (
               <div
                 key={rule.level}
-                className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3 text-xs"
+                className="p-3.5 bg-[#E9DFCF]/55 border border-[#D9CDB8] rounded-xl flex items-center justify-between gap-3 text-xs"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-violet-100 text-violet-800 font-bold flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-[#E9DFCF] text-[#8A5A2B] border border-[#D9CDB8] font-bold flex items-center justify-center shrink-0">
                     {rule.level}
                   </div>
                   <div>

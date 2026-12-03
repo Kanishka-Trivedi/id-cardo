@@ -102,28 +102,28 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
   };
 
   const sections = roleMeta?.sections || [];
-  const topStripeClass = roleMeta?.topStripeClass || "bg-blue-600";
+  const topStripeClass = roleMeta?.topStripeClass || "bg-[#8A5A2B]";
   const defaultIdentifier = roleMeta?.defaultIdentifier || "ID: UNKNOWN";
   const partnerCard = roleMeta?.partnerCard;
 
   const activeIconPalette = {
-    admin: "text-violet-700",
-    school: "text-blue-700",
-    teacher: "text-cyan-700",
-    reseller: "text-amber-700",
-    plant: "text-emerald-700",
+    admin: "text-[#8A5A2B]",
+    school: "text-[#8A5A2B]",
+    teacher: "text-[#8A5A2B]",
+    reseller: "text-[#B5651D]",
+    plant: "text-[#4E6E58]",
   };
-  const activeIconColor = activeIconPalette[currentRole] || "text-blue-700";
+  const activeIconColor = activeIconPalette[currentRole] || "text-[#8A5A2B]";
 
   // On mobile drawer mode, we are always expanded (not collapsed)
   const isCollapsed = isMobile ? false : isSidebarCollapsed;
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#FAD4C0] text-slate-800 select-none overflow-hidden">
+    <div className="flex flex-col h-full bg-[#E9DFCF] text-[#2B2118] select-none overflow-hidden">
       {/* Brand Header */}
       <div className="px-3.5 py-3 flex items-center justify-between shrink-0">
         <Link href={`/${currentRole}`} className="flex items-center gap-2.5 overflow-hidden cursor-pointer">
-          <div className="bg-white/85 rounded-lg px-2 py-1 flex items-center justify-center shrink-0 border border-[#E5B49A]/80 shadow-2xs">
+          <div className="bg-[#FBF8F3] rounded-lg px-2 py-1 flex items-center justify-center shrink-0 border border-[#D9CDB8] shadow-2xs">
             <img
               src={
                 currentRole === "admin"
@@ -157,7 +157,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
           <button
             type="button"
             onClick={onCloseMobile}
-            className="p-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-[#FEE9E1]/70 transition-colors"
+            className="p-1.5 rounded-lg text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#FBF8F3]/70 transition-colors"
             aria-label="Close navigation drawer"
           >
             <XIcon size={18} />
@@ -166,7 +166,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
           <button
             type="button"
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-            className="p-1.5 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-[#FEE9E1]/70 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#FBF8F3]/70 transition-colors cursor-pointer"
             aria-label={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isSidebarCollapsed ? (
@@ -182,13 +182,13 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
       {!isCollapsed && (() => {
         const roleConfig = ROLE_CONFIGS[currentRole] || ROLE_CONFIGS.school;
         return (
-          <div className="px-4 pt-0.5 pb-3 border-b border-[#E5B49A]/65 shrink-0 space-y-0.5">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-700">
+          <div className="px-4 pt-0.5 pb-3 border-b border-[#D9CDB8] shrink-0 space-y-0.5">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A6A58]">
               {roleConfig.label}
             </div>
             {partnerCard && (
-              <div className="text-xs font-medium text-slate-800 truncate">
-                {partnerCard.type}: <span className="font-semibold text-slate-950">{partnerCard.name}</span>
+              <div className="text-xs font-medium text-[#7A6A58] truncate">
+                {partnerCard.type}: <span className="font-semibold text-[#2B2118]">{partnerCard.name}</span>
               </div>
             )}
           </div>
@@ -205,13 +205,13 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                 <button
                   type="button"
                   onClick={() => toggleSection(section.title)}
-                  className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-semibold text-slate-700/90 hover:text-slate-950 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-semibold text-[#7A6A58] hover:text-[#2B2118] transition-colors cursor-pointer"
                   title={section.title}
                 >
                   <span className="truncate">{section.title}</span>
                   <CaretDownIcon
                     size={14}
-                    className={`text-slate-600 transition-transform duration-150 shrink-0 ${
+                    className={`text-[#7A6A58] transition-transform duration-150 shrink-0 ${
                       isSectionClosed ? "-rotate-90" : ""
                     }`}
                   />
@@ -235,8 +235,8 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                       title={item.label}
                       className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors group cursor-pointer min-h-[34px] ${
                         isActive
-                          ? "bg-[#FEE9E1] text-slate-950 font-semibold shadow-2xs border border-[#E5B49A]/80"
-                          : "text-slate-800/90 hover:bg-[#FEE9E1]/55 hover:text-slate-950 border border-transparent"
+                          ? "bg-[#FBF8F3] text-[#2B2118] font-semibold shadow-2xs border border-[#D9CDB8]"
+                          : "text-[#2B2118]/85 hover:bg-[#FBF8F3]/60 hover:text-[#2B2118] border border-transparent"
                       }`}
                     >
                       <Icon
@@ -245,7 +245,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                         className={`shrink-0 transition-colors ${
                           isActive
                             ? activeIconColor
-                            : "text-slate-600 group-hover:text-slate-900"
+                            : "text-[#7A6A58] group-hover:text-[#2B2118]"
                         }`}
                       />
 
@@ -256,13 +256,13 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                       )}
 
                       {!isCollapsed && item.pill && (
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/80 text-slate-700 border border-[#E5B49A] shrink-0">
+                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FBF8F3] text-[#8A5A2B] border border-[#D9CDB8] shrink-0">
                           {item.pill}
                         </span>
                       )}
 
                       {!isCollapsed && item.badge && (
-                        <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-white/85 text-emerald-800 border border-emerald-200 shrink-0">
+                        <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-[#FBF8F3] text-[#8A5A2B] border border-[#D9CDB8] shrink-0">
                           {item.badge}
                         </span>
                       )}
@@ -275,15 +275,15 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
       </nav>
 
       {/* Bottom Utility Links + User Card Pill */}
-      <div className="px-2.5 pt-2 pb-2.5 border-t border-[#E5B49A]/85 space-y-2 shrink-0">
+      <div className="px-2.5 pt-2 pb-2.5 border-t border-[#D9CDB8] space-y-2 shrink-0">
         {!isCollapsed && (
           <div className="space-y-0.5">
             <button
               type="button"
               onClick={() => setIsCommandPaletteOpen(true)}
-              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-800/90 hover:bg-[#FEE9E1]/55 hover:text-slate-950 transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-[#2B2118]/85 hover:bg-[#FBF8F3]/60 hover:text-[#2B2118] transition-colors cursor-pointer"
             >
-              <MagnifyingGlassIcon size={18} className="text-slate-600 shrink-0" />
+              <MagnifyingGlassIcon size={18} className="text-[#7A6A58] shrink-0" />
               <span className="flex-1 text-left truncate">Quick Jump</span>
             </button>
             <Link
@@ -291,23 +291,23 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
               onClick={() => {
                 if (isMobile) onCloseMobile?.();
               }}
-              className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-800/90 hover:bg-[#FEE9E1]/55 hover:text-slate-950 transition-colors cursor-pointer"
+              className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-[#2B2118]/85 hover:bg-[#FBF8F3]/60 hover:text-[#2B2118] transition-colors cursor-pointer"
             >
-              <HouseIcon size={18} className="text-slate-600 shrink-0" />
+              <HouseIcon size={18} className="text-[#7A6A58] shrink-0" />
               <span className="truncate">Landing & Role Switcher</span>
             </Link>
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#FEE9E1]/85 border border-[#E5B49A]/90 shadow-2xs">
+        <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#FBF8F3] border border-[#D9CDB8] shadow-2xs">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <UserCircleIcon size={32} className="text-slate-700 shrink-0" />
+            <UserCircleIcon size={32} className="text-[#2B2118] shrink-0" />
             {!isCollapsed && (
               <div className="truncate">
-                <div className="text-xs font-semibold text-slate-950 truncate">
+                <div className="text-xs font-semibold text-[#2B2118] truncate">
                   {currentUser?.name}
                 </div>
-                <div className="text-[10px] text-slate-600 truncate">
+                <div className="text-[10px] text-[#7A6A58] truncate">
                   {currentUser?.organization}
                 </div>
               </div>
@@ -323,7 +323,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                   "Mock sign out: In production, sessions expire and revoke access server-side."
                 )
               }
-              className="p-1 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-[#FAD4C0]/70 transition-colors cursor-pointer shrink-0"
+              className="p-1 rounded-lg text-[#7A6A58] hover:text-[#A84A3A] hover:bg-[#E9DFCF] transition-colors cursor-pointer shrink-0"
               aria-label="Sign out"
             >
               <SignOutIcon size={16} />

@@ -19,42 +19,42 @@ import {
 const STATUS_CONFIGS = {
   active: {
     label: "Active",
-    badgeClasses: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+    badgeClasses: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
     icon: CheckCircle2,
   },
   pending: {
     label: "Pending",
-    badgeClasses: "bg-amber-50 text-amber-700 border-amber-200/80",
+    badgeClasses: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]",
     icon: Clock,
   },
   suspended: {
     label: "Suspended",
-    badgeClasses: "bg-red-50 text-red-700 border-red-200/80",
+    badgeClasses: "bg-[#F5E4E1] text-[#A84A3A] border-[#E0C2BC]",
     icon: AlertTriangle,
   },
   rejected: {
     label: "Rejected",
-    badgeClasses: "bg-rose-50 text-rose-700 border-rose-200/80",
+    badgeClasses: "bg-[#F5E4E1] text-[#A84A3A] border-[#E0C2BC]",
     icon: XCircle,
   },
   draft: {
     label: "Draft",
-    badgeClasses: "bg-slate-100 text-slate-700 border-slate-200",
+    badgeClasses: "bg-[#E9DFCF]/75 text-[#7A6A58] border-[#D9CDB8]",
     icon: FileEdit,
   },
   locked: {
     label: "Locked",
-    badgeClasses: "bg-indigo-50 text-indigo-700 border-indigo-200/80",
+    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
     icon: Lock,
   },
   dispatched: {
     label: "Dispatched",
-    badgeClasses: "bg-cyan-50 text-cyan-700 border-cyan-200/80",
+    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
     icon: Truck,
   },
   completed: {
     label: "Completed",
-    badgeClasses: "bg-green-50 text-green-700 border-green-200/80",
+    badgeClasses: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
     icon: CheckCheck,
   },
 };
@@ -69,7 +69,7 @@ export default function StatusChip({
   const normalizedKey = (status || "").toLowerCase();
   const config = STATUS_CONFIGS[normalizedKey] || {
     label: customLabel || status,
-    badgeClasses: "bg-slate-100 text-slate-700 border-slate-200",
+    badgeClasses: "bg-[#E9DFCF] text-[#7A6A58] border-[#D9CDB8]",
     icon: Clock,
   };
 

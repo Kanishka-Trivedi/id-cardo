@@ -19,7 +19,6 @@ import {
   Info,
   RotateCcw,
 } from "lucide-react";
-import { Boxes } from "@/components/ui/background-boxes";
 import platformService from "@/services/platformService";
 import { submitMockRegistration } from "@/services/registrationService";
 import { useWorkflow } from "@/context/WorkflowContext";
@@ -31,10 +30,10 @@ const ROLES = [
     roleTitle: "School Administrator",
     tagline: "Enroll an educational institution, verify affiliation & manage card approvals.",
     icon: Building2,
-    iconColor: "text-blue-600",
-    accentBg: "bg-blue-50 border-blue-200 text-blue-950",
-    pillBg: "bg-blue-50 text-blue-700 border-blue-100",
-    buttonBg: "bg-blue-600 hover:bg-blue-500",
+    iconColor: "text-[#8A5A2B]",
+    accentBg: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
+    pillBg: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+    buttonBg: "bg-[#8A5A2B] hover:bg-[#B5651D]",
     steps: ["Institution & Location", "Administrator Details"],
   },
   {
@@ -43,10 +42,10 @@ const ROLES = [
     roleTitle: "Class Teacher / Faculty",
     tagline: "Request class-scoped roster access and 3:4 student photo capture tools.",
     icon: GraduationCap,
-    iconColor: "text-cyan-600",
-    accentBg: "bg-cyan-50 border-cyan-200 text-cyan-950",
-    pillBg: "bg-cyan-50 text-cyan-700 border-cyan-100",
-    buttonBg: "bg-cyan-600 hover:bg-cyan-500",
+    iconColor: "text-[#8A5A2B]",
+    accentBg: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
+    pillBg: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+    buttonBg: "bg-[#8A5A2B] hover:bg-[#B5651D]",
     steps: ["School & Identity", "Class Assignment"],
   },
   {
@@ -55,10 +54,10 @@ const ROLES = [
     roleTitle: "Authorized Reseller Partner",
     tagline: "Onboard your design studio to manage territorial school orders and templates.",
     icon: Store,
-    iconColor: "text-amber-600",
-    accentBg: "bg-amber-50 border-amber-200 text-amber-950",
-    pillBg: "bg-amber-50 text-amber-700 border-amber-100",
-    buttonBg: "bg-amber-600 hover:bg-amber-500",
+    iconColor: "text-[#B5651D]",
+    accentBg: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
+    pillBg: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]",
+    buttonBg: "bg-[#B5651D] hover:bg-[#8A5A2B]",
     steps: ["Business Identity", "Territory & Address"],
   },
   {
@@ -67,10 +66,10 @@ const ROLES = [
     roleTitle: "Manufacturing Plant",
     tagline: "Connect high-speed CR80 PVC printing lines and pre-press validation queues.",
     icon: Factory,
-    iconColor: "text-emerald-600",
-    accentBg: "bg-emerald-50 border-emerald-200 text-emerald-950",
-    pillBg: "bg-emerald-50 text-emerald-700 border-emerald-100",
-    buttonBg: "bg-emerald-600 hover:bg-emerald-500",
+    iconColor: "text-[#4E6E58]",
+    accentBg: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
+    pillBg: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
+    buttonBg: "bg-[#4E6E58] hover:bg-[#3F5C48]",
     steps: ["Facility & Contact", "Production Specs"],
   },
   {
@@ -79,10 +78,10 @@ const ROLES = [
     roleTitle: "Platform Administration HQ",
     tagline: "Restricted governance role requiring verified headquarters invitation.",
     icon: Shield,
-    iconColor: "text-violet-600",
-    accentBg: "bg-violet-50 border-violet-200 text-violet-950",
-    pillBg: "bg-violet-50 text-violet-700 border-violet-100",
-    buttonBg: "bg-violet-600 hover:bg-violet-500",
+    iconColor: "text-[#8A5A2B]",
+    accentBg: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
+    pillBg: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
+    buttonBg: "bg-[#8A5A2B] hover:bg-[#B5651D]",
     steps: [],
   },
 ];
@@ -447,26 +446,24 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between relative overflow-x-hidden selection:bg-blue-600 selection:text-white">
-      {/* Subtle Background Boxes & Radial Vignette matching Hero/Sign-In */}
+    <div className="min-h-screen bg-[#F6F1E9] text-[#2B2118] flex flex-col justify-between relative overflow-x-hidden selection:bg-[#8A5A2B] selection:text-[#FBF8F3]">
+      {/* Subtle Warm Sand Vignette */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute inset-0 bg-slate-950 z-10 [mask-image:radial-gradient(transparent,white)]" />
-        <Boxes className="opacity-65" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[820px] h-[520px] bg-blue-600/15 blur-[140px] rounded-full z-10" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[820px] h-[520px] bg-[#E9DFCF]/70 blur-[140px] rounded-full" />
       </div>
 
       {/* Top Navigation Bar */}
-      <header className="relative z-30 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-md">
+      <header className="relative z-30 border-b border-[#D9CDB8] bg-[#E9DFCF]/85 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
+            <div className="bg-[#FBF8F3] border border-[#D9CDB8] rounded-xl px-2.5 py-1.5 shadow-xs">
               <img
                 src="/brand/iCardo ERP Logo.svg"
                 alt="iCardo ERP"
                 className="h-5 sm:h-6 w-auto object-contain"
               />
             </div>
-            <span className="hidden sm:inline-block text-xs font-medium text-slate-400 border-l border-slate-800 pl-3">
+            <span className="hidden sm:inline-block text-xs font-medium text-[#7A6A58] border-l border-[#D9CDB8] pl-3">
               Partner & Institutional Onboarding
             </span>
           </Link>
@@ -474,15 +471,15 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
           <div className="flex items-center gap-2 sm:gap-4">
             <Link
               href="/register/school"
-              className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg hover:bg-slate-800/70 transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-[#7A6A58] hover:text-[#2B2118] px-3 py-1.5 rounded-lg hover:bg-[#FBF8F3]/70 transition-colors"
             >
               <span>School Document Wizard</span>
             </Link>
             <Link
               href="/#signin"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 px-3.5 sm:px-4 py-2 rounded-full transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] border border-[#8A5A2B] px-3.5 sm:px-4 py-2 rounded-full transition-colors shadow-xs"
             >
-              <Lock className="w-3.5 h-3.5 text-sky-400" />
+              <Lock className="w-3.5 h-3.5 text-[#E9DFCF]" />
               <span>Sign In</span>
             </Link>
           </div>
@@ -493,28 +490,28 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
       <main className="relative z-20 flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
         {/* Editorial Heading */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/70 border border-blue-800/60 text-[11px] font-semibold text-sky-300 tracking-wide">
-            <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E9DFCF] border border-[#D9CDB8] text-[11px] font-semibold text-[#8A5A2B] tracking-wide">
+            <Sparkles className="w-3.5 h-3.5 text-[#8A5A2B]" />
             <span>FRONTEND ONBOARDING DEMONSTRATION</span>
           </div>
-          <h1 className="font-['Boska',Georgia,serif] font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-[-0.015em] leading-[1.15]">
+          <h1 className="font-['Boska',Georgia,serif] font-normal text-3xl sm:text-4xl md:text-5xl text-[#2B2118] tracking-[-0.015em] leading-[1.15]">
             Register Your{" "}
-            <span className="font-['Atavian','Boska',Georgia,serif] italic font-normal text-[#38bdf8]">
+            <span className="font-['Atavian','Boska',Georgia,serif] italic font-normal text-[#8A5A2B]">
               Workspace
             </span>
           </h1>
-          <p className="font-['Atavian',Georgia,serif] text-sm sm:text-base md:text-lg text-slate-400 leading-relaxed">
+          <p className="font-['Atavian',Georgia,serif] text-sm sm:text-base md:text-lg text-[#7A6A58] leading-relaxed">
             Choose your operational role below to preview the tailored onboarding workflow.
             Submissions run strictly in local demonstration mode.
           </p>
         </div>
 
         {/* Registration Card */}
-        <div className="bg-white text-slate-900 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl shadow-blue-950/50 border border-slate-200/90 space-y-6">
+        <div className="bg-[#FBF8F3] text-[#2B2118] rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 shadow-xl border border-[#D9CDB8] space-y-6">
           {/* Role Selector Tabs */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+              <label className="text-[11px] font-bold text-[#7A6A58] uppercase tracking-wider">
                 1. Select Registration Role
               </label>
               <span
@@ -524,7 +521,7 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 p-1.5 bg-slate-100 rounded-2xl">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 p-1.5 bg-[#E9DFCF] rounded-2xl border border-[#D9CDB8]">
               {ROLES.map((role) => {
                 const Icon = role.icon;
                 const isSelected = selectedRole === role.id;
@@ -535,8 +532,8 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                     onClick={() => handleRoleSwitch(role.id)}
                     className={`py-2.5 px-2 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-center cursor-pointer ${
                       isSelected
-                        ? "bg-white shadow-md ring-2 ring-slate-900 text-slate-950"
-                        : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/60"
+                        ? "bg-[#FBF8F3] shadow-sm ring-2 ring-[#8A5A2B] text-[#2B2118]"
+                        : "text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#FBF8F3]/60"
                     }`}
                   >
                     <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${isSelected ? role.iconColor : ""}`} />
@@ -552,8 +549,8 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
             className={`p-3.5 sm:p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${currentRole.accentBg}`}
           >
             <div className="min-w-0 flex-1">
-              <div className="font-bold text-sm">{currentRole.roleTitle}</div>
-              <div className="text-xs opacity-85 mt-0.5 leading-snug">{currentRole.tagline}</div>
+              <div className="font-bold text-sm text-[#2B2118]">{currentRole.roleTitle}</div>
+              <div className="text-xs text-[#7A6A58] mt-0.5 leading-snug">{currentRole.tagline}</div>
             </div>
 
             {selectedRole !== "admin" && !receipt && (
@@ -562,8 +559,8 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                 onClick={handleFillSample}
                 className={`text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${
                   isSampleFilled
-                    ? "bg-slate-900 text-white"
-                    : "bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-xs"
+                    ? "bg-[#2B2118] text-[#FBF8F3]"
+                    : "bg-[#FBF8F3] hover:bg-[#E9DFCF] text-[#2B2118] border border-[#D9CDB8] shadow-xs"
                 }`}
               >
                 {isSampleFilled ? "Sample Data Filled" : "Fill Sample Info"}
@@ -573,28 +570,28 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
 
           {/* PLATFORM ADMIN: INVITATION / ACCESS-ONLY VIEW */}
           {selectedRole === "admin" ? (
-            <div className="rounded-2xl border border-violet-200 bg-violet-50/60 p-6 sm:p-8 text-center space-y-5">
-              <div className="w-12 h-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center mx-auto shadow-md shadow-violet-600/20">
+            <div className="rounded-2xl border border-[#D9CDB8] bg-[#E9DFCF]/55 p-6 sm:p-8 text-center space-y-5">
+              <div className="w-12 h-12 rounded-2xl bg-[#8A5A2B] text-[#FBF8F3] flex items-center justify-center mx-auto shadow-md">
                 <Shield className="w-6 h-6" />
               </div>
 
               <div className="max-w-lg mx-auto space-y-2">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-violet-100 text-violet-800 border border-violet-200">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E9DFCF] text-[#8A5A2B] border border-[#D9CDB8]">
                   <Lock className="w-3 h-3" />
                   Restricted Governance Access
                 </span>
-                <h2 className="font-['Boska',Georgia,serif] text-2xl sm:text-3xl text-slate-900">
+                <h2 className="font-['Boska',Georgia,serif] text-2xl sm:text-3xl text-[#2B2118]">
                   Invitation & Access-Only Role
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#7A6A58] leading-relaxed">
                   Platform Admin accounts oversee multi-tenant territories, cryptographic keys, and
                   settlement audits across the network. Public self-registration is intentionally
                   disabled for security compliance.
                 </p>
               </div>
 
-              <div className="max-w-md mx-auto bg-white border border-violet-200/80 rounded-2xl p-4 text-left text-xs text-slate-600 space-y-2">
-                <div className="font-bold text-slate-900">How authorized HQ staff onboard:</div>
+              <div className="max-w-md mx-auto bg-[#FBF8F3] border border-[#D9CDB8] rounded-2xl p-4 text-left text-xs text-[#7A6A58] space-y-2">
+                <div className="font-bold text-[#2B2118]">How authorized HQ staff onboard:</div>
                 <ul className="space-y-1.5 list-disc list-inside text-[11.5px]">
                   <li>Two-person approval from existing Operations HQ Directors.</li>
                   <li>Cryptographic invite link issued to an `@idcardo.internal` identity.</li>
@@ -605,14 +602,14 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
               <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link
                   href="/auth/invite/INV-DEMO-2026"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-violet-600 hover:bg-violet-700 rounded-xl shadow-sm transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] rounded-xl shadow-sm transition-colors"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                   <span>Preview Invite Acceptance Flow</span>
                 </Link>
                 <Link
                   href="/#signin"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#2B2118] bg-[#FBF8F3] border border-[#D9CDB8] hover:bg-[#E9DFCF] rounded-xl transition-colors"
                 >
                   <span>Go to Sign In</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -621,56 +618,56 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
             </div>
           ) : receipt ? (
             /* MOCK SUBMISSION SUCCESS RECEIPT */
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 sm:p-8 text-center space-y-5">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <div className="rounded-2xl border border-[#D9CDB8] bg-[#E9DFCF]/45 p-6 sm:p-8 text-center space-y-5">
+              <div className="w-14 h-14 rounded-full bg-[#E9DFCF] text-[#4E6E58] flex items-center justify-center mx-auto border border-[#D9CDB8]">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
 
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#E9DFCF] text-[#B5651D] border border-[#D9CDB8]">
                   <Info className="w-3 h-3" />
                   Mock Demo Submission • No Real Account Created
                 </span>
-                <h2 className="font-['Boska',Georgia,serif] text-2xl sm:text-3xl text-slate-900 pt-1">
+                <h2 className="font-['Boska',Georgia,serif] text-2xl sm:text-3xl text-[#2B2118] pt-1">
                   Onboarding Request Preview Ready
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600">
+                <p className="text-xs sm:text-sm text-[#7A6A58]">
                   Demo Reference:{" "}
-                  <span className="font-mono font-bold text-slate-900">{receipt.referenceId}</span>{" "}
+                  <span className="font-mono font-bold text-[#2B2118]">{receipt.referenceId}</span>{" "}
                   • {receipt.submittedAt}
                 </p>
               </div>
 
               {/* Submitted Summary Table */}
-              <div className="max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 text-left text-xs space-y-2.5 shadow-xs">
-                <div className="flex justify-between gap-4 pb-2 border-b border-slate-100">
-                  <span className="text-slate-500">Selected Role</span>
-                  <span className="font-bold text-slate-900">{currentRole.roleTitle}</span>
+              <div className="max-w-lg mx-auto bg-[#FBF8F3] border border-[#D9CDB8] rounded-2xl p-4 sm:p-5 text-left text-xs space-y-2.5 shadow-xs">
+                <div className="flex justify-between gap-4 pb-2 border-b border-[#D9CDB8]">
+                  <span className="text-[#7A6A58]">Selected Role</span>
+                  <span className="font-bold text-[#2B2118]">{currentRole.roleTitle}</span>
                 </div>
                 {Object.entries(receipt.payload)
                   .filter(([key, val]) => key !== "password" && key !== "confirmPassword" && String(val || "").trim() !== "")
                   .slice(0, 6)
                   .map(([key, val]) => (
                     <div key={key} className="flex justify-between gap-4">
-                      <span className="text-slate-500 capitalize">
+                      <span className="text-[#7A6A58] capitalize">
                         {key.replace(/([A-Z])/g, " $1")}
                       </span>
-                      <span className="font-semibold text-slate-800 text-right truncate max-w-[240px]">
+                      <span className="font-semibold text-[#2B2118] text-right truncate max-w-[240px]">
                         {String(val)}
                       </span>
                     </div>
                   ))}
                 {receipt.territoryPreview && (
-                  <div className="pt-2 mt-2 border-t border-slate-100 flex items-start justify-between gap-3">
-                    <span className="text-slate-500">Territory Check</span>
-                    <span className="font-semibold text-blue-700 text-right">
+                  <div className="pt-2 mt-2 border-t border-[#D9CDB8] flex items-start justify-between gap-3">
+                    <span className="text-[#7A6A58]">Territory Check</span>
+                    <span className="font-semibold text-[#8A5A2B] text-right">
                       {receipt.territoryPreview.resellerName} ({receipt.territoryPreview.level})
                     </span>
                   </div>
                 )}
               </div>
 
-              <p className="text-[11.5px] text-slate-500 max-w-md mx-auto leading-relaxed">
+              <p className="text-[11.5px] text-[#7A6A58] max-w-md mx-auto leading-relaxed">
                 This is a frontend demonstration preview only—no account or database entry was
                 created. You can evaluate the workspace immediately from the Sign In portal using
                 demo credentials.
@@ -681,20 +678,20 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                   <>
                     <Link
                       href="/school/onboarding"
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-colors"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] rounded-xl shadow-sm transition-colors"
                     >
                       <span>Start School Guided Setup</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <Link
                       href="/admin/schools"
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-xl shadow-sm transition-colors"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#FBF8F3] bg-[#B5651D] hover:bg-[#8A5A2B] rounded-xl shadow-sm transition-colors"
                     >
                       <span>Approve in Platform Admin Queue</span>
                     </Link>
                     <Link
                       href="/#signin"
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#2B2118] bg-[#FBF8F3] border border-[#D9CDB8] hover:bg-[#E9DFCF] rounded-xl transition-colors"
                     >
                       <span>Sign In with Created Password</span>
                     </Link>
@@ -702,7 +699,7 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                 ) : (
                   <Link
                     href="/#signin"
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-sm transition-colors"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] rounded-xl shadow-sm transition-colors"
                   >
                     <span>Proceed to Sign In Portal</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -711,7 +708,7 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#2B2118] bg-[#FBF8F3] border border-[#D9CDB8] hover:bg-[#E9DFCF] rounded-xl transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset Form</span>
@@ -722,13 +719,13 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
             /* MULTI-STEP ROLE REGISTRATION FORM */
             <form onSubmit={handleNextOrSubmit} noValidate className="space-y-6">
               {/* Step Progress Bar */}
-              <div className="space-y-3 pb-4 border-b border-slate-100">
+              <div className="space-y-3 pb-4 border-b border-[#D9CDB8]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A2B]">
                       Step {step} of {currentRole.steps.length}
                     </span>
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                    <h2 className="text-base sm:text-lg font-bold text-[#2B2118]">
                       {currentRole.steps[step - 1]}
                     </h2>
                   </div>
@@ -743,17 +740,17 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                           <span
                             className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                               isActive
-                                ? "bg-slate-900 text-white"
+                                ? "bg-[#8A5A2B] text-[#FBF8F3]"
                                 : isDone
-                                ? "bg-emerald-600 text-white"
-                                : "bg-slate-100 text-slate-400"
+                                ? "bg-[#4E6E58] text-[#FBF8F3]"
+                                : "bg-[#E9DFCF] text-[#7A6A58]"
                             }`}
                           >
                             {isDone ? "✓" : num}
                           </span>
                           <span
                             className={`hidden md:inline text-xs font-semibold ${
-                              isActive ? "text-slate-900" : "text-slate-400"
+                              isActive ? "text-[#2B2118]" : "text-[#7A6A58]"
                             }`}
                           >
                             {label}
@@ -764,9 +761,9 @@ export default function MultiRoleRegistration({ initialRole = "school" }) {
                   </div>
                 </div>
 
-                <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-[#E9DFCF] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-blue-600 transition-all duration-300 rounded-full"
+                    className="h-full bg-[#8A5A2B] transition-all duration-300 rounded-full"
                     style={{ width: `${(step / currentRole.steps.length) * 100}%` }}
                   />
                 </div>
@@ -940,8 +937,8 @@ function Field({
   const inputId = `reg-${name}`;
   return (
     <div className={className}>
-      <label htmlFor={inputId} className="block text-xs font-semibold text-slate-700 mb-1.5">
-        {label} {required && <span className="text-rose-500">*</span>}
+      <label htmlFor={inputId} className="block text-xs font-semibold text-[#2B2118] mb-1.5">
+        {label} {required && <span className="text-[#A84A3A]">*</span>}
       </label>
       <input
         id={inputId}
@@ -951,15 +948,15 @@ function Field({
         onChange={(e) => onChange(name, e.target.value)}
         placeholder={placeholder}
         aria-invalid={Boolean(error)}
-        className={`w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:outline-none focus:ring-2 ${
+        className={`w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm text-[#2B2118] placeholder:text-[#7A6A58]/70 transition-all focus:outline-none focus:ring-2 ${
           mono ? "font-mono" : ""
         } ${
           error
-            ? "bg-rose-50/40 border-rose-400 focus:ring-rose-400"
-            : "bg-slate-50 border-slate-200 focus:ring-blue-500 focus:bg-white"
+            ? "bg-[#F5E4E1]/60 border-[#A84A3A] focus:ring-[#A84A3A]"
+            : "bg-[#F6F1E9] border-[#D9CDB8] focus:ring-[#8A5A2B]/40 focus:bg-[#FBF8F3]"
         }`}
       />
-      {error && <p className="mt-1 text-[11px] font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-1 text-[11px] font-medium text-[#A84A3A]">{error}</p>}
     </div>
   );
 }
@@ -1083,13 +1080,13 @@ function SchoolFormFields({ step, values, errors, onChange, territoryPreview }) 
       </div>
 
       {territoryPreview && (
-        <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 flex items-start gap-2.5 text-xs text-blue-950">
-          <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-xl bg-[#E9DFCF] border border-[#D9CDB8] flex items-start gap-2.5 text-xs text-[#2B2118]">
+          <MapPin className="w-4 h-4 text-[#8A5A2B] shrink-0 mt-0.5" />
           <div>
             <div className="font-bold">
               Territory Routing Preview ({territoryPreview.level})
             </div>
-            <div className="text-[11px] text-blue-800 mt-0.5">
+            <div className="text-[11px] text-[#7A6A58] mt-0.5">
               {territoryPreview.explanation}
             </div>
           </div>

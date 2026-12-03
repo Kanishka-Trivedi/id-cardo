@@ -29,11 +29,11 @@ import {
 } from "lucide-react";
 
 const ROLE_ACCENTS = {
-  admin: { border: "border-l-violet-600", badge: "violet" },
-  school: { border: "border-l-blue-600", badge: "info" },
-  teacher: { border: "border-l-cyan-600", badge: "cyan" },
-  reseller: { border: "border-l-amber-600", badge: "warning" },
-  plant: { border: "border-l-emerald-600", badge: "success" },
+  admin: { border: "border-l-[#8A5A2B]", badge: "secondary" },
+  school: { border: "border-l-[#8A5A2B]", badge: "secondary" },
+  teacher: { border: "border-l-[#B5651D]", badge: "warning" },
+  reseller: { border: "border-l-[#B5651D]", badge: "warning" },
+  plant: { border: "border-l-[#4E6E58]", badge: "success" },
 };
 
 /**
@@ -70,7 +70,7 @@ export default function NextActionBanner({ role = "school" }) {
 
   return (
     <>
-      <Card className={`border-l-4 ${accent.border} bg-[#FAF6F0] border-[#DFD2C1]`}>
+      <Card className={`border-l-4 ${accent.border} bg-[#FBF8F3] border-[#D9CDB8]`}>
         <CardContent className="p-4 sm:p-5 space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* Left: Status, Title, Explanation, Responsible Role */}
@@ -173,12 +173,12 @@ export default function NextActionBanner({ role = "school" }) {
                           onClick={() => switchScenario(sc.id)}
                           className={`w-full text-left p-2 rounded-xl border text-xs transition-colors cursor-pointer ${
                             workflowState.scenario === sc.id
-                              ? "bg-slate-900 text-white border-slate-900"
-                              : "bg-[#FAF6F0] hover:bg-[#F3ECE1] border-[#E6DACB] text-slate-800"
+                              ? "bg-[#2B2118] text-[#FBF8F3] border-[#2B2118]"
+                              : "bg-[#FBF8F3] hover:bg-[#E9DFCF] border-[#D9CDB8] text-[#2B2118]"
                           }`}
                         >
                           <div className="font-semibold">{sc.label}</div>
-                          <div className={`text-[10px] mt-0.5 ${workflowState.scenario === sc.id ? "text-slate-300" : "text-slate-500"}`}>
+                          <div className={`text-[10px] mt-0.5 ${workflowState.scenario === sc.id ? "text-[#E9DFCF]" : "text-[#7A6A58]"}`}>
                             {sc.desc}
                           </div>
                         </button>
@@ -191,17 +191,17 @@ export default function NextActionBanner({ role = "school" }) {
           </div>
 
           {/* Progress Strip */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-[#EDE3D6]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2 border-t border-[#D9CDB8]">
             <div className="flex-1 space-y-1">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-slate-700">
+                <span className="font-semibold text-[#7A6A58]">
                   {role === "school" && !workflowState.schoolSetupComplete
                     ? `School Onboarding Progress (${onboardingProgress.completed} of ${onboardingProgress.total} steps)`
                     : activeOrder
                     ? `Order ${activeOrder.id} Lifecycle Progress`
                     : "Overall Workflow Progress"}
                 </span>
-                <span className="font-bold text-slate-950 tabular-nums">
+                <span className="font-bold text-[#2B2118] tabular-nums">
                   {nextAction.progress}%
                 </span>
               </div>
@@ -211,7 +211,7 @@ export default function NextActionBanner({ role = "school" }) {
             {nextAction.secondaryRoute && nextAction.secondaryLabel && (
               <Link
                 href={nextAction.secondaryRoute}
-                className="text-xs font-semibold text-blue-700 hover:underline shrink-0"
+                className="text-xs font-semibold text-[#8A5A2B] hover:text-[#B5651D] hover:underline shrink-0"
               >
                 {nextAction.secondaryLabel} →
               </Link>

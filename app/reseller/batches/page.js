@@ -128,12 +128,12 @@ export default function ResellerBatchesPage() {
             </div>
             <div className="text-[10px] text-emerald-600 mt-0.5">Ready for plant order</div>
           </div>
-          <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm">
-            <div className="text-[11px] font-medium text-indigo-700">Sent to Plant Hub</div>
-            <div className="text-xl font-bold text-indigo-800 mt-1">
+          <div className="p-4 bg-[#FBF8F3] border border-[#D9CDB8] rounded-xl shadow-sm">
+            <div className="text-[11px] font-medium text-[#8A5A2B]">Sent to Plant Hub</div>
+            <div className="text-xl font-bold text-[#2B2118] mt-1">
               {batches.filter((b) => b.status === "sent_to_plant").length}
             </div>
-            <div className="text-[10px] text-indigo-600 mt-0.5">Active print queue</div>
+            <div className="text-[10px] text-[#7A6A58] mt-0.5">Active print queue</div>
           </div>
         </div>
 

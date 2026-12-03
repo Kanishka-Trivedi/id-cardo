@@ -148,13 +148,13 @@ export default function ResellerListTable({
                   <td className="py-3.5 px-4 max-w-xs">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-slate-900 text-sm group-hover:text-violet-600 transition-colors">
+                        <span className="font-bold text-[#2B2118] text-sm group-hover:text-[#8A5A2B] transition-colors">
                           {reseller.name}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="font-mono text-[11px] font-bold text-violet-700 bg-violet-50 px-1.5 py-0.2 rounded border border-violet-200">
+                        <span className="font-mono text-[11px] font-bold text-[#8A5A2B] bg-[#E9DFCF] px-1.5 py-0.2 rounded border border-[#D9CDB8]">
                           {reseller.id}
                         </span>
                         <span className="text-[11px] text-slate-500 font-medium truncate">
@@ -171,8 +171,8 @@ export default function ResellerListTable({
                   {/* Primary Territory & PINs */}
                   <td className="py-3.5 px-4 text-xs text-slate-600 max-w-xs">
                     <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 font-medium text-slate-800">
-                        <MapPin className="w-3.5 h-3.5 text-violet-500 shrink-0" />
+                      <div className="flex items-center gap-1.5 font-medium text-[#2B2118]">
+                        <MapPin className="w-3.5 h-3.5 text-[#8A5A2B] shrink-0" />
                         <span className="truncate">{reseller.territory.description}</span>
                       </div>
                       <div className="flex items-center gap-1.5 flex-wrap">
@@ -199,8 +199,8 @@ export default function ResellerListTable({
                     <span
                       className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold font-mono ${
                         reseller.activeOrdersCount > 0
-                          ? "bg-violet-50 text-violet-700 border border-violet-200"
-                          : "bg-slate-100 text-slate-500"
+                          ? "bg-[#E9DFCF] text-[#8A5A2B] border border-[#D9CDB8]"
+                          : "bg-[#E9DFCF]/50 text-[#7A6A58]"
                       }`}
                     >
                       {reseller.activeOrdersCount}
@@ -267,7 +267,7 @@ export default function ResellerListTable({
                         variant="ghost"
                         size="sm"
                         onClick={() => onSelectReseller?.(reseller)}
-                        className="text-xs text-slate-600 hover:text-violet-600"
+                        className="text-xs text-[#7A6A58] hover:text-[#8A5A2B]"
                       >
                         Dossier
                       </Button>

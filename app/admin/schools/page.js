@@ -237,7 +237,7 @@ export default function AdminSchoolsPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           <Card
             className={`p-4 cursor-pointer hover:shadow-xs transition-all ${
-              activeTab === "all" ? "ring-2 ring-violet-500 bg-violet-50/10" : ""
+              activeTab === "all" ? "ring-2 ring-[#8A5A2B] bg-[#E9DFCF]/45" : ""
             }`}
             onClick={() => setActiveTab("all")}
           >
@@ -248,7 +248,7 @@ export default function AdminSchoolsPage() {
 
           <Card
             className={`p-4 cursor-pointer hover:shadow-xs transition-all ${
-              activeTab === "verification" ? "ring-2 ring-violet-500 bg-violet-50/10" : ""
+              activeTab === "verification" ? "ring-2 ring-[#8A5A2B] bg-[#E9DFCF]/45" : ""
             }`}
             onClick={() => setActiveTab("verification")}
           >
@@ -262,7 +262,7 @@ export default function AdminSchoolsPage() {
 
           <Card
             className={`p-4 cursor-pointer hover:shadow-xs transition-all ${
-              activeTab === "unassigned" ? "ring-2 ring-violet-500 bg-violet-50/10" : ""
+              activeTab === "unassigned" ? "ring-2 ring-[#8A5A2B] bg-[#E9DFCF]/45" : ""
             }`}
             onClick={() => setActiveTab("unassigned")}
           >
@@ -321,7 +321,7 @@ export default function AdminSchoolsPage() {
                   placeholder="Search name, UDISE, city..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="text-xs sm:text-sm pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500 w-48 sm:w-64"
+                  className="text-xs sm:text-sm pl-9 pr-3 py-1.5 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] focus:outline-none focus:ring-2 focus:ring-[#8A5A2B] w-48 sm:w-64"
                 />
               </div>
 
@@ -381,7 +381,7 @@ export default function AdminSchoolsPage() {
                       }}
                     >
                       <td className="py-3.5 px-4">
-                        <div className="font-bold text-slate-900 group-hover:text-violet-600 transition-colors">
+                        <div className="font-bold text-[#2B2118] group-hover:text-[#8A5A2B] transition-colors">
                           {school.name}
                         </div>
                         <div className="text-[11px] font-mono text-slate-500 mt-0.5 flex items-center gap-2">
@@ -403,8 +403,8 @@ export default function AdminSchoolsPage() {
                       <td className="py-3.5 px-4 text-xs">
                         {school.assignedResellerId ? (
                           <div>
-                            <div className="font-semibold text-slate-800">{school.assignedResellerName}</div>
-                            <div className="font-mono text-[10px] text-violet-700 bg-violet-50 px-1 py-0.2 rounded w-fit mt-0.5">
+                            <div className="font-semibold text-[#2B2118]">{school.assignedResellerName}</div>
+                            <div className="font-mono text-[10px] text-[#8A5A2B] bg-[#E9DFCF] px-1.5 py-0.5 rounded w-fit mt-0.5 border border-[#D9CDB8]">
                               {school.assignedResellerId}
                             </div>
                           </div>
@@ -457,7 +457,7 @@ export default function AdminSchoolsPage() {
                             <Button
                               variant="primary"
                               size="sm"
-                              className="bg-violet-600 hover:bg-violet-700 text-xs"
+                              className="text-xs"
                               onClick={() => setReassignModalTarget(school)}
                             >
                               Allocate Reseller
@@ -468,7 +468,7 @@ export default function AdminSchoolsPage() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-xs text-slate-500 hover:text-violet-600"
+                              className="text-xs text-[#7A6A58] hover:text-[#8A5A2B]"
                               onClick={() => setReassignModalTarget(school)}
                             >
                               Reassign
@@ -495,10 +495,10 @@ export default function AdminSchoolsPage() {
           <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
             <div className="w-screen max-w-xl bg-white shadow-2xl border-l border-slate-200 flex flex-col animate-in slide-in-from-right duration-200">
               {/* Header */}
-              <div className="px-6 py-5 bg-slate-900 text-white shrink-0">
+              <div className="px-6 py-5 bg-[#2B2118] text-[#FBF8F3] shrink-0">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <span className="font-mono text-xs font-bold text-violet-300 bg-violet-950/80 px-2 py-0.5 rounded border border-violet-700/80">
+                    <span className="font-mono text-xs font-bold text-[#E9DFCF] bg-[#8A5A2B] px-2 py-0.5 rounded border border-[#B5651D]/50">
                       UDISE: {selectedSchool.udise}
                     </span>
                     <h2 className="text-lg font-bold text-white tracking-tight">{selectedSchool.name}</h2>
@@ -540,28 +540,28 @@ export default function AdminSchoolsPage() {
                 </div>
 
                 {/* Reseller Territory Mapping */}
-                <div className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-2">
-                  <div className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-violet-600" />
+                <div className="p-3.5 bg-[#FBF8F3] rounded-xl border border-[#D9CDB8] space-y-2">
+                  <div className="font-bold text-[#2B2118] text-xs flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-[#8A5A2B]" />
                     Territory Allocation
                   </div>
-                  <div className="text-xs text-slate-600">
-                    Assigned Partner: <strong className="text-slate-900">{selectedSchool.assignedResellerName}</strong>
+                  <div className="text-xs text-[#7A6A58]">
+                    Assigned Partner: <strong className="text-[#2B2118]">{selectedSchool.assignedResellerName}</strong>
                   </div>
-                  <div className="text-xs text-slate-600">
-                    Allocation Rule: <span className="font-mono text-slate-700">{selectedSchool.allocationType}</span>
+                  <div className="text-xs text-[#7A6A58]">
+                    Allocation Rule: <span className="font-mono text-[#2B2118]">{selectedSchool.allocationType}</span>
                   </div>
                 </div>
 
                 {/* Uploaded Affiliation Document */}
-                <div className="p-3.5 bg-violet-50/60 rounded-xl border border-violet-200 space-y-2">
-                  <div className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                    <FileText className="w-4 h-4 text-violet-700" />
+                <div className="p-3.5 bg-[#E9DFCF]/60 rounded-xl border border-[#D9CDB8] space-y-2">
+                  <div className="font-bold text-[#2B2118] text-xs flex items-center gap-1.5">
+                    <FileText className="w-4 h-4 text-[#8A5A2B]" />
                     Uploaded Government Recognition Document
                   </div>
-                  <div className="flex items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 text-xs">
-                    <span className="font-mono text-slate-700 truncate">{selectedSchool.certificateDoc}</span>
-                    <Button variant="ghost" size="sm" className="text-violet-600 hover:text-violet-700">
+                  <div className="flex items-center justify-between bg-[#FBF8F3] p-2.5 rounded-lg border border-[#D9CDB8] text-xs">
+                    <span className="font-mono text-[#2B2118] truncate">{selectedSchool.certificateDoc}</span>
+                    <Button variant="ghost" size="sm" className="text-[#8A5A2B] hover:text-[#B5651D]">
                       View Document
                     </Button>
                   </div>
@@ -658,7 +658,7 @@ export default function AdminSchoolsPage() {
                 <select
                   value={reassignResellerId}
                   onChange={(e) => setReassignResellerId(e.target.value)}
-                  className="w-full p-2.5 rounded-lg border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full p-2.5 rounded-lg border border-[#D9CDB8] text-xs bg-[#FBF8F3] focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
                   required
                 >
                   <option value="">-- Choose Authorized Reseller --</option>
@@ -671,20 +671,20 @@ export default function AdminSchoolsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 text-xs">
-                  Operational Reason for Reassignment <span className="text-rose-500">*</span>
+                <label className="font-semibold text-[#2B2118] text-xs">
+                  Operational Reason for Reassignment <span className="text-[#A84A3A]">*</span>
                 </label>
                 <textarea
                   rows={3}
                   placeholder="e.g. Territory boundary realignment requested by school principal; or resolving unassigned fallback queue."
                   value={reassignReason}
                   onChange={(e) => setReassignReason(e.target.value)}
-                  className="w-full p-2.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full p-2.5 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] text-xs focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
                   required
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#D9CDB8]">
                 <Button variant="ghost" size="sm" type="button" onClick={() => setReassignModalTarget(null)}>
                   Cancel
                 </Button>
@@ -692,7 +692,6 @@ export default function AdminSchoolsPage() {
                   variant="primary"
                   size="sm"
                   type="submit"
-                  className="bg-violet-600 hover:bg-violet-700"
                   disabled={!reassignResellerId || !reassignReason.trim()}
                 >
                   Confirm Reassignment
