@@ -19,7 +19,7 @@ import {
   ShieldCheck,
   ArrowRight,
   ExternalLink,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function ShipmentTrackingContent() {
   const searchParams = useSearchParams();
@@ -115,34 +115,34 @@ function ShipmentTrackingContent() {
   };
 
   return (
-    <AppShell currentRole="reseller">
+    <AppShell role="reseller">
       <PageContainer
         title="Consignment Tracking"
         subtitle="Real-time courier telematics via BlueDart Express logistics integration for manufactured ID card consignments"
       >
         {/* Search AWB Bar */}
-        <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3">
           <form onSubmit={handleSearch} className="flex items-center gap-2 w-full sm:w-96">
             <div className="relative flex-1">
-              <Truck className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <Truck className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-2.5" />
               <input
                 type="text"
                 placeholder="Enter BlueDart Air Waybill (e.g. BLD-90281921)..."
                 value={awbInput}
                 onChange={(e) => setAwbInput(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500 font-mono"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 font-mono"
               />
             </div>
             <button
               type="submit"
-              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-amber-600 rounded-lg hover:bg-amber-700 shadow-sm"
+              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] rounded-lg hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs"
             >
               Track
             </button>
           </form>
 
           {/* Quick AWB Switcher */}
-          <div className="flex items-center gap-2 text-xs text-slate-500">
+          <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
             <span>Quick Select:</span>
             <button
               onClick={() => {
@@ -159,7 +159,7 @@ function ShipmentTrackingContent() {
                 setAwbInput("BLD-89110294");
                 setActiveAwb("BLD-89110294");
               }}
-              className="font-mono text-slate-600 hover:underline"
+              className="font-mono text-[var(--text-secondary)] hover:underline"
             >
               BLD-89110294 (Springdales)
             </button>
@@ -167,16 +167,16 @@ function ShipmentTrackingContent() {
         </div>
 
         {/* Consignment Status Banner Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-6 shadow-2xs space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold text-slate-900">{shipment.awb}</span>
-                <span className="text-xs text-slate-500">({shipment.carrier})</span>
+                <span className="font-mono text-sm font-bold text-[var(--text-primary)]">{shipment.awb}</span>
+                <span className="text-xs text-[var(--text-muted)]">({shipment.carrier})</span>
               </div>
-              <div className="text-xs text-slate-600 mt-1 flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                <span>Destination: <strong className="text-slate-800">{shipment.schoolName}</strong></span>
+              <div className="text-xs text-[var(--text-secondary)] mt-1 flex items-center gap-1.5">
+                <Building2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                <span>Destination: <strong className="text-[var(--text-primary)]">{shipment.schoolName}</strong></span>
               </div>
             </div>
 
@@ -185,43 +185,43 @@ function ShipmentTrackingContent() {
                 status={shipment.status === "delivered" ? "approved" : "active"}
                 label={shipment.statusLabel}
               />
-              <div className="text-xs text-amber-800 font-semibold mt-1">
+              <div className="text-xs text-[var(--text-secondary)] font-semibold mt-1">
                 {shipment.estimatedDelivery}
               </div>
             </div>
           </div>
 
           {/* Consignment Meta Information */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs bg-[var(--bg-workspace)] p-4 rounded-xl border border-[var(--border-subtle)]">
             <div>
-              <div className="text-slate-500 font-medium">Origin Facility:</div>
-              <div className="font-semibold text-slate-800 mt-0.5">{shipment.origin}</div>
+              <div className="text-[var(--text-muted)] font-medium">Origin Facility:</div>
+              <div className="font-semibold text-[var(--text-primary)] mt-0.5">{shipment.origin}</div>
             </div>
             <div>
-              <div className="text-slate-500 font-medium">Delivery Destination:</div>
-              <div className="font-semibold text-slate-800 mt-0.5">{shipment.destination}</div>
+              <div className="text-[var(--text-muted)] font-medium">Delivery Destination:</div>
+              <div className="font-semibold text-[var(--text-primary)] mt-0.5">{shipment.destination}</div>
             </div>
             <div>
-              <div className="text-slate-500 font-medium">Package Weight & Volume:</div>
-              <div className="font-semibold text-slate-800 mt-0.5">{shipment.packageWeight}</div>
+              <div className="text-[var(--text-muted)] font-medium">Package Weight & Volume:</div>
+              <div className="font-semibold text-[var(--text-primary)] mt-0.5">{shipment.packageWeight}</div>
             </div>
           </div>
 
           {/* Courier Rider Callout if out for delivery */}
           {shipment.riderName && (
-            <div className="p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-between text-xs text-amber-900">
+            <div className="p-3.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl flex items-center justify-between text-xs text-[var(--text-primary)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-full bg-[#18181B] dark:bg-[#2C303A] text-white flex items-center justify-center font-semibold">
                   RK
                 </div>
                 <div>
-                  <div className="font-bold">Assigned Delivery Associate: {shipment.riderName}</div>
-                  <div className="text-[11px] text-amber-800">Vehicle: BlueDart Smart Courier Van #DL-1VA-9901</div>
+                  <div className="font-semibold">Assigned Delivery Associate: {shipment.riderName}</div>
+                  <div className="text-[11px] text-[var(--text-muted)]">Vehicle: BlueDart Smart Courier Van #DL-1VA-9901</div>
                 </div>
               </div>
               <a
                 href={`tel:${shipment.riderPhone}`}
-                className="inline-flex items-center gap-1 px-3 py-1.5 bg-white text-amber-700 border border-amber-300 font-semibold rounded-lg hover:bg-amber-50 shadow-sm"
+                className="inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-subtle)] font-medium rounded-lg hover:bg-[var(--bg-hover)] shadow-2xs transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Call {shipment.riderPhone}</span>
@@ -231,18 +231,18 @@ function ShipmentTrackingContent() {
 
           {/* Checkpoint Timeline */}
           <div className="space-y-4">
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+            <h4 className="text-sm font-semibold text-[var(--text-primary)]">
               Transit Progress & Electronic Checkpoints
             </h4>
 
-            <div className="space-y-4 border-l-2 border-slate-200 ml-3 pl-4">
+            <div className="space-y-4 border-l-2 border-[var(--border-subtle)] ml-3 pl-4">
               {shipment.checkpoints.map((cp, idx) => (
                 <div key={idx} className="relative">
-                  <div className="absolute -left-[23px] top-0 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-white" />
+                  <div className="absolute -left-[23px] top-0 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-[var(--bg-card)]" />
                   <div className="text-xs">
-                    <div className="font-bold text-slate-800">{cp.status}</div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">
-                      {cp.time} • <span className="font-medium text-slate-600">{cp.location}</span>
+                    <div className="font-bold text-[var(--text-primary)]">{cp.status}</div>
+                    <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      {cp.time} • <span className="font-medium text-[var(--text-secondary)]">{cp.location}</span>
                     </div>
                   </div>
                 </div>
@@ -252,7 +252,7 @@ function ShipmentTrackingContent() {
 
           {/* Signed POD if Delivered */}
           {shipment.signedBy && (
-            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-900">
+            <div className="p-4 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl flex items-center justify-between text-xs text-[var(--text-primary)]">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                 <div>
@@ -262,7 +262,7 @@ function ShipmentTrackingContent() {
               </div>
               <button
                 onClick={() => alert("Downloading signed BlueDart digital manifest POD")}
-                className="px-3 py-1.5 bg-white text-emerald-800 border border-emerald-300 font-semibold rounded-lg hover:bg-emerald-100"
+                className="px-3 py-1.5 bg-[var(--bg-card)] text-emerald-800 border border-emerald-300 font-semibold rounded-lg hover:bg-emerald-100"
               >
                 Download Signed POD
               </button>
@@ -278,8 +278,8 @@ export default function ResellerShipmentTrackingPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
-          <div className="text-xs font-semibold text-slate-400">Loading tracking data...</div>
+        <div className="min-h-screen bg-[var(--bg-workspace)] flex items-center justify-center p-8">
+          <div className="text-xs font-semibold text-[var(--text-muted)]">Loading tracking data...</div>
         </div>
       }
     >

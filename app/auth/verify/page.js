@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, ArrowRight, ArrowLeft, KeyRound, RefreshCw, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, ArrowRight, ArrowLeft, KeyRound, RefreshCw, CheckCircle2 } from "@/components/ui/icons";
 
 export default function OtpVerificationPage() {
   const router = useRouter();
@@ -39,34 +39,34 @@ export default function OtpVerificationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F1E9] text-[#2B2118] flex flex-col justify-between p-4">
+    <div className="min-h-screen bg-[var(--bg-workspace)] text-[var(--text-primary)] flex flex-col justify-between p-4">
       <header className="max-w-md mx-auto w-full pt-8 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-xs text-[#7A6A58] hover:text-[#2B2118]">
+        <Link href="/signin" className="flex items-center gap-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]">
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Sign In</span>
         </Link>
-        <span className="font-extrabold text-[#2B2118] text-sm">ID Cardo Auth</span>
+        <span className="font-extrabold text-[var(--text-primary)] text-sm">ID Cardo Auth</span>
       </header>
 
       <main className="max-w-md mx-auto w-full py-8">
-        <div className="bg-[#FBF8F3] text-[#2B2118] rounded-3xl p-6 sm:p-8 shadow-xl border border-[#D9CDB8] text-center space-y-6">
-          <div className="w-12 h-12 bg-[#E9DFCF] text-[#B5651D] rounded-full flex items-center justify-center mx-auto border border-[#D9CDB8]">
+        <div className="bg-[var(--bg-card)] text-[var(--text-primary)] rounded-3xl p-6 sm:p-8 shadow-xl border border-[var(--border-subtle)] text-center space-y-6">
+          <div className="w-12 h-12 bg-[var(--bg-secondary)] text-amber-700 dark:text-amber-400 rounded-full flex items-center justify-center mx-auto border border-[var(--border-subtle)]">
             <KeyRound className="w-6 h-6" />
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-lg font-bold text-[#2B2118]">Two-Factor Authentication</h1>
-            <p className="text-xs text-[#7A6A58]">
+            <h1 className="text-lg font-bold text-[var(--text-primary)]">Two-Factor Authentication</h1>
+            <p className="text-xs text-[var(--text-muted)]">
               Enter the 6-digit verification code sent to your registered official phone and email:
             </p>
-            <div className="font-mono text-xs font-semibold text-[#2B2118]">
+            <div className="font-mono text-xs font-semibold text-[var(--text-primary)]">
               d***@dpsrkp.net (+91 98110 *****)
             </div>
           </div>
 
           {success ? (
-            <div className="p-4 bg-[#E9DFCF] border border-[#D9CDB8] rounded-xl flex items-center justify-center gap-2 text-xs font-bold text-[#4E6E58] animate-pulse">
-              <CheckCircle2 className="w-4 h-4 text-[#4E6E58]" />
+            <div className="p-4 bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-xl flex items-center justify-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 animate-pulse">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>Identity Verified! Redirecting to dashboard...</span>
             </div>
           ) : (
@@ -80,20 +80,20 @@ export default function OtpVerificationPage() {
                     maxLength={1}
                     value={digit}
                     onChange={(e) => handleDigitChange(idx, e.target.value)}
-                    className="w-11 h-12 text-center text-lg font-mono font-bold bg-[#F6F1E9] border border-[#D9CDB8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/40 focus:bg-[#FBF8F3] text-[#2B2118] shadow-inner"
+                    className="w-11 h-12 text-center text-lg font-mono font-bold bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:bg-[var(--bg-card)] text-[var(--text-primary)] shadow-inner"
                   />
                 ))}
               </div>
 
-              <div className="text-xs text-[#7A6A58] flex items-center justify-center gap-1">
+              <div className="text-xs text-[var(--text-muted)] flex items-center justify-center gap-1">
                 <span>Didn&apos;t receive code?</span>
                 {timer > 0 ? (
-                  <span className="font-mono font-semibold text-[#2B2118]">Resend in {timer}s</span>
+                  <span className="font-mono font-semibold text-[var(--text-primary)]">Resend in {timer}s</span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setTimer(45)}
-                    className="font-semibold text-[#8A5A2B] hover:text-[#B5651D] hover:underline flex items-center gap-1 cursor-pointer"
+                    className="font-semibold text-[var(--text-primary)] hover:text-[var(--text-primary)] hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <RefreshCw className="w-3 h-3" />
                     <span>Resend OTP</span>
@@ -104,7 +104,7 @@ export default function OtpVerificationPage() {
               <button
                 type="submit"
                 disabled={verifying}
-                className="w-full py-2.5 px-4 bg-[#8A5A2B] hover:bg-[#B5651D] text-[#FBF8F3] font-bold rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-bold rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 <span>{verifying ? "Verifying Code..." : "Verify & Launch Session"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -114,7 +114,7 @@ export default function OtpVerificationPage() {
         </div>
       </main>
 
-      <footer className="text-center text-xs text-[#7A6A58] pb-4">
+      <footer className="text-center text-xs text-[var(--text-muted)] pb-4">
         © 2026-27 ID Cardo Technologies Pvt Ltd • Encrypted Authentication Gateway
       </footer>
     </div>

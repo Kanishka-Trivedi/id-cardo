@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Server,
   CloudUpload,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function OfflineSyncStatusPage() {
   const [syncData, setSyncData] = useState(null);
@@ -51,7 +51,7 @@ export default function OfflineSyncStatusPage() {
     return (
       <AppShell role="teacher">
         <PageContainer title="Offline Sync Engine">
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">
             Checking storage engine...
           </div>
         </PageContainer>
@@ -70,7 +70,7 @@ export default function OfflineSyncStatusPage() {
               onClick={handleToggleMode}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
                 syncData.isOffline
-                  ? "bg-amber-500 text-white border-amber-600 shadow-xs"
+                  ? "bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white border-transparent shadow-2xs"
                   : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
               }`}
             >
@@ -90,7 +90,7 @@ export default function OfflineSyncStatusPage() {
             <button
               onClick={handleForceSync}
               disabled={isSyncing}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-700 rounded-lg shadow-xs transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-lg shadow-2xs transition-colors disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
               <span>{isSyncing ? "Synchronizing..." : "Force Sync Now"}</span>
@@ -99,7 +99,7 @@ export default function OfflineSyncStatusPage() {
         }
       >
         {syncToast && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-xs">
+          <div className="mb-4 p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-xs">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{syncToast}</span>
           </div>
@@ -107,8 +107,8 @@ export default function OfflineSyncStatusPage() {
 
         {/* STATUS TILES */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
               Network State
             </div>
             <div className="text-xl font-bold mt-1 flex items-center gap-2">
@@ -124,49 +124,49 @@ export default function OfflineSyncStatusPage() {
                 </>
               )}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
               Campus LAN / 4G Fallback
             </div>
           </div>
 
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
               Pending Local Queue
             </div>
-            <div className="text-xl font-bold text-slate-900 mt-1">
+            <div className="text-xl font-bold text-[var(--text-primary)] mt-1">
               {syncData.pendingCount} Drafts
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
               Cached in IndexedDB storage
             </div>
           </div>
 
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
               Conflict Resolver
             </div>
             <div className="text-xl font-bold text-emerald-600 mt-1">
               0 Conflicts
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
+            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
               Client-wins deterministic merge
             </div>
           </div>
         </div>
 
         {/* TELEMETRY LOGS */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-          <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden">
+          <div className="p-4 bg-[var(--bg-workspace)] flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">
                 Sync Engine Telemetry Stream
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--text-muted)]">
                 Audited event queue tracking local writes, cloud handshakes, and
                 payload volumes.
               </p>
             </div>
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[11px] font-mono text-[var(--text-muted)]">
               IDCARDO_SW_V2
             </span>
           </div>
@@ -174,7 +174,7 @@ export default function OfflineSyncStatusPage() {
           <div className="overflow-x-auto text-xs">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-100/70 border-b border-slate-200 text-slate-600 uppercase font-semibold">
+                <tr className="bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)] text-[var(--text-secondary)] uppercase font-semibold">
                   <th className="py-2.5 px-3">Sync ID</th>
                   <th className="py-2.5 px-3">Timestamp</th>
                   <th className="py-2.5 px-3">Action</th>
@@ -183,20 +183,20 @@ export default function OfflineSyncStatusPage() {
                   <th className="py-2.5 px-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[var(--border-subtle)]">
                 {syncData.logs.map((log) => (
-                  <tr key={log.id} className="hover:bg-slate-50">
-                    <td className="py-2.5 px-3 font-mono font-medium text-slate-900">
+                  <tr key={log.id} className="hover:bg-[var(--bg-workspace)]">
+                    <td className="py-2.5 px-3 font-mono font-medium text-[var(--text-primary)]">
                       {log.id}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-500 whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-[var(--text-muted)] whitespace-nowrap">
                       {log.timestamp}
                     </td>
-                    <td className="py-2.5 px-3 font-semibold text-slate-800">
+                    <td className="py-2.5 px-3 font-semibold text-[var(--text-primary)]">
                       {log.action}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-600">{log.entity}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-500">
+                    <td className="py-2.5 px-3 text-[var(--text-secondary)]">{log.entity}</td>
+                    <td className="py-2.5 px-3 font-mono text-[var(--text-muted)]">
                       {log.bytes}
                     </td>
                     <td className="py-2.5 px-3">

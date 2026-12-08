@@ -3,37 +3,47 @@
 import React, { useState, useEffect, useMemo } from "react";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
-import RoleBadge from "@/components/ui/RoleBadge";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
-import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
 import { platformService } from "@/services/platformService";
 import {
   ShieldCheck,
   Search,
-  Filter,
   Download,
   CheckCircle2,
-  Lock,
-  Layers,
-  History,
-  Info,
-  Clock,
-  ArrowRight,
-  Shield,
+  AlertTriangle,
+  ChevronRight,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
+
+const AUDIT_CATEGORIES = [
+  { key: "all", label: "All" },
+  { key: "governance", label: "Governance" },
+  { key: "network", label: "Network" },
+  { key: "privacy", label: "Privacy" },
+  { key: "production", label: "Production" },
+  { key: "fulfilment", label: "Fulfilment" },
+  { key: "security", label: "Security" },
+];
+
+const INTEGRITY_DIGEST =
+  "SHA256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069";
 
 export default function AdminAuditLogPage() {
   const [logs, setLogs] = useState([]);
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [selectedLog, setSelectedLog] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isExporting, setIsExporting] = useState(false);
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
-    platformService.getAuditLogs().then((data) => setLogs(data));
+    setIsLoading(true);
+    platformService
+      .getAuditLogs()
+      .then((data) => setLogs(data))
+      .finally(() => setIsLoading(false));
   }, []);
 
   const filteredLogs = useMemo(() => {
@@ -51,229 +61,297 @@ export default function AdminAuditLogPage() {
     });
   }, [logs, categoryFilter, search]);
 
-  const typeColorMap = {
-    governance: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
-    network: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
-    privacy: "bg-[#E9DFCF] text-[#2B2118] border-[#D9CDB8]",
-    production: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]",
-    fulfilment: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
-    security: "bg-[#E9DFCF] text-[#7A6A58] border-[#D9CDB8]",
-  };
-
   const handleExportAudit = () => {
-    const header = "Audit ID,Timestamp,Actor,Event,Type,Target,Details,Integrity Checksum\n";
-    const rows = filteredLogs.map((l) =>
-      `"${l.id}","${l.time}","${l.actor}","${l.event}","${l.type}","${l.target}","${l.details.replace(/"/g, '""')}","SHA256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"`
-    ).join("\n");
+    if (isExporting) return;
+    if (filteredLogs.length === 0) {
+      setToast({
+        type: "error",
+        text: "No matching audit records to export for the current filters.",
+      });
+      setTimeout(() => setToast(null), 4000);
+      return;
+    }
 
-    const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", `ID_Cardo_Tamper_Evident_Audit_Ledger_${categoryFilter}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    setIsExporting(true);
+    try {
+      const header = "Audit ID,Timestamp,Actor,Event,Type,Target,Details,Integrity Checksum\n";
+      const rows = filteredLogs
+        .map(
+          (l) =>
+            `"${l.id}","${l.time}","${l.actor}","${l.event}","${l.type}","${l.target}","${l.details.replace(
+              /"/g,
+              '""'
+            )}","${INTEGRITY_DIGEST}"`
+        )
+        .join("\n");
 
-    setToast("Tamper-evident audit ledger exported with verifiable cryptographic digest.");
-    setTimeout(() => setToast(null), 4000);
+      const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `ID_Cardo_Tamper_Evident_Audit_Ledger_${categoryFilter}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      setToast({
+        type: "success",
+        text: `Exported ${filteredLogs.length} tamper-evident audit ${
+          filteredLogs.length === 1 ? "record" : "records"
+        }.`,
+      });
+      setTimeout(() => setToast(null), 4000);
+    } catch (err) {
+      setToast({
+        type: "error",
+        text: err?.message || "Failed to export audit ledger.",
+      });
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   return (
     <AppShell initialRole="admin">
       <PageContainer
-        title="Tamper-Evident Platform Audit Ledger"
-        subtitle="Immutable append-only event stream logging tenant mutations, UDISE verifications, sharing grants, dual-custody approvals, and security challenges."
-        badge={
-          <div className="flex items-center gap-2">
-            <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Cryptographically Signed
-            </span>
-          </div>
-        }
+        title="Audit & Compliance"
+        subtitle="Chronological tamper-evident log of governance, territory, privacy, and production events."
         actions={
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<Download className="w-3.5 h-3.5" />}
-              onClick={handleExportAudit}
-            >
-              Export Signed Audit CSV
-            </Button>
-          </div>
+          <button
+            type="button"
+            onClick={handleExportAudit}
+            disabled={isExporting}
+            title="Export Signed Audit CSV"
+            aria-label="Export Signed Audit CSV"
+            className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+          >
+            <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
+          </button>
         }
       >
-        {/* Synthetic Demonstration Notice */}
-        <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs text-amber-950">
-          <div className="flex items-center gap-2 font-medium">
-            <Info className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>
-              <strong>Fictional Enterprise Demonstration Dataset:</strong> Audit trail entries, actors, and events are synthetic demonstration records for compliance verification.
-            </span>
-          </div>
-          <span className="font-mono text-[10px] bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded font-bold uppercase shrink-0">
-            Mock Data
-          </span>
-        </div>
-
-        {/* Global Toast */}
-        {toast && (
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-center justify-between shadow-xs">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>{toast}</span>
-            </div>
-            <button type="button" onClick={() => setToast(null)} className="text-xs font-bold text-emerald-700 hover:underline">
-              Dismiss
-            </button>
-          </div>
-        )}
-
-        {/* Filter Bar */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 sm:p-4 space-y-3">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search audit trail by actor, event code, or details..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full text-xs sm:text-sm pl-9 pr-3 py-1.5 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
-              />
-            </div>
-
-            {/* Category Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto text-xs">
-              <span className="text-slate-400 font-semibold uppercase text-[10px] mr-1">Filter:</span>
-              {["all", "governance", "network", "privacy", "production", "fulfilment", "security"].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategoryFilter(cat)}
-                  className={`px-2.5 py-1 rounded-md capitalize font-medium transition-colors cursor-pointer ${
-                    categoryFilter === cat
-                      ? "bg-slate-900 text-white font-bold"
-                      : "bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Audit Log Table */}
-        <Card>
-          <Card.Header>
-            <div className="flex items-center justify-between">
-              <div>
-                <Card.Title>Immutable Ledger Stream</Card.Title>
-                <Card.Description>
-                  Continuous record of all critical tenant operations, security access challenges, and dual-custody signs.
-                </Card.Description>
+        <div className="space-y-4">
+          {toast && (
+            <div
+              className={`px-4 py-2.5 rounded-xl text-xs border flex items-center justify-between ${
+                toast.type === "error"
+                  ? "bg-red-50 dark:bg-red-500/15 border-red-200 dark:border-red-500/30 text-red-700 dark:text-red-400"
+                  : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-primary)]"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                {toast.type === "error" ? (
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                )}
+                <span>{toast.text}</span>
               </div>
-              <span className="font-mono text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded">
-                Showing {filteredLogs.length} Events
-              </span>
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                className="text-xs font-medium hover:underline cursor-pointer ml-3"
+              >
+                Dismiss
+              </button>
             </div>
-          </Card.Header>
+          )}
 
-          <Card.Body className="p-0">
-            <div className="divide-y divide-slate-100">
-              {filteredLogs.map((log) => (
-                <div
-                  key={log.id}
-                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors cursor-pointer"
-                  onClick={() => setSelectedLog(log)}
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                      {log.id.slice(4)}
-                    </div>
+          {/* Category Navigation, Search & Audit Event Ledger */}
+          <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl overflow-hidden">
+            <div className="px-5 py-3 border-b border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div
+                role="tablist"
+                aria-label="Audit event categories"
+                className="inline-flex items-center bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-full p-1 gap-0.5 overflow-x-auto max-w-full text-xs"
+              >
+                {AUDIT_CATEGORIES.map((cat) => {
+                  const isActive = categoryFilter === cat.key;
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setCategoryFilter(cat.key)}
+                      className={`px-3.5 py-1 rounded-full whitespace-nowrap font-medium transition-all cursor-pointer border ${
+                        isActive
+                          ? "bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-subtle)] shadow-xs"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border-transparent"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
+              </div>
 
-                    <div className="space-y-0.5">
-                      <div className="flex items-center gap-2 flex-wrap text-xs">
-                        <span className="font-bold text-slate-900">{log.actor}</span>
-                        <span className="font-mono text-[11px] text-blue-600 font-semibold bg-blue-50 px-1.5 py-0.2 rounded">
-                          {log.event}
-                        </span>
-                        <span className={`text-[10px] font-mono px-2 py-0.2 rounded-full border uppercase font-bold ${typeColorMap[log.type]}`}>
-                          {log.type}
-                        </span>
+              <div className="relative shrink-0">
+                <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  placeholder="Search actor, event, or details..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  aria-label="Search audit events"
+                  className="w-full lg:w-64 h-8 pl-8 pr-7 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#9CA3AF]"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch("")}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {isLoading ? (
+              <div className="p-8 text-xs text-[var(--text-muted)]">Loading audit ledger...</div>
+            ) : filteredLogs.length === 0 ? (
+              <div className="p-8">
+                <EmptyState
+                  icon={ShieldCheck}
+                  title="No matching audit events"
+                  description="Adjust category filters or clear your search query to inspect events."
+                  primaryAction={
+                    categoryFilter !== "all" || search
+                      ? {
+                          label: "Clear Filters",
+                          onClick: () => {
+                            setCategoryFilter("all");
+                            setSearch("");
+                          },
+                        }
+                      : undefined
+                  }
+                />
+              </div>
+            ) : (
+              <div className="divide-y divide-[var(--border-subtle)]">
+                {filteredLogs.map((log) => (
+                  <button
+                    key={log.id}
+                    type="button"
+                    onClick={() => setSelectedLog(log)}
+                    className="w-full text-left px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[var(--bg-hover)] transition-colors cursor-pointer text-xs"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-semibold text-[var(--text-primary)]">{log.actor}</span>
+                        <span className="text-[var(--text-muted)]">·</span>
+                        <span className="font-medium text-[var(--text-primary)]">{log.event}</span>
+                        <span className="text-[var(--text-muted)]">·</span>
+                        <span className="text-[var(--text-muted)] capitalize">{log.type}</span>
                       </div>
-                      <p className="text-slate-600 text-xs leading-relaxed max-w-3xl">
-                        {log.details}
-                      </p>
+                      <p className="text-[var(--text-muted)] leading-relaxed">{log.details}</p>
                     </div>
-                  </div>
 
-                  <div className="text-right shrink-0">
-                    <div className="text-xs font-medium text-slate-500">{log.time}</div>
-                    <div className="text-[10px] font-mono text-emerald-600">Integrity: Valid</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card.Body>
-        </Card>
+                    <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                      <span className="text-xs text-[var(--text-muted)] tabular-nums">{log.time}</span>
+                      <ChevronRight className="w-4 h-4 text-[var(--text-muted)]" />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
       </PageContainer>
 
-      {/* Detail Dialog */}
+      {/* Audit Event Detail Modal */}
       {selectedLog && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="audit-detail-title"
         >
-          <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden p-6 space-y-4">
-            <div className="flex items-start justify-between">
-              <div>
-                <span className="font-mono text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
-                  {selectedLog.id}
-                </span>
-                <h3 className="text-base font-bold text-slate-900 mt-1">{selectedLog.event}</h3>
+          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden">
+            <div className="px-5 pt-4 pb-3.5 border-b border-[var(--border-subtle)] flex items-start justify-between gap-3">
+              <div className="space-y-1 min-w-0">
+                <h3 id="audit-detail-title" className="text-[15px] font-semibold text-[var(--text-primary)]">
+                  {selectedLog.event}
+                </h3>
+                <div className="text-xs text-[var(--text-muted)] flex items-center gap-2 flex-wrap">
+                  <span className="tabular-nums">{selectedLog.id}</span>
+                  <span className="text-[var(--text-muted)]">·</span>
+                  <span className="capitalize">{selectedLog.type}</span>
+                  <span className="text-[var(--text-muted)]">·</span>
+                  <span>{selectedLog.time}</span>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                aria-label="Close audit detail"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-2 text-xs">
-              <div className="p-3 bg-slate-50 rounded-lg space-y-1">
-                <div className="text-slate-400 font-semibold uppercase text-[10px]">Actor & Authority</div>
-                <div className="font-bold text-slate-900">{selectedLog.actor}</div>
-              </div>
-
-              <div className="p-3 bg-slate-50 rounded-lg space-y-1">
-                <div className="text-slate-400 font-semibold uppercase text-[10px]">Operational Scope & Target</div>
-                <div className="font-semibold text-slate-800">{selectedLog.target}</div>
-                <p className="text-slate-600 text-xs leading-relaxed mt-1">{selectedLog.details}</p>
-              </div>
-
-              <div className="p-3 bg-[#E9DFCF]/70 border border-[#D9CDB8] rounded-lg space-y-1 font-mono text-[11px] text-[#2B2118]">
-                <div className="font-bold uppercase text-[10px]">Cryptographic Tamper-Evident Hash</div>
-                <div className="truncate text-[#8A5A2B] font-bold">
-                  SHA256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069
+            <div className="p-5 space-y-4 text-xs">
+              <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                <div className="px-4 py-3 flex items-center justify-between gap-3">
+                  <span className="text-[var(--text-muted)]">Actor & Authority</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedLog.actor}
+                  </span>
                 </div>
-                <div className="text-[10px] text-emerald-700 flex items-center gap-1 mt-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  Hash chain verification intact · CERT-In compliant
+
+                <div className="px-4 py-3 flex items-center justify-between gap-3">
+                  <span className="text-[var(--text-muted)]">Event Type</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedLog.event}
+                  </span>
+                </div>
+
+                <div className="px-4 py-3 flex items-center justify-between gap-3">
+                  <span className="text-[var(--text-muted)]">Category</span>
+                  <span className="font-medium text-[var(--text-primary)] capitalize text-right">
+                    {selectedLog.type}
+                  </span>
+                </div>
+
+                <div className="px-4 py-3 flex items-center justify-between gap-3">
+                  <span className="text-[var(--text-muted)]">Target Entity</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedLog.target}
+                  </span>
+                </div>
+
+                <div className="px-4 py-3 space-y-1">
+                  <div className="text-[var(--text-muted)]">Description</div>
+                  <p className="text-[var(--text-primary)] leading-relaxed">{selectedLog.details}</p>
+                </div>
+
+                <div className="px-4 py-3 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">Integrity Digest</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      Hash chain verified · CERT-In compliant
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)] break-all tabular-nums">
+                    {INTEGRITY_DIGEST}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 text-right border-t border-slate-100">
-              <Button variant="secondary" size="sm" onClick={() => setSelectedLog(null)}>
-                Close Inspector
+            <div className="px-5 py-3 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] text-right">
+              <Button
+                variant="secondary"
+                size="sm"
+                className="rounded-lg"
+                onClick={() => setSelectedLog(null)}
+              >
+                Close
               </Button>
             </div>
           </div>

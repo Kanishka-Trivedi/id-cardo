@@ -1,45 +1,37 @@
 "use client";
 
 import React from "react";
-import { Shield, Building2, GraduationCap, Store, Factory } from "lucide-react";
+import { Shield, Building2, GraduationCap, Store, Factory } from "@/components/ui/icons";
 
-/**
- * 5 Role Accents based on Section 2.1:
- * - Admin: Violet (#7C3AED / violet-600)
- * - School: Cardo Blue (#2563EB / blue-600)
- * - Teacher: Cyan (#0891B2 / cyan-600)
- * - Reseller: Amber (#D97706 / amber-600)
- * - Plant: Green (#16A34A / green-600)
- */
 const ROLE_CONFIGS = {
   admin: {
     label: "Platform Admin",
-    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
-    dotClass: "bg-[#8A5A2B]",
+    badgeClasses: "bg-[var(--bg-secondary)] text-[var(--text-primary)] border-[var(--border-subtle)]",
+    dotClass: "bg-violet-600",
     icon: Shield,
   },
   school: {
     label: "School Admin",
-    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
-    dotClass: "bg-[#8A5A2B]",
+    badgeClasses: "bg-[var(--bg-secondary)] text-[var(--text-primary)] border-[var(--border-subtle)]",
+    dotClass: "bg-blue-600",
     icon: Building2,
   },
   teacher: {
     label: "Teacher / Dept",
-    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
-    dotClass: "bg-[#B5651D]",
+    badgeClasses: "bg-[var(--bg-secondary)] text-[var(--text-primary)] border-[var(--border-subtle)]",
+    dotClass: "bg-cyan-600",
     icon: GraduationCap,
   },
   reseller: {
     label: "Reseller Partner",
-    badgeClasses: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]",
-    dotClass: "bg-[#B5651D]",
+    badgeClasses: "bg-[var(--bg-secondary)] text-[var(--text-primary)] border-[var(--border-subtle)]",
+    dotClass: "bg-amber-600",
     icon: Store,
   },
   plant: {
     label: "Plant Operator",
-    badgeClasses: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
-    dotClass: "bg-[#4E6E58]",
+    badgeClasses: "bg-[var(--bg-secondary)] text-[var(--text-primary)] border-[var(--border-subtle)]",
+    dotClass: "bg-emerald-600",
     icon: Factory,
   },
 };
@@ -51,7 +43,6 @@ export default function RoleBadge({
   className = "",
   variant = "page",
 }) {
-  // Displayed centrally in the Sidebar workspace card rather than repeated in page headers
   if (variant !== "sidebar") {
     return null;
   }
@@ -63,7 +54,7 @@ export default function RoleBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap ${config.badgeClasses} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap ${config.badgeClasses} ${className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${config.dotClass}`} />
       {showIcon && IconComponent && <IconComponent className="w-3.5 h-3.5 shrink-0" />}

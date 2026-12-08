@@ -4,21 +4,9 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
-import RoleBadge from "@/components/ui/RoleBadge";
-import StatusChip from "@/components/ui/StatusChip";
-import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
-import NextActionBanner from "@/components/guided/NextActionBanner";
+import Button from "@/components/ui/Button";
 import resellerService from "@/services/resellerService";
-import {
-  Palette,
-  Layers,
-} from "lucide-react";
-import {
-  BriefcaseIcon,
-  IdentificationCardIcon,
-  FactoryIcon,
-  MoneyIcon,
-} from "@phosphor-icons/react";
+import { Palette, Layers, ChevronRight, AlertCircle } from "@/components/ui/icons";
 
 export default function ResellerOverviewPage() {
   const [stats, setStats] = useState(null);
@@ -45,262 +33,202 @@ export default function ResellerOverviewPage() {
   if (isLoading) {
     return (
       <AppShell role="reseller">
-        <PageContainer title="Reseller Overview">
-          <div className="p-8 text-center text-xs text-slate-500">
-            Loading reseller operations telemetry...
+        <PageContainer title="Reseller Operations">
+          <div className="py-10 text-center text-xs text-[var(--text-muted)]">
+            Loading partner workspace...
           </div>
         </PageContainer>
       </AppShell>
     );
   }
 
+  const clarificationOrder = orders.find((o) => o.stage === "clarification");
+
   return (
     <AppShell role="reseller">
       <PageContainer
-        title="Reseller Partner Command Center"
-        subtitle="Manage assigned client schools across your exclusive territory, design card templates, generate production batches, and track manufacturing orders."
-        badge={<RoleBadge role="reseller" />}
+        title="Reseller Operations"
+        subtitle={stats?.territory || "Delhi Central & South PINs"}
         actions={
           <div className="flex items-center gap-2">
-            <Link
-              href="/reseller/templates"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-xs"
-            >
-              <Palette className="w-3.5 h-3.5 text-amber-600" />
-              <span>Template Studio</span>
+            <Link href="/reseller/templates">
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<Palette className="w-3.5 h-3.5" />}
+              >
+                Template Studio
+              </Button>
             </Link>
-            <Link
-              href="/reseller/batches/new"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-xs transition-colors"
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>+ New Batch Wizard</span>
+            <Link href="/reseller/batches/new">
+              <Button
+                variant="primary"
+                size="sm"
+                leftIcon={<Layers className="w-3.5 h-3.5" />}
+              >
+                New Batch
+              </Button>
             </Link>
           </div>
         }
       >
-        <BentoDashboardTemplate
-          banner={
-            <div className="space-y-4">
-              <NextActionBanner role="reseller" />
-              <div className="p-4 bg-[#FAF6F0] border border-[#E6DACB] rounded-2xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                    DEL
-                  </div>
-                  <div>
-                    <span className="font-bold text-amber-900 uppercase tracking-wider text-[11px] block">
-                      Exclusive Territory Allocation
-                    </span>
-                    <span className="text-slate-700">
-                      {stats?.territory} • Reseller ID: <strong className="text-slate-950">ICR-RS-000001</strong>
-                    </span>
-                  </div>
-                </div>
-                <StatusChip status="active" label="Territory Active (Primary)" />
+        <div className="space-y-5">
+          {clarificationOrder && (
+            <div className="px-4 py-2.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg flex items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 text-[var(--text-primary)]">
+                <AlertCircle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0" />
+                <span>
+                  Pre-press clarification required on {clarificationOrder.id} ({clarificationOrder.schoolName})
+                </span>
+              </div>
+              <Link
+                href={`/reseller/orders/${clarificationOrder.id}`}
+                className="font-medium text-[var(--text-primary)] hover:underline shrink-0"
+              >
+                Resolve →
+              </Link>
+            </div>
+          )}
+
+          {/* Compact Partner Summary Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 px-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl">
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Assigned Schools</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {stats?.assignedSchools || schools.length}
               </div>
             </div>
-          }
-          kpis={[
-            {
-              category: "Portfolio",
-              title: "Assigned Schools",
-              metricLabel: "Delhi PIN territory",
-              value: `${stats?.assignedSchools || schools.length}`,
-              delta: "Exclusive partner",
-              tone: "amber",
-              icon: BriefcaseIcon,
-              iconSize: 32,
-              href: "/reseller/schools",
-            },
-            {
-              category: "Design & Proofs",
-              title: "Active Batches",
-              metricLabel: "In design & proof review",
-              value: `${stats?.activeBatches || batches.length}`,
-              delta: `${batches.filter((b) => b.status === "proof_approved").length} approved`,
-              tone: "violet",
-              icon: IdentificationCardIcon,
-              iconSize: 32,
-              href: "/reseller/batches",
-            },
-            {
-              category: "Fulfillment",
-              title: "Live Plant Orders",
-              metricLabel: "Printing / express transit",
-              value: `${stats?.liveOrders || orders.length}`,
-              delta: "BlueDart active",
-              tone: "blue",
-              icon: FactoryIcon,
-              iconSize: 32,
-              href: "/reseller/tracking",
-            },
-            {
-              category: "Settlements",
-              title: "Settled Revenue YTD",
-              metricLabel: "Direct settlement payout",
-              value: stats?.revenueSettled || "₹4,82,000",
-              delta: "+11.4% QoQ",
-              tone: "emerald",
-              icon: MoneyIcon,
-              iconSize: 32,
-              href: "/reseller/quotes",
-            },
-          ]}
-          performance={{
-            title: "Partner Fulfillment Performance",
-            defaultPeriod: "Today",
-            periods: {
-              Today: {
-                metrics: [
-                  { value: String(schools.length), label: "Territory Schools", trend: "PIN 110001-25", trendTone: "emerald" },
-                  { value: String(batches.length), label: "Active Card Batches", trend: "Proof stage", trendTone: "amber" },
-                  { value: String(orders.length), label: "In Production", trend: "NCR-NOIDA-01", trendTone: "blue" },
-                ],
-                progressLabel: "Proof-to-Plant Conversion",
-                progressPercent: 82,
-              },
-              "This Week": {
-                metrics: [
-                  { value: "4", label: "Proofs Generated", trend: "+2 vs last wk", trendTone: "emerald" },
-                  { value: "96%", label: "DPI Preflight Pass", trend: "300 DPI clean", trendTone: "emerald" },
-                  { value: "1", label: "Pending Principal Freeze", trend: "DPS R.K. Puram", trendTone: "amber" },
-                ],
-                progressLabel: "Weekly Dispatch SLA",
-                progressPercent: 89,
-              },
-              "This Month": {
-                metrics: [
-                  { value: "4,850", label: "Cards Dispatched", trend: "+14.5% MoM", trendTone: "emerald" },
-                  { value: "99.1%", label: "Delivery Accuracy", trend: "BlueDart Air", trendTone: "emerald" },
-                  { value: stats?.revenueSettled || "₹4,82,000", label: "Cleared Payouts", trend: "Settled", trendTone: "emerald" },
-                ],
-                progressLabel: "Monthly Territory Target",
-                progressPercent: 93,
-              },
-            },
-            activities: batches.slice(0, 3).map((b) => ({
-              text: `${b.batchName} (${b.schoolName}) — ${b.cardCount} cards`,
-              badge: b.status === "proof_approved" ? "Approved" : "Review",
-              tone: b.status === "proof_approved" ? "emerald" : "amber",
-            })),
-            secondaryAction: {
-              label: "View Client Schools",
-              href: "/reseller/schools",
-            },
-            primaryAction: {
-              label: "Launch Batch Wizard",
-              href: "/reseller/batches/new",
-            },
-          }}
-          allocation={{
-            title: "Territory School Coverage",
-            tone: "emerald",
-            periods: {
-              week: { percent: 88, delta: "+4.2% active grants", footerValue: `${schools.length} Assigned Schools` },
-              month: { percent: 92, delta: "+7.5% batch readiness", footerValue: `${batches.length} Active Batches` },
-              year: { percent: 96, delta: "Exclusive PIN Zone", footerValue: "PINs 110001 - 110025" },
-            },
-            footerLabel: "Partner Portfolio",
-            avatars: ["RS", "DP", "AX"],
-            membersLabel: "Apex ID Team",
-          }}
-          breakdown={{
-            title: "Batch Pipeline Breakdown",
-            periods: {
-              week: {
-                centerLabel: "Batches",
-                centerValue: String(batches.length),
-                segments: [
-                  { label: "School Approved", displayValue: String(batches.filter((b) => b.status === "proof_approved").length), share: "50%", rawValue: Math.max(1, batches.filter((b) => b.status === "proof_approved").length), tone: "emerald" },
-                  { label: "Proof Review Pending", displayValue: String(batches.filter((b) => b.status !== "proof_approved").length), share: "35%", rawValue: Math.max(1, batches.filter((b) => b.status !== "proof_approved").length), tone: "amber" },
-                  { label: "Live Plant Orders", displayValue: String(orders.length), share: "15%", rawValue: Math.max(1, orders.length), tone: "blue" },
-                ],
-              },
-              month: {
-                centerLabel: "Orders",
-                centerValue: String(orders.length),
-                segments: [
-                  { label: "Approved & Frozen", displayValue: "62%", share: "62%", rawValue: 62, tone: "emerald" },
-                  { label: "Under Design", displayValue: "24%", share: "24%", rawValue: 24, tone: "blue" },
-                  { label: "Corrections", displayValue: "14%", share: "14%", rawValue: 14, tone: "amber" },
-                ],
-              },
-              year: {
-                centerLabel: "Payouts",
-                centerValue: "98%",
-                segments: [
-                  { label: "Fresh Academic Batches", displayValue: "78%", share: "78%", rawValue: 78, tone: "emerald" },
-                  { label: "Lost Card Reprints", displayValue: "14%", share: "14%", rawValue: 14, tone: "blue" },
-                  { label: "Staff / Faculty IDs", displayValue: "8%", share: "8%", rawValue: 8, tone: "violet" },
-                ],
-              },
-            },
-          }}
-          queue={{
-            title: "Assigned Schools & Active Batches Queue",
-            recordLabel: "items",
-            searchPlaceholder: "Search school, UDISE, batch name...",
-            primaryAction: {
-              label: "New Batch Wizard",
-              href: "/reseller/batches/new",
-            },
-            secondaryHref: "/reseller/batches",
-            secondaryLabel: "All Batches",
-            columns: ["Batch / ID", "School Institution", "Territory PIN", "Stage", "Data Grant", "Volume", "Status"],
-            statusOptions: [
-              { value: "approved", label: "School Approved" },
-              { value: "pending", label: "Proof Pending" },
-            ],
-            rows: [
-              ...batches.map((batch) => {
-                const isApproved = batch.status === "proof_approved";
-                return {
-                  id: batch.id,
-                  code: batch.id,
-                  subCode: "Batch Proof",
-                  entity: batch.batchName,
-                  entitySub: batch.schoolName,
-                  avatar: batch.schoolName.slice(0, 2).toUpperCase(),
-                  scope: "Delhi Territory",
-                  scopeSub: "CR80 PVC",
-                  stage: isApproved ? "Print Frozen" : "Proof Sign-off",
-                  progress: isApproved ? 100 : 65,
-                  stageTone: isApproved ? "emerald" : "amber",
-                  tag: "Batch",
-                  tagTone: "violet",
-                  metric: `${batch.cardCount} Cards`,
-                  statusKey: isApproved ? "approved" : "pending",
-                  statusLabel: isApproved ? "Approved" : "Pending Proof",
-                  statusTone: isApproved ? "emerald" : "amber",
-                  statusSub: "Inspect Proof",
-                  href: `/reseller/batches/${batch.id}/proof`,
-                };
-              }),
-              ...schools.map((school) => ({
-                id: school.id,
-                code: school.id,
-                subCode: `UDISE ${school.udiseNumber}`,
-                entity: school.name,
-                entitySub: `PIN ${school.pinCode}`,
-                avatar: school.name.slice(0, 2).toUpperCase(),
-                scope: `PIN ${school.pinCode}`,
-                scopeSub: `${school.activeSharingGrants} active grant(s)`,
-                stage: "Grant Active",
-                progress: 85,
-                stageTone: "blue",
-                tag: "Client School",
-                tagTone: "amber",
-                metric: `${school.totalStudents} Students`,
-                statusKey: "approved",
-                statusLabel: "Active Partner",
-                statusTone: "emerald",
-                statusSub: "Shared Roster",
-                href: `/reseller/schools/${school.id}`,
-              })),
-            ],
-          }}
-        />
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Active Batches</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {batches.length}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Live Orders</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {orders.length}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Settled YTD</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {stats?.revenueSettled || "₹4,15,125"}
+              </div>
+            </div>
+          </div>
+
+          {/* Card Batches & Proof Approvals */}
+          <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                Batches & Proof Approvals
+              </h2>
+              <Link
+                href="/reseller/batches"
+                className="text-xs font-medium text-[var(--text-primary)] hover:underline"
+              >
+                All batches →
+              </Link>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    <th className="px-4 py-2.5">Batch</th>
+                    <th className="px-4 py-2.5">School</th>
+                    <th className="px-4 py-2.5">Cards</th>
+                    <th className="px-4 py-2.5">Status</th>
+                    <th className="px-4 py-2.5 w-24 text-right">Proof</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)] text-xs">
+                  {batches.map((batch) => {
+                    const isApproved = batch.status === "proof_approved";
+                    return (
+                      <tr
+                        key={batch.id}
+                        className="hover:bg-[var(--bg-hover)] transition-colors"
+                      >
+                        <td className="px-4 py-3 font-medium text-[var(--text-primary)]">
+                          {batch.batchName}
+                        </td>
+                        <td className="px-4 py-3 text-[var(--text-muted)]">
+                          {batch.schoolName}
+                        </td>
+                        <td className="px-4 py-3 font-medium text-[var(--text-primary)] tabular-nums">
+                          {batch.cardCount}
+                        </td>
+                        <td className="px-4 py-3 whitespace-nowrap">
+                          <span
+                            className={`inline-flex items-center gap-1.5 font-medium ${
+                              isApproved ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"
+                            }`}
+                          >
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                isApproved ? "bg-emerald-600" : "bg-amber-500"
+                              }`}
+                            />
+                            <span>
+                              {isApproved ? "Approved" : "Pending Proof"}
+                            </span>
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-right whitespace-nowrap">
+                          <Link
+                            href={`/reseller/batches/${batch.id}/proof`}
+                            className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:underline"
+                          >
+                            <span>Inspect</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Clean Borderless Client Schools List */}
+          <section className="pt-1 space-y-2">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs font-medium text-[var(--text-muted)]">
+                Assigned Client Schools
+              </h2>
+              <Link
+                href="/reseller/schools"
+                className="text-xs font-medium text-[var(--text-primary)] hover:underline"
+              >
+                All schools →
+              </Link>
+            </div>
+            <div className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+              {schools.map((school) => (
+                <Link
+                  key={school.id}
+                  href={`/reseller/schools/${school.id}`}
+                  className="py-2.5 flex items-center justify-between gap-4 text-xs hover:bg-[var(--bg-hover)] px-1 transition-colors"
+                >
+                  <div>
+                    <span className="font-medium text-[var(--text-primary)]">
+                      {school.name}
+                    </span>
+                    <span className="text-[var(--text-muted)] ml-2">
+                      PIN {school.pinCode} · {school.totalStudents} students
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-[var(--text-muted)] shrink-0">
+                    {school.activeSharingGrants} active grant
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
       </PageContainer>
     </AppShell>
   );

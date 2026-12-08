@@ -13,7 +13,7 @@ import {
   Check,
   ShieldCheck,
   PackageCheck,
-} from 'lucide-react';
+} from "@/components/ui/icons";
 
 gsap.registerPlugin(ScrollTrigger);
 

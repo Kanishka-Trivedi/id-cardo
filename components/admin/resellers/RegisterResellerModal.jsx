@@ -11,7 +11,7 @@ import {
   MapPin,
   Building2,
   FileCheck,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { generateNextResellerId } from "@/data/mockResellersData";
 
 export default function RegisterResellerModal({
@@ -141,19 +141,19 @@ export default function RegisterResellerModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-2xl bg-[#FBF8F3] rounded-2xl shadow-2xl border border-[#D9CDB8] overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="w-full max-w-2xl bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#2B2118] text-[#FBF8F3] flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#18181B] dark:bg-[#2C303A] text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#8A5A2B] text-[#FBF8F3] flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white flex items-center justify-center font-bold text-xs">
               ICR
             </div>
             <div>
               <h3 className="font-bold text-sm sm:text-base">
                 Register New Reseller Partner
               </h3>
-              <p className="text-[11px] text-[#D9CDB8]">
-                Permanent ID will be permanently assigned: <span className="font-mono text-[#E9DFCF] font-bold">{nextId}</span>
+              <p className="text-[11px] text-[var(--text-muted)]">
+                Permanent ID will be permanently assigned: <span className="font-mono text-neutral-300 font-bold">{nextId}</span>
               </p>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function RegisterResellerModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-[#D9CDB8] hover:text-[#FBF8F3] cursor-pointer"
+            className="text-[var(--text-muted)] hover:text-white cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -171,11 +171,11 @@ export default function RegisterResellerModal({
         <form onSubmit={handleSubmit}>
           <div className="p-6 space-y-4 max-h-[72vh] overflow-y-auto text-xs sm:text-sm">
             {/* Dual-Custody Notice */}
-            <div className="p-3 bg-[#E9DFCF]/70 border border-[#D9CDB8] rounded-lg flex items-start gap-2.5 text-xs text-[#2B2118]">
-              <ShieldCheck className="w-4 h-4 text-[#8A5A2B] shrink-0 mt-0.5" />
+            <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-lg flex items-start gap-2.5 text-xs text-[var(--text-primary)]">
+              <ShieldCheck className="w-4 h-4 text-[var(--text-primary)] shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold">Separation of Duties & Dual-Custody Rule:</span>
-                <p className="text-[11px] text-[#7A6A58] leading-relaxed mt-0.5">
+                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed mt-0.5">
                   Registering a partner reserves their permanent ID and saves credentials in <strong>Pending KYC</strong> status. Per governance policy, a second administrator must review and approve before territory allocation becomes operational.
                 </p>
               </div>
@@ -185,16 +185,16 @@ export default function RegisterResellerModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {/* Business Name */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
-                  Legal Business Name <span className="text-[#A84A3A]">*</span>
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
+                  Legal Business Name <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. Haryana Secure Print Solutions Pvt Ltd"
                   value={formData.name}
                   onChange={(e) => handleChange("name", e.target.value)}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[#F6F1E9] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
-                    errors.name ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[#D9CDB8] focus:ring-[#8A5A2B]"
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
+                    errors.name ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
                 {errors.name && <p className="text-[11px] text-rose-600 font-medium">{errors.name}</p>}
@@ -202,7 +202,7 @@ export default function RegisterResellerModal({
 
               {/* Trade Name */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
                   Trade / Brand Name
                 </label>
                 <input
@@ -210,22 +210,22 @@ export default function RegisterResellerModal({
                   placeholder="e.g. Haryana Card Hub"
                   value={formData.tradeName}
                   onChange={(e) => handleChange("tradeName", e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#F6F1E9] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
               </div>
 
               {/* Owner / Signatory */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
-                  Authorized Signatory / Owner <span className="text-[#A84A3A]">*</span>
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
+                  Authorized Signatory / Owner <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. Ramesh Kumar Sharma"
                   value={formData.owner}
                   onChange={(e) => handleChange("owner", e.target.value)}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[#F6F1E9] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
-                    errors.owner ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[#D9CDB8] focus:ring-[#8A5A2B]"
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
+                    errors.owner ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
                 {errors.owner && <p className="text-[11px] text-rose-600 font-medium">{errors.owner}</p>}
@@ -233,16 +233,16 @@ export default function RegisterResellerModal({
 
               {/* Official Email */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
-                  Official Email Address <span className="text-[#A84A3A]">*</span>
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
+                  Official Email Address <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <input
                   type="email"
                   placeholder="e.g. admin@haryanacards.com"
                   value={formData.email}
                   onChange={(e) => handleChange("email", e.target.value)}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[#F6F1E9] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
-                    errors.email ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[#D9CDB8] focus:ring-[#8A5A2B]"
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
+                    errors.email ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
                 {errors.email && <p className="text-[11px] text-rose-600 font-medium">{errors.email}</p>}
@@ -250,16 +250,16 @@ export default function RegisterResellerModal({
 
               {/* Phone */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
-                  Contact Phone Number <span className="text-[#A84A3A]">*</span>
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
+                  Contact Phone Number <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <input
                   type="text"
                   placeholder="+91 98120 44556"
                   value={formData.phone}
                   onChange={(e) => handleChange("phone", e.target.value)}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[#F6F1E9] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
-                    errors.phone ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[#D9CDB8] focus:ring-[#8A5A2B]"
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
+                    errors.phone ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
                 {errors.phone && <p className="text-[11px] text-rose-600 font-medium">{errors.phone}</p>}
@@ -267,16 +267,16 @@ export default function RegisterResellerModal({
 
               {/* City */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
-                  Registered City <span className="text-[#A84A3A]">*</span>
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
+                  Registered City <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. Gurugram"
                   value={formData.city}
                   onChange={(e) => handleChange("city", e.target.value)}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[#F6F1E9] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
-                    errors.city ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[#D9CDB8] focus:ring-[#8A5A2B]"
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] text-xs sm:text-sm focus:outline-none focus:ring-2 ${
+                    errors.city ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
                 {errors.city && <p className="text-[11px] text-rose-600 font-medium">{errors.city}</p>}
@@ -284,13 +284,13 @@ export default function RegisterResellerModal({
 
               {/* Primary Zone */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
                   Primary Territory Zone
                 </label>
                 <select
                   value={formData.primaryZone}
                   onChange={(e) => handleChange("primaryZone", e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B] bg-[#F6F1E9]"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 bg-[var(--bg-workspace)]"
                 >
                   <option value="North Zone">North Zone (Delhi, UP, Haryana, Punjab, Rajasthan)</option>
                   <option value="West Zone">West Zone (Maharashtra, Gujarat, Goa)</option>
@@ -301,7 +301,7 @@ export default function RegisterResellerModal({
 
               {/* State */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
                   State / Territory
                 </label>
                 <input
@@ -309,14 +309,14 @@ export default function RegisterResellerModal({
                   placeholder="e.g. Haryana"
                   value={formData.state}
                   onChange={(e) => handleChange("state", e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#F6F1E9] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
               </div>
 
               {/* GSTIN */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
-                  GSTIN Identification <span className="text-[#A84A3A]">*</span>
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
+                  GSTIN Identification <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -324,8 +324,8 @@ export default function RegisterResellerModal({
                   value={formData.gstin}
                   onChange={(e) => handleChange("gstin", e.target.value)}
                   maxLength={15}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[#F6F1E9] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 uppercase ${
-                    errors.gstin ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[#D9CDB8] focus:ring-[#8A5A2B]"
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 uppercase ${
+                    errors.gstin ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
                 {errors.gstin && <p className="text-[11px] text-rose-600 font-medium">{errors.gstin}</p>}
@@ -333,8 +333,8 @@ export default function RegisterResellerModal({
 
               {/* PAN */}
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
-                  Entity PAN <span className="text-[#A84A3A]">*</span>
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
+                  Entity PAN <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -342,8 +342,8 @@ export default function RegisterResellerModal({
                   value={formData.pan}
                   onChange={(e) => handleChange("pan", e.target.value)}
                   maxLength={10}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[#F6F1E9] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 uppercase ${
-                    errors.pan ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[#D9CDB8] focus:ring-[#8A5A2B]"
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 uppercase ${
+                    errors.pan ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
                 {errors.pan && <p className="text-[11px] text-rose-600 font-medium">{errors.pan}</p>}
@@ -351,7 +351,7 @@ export default function RegisterResellerModal({
 
               {/* Initial PIN codes */}
               <div className="space-y-1 col-span-1 sm:col-span-2">
-                <label className="font-semibold text-[#2B2118] text-xs">
+                <label className="font-semibold text-[var(--text-primary)] text-xs">
                   Initial Postal PIN Codes (Comma-separated)
                 </label>
                 <input
@@ -359,9 +359,9 @@ export default function RegisterResellerModal({
                   placeholder="e.g. 122001, 122002, 122003"
                   value={formData.pinsInput}
                   onChange={(e) => handleChange("pinsInput", e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#F6F1E9] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
-                <p className="text-[11px] text-[#7A6A58]">
+                <p className="text-[11px] text-[var(--text-muted)]">
                   Exact PINs assigned to this partner. Deterministic engine maps institutions to this reseller upon school signup.
                 </p>
               </div>
@@ -369,9 +369,9 @@ export default function RegisterResellerModal({
           </div>
 
           {/* Action Footer */}
-          <div className="px-6 py-4 bg-[#E9DFCF]/70 border-t border-[#D9CDB8] flex items-center justify-between">
-            <span className="text-xs text-[#7A6A58]">
-              Assigned ID: <strong className="font-mono text-[#2B2118]">{nextId}</strong>
+          <div className="px-6 py-4 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)] flex items-center justify-between">
+            <span className="text-xs text-[var(--text-muted)]">
+              Assigned ID: <strong className="font-mono text-[var(--text-primary)]">{nextId}</strong>
             </span>
 
             <div className="flex items-center gap-2">

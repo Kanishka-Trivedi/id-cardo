@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/shadcn/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/shadcn/tabs";
 import { Progress } from "@/components/ui/shadcn/feedback";
 import OrderLifecycleDrawer from "./OrderLifecycleDrawer";
-import { Plus, Layers, AlertTriangle, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { Plus, Layers, AlertTriangle, ArrowRight, CheckCircle2, Clock } from "@/components/ui/icons";
 
 const FILTER_TABS = [
   { id: "all", label: "All orders" },
@@ -76,7 +76,7 @@ export default function GuidedOrdersOverview({ viewerRole = "school" }) {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="p-8 rounded-xl bg-[#FBF8F3] border border-dashed border-[#D9CDB8] text-center text-xs text-[#7A6A58]">
+            <div className="p-8 rounded-xl bg-[var(--bg-card)] border border-dashed border-[var(--border-subtle)] text-center text-xs text-[var(--text-muted)]">
               No orders match the &ldquo;{filter.replace(/_/g, " ")}&rdquo; filter.
             </div>
           ) : (
@@ -90,7 +90,7 @@ export default function GuidedOrdersOverview({ viewerRole = "school" }) {
                 return (
                   <div
                     key={ord.id}
-                    className="p-4 rounded-xl bg-[#FBF8F3] border border-[#D9CDB8] hover:border-[#8A5A2B]/60 transition-colors space-y-3"
+                    className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--text-muted)] transition-colors space-y-3"
                   >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                       <div className="space-y-1">

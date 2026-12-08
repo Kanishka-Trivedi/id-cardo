@@ -1,93 +1,51 @@
 "use client";
 
 import React from "react";
-import {
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  XCircle,
-  FileEdit,
-  Lock,
-  Truck,
-  CheckCheck,
-} from "lucide-react";
 
 /**
- * 8 Defined Status Variants for ID Cardo:
- * active, pending, suspended, rejected, draft, locked, dispatched, completed
+ * Restrained dot + semantic label StatusChip aligned with Platform Admin & School Admin tables.
  */
 const STATUS_CONFIGS = {
-  active: {
-    label: "Active",
-    badgeClasses: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
-    icon: CheckCircle2,
-  },
-  pending: {
-    label: "Pending",
-    badgeClasses: "bg-[#E9DFCF] text-[#B5651D] border-[#D9CDB8]",
-    icon: Clock,
-  },
-  suspended: {
-    label: "Suspended",
-    badgeClasses: "bg-[#F5E4E1] text-[#A84A3A] border-[#E0C2BC]",
-    icon: AlertTriangle,
-  },
-  rejected: {
-    label: "Rejected",
-    badgeClasses: "bg-[#F5E4E1] text-[#A84A3A] border-[#E0C2BC]",
-    icon: XCircle,
-  },
-  draft: {
-    label: "Draft",
-    badgeClasses: "bg-[#E9DFCF]/75 text-[#7A6A58] border-[#D9CDB8]",
-    icon: FileEdit,
-  },
-  locked: {
-    label: "Locked",
-    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
-    icon: Lock,
-  },
-  dispatched: {
-    label: "Dispatched",
-    badgeClasses: "bg-[#E9DFCF] text-[#8A5A2B] border-[#D9CDB8]",
-    icon: Truck,
-  },
-  completed: {
-    label: "Completed",
-    badgeClasses: "bg-[#E9DFCF] text-[#4E6E58] border-[#D9CDB8]",
-    icon: CheckCheck,
-  },
+  active: { label: "Active", dotClass: "bg-emerald-600", textClass: "text-emerald-700 dark:text-emerald-400" },
+  approved: { label: "Approved", dotClass: "bg-emerald-600", textClass: "text-emerald-700 dark:text-emerald-400" },
+  accepted: { label: "Accepted", dotClass: "bg-emerald-600", textClass: "text-emerald-700 dark:text-emerald-400" },
+  completed: { label: "Completed", dotClass: "bg-emerald-600", textClass: "text-emerald-700 dark:text-emerald-400" },
+  pending: { label: "Pending", dotClass: "bg-amber-500", textClass: "text-amber-700 dark:text-amber-400" },
+  in_review: { label: "In Review", dotClass: "bg-blue-600", textClass: "text-blue-700 dark:text-blue-400" },
+  sent: { label: "Sent", dotClass: "bg-blue-600", textClass: "text-blue-700 dark:text-blue-400" },
+  dispatched: { label: "Dispatched", dotClass: "bg-blue-600", textClass: "text-blue-700 dark:text-blue-400" },
+  suspended: { label: "Suspended", dotClass: "bg-red-600", textClass: "text-red-700 dark:text-red-400" },
+  rejected: { label: "Rejected", dotClass: "bg-red-600", textClass: "text-red-700 dark:text-red-400" },
+  draft: { label: "Draft", dotClass: "bg-[#6B7280]", textClass: "text-[var(--text-muted)]" },
+  locked: { label: "Locked", dotClass: "bg-[#6B7280]", textClass: "text-[var(--text-secondary)]" },
 };
 
 export default function StatusChip({
   status = "draft",
   customLabel,
+  label,
   showIcon = true,
   size = "md",
   className = "",
 }) {
   const normalizedKey = (status || "").toLowerCase();
   const config = STATUS_CONFIGS[normalizedKey] || {
-    label: customLabel || status,
-    badgeClasses: "bg-[#E9DFCF] text-[#7A6A58] border-[#D9CDB8]",
-    icon: Clock,
+    label: customLabel || label || status,
+    dotClass: "bg-[#6B7280]",
+    textClass: "text-[var(--text-secondary)]",
   };
 
-  const IconComponent = config.icon;
-  const displayText = customLabel || config.label;
-
-  const sizeClasses = size === "sm" 
-    ? "px-2 py-0.5 text-[11px] gap-1"
-    : "px-2.5 py-0.5 text-xs gap-1.5";
+  const displayText = customLabel || label || config.label;
+  const sizeClasses = size === "sm" ? "text-[11px]" : "text-xs";
 
   return (
     <span
       role="status"
       aria-label={`Status: ${displayText}`}
-      className={`inline-flex items-center font-medium rounded-full border tracking-wide uppercase ${sizeClasses} ${config.badgeClasses} ${className}`}
+      className={`inline-flex items-center gap-1.5 font-medium whitespace-nowrap ${sizeClasses} ${config.textClass} ${className}`}
     >
-      {showIcon && IconComponent && (
-        <IconComponent className="w-3.5 h-3.5 shrink-0 stroke-[2]" />
+      {showIcon && (
+        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${config.dotClass}`} />
       )}
       <span>{displayText}</span>
     </span>

@@ -3,7 +3,7 @@ import React from "react";
 export default function Card({ children, className = "", ...props }) {
   return (
     <div
-      className={`bg-[#FBF8F3] rounded-xl border border-[#D9CDB8] shadow-xs transition-shadow ${className}`}
+      className={`bg-[var(--bg-card)] rounded-xl border border-[var(--border-subtle)] transition-colors ${className}`}
       {...props}
     >
       {children}
@@ -13,7 +13,7 @@ export default function Card({ children, className = "", ...props }) {
 
 Card.Header = function CardHeader({ children, className = "", ...props }) {
   return (
-    <div className={`px-6 pt-6 pb-4 border-b border-[#D9CDB8]/80 ${className}`} {...props}>
+    <div className={`px-5 pt-5 pb-2 ${className}`} {...props}>
       {children}
     </div>
   );
@@ -21,7 +21,7 @@ Card.Header = function CardHeader({ children, className = "", ...props }) {
 
 Card.Title = function CardTitle({ children, className = "", ...props }) {
   return (
-    <h3 className={`text-base font-semibold text-[#2B2118] tracking-tight ${className}`} {...props}>
+    <h3 className={`text-sm sm:text-base font-semibold text-[var(--text-primary)] tracking-tight ${className}`} {...props}>
       {children}
     </h3>
   );
@@ -29,7 +29,7 @@ Card.Title = function CardTitle({ children, className = "", ...props }) {
 
 Card.Description = function CardDescription({ children, className = "", ...props }) {
   return (
-    <p className={`text-xs text-[#7A6A58] mt-1 leading-normal ${className}`} {...props}>
+    <p className={`text-xs text-[var(--text-muted)] mt-1 leading-normal ${className}`} {...props}>
       {children}
     </p>
   );
@@ -37,7 +37,7 @@ Card.Description = function CardDescription({ children, className = "", ...props
 
 Card.Body = function CardBody({ children, className = "", ...props }) {
   return (
-    <div className={`p-6 ${className}`} {...props}>
+    <div className={`p-5 ${className}`} {...props}>
       {children}
     </div>
   );
@@ -45,7 +45,10 @@ Card.Body = function CardBody({ children, className = "", ...props }) {
 
 Card.Footer = function CardFooter({ children, className = "", ...props }) {
   return (
-    <div className={`px-6 py-4 border-t border-[#D9CDB8]/80 bg-[#E9DFCF]/60 rounded-b-xl flex items-center justify-between ${className}`} {...props}>
+    <div
+      className={`px-5 py-3.5 border-t border-[var(--border-subtle)]/75 bg-[var(--bg-workspace)]/60 rounded-b-xl flex items-center justify-between ${className}`}
+      {...props}
+    >
       {children}
     </div>
   );

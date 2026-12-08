@@ -29,12 +29,12 @@ import {
   ShieldCheck,
   Lock,
   Info,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function ResellerManagementPage() {
   const [dashboardState, setDashboardState] = useState("normal"); // 'normal' | 'loading' | 'empty' | 'error' | 'no-permission'
   const [resellers, setResellers] = useState(MOCK_RESELLERS);
-  const [selectedReseller, setSelectedReseller] = useState(null);
+  const [selectedResellerId, setSelectedResellerId] = useState(null);
   const [isDossierOpen, setIsDossierOpen] = useState(false);
   const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
   const [statusDialogTarget, setStatusDialogTarget] = useState(null); // { reseller, targetStatus }
@@ -126,8 +126,13 @@ export default function ResellerManagementPage() {
     }
   };
 
+  const selectedReseller = useMemo(
+    () => resellers.find((r) => r.id === selectedResellerId) || null,
+    [resellers, selectedResellerId]
+  );
+
   const handleSelectReseller = (reseller) => {
-    setSelectedReseller(reseller);
+    setSelectedResellerId(reseller.id);
     setIsDossierOpen(true);
   };
 
@@ -135,41 +140,84 @@ export default function ResellerManagementPage() {
     setStatusDialogTarget({ reseller, targetStatus });
   };
 
-  const handleConfirmStatusChange = ({ resellerId, targetStatus, reason }) => {
+  const handleConfirmStatusChange = ({ resellerId, targetStatus, reason, notes, actor }) => {
+    const nowTime = new Date().toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const timestamp = `Today, ${nowTime} IST`;
+    const actorLabel = actor || "Vikram Malhotra (Lead Admin)";
+    const targetObj = resellers.find((r) => r.id === resellerId);
+    const wasSuspensionPending = targetObj?.status === "suspension_pending";
+    const wasSuspended = targetObj?.status === "suspended";
+
     setResellers((prev) =>
       prev.map((r) => {
-        if (r.id === resellerId) {
-          const updatedKyc = { ...r.kyc };
-          if (targetStatus === "active") {
-            updatedKyc.approvalStatus = "approved";
-            updatedKyc.approvedBy = "Vikram Malhotra (Lead Admin - Dual Sign-off)";
-            updatedKyc.approvedAt = "Just now";
-          } else if (targetStatus === "suspended") {
-            updatedKyc.approvalStatus = "suspended";
-            updatedKyc.suspensionReason = reason;
-          }
-          return {
-            ...r,
-            status: targetStatus,
-            kyc: updatedKyc,
+        if (r.id !== resellerId) return r;
+        const updatedKyc = { ...r.kyc };
+        const existingLog = r.auditHistory || [];
+        let actionLabel = "Status updated";
+
+        if (targetStatus === "suspension_pending") {
+          updatedKyc.approvalStatus = "suspension_pending";
+          updatedKyc.suspensionRequest = {
+            requestedBy: actorLabel,
+            requestedAt: timestamp,
+            reason,
+            notes,
           };
+          actionLabel = "Suspension Requested (Pending 2nd Approval)";
+        } else if (targetStatus === "suspended") {
+          updatedKyc.approvalStatus = "suspended";
+          updatedKyc.suspensionReason = reason;
+          updatedKyc.suspensionApprovedBy = actorLabel;
+          updatedKyc.suspensionApprovedAt = timestamp;
+          updatedKyc.suspensionRequest = null;
+          actionLabel = "Suspension Approved & Activated (Grants Revoked)";
+        } else if (targetStatus === "active" && wasSuspensionPending) {
+          updatedKyc.approvalStatus = "approved";
+          updatedKyc.suspensionRequest = null;
+          actionLabel = "Suspension Request Rejected (Partner Remains Active)";
+        } else if (targetStatus === "active" && wasSuspended) {
+          updatedKyc.approvalStatus = "approved";
+          updatedKyc.suspensionReason = null;
+          actionLabel = "Partner Reinstated to Active";
+        } else if (targetStatus === "active") {
+          updatedKyc.approvalStatus = "approved";
+          updatedKyc.approvedBy = actorLabel;
+          updatedKyc.approvedAt = timestamp;
+          actionLabel = "Secondary KYC Registration Approved";
         }
-        return r;
+
+        return {
+          ...r,
+          status: targetStatus,
+          kyc: updatedKyc,
+          auditHistory: [
+            {
+              action: actionLabel,
+              actor: actorLabel,
+              timestamp,
+              notes: notes ? `${reason} (${notes})` : reason,
+            },
+            ...existingLog,
+          ],
+        };
       })
     );
 
-    // Update open drawer if viewing this reseller
-    if (selectedReseller && selectedReseller.id === resellerId) {
-      setSelectedReseller((prev) => ({
-        ...prev,
-        status: targetStatus,
-      }));
+    let actionText = "";
+    if (targetStatus === "suspension_pending") {
+      actionText = `Suspension request submitted for ${resellerId} by ${actorLabel}. Awaiting second-administrator approval.`;
+    } else if (targetStatus === "suspended") {
+      actionText = `Partner ${resellerId} suspended after secondary approval by ${actorLabel}. Student data sharing grants revoked.`;
+    } else if (wasSuspensionPending && targetStatus === "active") {
+      actionText = `Suspension request for ${resellerId} rejected by ${actorLabel}. Partner remains Active.`;
+    } else if (wasSuspended && targetStatus === "active") {
+      actionText = `Partner ${resellerId} reinstated to Active status by ${actorLabel}.`;
+    } else {
+      actionText = `Secondary KYC approval registered for ${resellerId} by ${actorLabel}. Territory allocation activated.`;
     }
-
-    const actionText =
-      targetStatus === "suspended"
-        ? `Partner "${resellerId}" suspended. Immediate revocation of student data sharing grants triggered.`
-        : `Secondary approval registered for "${resellerId}". Territory allocation activated.`;
 
     setToast({
       type: "success",
@@ -197,38 +245,30 @@ export default function ResellerManagementPage() {
   return (
     <AppShell initialRole="admin">
       <PageContainer
-        title="Reseller Network & Partner Governance"
-        subtitle="Centralized management of authorized printing and sales partners, permanent Reseller IDs, territory boundaries, and operational fleet health."
-        badge={
-          <div className="flex items-center gap-2">
-            <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200 hidden sm:inline">
-              Dual-Custody Enabled
-            </span>
-          </div>
-        }
+        title="Reseller Network"
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {/* Refresh Telemetry */}
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-[#8A5A2B]" : ""}`} />}
+            <button
+              type="button"
               onClick={handleRefresh}
-              title={`Last synchronized: ${lastRefreshed}`}
+              title={`Refresh (last synchronized: ${lastRefreshed})`}
+              aria-label="Refresh resellers"
+              className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer"
             >
-              Refresh
-            </Button>
+              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-[var(--text-primary)]" : ""}`} strokeWidth={1.75} />
+            </button>
 
             {/* Export CSV */}
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<Download className="w-3.5 h-3.5" />}
+            <button
+              type="button"
               onClick={handleExportCsv}
+              title="Export Reseller Directory CSV"
+              aria-label="Export CSV"
+              className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer"
             >
-              Export CSV
-            </Button>
+              <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
+            </button>
 
             {/* Primary Action: Register Reseller */}
             <Button
@@ -245,26 +285,23 @@ export default function ResellerManagementPage() {
         {/* Global Toast Alert */}
         {toast && (
           <div
-            className={`p-4 rounded-xl text-xs sm:text-sm flex items-center justify-between shadow-xs animate-in slide-in-from-top-2 duration-200 border ${
-              toast.type === "error"
-                ? "bg-rose-50 border-rose-200 text-rose-900"
-                : "bg-emerald-50 border-emerald-200 text-emerald-900"
-            }`}
+            className={`px-3.5 py-2 rounded-lg text-xs flex items-center justify-between border ${toast.type === "error"
+              ? "bg-red-50 dark:bg-red-500/15 border-red-200 dark:border-red-500/30 text-red-700 dark:text-red-400"
+              : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-primary)]"
+              }`}
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               {toast.type === "error" ? (
-                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               )}
-              <span className="font-medium">{toast.text}</span>
+              <span>{toast.text}</span>
             </div>
             <button
               type="button"
               onClick={() => setToast(null)}
-              className={`text-xs font-semibold hover:underline cursor-pointer ml-3 ${
-                toast.type === "error" ? "text-rose-700" : "text-emerald-700"
-              }`}
+              className="text-xs font-medium hover:underline cursor-pointer ml-3"
             >
               Dismiss
             </button>
@@ -344,30 +381,20 @@ export default function ResellerManagementPage() {
           />
         )}
 
-        {/* NORMAL OPERATIONAL VIEW (A-02 Reseller List Screen) */}
+        {/* NORMAL OPERATIONAL VIEW */}
         {dashboardState === "normal" && (
-          <div className="space-y-4">
-            {/* Synthetic Demonstration Data Banner */}
-            <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs text-amber-950">
-              <div className="flex items-center gap-2 font-medium">
-                <Info className="w-4 h-4 text-amber-700 shrink-0" />
-                <span>
-                  <strong>Fictional Enterprise Demonstration Dataset:</strong> Authorized Indian printing partners, permanent IDs (`ICR-RS-...`), and territory mappings are synthetic mocks for platform UI/UX verification.
-                </span>
-              </div>
-              <span className="font-mono text-[10px] bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded font-bold uppercase shrink-0">
-                Mock Data
-              </span>
-            </div>
+          <div className="space-y-5">
 
             {/* 1. Network KPI Strip */}
             <ResellerKpiStrip
               stats={stats}
+              activeStatus={statusFilter}
               onFilterStatus={(st) => setStatusFilter(st)}
             />
 
             {/* 2. Interactive Filter & Search Bar */}
             <ResellerFilterBar
+              resellers={resellers}
               search={search}
               onSearchChange={setSearch}
               status={statusFilter}
@@ -398,7 +425,7 @@ export default function ResellerManagementPage() {
                 onSelectReseller={handleSelectReseller}
                 onChangeStatus={handleOpenStatusDialog}
                 onManageTerritory={(r) => {
-                  setSelectedReseller(r);
+                  setSelectedResellerId(r.id);
                   setIsDossierOpen(true);
                 }}
               />

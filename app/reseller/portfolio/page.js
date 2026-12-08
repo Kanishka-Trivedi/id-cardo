@@ -21,7 +21,7 @@ import {
   QrCode,
   Wifi,
   Share2,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 // Synthetic demo cards for portfolio presentation (DPDP Act compliant - no live student records)
 const PORTFOLIO_SAMPLES = [
@@ -145,7 +145,7 @@ export default function ResellerPortfolioPage() {
   };
 
   return (
-    <AppShell currentRole="reseller">
+    <AppShell role="reseller">
       <PageContainer
         title="Design Portfolio Showcase"
         subtitle="Curated synthetic identity card designs for demonstration to prospective client schools (DPDP-compliant)"
@@ -155,7 +155,7 @@ export default function ResellerPortfolioPage() {
               onClick={() => setClientViewMode(!clientViewMode)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                 clientViewMode
-                  ? "bg-amber-600 text-white border-amber-600 shadow-sm"
+                  ? "bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white border-transparent shadow-2xs"
                   : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
               }`}
             >
@@ -164,14 +164,14 @@ export default function ResellerPortfolioPage() {
             </button>
             <button
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
             >
-              <Share2 className="w-3.5 h-3.5 text-slate-500" />
+              <Share2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               {copyFeedback ? "Link Copied!" : "Share Showcase"}
             </button>
             <Link
               href="/reseller/templates/new"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-amber-600 rounded-lg hover:bg-amber-700 shadow-sm transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] rounded-lg hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs transition-colors"
             >
               <Palette className="w-3.5 h-3.5" />
               New Design
@@ -179,14 +179,6 @@ export default function ResellerPortfolioPage() {
           </div>
         }
       >
-        {/* DPDP Compliance Notice Banner */}
-        <div className="p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-          <div className="text-xs text-amber-900 leading-relaxed">
-            <span className="font-semibold">DPDP & Synthetic Data Compliance Guarantee:</span> All card samples in this public showcase use synthetic fictional identities and open photography licenses. Real enrolled student data from your assigned schools is never exposed in external marketing portfolios per Digital Personal Data Protection Act 2023 mandates.
-          </div>
-        </div>
-
         {/* Client View Simulation Banner if Active */}
         {clientViewMode && (
           <div className="p-3 bg-slate-900 text-white rounded-xl flex items-center justify-between text-xs">
@@ -225,22 +217,22 @@ export default function ResellerPortfolioPage() {
           {filteredSamples.map((card) => (
             <div
               key={card.id}
-              className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+              className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden shadow-2xs hover:shadow-2xs transition-all flex flex-col justify-between"
             >
               {/* Header Info */}
-              <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+              <div className="p-4 flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-900">{card.title}</span>
-                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 font-medium rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">{card.title}</span>
+                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 font-medium rounded-full bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
                       {card.category}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{card.cardType}</p>
+                  <p className="text-[11px] text-[var(--text-muted)] mt-0.5">{card.cardType}</p>
                 </div>
                 <button
                   onClick={() => setPreviewSample(card)}
-                  className="p-1.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
+                  className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] rounded-lg transition-colors"
                   title="Full Card Inspection"
                 >
                   <Eye className="w-4 h-4" />
@@ -248,7 +240,7 @@ export default function ResellerPortfolioPage() {
               </div>
 
               {/* Visual Card Canvas Rendering */}
-              <div className="p-6 bg-slate-50/70 flex items-center justify-center">
+              <div className="p-6 bg-[var(--bg-workspace)] flex items-center justify-center">
                 {card.orientation === "horizontal" ? (
                   // Horizontal CR80 Card Preview
                   <div
@@ -259,7 +251,7 @@ export default function ResellerPortfolioPage() {
 
                     {/* School Header */}
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-[10px] font-bold border border-white/30">
+                      <div className="w-8 h-8 rounded-full bg-[var(--bg-card)]/20 backdrop-blur-md flex items-center justify-center text-[10px] font-bold border border-white/30">
                         VIA
                       </div>
                       <div className="leading-tight">
@@ -273,7 +265,7 @@ export default function ResellerPortfolioPage() {
                       <img
                         src={card.demoStudent.photo}
                         alt="Demo Photo"
-                        className="w-14 h-16 rounded-md object-cover border-2 border-white/40 shadow-sm"
+                        className="w-14 h-16 rounded-md object-cover border-2 border-white/40 shadow-2xs"
                       />
                       <div className="text-left space-y-0.5">
                         <div className="text-[12px] font-bold text-amber-200 tracking-tight">
@@ -297,7 +289,7 @@ export default function ResellerPortfolioPage() {
                         <ShieldCheck className="w-2.5 h-2.5 text-emerald-300" />
                         <span>SYNTHETIC DEMO SAMPLE</span>
                       </div>
-                      <div className="flex items-center gap-1 bg-white/10 px-1.5 py-0.5 rounded">
+                      <div className="flex items-center gap-1 bg-[var(--bg-card)]/10 px-1.5 py-0.5 rounded">
                         <QrCode className="w-2.5 h-2.5" />
                         <span>SECURE-QR</span>
                       </div>
@@ -313,7 +305,7 @@ export default function ResellerPortfolioPage() {
 
                     {/* School Header */}
                     <div>
-                      <div className="w-10 h-10 mx-auto rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xs font-bold border border-white/30 mb-1">
+                      <div className="w-10 h-10 mx-auto rounded-full bg-[var(--bg-card)]/20 backdrop-blur-md flex items-center justify-center text-xs font-bold border border-white/30 mb-1">
                         AIT
                       </div>
                       <div className="text-[10px] font-bold tracking-tight">{card.schoolName}</div>
@@ -324,7 +316,7 @@ export default function ResellerPortfolioPage() {
                     <img
                       src={card.demoStudent.photo}
                       alt="Demo Photo"
-                      className="w-16 h-20 rounded-md object-cover border-2 border-white/40 shadow-sm my-1"
+                      className="w-16 h-20 rounded-md object-cover border-2 border-white/40 shadow-2xs my-1"
                     />
 
                     {/* Student Details */}
@@ -353,28 +345,28 @@ export default function ResellerPortfolioPage() {
               </div>
 
               {/* Specification & Features Footer */}
-              <div className="p-4 bg-white border-t border-slate-100 space-y-3">
+              <div className="p-4 bg-[var(--bg-card)] border-t border-[var(--border-subtle)] space-y-3">
                 <div className="flex flex-wrap gap-1.5">
                   {card.features.map((feat, idx) => (
                     <span
                       key={idx}
-                      className="text-[10px] font-medium px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md"
+                      className="text-[10px] font-medium px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded-md"
                     >
                       {feat}
                     </span>
                   ))}
-                  <span className="text-[10px] font-medium px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-md">
+                  <span className="text-[10px] font-medium px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-subtle)] rounded-md">
                     {card.chipType}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-xs text-slate-500 font-medium">
-                    Studio Template: <span className="text-slate-800 font-semibold">{card.orientation === "horizontal" ? "CR80 Standard" : "Smart Vertical"}</span>
+                  <span className="text-xs text-[var(--text-muted)] font-medium">
+                    Studio Template: <span className="text-[var(--text-primary)] font-semibold">{card.orientation === "horizontal" ? "CR80 Standard" : "Smart Vertical"}</span>
                   </span>
                   <Link
                     href={`/reseller/templates/new?base=${card.id}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 hover:text-amber-700 transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 hover:text-[var(--text-primary)] transition-colors"
                   >
                     <span>Use as Base</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -388,34 +380,34 @@ export default function ResellerPortfolioPage() {
         {/* Modal: Card Inspection Dialog */}
         {previewSample && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="bg-[var(--bg-card)] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4">
+              <div className="flex items-center justify-between pb-3">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">{previewSample.title}</h3>
-                  <p className="text-xs text-slate-500">{previewSample.cardType}</p>
+                  <h3 className="text-sm font-bold text-[var(--text-primary)]">{previewSample.title}</h3>
+                  <p className="text-xs text-[var(--text-muted)]">{previewSample.cardType}</p>
                 </div>
                 <button
                   onClick={() => setPreviewSample(null)}
-                  className="text-slate-400 hover:text-slate-600 text-sm font-bold"
+                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] text-sm font-bold"
                 >
                   ✕
                 </button>
               </div>
 
-              <div className="space-y-3 text-xs text-slate-600">
-                <div className="p-3 bg-slate-50 rounded-xl space-y-2">
-                  <div className="font-semibold text-slate-800">Pre-Press Specifications:</div>
-                  <div className="grid grid-cols-2 gap-2 text-slate-600">
-                    <div>Card Stock: <span className="font-semibold text-slate-800">Solid Core CR80</span></div>
-                    <div>Dimensions: <span className="font-semibold text-slate-800">85.6 × 53.98 mm</span></div>
-                    <div>Print Resolution: <span className="font-semibold text-slate-800">300 DPI Dye-Sub</span></div>
-                    <div>Bleed Margin: <span className="font-semibold text-slate-800">3.0 mm Outer</span></div>
+              <div className="space-y-3 text-xs text-[var(--text-secondary)]">
+                <div className="p-3 bg-[var(--bg-workspace)] rounded-xl space-y-2">
+                  <div className="font-semibold text-[var(--text-primary)]">Pre-Press Specifications:</div>
+                  <div className="grid grid-cols-2 gap-2 text-[var(--text-secondary)]">
+                    <div>Card Stock: <span className="font-semibold text-[var(--text-primary)]">Solid Core CR80</span></div>
+                    <div>Dimensions: <span className="font-semibold text-[var(--text-primary)]">85.6 × 53.98 mm</span></div>
+                    <div>Print Resolution: <span className="font-semibold text-[var(--text-primary)]">300 DPI Dye-Sub</span></div>
+                    <div>Bleed Margin: <span className="font-semibold text-[var(--text-primary)]">3.0 mm Outer</span></div>
                   </div>
                 </div>
 
-                <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl">
-                  <span className="font-semibold text-amber-900">Direct Invoicing:</span>
-                  <p className="text-amber-800 mt-1">
+                <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl text-xs">
+                  <span className="font-semibold text-[var(--text-primary)]">Direct Invoicing</span>
+                  <p className="text-[var(--text-muted)] mt-1">
                     Card manufacturing is billed directly to the school by ID Cardo at ₹45/card base. You invoice the school directly for customized lanyards, holders, and RFID programming.
                   </p>
                 </div>
@@ -424,13 +416,13 @@ export default function ResellerPortfolioPage() {
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   onClick={() => setPreviewSample(null)}
-                  className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg"
+                  className="px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] rounded-lg cursor-pointer"
                 >
                   Close
                 </button>
                 <Link
                   href="/reseller/templates/new"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-sm"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:hover:bg-[var(--bg-card)] dark:text-[#18181B] rounded-lg shadow-2xs"
                 >
                   Open in Studio
                 </Link>

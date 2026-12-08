@@ -14,7 +14,7 @@ import {
   ArrowRight,
   User,
   AlertCircle,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function ResellerCorrectionsPage() {
   const [corrections, setCorrections] = useState([]);
@@ -39,21 +39,8 @@ export default function ResellerCorrectionsPage() {
         title="Proposed Student Data Corrections"
         subtitle="Track corrections proposed to client schools during pre-press proofing. Overwrites require explicit school sign-off."
       >
-        {/* STATUTORY INVARIANT BANNER */}
-        <div className="mb-6 p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl shadow-xs">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div className="text-xs text-amber-900 leading-relaxed">
-              <strong>Statutory Record Protection:</strong> As an external
-              printing partner, reseller proposals never silently mutate the
-              school&apos;s authoritative student database. Changes must be
-              authorized by School Admin or the assigned Class Teacher.
-            </div>
-          </div>
-        </div>
-
         {/* FILTER BAR */}
-        <div className="flex items-center gap-2 mb-4 bg-white p-2 border border-slate-200 rounded-lg text-xs">
+        <div className="inline-flex items-center gap-1 mb-4 bg-[var(--bg-secondary)] p-1 border border-[var(--border-subtle)] rounded-lg text-xs">
           {[
             { id: "all", label: "All Proposals" },
             { id: "pending_school_approval", label: "Pending School Approval" },
@@ -62,10 +49,10 @@ export default function ResellerCorrectionsPage() {
             <button
               key={tab.id}
               onClick={() => setStatusFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-md font-semibold transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
                 statusFilter === tab.id
-                  ? "bg-amber-600 text-white"
-                  : "text-slate-600 hover:bg-slate-100"
+                  ? "bg-[var(--bg-card)] text-[var(--text-primary)] font-semibold shadow-2xs"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
               {tab.label}
@@ -74,31 +61,31 @@ export default function ResellerCorrectionsPage() {
         </div>
 
         {/* PROPOSALS TABLE */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-          <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden">
+          <div className="p-4 bg-[var(--bg-workspace)] flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">
               Proposals ({filtered.length})
             </h3>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[var(--text-muted)]">
               Sent to Institutional Sign-Off Queues
             </span>
           </div>
 
-          <div className="divide-y divide-slate-100 text-xs">
+          <div className="divide-y divide-[var(--border-subtle)] text-xs">
             {filtered.map((item) => {
               const isApproved = item.status === "approved_by_school";
 
               return (
                 <div
                   key={item.id}
-                  className="p-5 hover:bg-slate-50/60 transition-colors space-y-2"
+                  className="p-5 hover:bg-[var(--bg-workspace)] transition-colors space-y-2"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-sm text-slate-900">
+                      <span className="font-bold text-sm text-[var(--text-primary)]">
                         {item.studentName}
                       </span>
-                      <span className="font-mono text-[10px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                      <span className="font-mono text-[10px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                         {item.id}
                       </span>
                       <StatusChip
@@ -110,25 +97,25 @@ export default function ResellerCorrectionsPage() {
                         }
                       />
                     </div>
-                    <span className="text-slate-400 text-[11px]">
+                    <span className="text-[var(--text-muted)] text-[11px]">
                       Proposed on {item.proposedAt}
                     </span>
                   </div>
 
-                  <div className="text-slate-600 text-[11px]">
-                    School: <strong className="text-slate-800">{item.schoolName}</strong> • Attribute:{" "}
-                    <span className="font-mono font-bold text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded">
+                  <div className="text-[var(--text-secondary)] text-[11px]">
+                    School: <strong className="text-[var(--text-primary)]">{item.schoolName}</strong> • Attribute:{" "}
+                    <span className="font-mono font-bold text-[var(--text-primary)] bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded">
                       {item.field}
                     </span>
                   </div>
 
                   {/* VALUE COMPARISON */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200/80">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[var(--bg-workspace)] rounded-lg border border-[var(--border-subtle)]">
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase font-semibold block">
+                      <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
                         Original School Record
                       </span>
-                      <span className="font-mono text-slate-600">
+                      <span className="font-mono text-[var(--text-secondary)]">
                         {item.originalValue}
                       </span>
                     </div>
@@ -143,7 +130,7 @@ export default function ResellerCorrectionsPage() {
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-slate-500 italic bg-amber-50/40 p-2 rounded">
+                  <div className="text-[11px] text-[var(--text-muted)] italic bg-[var(--bg-workspace)] px-2.5 py-2 rounded-lg">
                     &quot;{item.reason}&quot;
                   </div>
                 </div>
@@ -151,7 +138,7 @@ export default function ResellerCorrectionsPage() {
             })}
 
             {filtered.length === 0 && (
-              <div className="p-8 text-center text-slate-400">
+              <div className="p-8 text-center text-[var(--text-muted)]">
                 No correction proposals found under this filter.
               </div>
             )}

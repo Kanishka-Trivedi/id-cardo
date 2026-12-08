@@ -48,7 +48,7 @@ import {
   Palette,
   Share2,
   Package,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 const ORDER_WIZARD_STEPS = [
   { id: "basics", title: "Order Name & Academic Session" },
@@ -341,7 +341,7 @@ export default function CreateOrderWizard() {
                     <label
                       key={cls.id}
                       className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer text-xs ${
-                        checked ? "bg-[#FBF8F3] border-[#8A5A2B]" : "bg-[#FBF8F3]/60 border-[#D9CDB8]"
+                        checked ? "bg-[var(--bg-card)] border-[#18181B] dark:border-[#F4F4F5]" : "bg-[var(--bg-card)] border-[var(--border-subtle)]"
                       }`}
                     >
                       <Checkbox checked={checked} onCheckedChange={() => toggleClass(cls.id)} className="mt-0.5" />
@@ -383,7 +383,7 @@ export default function CreateOrderWizard() {
                   Select All ({students.length})
                 </Button>
               </div>
-              <div className="divide-y divide-[#EDE3D6] rounded-xl border border-[#DFD2C1] bg-white">
+              <div className="divide-y divide-[#EDE3D6] rounded-xl border border-[var(--border-subtle)] bg-white">
                 {students.map((stu) => (
                   <label key={stu.id} className="p-3 flex items-center justify-between gap-3 text-xs cursor-pointer">
                     <div className="flex items-center gap-3">
@@ -415,17 +415,17 @@ export default function CreateOrderWizard() {
 
           {stepIdx === 3 && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-4 rounded-xl bg-white border border-[#DFD2C1]">
+              <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)]">
                 <Users className="w-4 h-4 text-blue-600 mb-2" />
                 <div className="text-xl font-bold text-slate-950">{eligibleStudents.length}</div>
                 <div className="text-slate-600">Selected Student Samples</div>
               </div>
-              <div className="p-4 rounded-xl bg-white border border-[#DFD2C1]">
+              <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)]">
                 <Camera className="w-4 h-4 text-emerald-600 mb-2" />
                 <div className="text-xl font-bold text-emerald-700">{readyCount}</div>
                 <div className="text-slate-600">300 DPI & Consent Verified</div>
               </div>
-              <div className="p-4 rounded-xl bg-white border border-[#DFD2C1]">
+              <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)]">
                 <AlertTriangle className="w-4 h-4 text-amber-600 mb-2" />
                 <div className="text-xl font-bold text-amber-700">
                   {missingPhotoStudents.length + missingConsentStudents.length}
@@ -469,7 +469,7 @@ export default function CreateOrderWizard() {
           )}
 
           {stepIdx === 5 && (
-            <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-2 text-xs">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Store className="w-4 h-4 text-amber-600" />
@@ -491,7 +491,7 @@ export default function CreateOrderWizard() {
                 <label
                   key={tpl.id}
                   className={`p-3.5 rounded-xl border flex items-start justify-between gap-3 cursor-pointer text-xs ${
-                    selectedTemplateId === tpl.id ? "bg-[#FBF8F3] border-[#8A5A2B] ring-1 ring-[#8A5A2B]/30" : "bg-[#FBF8F3]/60 border-[#D9CDB8]"
+                    selectedTemplateId === tpl.id ? "bg-[var(--bg-card)] border-[#18181B] dark:border-[#F4F4F5] ring-1 ring-[#2563EB]/25" : "bg-[var(--bg-card)] border-[var(--border-subtle)]"
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -510,7 +510,7 @@ export default function CreateOrderWizard() {
           )}
 
           {stepIdx === 7 && (
-            <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-3 text-xs">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-3 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-sm text-slate-950">Data-Sharing Authorization Grant</span>
                 <Badge variant="success">DPDP Minimized</Badge>
@@ -537,7 +537,7 @@ export default function CreateOrderWizard() {
 
           {stepIdx === 8 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-2.5">
+              <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-slate-600 font-semibold">
                     <Package className="w-4 h-4 text-blue-600" />
@@ -588,7 +588,7 @@ export default function CreateOrderWizard() {
                   </Select>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-2 text-xs">
+                <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-2 text-xs">
                   <div className="font-bold text-slate-900">Estimated Batch Cost Breakdown</div>
                   <div className="flex justify-between text-slate-600">
                     <span>{selectedTemplate.name} ({orderCost.formattedUnit} × {effectiveQty} cards)</span>
@@ -599,9 +599,9 @@ export default function CreateOrderWizard() {
                     <span className="font-semibold text-slate-900 tabular-nums">{orderCost.formattedGst}</span>
                   </div>
                   <Separator />
-                  <div className="flex justify-between text-sm font-bold text-[#2B2118]">
+                  <div className="flex justify-between text-sm font-bold text-[var(--text-primary)]">
                     <span>Total Order Payable</span>
-                    <span className="text-[#8A5A2B] tabular-nums">{orderCost.formattedTotal}</span>
+                    <span className="text-[var(--text-primary)] tabular-nums">{orderCost.formattedTotal}</span>
                   </div>
                 </div>
               </div>
@@ -609,7 +609,7 @@ export default function CreateOrderWizard() {
           )}
 
           {stepIdx === 9 && (
-            <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div><span className="text-slate-400 block">Order Name</span><strong>{orderName}</strong></div>
               <div><span className="text-slate-400 block">Academic Session</span><strong>{academicSession}</strong></div>
               <div><span className="text-slate-400 block">Selected Classes</span><strong>{chosenClasses.map((c) => c.grade).join(", ") || "All Cohorts"}</strong></div>

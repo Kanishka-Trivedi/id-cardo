@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   Clock,
   Sparkles,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function IncompleteRecordsPage() {
   const [incompleteList, setIncompleteList] = useState([]);
@@ -37,45 +37,45 @@ export default function IncompleteRecordsPage() {
       >
         {/* STATS STRIP */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
               Total Incomplete Records
             </div>
             <div className="text-2xl font-bold text-rose-600 mt-1">
               {incompleteList.length} Students
             </div>
-            <div className="text-xs text-slate-400 mt-0.5">
+            <div className="text-xs text-[var(--text-muted)] mt-0.5">
               Preventing class final sign-off
             </div>
           </div>
 
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
               Missing 300 DPI Photos
             </div>
             <div className="text-2xl font-bold text-amber-600 mt-1">
               {incompleteList.filter((s) => s.missingFields?.includes("photo")).length}
             </div>
-            <div className="text-xs text-slate-400 mt-0.5">
+            <div className="text-xs text-[var(--text-muted)] mt-0.5">
               Require camera studio capture
             </div>
           </div>
 
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
               Missing Blood Groups
             </div>
             <div className="text-2xl font-bold text-cyan-600 mt-1">
               {incompleteList.filter((s) => s.missingFields?.includes("bloodGroup")).length}
             </div>
-            <div className="text-xs text-slate-400 mt-0.5">
+            <div className="text-xs text-[var(--text-muted)] mt-0.5">
               Mandatory physical print attribute
             </div>
           </div>
         </div>
 
         {/* FILTER BAR */}
-        <div className="flex items-center gap-2 mb-4 bg-white p-2 border border-slate-200 rounded-lg">
+        <div className="flex items-center gap-2 mb-4 bg-[var(--bg-card)] p-2 border border-[var(--border-subtle)] rounded-lg">
           {[
             { id: "all", label: "All Incomplete" },
             { id: "photo", label: "Missing / Flagged Photos" },
@@ -96,29 +96,29 @@ export default function IncompleteRecordsPage() {
         </div>
 
         {/* ACTION LIST */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-          <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden">
+          <div className="p-4 bg-[var(--bg-workspace)] flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">
               Students Requiring Action ({filtered.length})
             </h3>
-            <span className="text-xs text-slate-500">Class 6A & 6B</span>
+            <span className="text-xs text-[var(--text-muted)]">Class 6A & 6B</span>
           </div>
 
-          <div className="divide-y divide-slate-100 text-xs">
+          <div className="divide-y divide-[var(--border-subtle)] text-xs">
             {filtered.map((student) => (
               <div
                 key={student.id}
-                className="p-4 hover:bg-slate-50/70 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="p-4 hover:bg-[var(--bg-workspace)] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-slate-900">
+                    <span className="font-bold text-sm text-[var(--text-primary)]">
                       {student.name}
                     </span>
-                    <span className="font-mono text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                    <span className="font-mono text-[11px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                       Roll {student.rollNo} • {student.admissionNo}
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-[var(--text-muted)]">
                       {student.classGrade} - {student.section}
                     </span>
                   </div>
@@ -146,7 +146,7 @@ export default function IncompleteRecordsPage() {
                   {student.missingFields?.includes("photo") && (
                     <Link
                       href={`/teacher/students/${student.id}/photo`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-600 text-white rounded-lg font-semibold hover:bg-cyan-700 shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg text-xs font-medium hover:bg-[var(--bg-hover)] transition-colors"
                     >
                       <Camera className="w-3.5 h-3.5" />
                       <span>Take Photo</span>
@@ -155,7 +155,7 @@ export default function IncompleteRecordsPage() {
 
                   <Link
                     href={`/teacher/students/${student.id}`}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg text-xs font-medium hover:bg-[var(--bg-hover)] transition-colors"
                   >
                     <span>Edit Record</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -165,9 +165,9 @@ export default function IncompleteRecordsPage() {
             ))}
 
             {filtered.length === 0 && (
-              <div className="p-8 text-center text-slate-400">
+              <div className="p-8 text-center text-[var(--text-muted)]">
                 <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto mb-2" />
-                <div className="font-bold text-slate-800">No Incomplete Records!</div>
+                <div className="font-bold text-[var(--text-primary)]">No Incomplete Records!</div>
                 <div className="text-xs">All students in this cohort have complete profiles.</div>
               </div>
             )}

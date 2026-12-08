@@ -2,172 +2,28 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Boxes } from "@/components/ui/background-boxes";
 import LifecycleFlow from "@/components/landing/LifecycleFlow";
 import EcosystemBento from "@/components/landing/EcosystemBento";
 import RadialBurst from "@/components/landing/RadialBurst";
 import DitheredFooter from "@/components/landing/DitheredFooter";
 import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
-import { cn } from "@/lib/utils";
-import { useWorkflow } from "@/context/WorkflowContext";
-import {
-  Shield,
-  Building2,
-  GraduationCap,
-  Store,
-  Factory,
-  ArrowRight,
-  Lock,
-  Mail,
-  CheckCircle2,
-  QrCode,
-  FileCheck2,
-  Camera,
-  Layers,
-  Truck,
-  Check,
-  ChevronRight,
-  ClipboardCheck,
-  UserCheck,
-  ChevronDown,
-  Menu,
-  X,
-} from "lucide-react";
+import { Menu, X } from "@/components/ui/icons";
 
-export default function LandingAndSignInPage() {
-  const router = useRouter();
-  const { workflowState, activateSchoolByEmail } = useWorkflow();
-  const [selectedRole, setSelectedRole] = useState("school");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [authError, setAuthError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [isDemoMode, setIsDemoMode] = useState(false);
+export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const roleProfiles = [
-    {
-      id: "school",
-      label: "School Admin",
-      roleTitle: "School Administrator",
-      desc: "Manage classes, approve rosters, and review card proofs.",
-      demoEmail: "principal@dpsrkp.edu.in",
-      targetUrl: "/school",
-      accent: "border-[#D9CDB8] bg-[#E9DFCF]/70 text-[#2B2118]",
-      activeBg: "bg-[#8A5A2B] text-[#FBF8F3]",
-      badgeClass: "bg-[#E9DFCF] text-[#8A5A2B]",
-      icon: Building2,
-      color: "text-[#8A5A2B]",
-    },
-    {
-      id: "teacher",
-      label: "Teacher",
-      roleTitle: "Class Teacher / Operator",
-      desc: "Collect student details and capture compliant photos.",
-      demoEmail: "m.krishnan@dpsrkp.edu.in",
-      targetUrl: "/teacher",
-      accent: "border-[#D9CDB8] bg-[#E9DFCF]/70 text-[#2B2118]",
-      activeBg: "bg-[#8A5A2B] text-[#FBF8F3]",
-      badgeClass: "bg-[#E9DFCF] text-[#8A5A2B]",
-      icon: GraduationCap,
-      color: "text-[#8A5A2B]",
-    },
-    {
-      id: "reseller",
-      label: "Reseller",
-      roleTitle: "Authorized Reseller Partner",
-      desc: "Design templates, generate batches, and coordinate orders.",
-      demoEmail: "rajesh@apexidsolutions.in",
-      targetUrl: "/reseller",
-      accent: "border-[#D9CDB8] bg-[#E9DFCF]/70 text-[#2B2118]",
-      activeBg: "bg-[#B5651D] text-[#FBF8F3]",
-      badgeClass: "bg-[#E9DFCF] text-[#B5651D]",
-      icon: Store,
-      color: "text-[#B5651D]",
-    },
-    {
-      id: "plant",
-      label: "Plant",
-      roleTitle: "Manufacturing Plant Operator",
-      desc: "Pre-press checks, industrial queue, QC, and dispatch.",
-      demoEmail: "anil.production@idcardo.internal",
-      targetUrl: "/plant",
-      accent: "border-[#D9CDB8] bg-[#E9DFCF]/70 text-[#2B2118]",
-      activeBg: "bg-[#4E6E58] text-[#FBF8F3]",
-      badgeClass: "bg-[#E9DFCF] text-[#4E6E58]",
-      icon: Factory,
-      color: "text-[#4E6E58]",
-    },
-    {
-      id: "admin",
-      label: "Admin",
-      roleTitle: "ID Cardo Operations HQ",
-      desc: "System oversight, territory allocations, and audit logs.",
-      demoEmail: "admin@idcardo.internal",
-      targetUrl: "/admin",
-      accent: "border-[#D9CDB8] bg-[#E9DFCF]/70 text-[#2B2118]",
-      activeBg: "bg-[#8A5A2B] text-[#FBF8F3]",
-      badgeClass: "bg-[#E9DFCF] text-[#8A5A2B]",
-      icon: Shield,
-      color: "text-[#8A5A2B]",
-    },
-  ];
-
-  const currentRole = roleProfiles.find((r) => r.id === selectedRole) || roleProfiles[0];
-
-  const handleSelectRole = (role) => {
-    setSelectedRole(role.id);
-    if (isDemoMode) {
-      setEmail(role.demoEmail);
-      setPassword("demo-password-2026");
-    }
-  };
-
-  const handleToggleDemoMode = () => {
-    const nextMode = !isDemoMode;
-    setIsDemoMode(nextMode);
-    if (nextMode) {
-      setEmail(currentRole.demoEmail);
-      setPassword("demo-password-2026");
-    } else {
-      setEmail("");
-      setPassword("");
-    }
-  };
-
-  const handleSignIn = (e) => {
-    e.preventDefault();
-    setAuthError("");
-    const registeredList = workflowState?.registeredAccounts || [];
-    const matchedAcc = registeredList.find(
-      (acc) => acc.email.toLowerCase() === email.trim().toLowerCase() && acc.role === selectedRole
-    );
-    if (matchedAcc && matchedAcc.password !== password) {
-      setAuthError("Incorrect password for your newly registered account. Please try again.");
-      return;
-    }
-
-    if (selectedRole === "school" && email.trim()) {
-      activateSchoolByEmail(email.trim());
-    }
-
-    setSubmitting(true);
-    setTimeout(() => {
-      router.push(currentRole.targetUrl);
-    }, 350);
-  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between overflow-x-hidden selection:bg-blue-600 selection:text-white">
       {/* Solidroad-style Warm Sand Navbar with Inverted Corner Fillets */}
-      <header className="fixed top-0 inset-x-0 z-50 flex justify-center pointer-events-none">
+      <header data-landing-navbar className="fixed top-0 inset-x-0 z-50 flex justify-center pointer-events-none">
         {/* Full-width warm sand top strip running across viewport */}
-        <div className="absolute top-0 inset-x-0 h-3 sm:h-3.5 bg-[#F6F1E9] pointer-events-none" />
+        <div data-navbar-surface className="absolute top-0 inset-x-0 h-3 sm:h-3.5 bg-[#F6F1E9] pointer-events-none" />
 
-        <div className="relative w-full max-w-6xl bg-[#F6F1E9] text-[#2B2118] rounded-b-[18px] sm:rounded-b-[24px] shadow-xl shadow-slate-950/20 px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between pointer-events-auto">
+        <div data-navbar-surface className="relative w-full max-w-6xl bg-[#F6F1E9] text-[#2B2118] rounded-b-[18px] sm:rounded-b-[24px] shadow-xl shadow-slate-950/20 px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between pointer-events-auto">
           {/* Left Inverted Corner Ear (Seamless concave transition from top bar) */}
           <svg
+            data-navbar-ear
             className="hidden lg:block absolute top-[14px] -left-5 w-5 h-5 fill-[#F6F1E9] pointer-events-none"
             viewBox="0 0 20 20"
             aria-hidden="true"
@@ -177,6 +33,7 @@ export default function LandingAndSignInPage() {
 
           {/* Right Inverted Corner Ear (Seamless concave transition to top bar) */}
           <svg
+            data-navbar-ear
             className="hidden lg:block absolute top-[14px] -right-5 w-5 h-5 fill-[#F6F1E9] pointer-events-none"
             viewBox="0 0 20 20"
             aria-hidden="true"
@@ -186,13 +43,14 @@ export default function LandingAndSignInPage() {
 
           {/* Desktop Left Nav - Perfectly sized and left-aligned */}
           <nav className="hidden lg:flex flex-1 items-center justify-start gap-5 xl:gap-6 text-[13px] font-medium text-slate-700">
-            <a href="#how-it-works" className="hover:text-slate-950 transition-colors whitespace-nowrap">
+            <a data-navbar-link href="#how-it-works" className="hover:text-slate-950 transition-colors whitespace-nowrap">
               How It Works
             </a>
-            <a href="#benefits" className="hover:text-slate-950 transition-colors whitespace-nowrap">
+            <a data-navbar-link href="#benefits" className="hover:text-slate-950 transition-colors whitespace-nowrap">
               Stakeholder Benefits
             </a>
             <Link
+              data-navbar-link
               href="/register/school"
               className="hover:text-slate-950 transition-colors whitespace-nowrap"
             >
@@ -233,20 +91,22 @@ export default function LandingAndSignInPage() {
           {/* Desktop Right Nav & CTAs - Balanced against left side */}
           <div className="hidden lg:flex flex-1 items-center justify-end gap-4 xl:gap-5">
             <Link
+              data-navbar-link
               href="/verify/DEMO-CARD-TOKEN-881"
               className="text-[13px] font-medium text-slate-700 hover:text-slate-950 transition-colors whitespace-nowrap"
             >
               Verify Card QR
             </Link>
-            <a
-              href="#signin"
+            <Link
+              data-navbar-link
+              href="/signin"
               className="text-[13px] font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer whitespace-nowrap"
             >
               Sign in
-            </a>
+            </Link>
             <LiquidGlassButton
               label="Register"
-              link="/register"
+              link="/register/school"
               material="tinted"
               surface="light"
               tint="#16a34a"
@@ -271,6 +131,7 @@ export default function LandingAndSignInPage() {
             onClick={() => setMobileMenuOpen(false)}
           >
             <div
+              data-navbar-mobile-card
               className="bg-[#F6F1E9] text-[#2B2118] rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-[#D9CDB8] animate-in fade-in zoom-in-95 duration-200 mt-2 space-y-4 max-h-[calc(100dvh-2rem)] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
@@ -331,16 +192,16 @@ export default function LandingAndSignInPage() {
 
               {/* Bottom Action Row: Sign in on left, Register Green Pill Button on right */}
               <div className="pt-4 flex items-center justify-between">
-                <a
-                  href="#signin"
+                <Link
+                  href="/signin"
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-sm font-semibold text-slate-800 hover:text-slate-950 transition-colors cursor-pointer"
                 >
                   Sign in
-                </a>
+                </Link>
                 <LiquidGlassButton
                   label="Register"
-                  link="/register"
+                  link="/register/school"
                   onTap={() => setMobileMenuOpen(false)}
                   material="tinted"
                   surface="light"
@@ -386,7 +247,7 @@ export default function LandingAndSignInPage() {
             <div className="pt-1 sm:pt-2 pointer-events-auto">
               <LiquidGlassButton
                 label="Try now"
-                link="#signin"
+                link="/signin"
                 material="tinted"
                 surface="dark"
                 tint="#3b82f6"
@@ -424,171 +285,6 @@ export default function LandingAndSignInPage() {
       {/* Radial Fibre-Burst Showcase Section */}
       <section className="relative overflow-hidden bg-[#F6F1E9] border-b border-[#D9CDB8]">
         <RadialBurst className="h-[250px] sm:h-[360px] md:h-[480px] lg:h-[600px]" />
-      </section>
-
-      {/* Multi-Role Portal Sign-In Section (At End of Page) */}
-      <section id="signin" className="py-16 sm:py-24 md:py-32 border-b border-slate-800 bg-slate-950 relative overflow-hidden">
-        {/* Radial mask overlay for smooth vignette fade */}
-        <div className="absolute inset-0 w-full h-full bg-slate-950 z-10 [mask-image:radial-gradient(transparent,white)] pointer-events-none" />
-        <Boxes />
-
-        {/* Ambient radial glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[750px] h-[550px] bg-blue-600/15 blur-[140px] rounded-full pointer-events-none z-10" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-20 space-y-8 sm:space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3 px-2">
-            <h2 className="font-['Boska',Georgia,serif] font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-[-0.015em] leading-[1.2]">
-              Sign In to Your <span className="font-['Atavian','Boska',Georgia,serif] italic font-normal text-[#38bdf8]">Workspace</span>
-            </h2>
-            <p className="font-['Atavian',Georgia,serif] text-sm sm:text-base md:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto">
-              Select your operational role below to access your dedicated dashboard. Use the instant demo credentials toggle for functional evaluation.
-            </p>
-          </div>
-
-          {/* Centered Sign-In Card - Responsive Width & Padding */}
-          <div className="w-full max-w-xl mx-auto pointer-events-auto">
-            <div className="bg-[#FBF8F3] text-[#2B2118] rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-9 shadow-2xl border border-[#D9CDB8] space-y-5 sm:space-y-6">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-base sm:text-lg font-bold text-[#2B2118]">Sign In to ID Cardo</h2>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#E9DFCF] text-[#8A5A2B] border border-[#D9CDB8]">
-                    MULTI-ROLE PORTAL
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#7A6A58] mt-1.5">
-                  Select your operational role below to enter your dedicated environment.
-                </p>
-              </div>
-
-              {/* Role Tabs - 3-col on mobile, 5-col on sm+ so labels never truncate */}
-              <div>
-                <label className="block text-[11px] font-bold text-[#7A6A58] uppercase tracking-wider mb-2.5">
-                  Select Your Role
-                </label>
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2 p-1.5 bg-[#E9DFCF] border border-[#D9CDB8] rounded-2xl">
-                  {roleProfiles.map((role) => {
-                    const Icon = role.icon;
-                    const isSelected = selectedRole === role.id;
-                    return (
-                      <button
-                        key={role.id}
-                        type="button"
-                        onClick={() => handleSelectRole(role)}
-                        className={`py-2.5 px-1.5 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all text-center cursor-pointer ${isSelected
-                          ? "bg-[#FBF8F3] shadow-sm ring-2 ring-[#8A5A2B] text-[#2B2118]"
-                          : "text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#FBF8F3]/60"
-                          }`}
-                        title={role.roleTitle}
-                      >
-                        <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${isSelected ? role.color : ""}`} />
-                        <span className="text-[10px] sm:text-[11px] font-bold leading-tight">
-                          {role.label}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Selected Role Summary Card */}
-              <div className={`p-3.5 sm:p-4 rounded-2xl border text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${currentRole.accent}`}>
-                <div className="min-w-0 flex-1">
-                  <div className="font-bold text-sm text-[#2B2118]">{currentRole.roleTitle}</div>
-                  <div className="text-xs text-[#7A6A58] mt-0.5 leading-snug">{currentRole.desc}</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleToggleDemoMode}
-                  className={`text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${isDemoMode
-                    ? "bg-[#2B2118] text-[#FBF8F3]"
-                    : "bg-[#FBF8F3] hover:bg-[#F6F1E9] text-[#2B2118] border border-[#D9CDB8] shadow-xs"
-                    }`}
-                >
-                  {isDemoMode ? "Demo Mode ON" : "Fill Demo Info"}
-                </button>
-              </div>
-
-              {/* Credentials Form */}
-              <form onSubmit={handleSignIn} className="space-y-4 text-xs sm:text-sm">
-                <div>
-                  <label className="block font-semibold text-[#2B2118] mb-1.5">
-                    Email / User Identifier
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-[#7A6A58] absolute left-3.5 top-3.5" />
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your registered email address"
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-[#F6F1E9] border border-[#D9CDB8] rounded-xl text-xs sm:text-sm text-[#2B2118] placeholder:text-[#7A6A58]/70 focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/40 focus:bg-[#FBF8F3] transition-all"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="font-semibold text-[#2B2118]">Password</label>
-                    <Link
-                      href="/auth/reset-password"
-                      className="text-xs text-[#8A5A2B] hover:text-[#B5651D] hover:underline font-medium"
-                    >
-                      Forgot Password?
-                    </Link>
-                  </div>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 text-[#7A6A58] absolute left-3.5 top-3.5" />
-                    <input
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••••••"
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-[#F6F1E9] border border-[#D9CDB8] rounded-xl text-xs sm:text-sm text-[#2B2118] placeholder:text-[#7A6A58]/70 focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/40 focus:bg-[#FBF8F3] transition-all"
-                      required
-                    />
-                  </div>
-                </div>
-
-                {authError && (
-                  <div className="p-3 rounded-xl bg-[#F5E4E1] border border-[#E0C2BC] text-xs font-medium text-[#A84A3A]">
-                    {authError}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full py-3 px-5 bg-[#8A5A2B] hover:bg-[#B5651D] text-[#FBF8F3] font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-xs sm:text-sm disabled:opacity-50 cursor-pointer mt-2"
-                >
-                  <span>
-                    {submitting
-                      ? "Opening Dashboard..."
-                      : `Sign In to ${currentRole.roleTitle}`}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-
-              {/* Public Gateway Quick Access */}
-              <div className="pt-3 border-t border-[#D9CDB8] flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs text-[#7A6A58]">
-                <Link href="/register" className="hover:text-[#B5651D] flex items-center gap-1.5 font-semibold text-[#8A5A2B] transition-colors">
-                  <Building2 className="w-4 h-4 text-[#8A5A2B]" />
-                  <span>Create / Register Account</span>
-                </Link>
-                <span className="hidden sm:inline">•</span>
-                <Link href="/register/school" className="hover:text-[#2B2118] font-medium transition-colors">
-                  <span>School Wizard</span>
-                </Link>
-                <span className="hidden sm:inline">•</span>
-                <Link href="/verify/DEMO-CARD-TOKEN-881" className="hover:text-[#2B2118] flex items-center gap-1.5 font-medium transition-colors">
-                  <QrCode className="w-4 h-4 text-[#4E6E58]" />
-                  <span>Card QR Verification</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* Trust & Transparency Note */}

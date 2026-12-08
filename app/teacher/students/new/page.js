@@ -6,14 +6,14 @@ import { useRouter } from "next/navigation";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import teacherService from "@/services/teacherService";
+import schoolService from "@/services/schoolService";
 import { useWorkflow } from "@/context/WorkflowContext";
 import {
   UserPlus,
   ArrowLeft,
   Save,
   CheckCircle2,
-  ShieldAlert,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function AddStudentPage() {
   const router = useRouter();
@@ -53,6 +53,19 @@ export default function AddStudentPage() {
     }
 
     teacherService.createStudent(formData).then((newStu) => {
+      schoolService.createStudent({
+        name: formData.name,
+        classGrade: formData.classGrade,
+        section: formData.section,
+        rollNo: formData.rollNo,
+        dob: formData.dob,
+        gender: formData.gender,
+        bloodGroup: formData.bloodGroup,
+        emergencyContact: formData.emergencyContact,
+        fatherName: formData.fatherName,
+        motherName: formData.motherName,
+        address: formData.address,
+      });
       setIsSubmitting(false);
       setSuccessToast(`Student ${newStu.name} added to ${newStu.classGrade}-${newStu.section}!`);
       setTimeout(() => {
@@ -69,7 +82,7 @@ export default function AddStudentPage() {
         actions={
           <Link
             href="/teacher/students"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Roster</span>
@@ -77,39 +90,26 @@ export default function AddStudentPage() {
         }
       >
         {successToast && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-xs">
+          <div className="mb-4 p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-xs">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{successToast}</span>
           </div>
         )}
 
-        {/* DPDP ACT ADVISORY */}
-        <div className="mb-6 p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl shadow-xs">
-          <div className="flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div className="text-xs text-amber-900 leading-relaxed">
-              <strong>Statutory Compliance (DPDP Act 2023):</strong> Do not
-              record or request Aadhaar numbers. A parent digital consent link
-              will be dispatched to the provided emergency phone upon
-              registration.
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs max-w-3xl mx-auto">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-6 shadow-2xs max-w-3xl mx-auto">
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-            <div className="border-b border-slate-200 pb-3 mb-4">
-              <h3 className="text-sm font-bold text-slate-900">
+            <div className="pb-3 mb-4">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">
                 Student Identity & Classroom Assignment
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--text-muted)]">
                 You can only register students into your assigned sections.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Assigned Cohort *
                 </label>
                 <select
@@ -133,7 +133,7 @@ export default function AddStudentPage() {
                       });
                     }
                   }}
-                  className="w-full p-2.5 border border-slate-300 rounded-lg bg-white"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)]"
                 >
                   {isCustomSchool && customClasses.length > 0 ? (
                     customClasses.map((cls) => (
@@ -151,7 +151,7 @@ export default function AddStudentPage() {
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Class Roll Number *
                 </label>
                 <input
@@ -162,12 +162,12 @@ export default function AddStudentPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, rollNo: e.target.value })
                   }
-                  className="w-full p-2.5 border border-slate-300 rounded-lg font-mono focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg font-mono focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Student Full Name *
                 </label>
                 <input
@@ -178,12 +178,12 @@ export default function AddStudentPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Date of Birth *
                 </label>
                 <input
@@ -194,12 +194,12 @@ export default function AddStudentPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, dob: e.target.value })
                   }
-                  className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Gender
                 </label>
                 <select
@@ -207,7 +207,7 @@ export default function AddStudentPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, gender: e.target.value })
                   }
-                  className="w-full p-2.5 border border-slate-300 rounded-lg bg-white"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)]"
                 >
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -216,7 +216,7 @@ export default function AddStudentPage() {
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Blood Group (Mandatory for Card Print)
                 </label>
                 <select
@@ -224,7 +224,7 @@ export default function AddStudentPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, bloodGroup: e.target.value })
                   }
-                  className="w-full p-2.5 border border-slate-300 rounded-lg bg-white font-mono"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)] font-mono"
                 >
                   <option value="">-- Select Blood Group --</option>
                   <option value="A+">A+</option>
@@ -239,7 +239,7 @@ export default function AddStudentPage() {
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Parent Emergency Phone (SMS Consent) *
                 </label>
                 <input
@@ -253,12 +253,12 @@ export default function AddStudentPage() {
                       emergencyContact: e.target.value,
                     })
                   }
-                  className="w-full p-2.5 border border-slate-300 rounded-lg font-mono focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg font-mono focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Father / Guardian Name
                 </label>
                 <input
@@ -268,13 +268,13 @@ export default function AddStudentPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, fatherName: e.target.value })
                   }
-                  className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-medium text-slate-700 mb-1">
+              <label className="block font-medium text-[var(--text-secondary)] mb-1">
                 Residential Address (Printed on Card Back)
               </label>
               <textarea
@@ -284,21 +284,21 @@ export default function AddStudentPage() {
                 onChange={(e) =>
                   setFormData({ ...formData, address: e.target.value })
                 }
-                className="w-full p-2.5 border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg text-xs"
               />
             </div>
 
-            <div className="pt-4 border-t border-slate-200 flex justify-end gap-2">
+            <div className="pt-4 flex justify-end gap-2">
               <Link
                 href="/teacher/students"
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
               >
                 Cancel
               </Link>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-5 py-2 bg-cyan-600 text-white rounded-lg font-bold hover:bg-cyan-700 inline-flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50"
+                className="px-5 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg font-bold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] inline-flex items-center gap-1.5 shadow-2xs transition-colors disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 Register Student

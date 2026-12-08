@@ -3,24 +3,10 @@
 import React, { useState, useEffect } from "react";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
-import RoleBadge from "@/components/ui/RoleBadge";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
-import StatusChip from "@/components/ui/StatusChip";
-import EmptyState from "@/components/ui/EmptyState";
 import { platformService } from "@/services/platformService";
-import {
-  Sliders,
-  ShieldCheck,
-  Lock,
-  Layers,
-  Save,
-  CheckCircle2,
-  AlertTriangle,
-  Info,
-  DollarSign,
-  Key,
-} from "lucide-react";
+import ThemeSwitcher from "@/components/ui/ThemeSwitcher";
+import { Save, CheckCircle2 } from "@/components/ui/icons";
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState(null);
@@ -47,13 +33,8 @@ export default function AdminSettingsPage() {
   return (
     <AppShell initialRole="admin">
       <PageContainer
-        title="Platform Governance & System Settings"
-        subtitle="Configure nationwide system parameters: Permanent Reseller ID formatting, deterministic allocation priority rules, DPDP Act privacy safeguards, and pricing tiers."
-        badge={
-          <div className="flex items-center gap-2">
-            <RoleBadge role="admin" />
-          </div>
-        }
+        title="Platform Settings"
+        subtitle="Configure permanent Reseller ID numbering, deterministic allocation priority rules, and DPDP privacy safeguards."
         actions={
           <div className="flex items-center gap-2">
             <Button
@@ -68,155 +49,190 @@ export default function AdminSettingsPage() {
           </div>
         }
       >
-        {/* Synthetic Demonstration Notice */}
-        <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs text-amber-950">
-          <div className="flex items-center gap-2 font-medium">
-            <Info className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>
-              <strong>Fictional Enterprise Demonstration Dataset:</strong> Settings and system switches are operational mocks for UI/UX testing and governance validation.
-            </span>
-          </div>
-          <span className="font-mono text-[10px] bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded font-bold uppercase shrink-0">
-            Mock Data
-          </span>
-        </div>
-
         {/* Global Toast */}
         {toast && (
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-center justify-between shadow-xs">
+          <div className="px-4 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-xs sm:text-sm flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span>{toast}</span>
             </div>
-            <button type="button" onClick={() => setToast(null)} className="text-xs font-bold text-emerald-700 hover:underline">
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
               Dismiss
             </button>
           </div>
         )}
 
-        {/* 1. Permanent Reseller ID Configuration */}
-        <Card>
-          <Card.Header>
-            <Card.Title>Reseller Identity & Numbering Architecture</Card.Title>
-            <Card.Description>
-              Enforces the permanent immutable identifier format. Reseller IDs are never reused even after deactivation.
-            </Card.Description>
-          </Card.Header>
+        {/* Appearance & Theme Preference */}
+        <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+          <div className="px-5 pt-5 pb-1">
+            <h2 className="text-[14px] font-semibold text-[var(--text-primary)]">
+              Appearance
+            </h2>
+            <p className="text-[12px] text-[var(--text-muted)] mt-0.5">
+              Choose Light or Dark interface appearance across all ID Cardo workspaces.
+            </p>
+          </div>
+          <div className="p-5 pt-3">
+            <ThemeSwitcher variant="settings" />
+          </div>
+        </section>
 
-          <Card.Body className="space-y-4 text-xs sm:text-sm">
+        {/* 1. Permanent Reseller ID Configuration */}
+        <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+          <div className="px-5 pt-5 pb-1">
+            <h2 className="text-[14px] font-semibold text-[var(--text-primary)]">
+              Reseller Identity & Numbering Architecture
+            </h2>
+            <p className="text-[12px] text-[var(--text-muted)] mt-0.5">
+              Immutable identifier formatting. Reseller IDs are never reused after deactivation.
+            </p>
+          </div>
+
+          <div className="p-5 space-y-4 text-xs sm:text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 text-xs">Permanent ID Prefix</label>
+                <label className="font-medium text-[var(--text-primary)] text-xs">
+                  Permanent ID Prefix
+                </label>
                 <input
                   type="text"
                   value={settings.resellerIdPrefix}
-                  onChange={(e) => setSettings({ ...settings, resellerIdPrefix: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
+                  onChange={(e) =>
+                    setSettings({ ...settings, resellerIdPrefix: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
-                <p className="text-[11px] text-[#7A6A58]">Current standard prefix: ICR-RS-</p>
+                <p className="text-[11px] text-[var(--text-muted)]">Current standard prefix: ICR-RS-</p>
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">Numeric Sequence Length</label>
+                <label className="font-medium text-[var(--text-primary)] text-xs">
+                  Numeric Sequence Length
+                </label>
                 <input
                   type="number"
                   value={settings.resellerIdDigits}
-                  onChange={(e) => setSettings({ ...settings, resellerIdDigits: parseInt(e.target.value, 10) || 6 })}
-                  className="w-full px-3 py-2 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      resellerIdDigits: parseInt(e.target.value, 10) || 6,
+                    })
+                  }
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
-                <p className="text-[11px] text-[#7A6A58]">6 digits yields 1,000,000 unique permanent IDs</p>
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  6 digits yields 1,000,000 unique permanent IDs
+                </p>
               </div>
             </div>
 
-            <div className="p-3 bg-[#E9DFCF]/60 rounded-lg text-xs font-mono text-[#2B2118] flex items-center justify-between border border-[#D9CDB8]">
-              <span>Example Generated Identifier:</span>
-              <span className="font-bold text-[#8A5A2B] bg-[#FBF8F3] px-2 py-0.5 rounded border border-[#D9CDB8]">
+            <div className="px-3.5 py-2.5 bg-[var(--bg-workspace)] rounded-lg text-xs font-mono text-[var(--text-primary)] flex items-center justify-between border border-[var(--border-subtle)]">
+              <span className="text-[var(--text-muted)]">Example Generated Identifier</span>
+              <span className="font-semibold text-[var(--text-primary)] bg-[var(--bg-card)] px-2.5 py-0.5 rounded border border-[var(--border-subtle)]">
                 {settings.resellerIdPrefix}000019
               </span>
             </div>
-          </Card.Body>
-        </Card>
+          </div>
+        </section>
 
         {/* 2. Deterministic Allocation Priority Hierarchy */}
-        <Card>
-          <Card.Header>
-            <Card.Title>Deterministic Territory Allocation Hierarchy</Card.Title>
-            <Card.Description>
-              Enforces 4-level deterministic priority. Unmatched institutions enter the unassigned queue; zero random assignments.
-            </Card.Description>
-          </Card.Header>
+        <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+          <div className="px-5 pt-5 pb-2">
+            <h2 className="text-[14px] font-semibold text-[var(--text-primary)]">
+              Deterministic Territory Allocation Hierarchy
+            </h2>
+            <p className="text-[12px] text-[var(--text-muted)] mt-0.5">
+              Enforces 4-level deterministic routing; unmatched institutions enter the unassigned queue.
+            </p>
+          </div>
 
-          <Card.Body className="space-y-3">
+          <div className="divide-y divide-[var(--border-subtle)]">
             {settings.deterministicHierarchy.map((rule) => (
               <div
                 key={rule.level}
-                className="p-3.5 bg-[#E9DFCF]/55 border border-[#D9CDB8] rounded-xl flex items-center justify-between gap-3 text-xs"
+                className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-[#E9DFCF] text-[#8A5A2B] border border-[#D9CDB8] font-bold flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-subtle)] font-semibold flex items-center justify-center shrink-0">
                     {rule.level}
                   </div>
                   <div>
-                    <div className="font-bold text-slate-900">{rule.name}</div>
-                    <div className="text-slate-500 text-[11px]">{rule.description}</div>
+                    <div className="font-medium text-[13px] text-[var(--text-primary)]">{rule.name}</div>
+                    <div className="text-[var(--text-muted)] text-[12px]">{rule.description}</div>
                   </div>
                 </div>
 
-                <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                   Active Priority Rule
                 </span>
               </div>
             ))}
-          </Card.Body>
-        </Card>
+          </div>
+        </section>
 
         {/* 3. DPDP Act Privacy Safeguards & Compliance */}
-        <Card>
-          <Card.Header>
-            <Card.Title>Data Privacy & Statutory Safeguards (DPDP Act 2023)</Card.Title>
-            <Card.Description>
+        <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+          <div className="px-5 pt-5 pb-2">
+            <h2 className="text-[14px] font-semibold text-[var(--text-primary)]">
+              Data Privacy & Statutory Safeguards (DPDP Act 2023)
+            </h2>
+            <p className="text-[12px] text-[var(--text-muted)] mt-0.5">
               Hard platform invariants enforced across form builders, sharing grants, and security monitoring.
-            </Card.Description>
-          </Card.Header>
+            </p>
+          </div>
 
-          <Card.Body className="space-y-3 text-xs">
-            <div className="p-3.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+          <div className="divide-y divide-[var(--border-subtle)] text-xs">
+            <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <div className="font-bold text-slate-900">Block Aadhaar Number Collection</div>
-                <div className="text-slate-500 text-[11px]">
+                <div className="font-medium text-[13px] text-[var(--text-primary)]">
+                  Block Aadhaar Number Collection
+                </div>
+                <div className="text-[var(--text-muted)] text-[12px]">
                   The school form builder strictly forbids creating Aadhaar fields or storing 12-digit UIDAI data.
                 </div>
               </div>
-              <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                 Enforced (Locked)
               </span>
             </div>
 
-            <div className="p-3.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+            <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <div className="font-bold text-slate-900">Verifiable Parental Consent Mandatory</div>
-                <div className="text-slate-500 text-[11px]">
+                <div className="font-medium text-[13px] text-[var(--text-primary)]">
+                  Verifiable Parental Consent Mandatory
+                </div>
+                <div className="text-[var(--text-muted)] text-[12px]">
                   Under-18 student profiles cannot enter manufacturing datasets without digital or paper consent sign-off.
                 </div>
               </div>
-              <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                 Enforced (Active)
               </span>
             </div>
 
-            <div className="p-3.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+            <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <div className="font-bold text-slate-900">Automatic Revocation of Data Grants on Reseller Suspension</div>
-                <div className="text-slate-500 text-[11px]">
+                <div className="font-medium text-[13px] text-[var(--text-primary)]">
+                  Automatic Revocation of Data Grants on Reseller Suspension
+                </div>
+                <div className="text-[var(--text-muted)] text-[12px]">
                   Suspending any partner immediately revokes token grants across all shared batches.
                 </div>
               </div>
-              <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                 Active Invariant
               </span>
             </div>
-          </Card.Body>
-        </Card>
+          </div>
+        </section>
       </PageContainer>
     </AppShell>
   );

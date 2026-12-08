@@ -2,7 +2,7 @@
 
 import React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { X } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export const Sheet = DialogPrimitive.Root;
@@ -17,11 +17,11 @@ export function SheetContent({ className, side = "right", children, ...props }) 
 
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#2B2118]/45 backdrop-blur-xs" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs" />
       <DialogPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed z-50 h-full w-full max-w-lg border-[#D9CDB8] bg-[#FBF8F3] p-6 shadow-2xl flex flex-col overflow-y-auto outline-none",
+          "fixed z-50 h-full w-full max-w-lg border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-xl flex flex-col overflow-y-auto outline-none rounded-l-2xl",
           sideClasses,
           className
         )}
@@ -29,7 +29,7 @@ export function SheetContent({ className, side = "right", children, ...props }) 
       >
         {children}
         <DialogPrimitive.Close
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-[#7A6A58] hover:bg-[#E9DFCF] hover:text-[#2B2118] cursor-pointer"
+          className="absolute right-4 top-4 rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] cursor-pointer"
           aria-label="Close sheet"
         >
           <X className="h-4 w-4" />
@@ -40,17 +40,17 @@ export function SheetContent({ className, side = "right", children, ...props }) 
 }
 
 export function SheetHeader({ className, ...props }) {
-  return <div className={cn("flex flex-col gap-1.5 pb-4 border-b border-[#D9CDB8]", className)} {...props} />;
+  return <div className={cn("flex flex-col gap-1 pb-3 border-b border-[var(--border-subtle)]/75", className)} {...props} />;
 }
 
 export function SheetTitle({ className, ...props }) {
-  return <DialogPrimitive.Title className={cn("text-base sm:text-lg font-bold text-[#2B2118]", className)} {...props} />;
+  return <DialogPrimitive.Title className={cn("text-base sm:text-lg font-bold text-[var(--text-primary)]", className)} {...props} />;
 }
 
 export function SheetDescription({ className, ...props }) {
-  return <DialogPrimitive.Description className={cn("text-xs sm:text-sm text-[#7A6A58]", className)} {...props} />;
+  return <DialogPrimitive.Description className={cn("text-xs sm:text-sm text-[var(--text-muted)]", className)} {...props} />;
 }
 
 export function SheetFooter({ className, ...props }) {
-  return <div className={cn("mt-auto pt-4 border-t border-[#D9CDB8] flex items-center justify-end gap-2", className)} {...props} />;
+  return <div className={cn("mt-auto pt-4 border-t border-[var(--border-subtle)] flex items-center justify-end gap-2", className)} {...props} />;
 }

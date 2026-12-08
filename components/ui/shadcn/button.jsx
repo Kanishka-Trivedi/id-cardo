@@ -6,23 +6,23 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-xs sm:text-sm font-semibold transition-all disabled:pointer-events-none disabled:opacity-50 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#8A5A2B]/40",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs sm:text-sm font-semibold transition-all disabled:pointer-events-none disabled:opacity-50 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/35",
   {
     variants: {
       variant: {
-        default: "bg-[#2B2118] text-[#FBF8F3] hover:bg-[#8A5A2B] shadow-xs",
-        primary: "bg-[#8A5A2B] text-[#FBF8F3] hover:bg-[#B5651D] shadow-xs",
-        destructive: "bg-[#A84A3A] text-[#FBF8F3] hover:bg-[#8E3C2E] shadow-xs",
-        outline: "border border-[#D9CDB8] bg-[#FBF8F3] hover:bg-[#E9DFCF] text-[#2B2118] shadow-2xs",
-        secondary: "bg-[#E9DFCF] text-[#2B2118] border border-[#D9CDB8] hover:bg-[#DFD2BD]",
-        ghost: "text-[#7A6A58] hover:bg-[#E9DFCF]/80 hover:text-[#2B2118]",
-        link: "text-[#8A5A2B] hover:text-[#B5651D] underline-offset-4 hover:underline",
+        default: "bg-[#18181B] text-white hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:text-[#18181B] dark:hover:bg-white shadow-2xs",
+        primary: "bg-[#18181B] text-white hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:text-[#18181B] dark:hover:bg-white shadow-2xs",
+        destructive: "bg-[#DC2626] text-white hover:bg-[#B91C1C] shadow-2xs",
+        outline: "border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] shadow-2xs",
+        secondary: "bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--bg-hover)]",
+        ghost: "text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]",
+        link: "text-[#111827] hover:text-[#2563EB] dark:text-[#F0F0ED] dark:hover:text-[#60A5FA] underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4 py-2",
+        default: "h-9 px-4 py-2 rounded-lg",
         sm: "h-8 rounded-lg px-3 text-xs",
-        lg: "h-10 rounded-xl px-5 text-sm",
-        icon: "h-9 w-9",
+        lg: "h-10 rounded-lg px-5 text-sm",
+        icon: "h-9 w-9 rounded-lg",
       },
     },
     defaultVariants: {

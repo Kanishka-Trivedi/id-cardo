@@ -4,32 +4,81 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
-import RoleBadge from "@/components/ui/RoleBadge";
-import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
-import NextActionBanner from "@/components/guided/NextActionBanner";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
 import teacherService from "@/services/teacherService";
 import { useWorkflow } from "@/context/WorkflowContext";
 import {
+  AUTH_CHANGED_EVENT,
+  getAuthSession,
+  hasTeacherPermission,
+} from "@/services/authService";
+import { TEACHER_PERMISSION_OPTIONS } from "@/services/invitationService";
+import {
+  GFORM_CHANGED_EVENT,
+  computeCollectionStats,
+} from "@/services/googleFormCollectionService";
+import {
   Camera,
   WifiOff,
-  Wifi,
-} from "lucide-react";
-import {
-  UsersThreeIcon,
-  WarningIcon,
-  BuildingIcon,
-  SealCheckIcon,
-} from "@phosphor-icons/react";
+  ClipboardList,
+  UserPlus,
+  AlertCircle,
+  ChevronRight,
+} from "@/components/ui/icons";
 
 export default function TeacherDashboardPage() {
   const { workflowState } = useWorkflow();
-  const isCustomSchool = workflowState && workflowState.scenario !== "existing_school";
+  const [authSession, setAuthSession] = useState(null);
+  const isCustomSchool =
+    workflowState && workflowState.scenario !== "existing_school";
   const [profile, setProfile] = useState(null);
   const [assignedClasses, setAssignedClasses] = useState([]);
   const [incompleteCount, setIncompleteCount] = useState(0);
   const [correctionsCount, setCorrectionsCount] = useState(0);
   const [isOffline, setIsOffline] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [gformStats, setGformStats] = useState({
+    configuredFormsCount: 0,
+    totalReceived: 0,
+    pendingSubmissions: 0,
+    incompleteResponses: 0,
+    verifiedCount: 0,
+  });
+
+  useEffect(() => {
+    const syncAuth = () => setAuthSession(getAuthSession());
+    const syncGforms = () => {
+      const sess = getAuthSession();
+      const sId =
+        sess?.schoolId ||
+        workflowState?.registeredSchoolRecord?.id ||
+        "SCH-000101";
+      setGformStats(computeCollectionStats({ schoolId: sId }));
+    };
+    syncAuth();
+    syncGforms();
+    window.addEventListener(AUTH_CHANGED_EVENT, syncAuth);
+    window.addEventListener(GFORM_CHANGED_EVENT, syncGforms);
+    window.addEventListener("storage", syncAuth);
+    window.addEventListener("storage", syncGforms);
+    return () => {
+      window.removeEventListener(AUTH_CHANGED_EVENT, syncAuth);
+      window.removeEventListener(GFORM_CHANGED_EVENT, syncGforms);
+      window.removeEventListener("storage", syncAuth);
+      window.removeEventListener("storage", syncGforms);
+    };
+  }, [workflowState?.registeredSchoolRecord?.id]);
+
+  const isAuthenticatedTeacher = authSession?.role === "teacher";
+  const grantedPermissions = isAuthenticatedTeacher
+    ? authSession.permissions || []
+    : TEACHER_PERMISSION_OPTIONS.map((p) => p.key);
+  const canCapturePhotos =
+    !isAuthenticatedTeacher || hasTeacherPermission(authSession, "capture_photos");
+  const canEditRecords =
+    !isAuthenticatedTeacher ||
+    hasTeacherPermission(authSession, "edit_student_records");
 
   useEffect(() => {
     Promise.all([
@@ -39,8 +88,93 @@ export default function TeacherDashboardPage() {
       teacherService.getCorrections(),
       teacherService.getSyncQueue(),
     ]).then(([prof, classes, incomplete, corrections, sync]) => {
-      if (isCustomSchool) {
-        const invited = (workflowState.customStaff || []).find((s) => s.role !== "School Admin");
+      if (isAuthenticatedTeacher) {
+        const sessionSchoolName =
+          authSession.schoolName ||
+          (isCustomSchool
+            ? workflowState.schoolOnboardingDraft?.schoolName ||
+              workflowState.registeredSchoolRecord?.name
+            : prof?.schoolName) ||
+          "Assigned School Campus";
+
+        const sessionClassList = Array.isArray(authSession.assignedClasses)
+          ? authSession.assignedClasses
+          : [];
+
+        const sourceClasses = isCustomSchool
+          ? workflowState.customClasses || []
+          : classes;
+        const scopedClasses =
+          sessionClassList.length > 0
+            ? sessionClassList.map((assigned, idx) => {
+                const labelText =
+                  assigned.label ||
+                  `${assigned.grade || ""} ${assigned.section || ""}`.trim();
+                const matchedMock = sourceClasses.find(
+                  (c) =>
+                    c.id === assigned.id ||
+                    (labelText
+                      .toLowerCase()
+                      .includes(String(c.grade || "").toLowerCase()) &&
+                      (!c.section ||
+                        labelText
+                          .toLowerCase()
+                          .includes(String(c.section || "").toLowerCase())))
+                );
+                if (matchedMock) {
+                  return {
+                    ...matchedMock,
+                    academicYear: matchedMock.academicYear || "2026-27",
+                    section:
+                      matchedMock.section ||
+                      matchedMock.sections?.[0] ||
+                      assigned.section ||
+                      "A",
+                    totalStudents: matchedMock.totalStudents ?? 0,
+                    completedCount: matchedMock.completedCount ?? 0,
+                    photoCount: matchedMock.photoCount ?? 0,
+                    consentCount: matchedMock.consentCount ?? 0,
+                    incompleteCount: matchedMock.incompleteCount ?? 0,
+                  };
+                }
+                const parts = labelText.split("-").map((s) => s.trim());
+                return {
+                  id: assigned.id || `cls-assigned-${idx + 1}`,
+                  grade: assigned.grade || parts[0] || labelText || "Assigned Class",
+                  section: assigned.section || parts[1] || "A",
+                  academicYear: "2026-27",
+                  totalStudents: 0,
+                  completedCount: 0,
+                  photoCount: 0,
+                  consentCount: 0,
+                  incompleteCount: 0,
+                  status: "incomplete",
+                };
+              })
+            : sourceClasses;
+
+        const scopedClassIds = new Set(scopedClasses.map((c) => c.id));
+        const scopedIncomplete = isCustomSchool
+          ? 0
+          : incomplete.filter(
+              (s) => scopedClassIds.size === 0 || scopedClassIds.has(s.classId)
+            ).length;
+        const scopedCorrections = isCustomSchool
+          ? 0
+          : corrections.filter((c) => c.status === "pending_correction").length;
+
+        setProfile({
+          ...prof,
+          name: authSession.name || prof?.name || "Assigned Class Teacher",
+          schoolName: sessionSchoolName,
+        });
+        setAssignedClasses(scopedClasses);
+        setIncompleteCount(scopedIncomplete);
+        setCorrectionsCount(scopedCorrections);
+      } else if (isCustomSchool) {
+        const invited = (workflowState.customStaff || []).find(
+          (s) => s.role !== "School Admin"
+        );
         const schoolTitle =
           workflowState.schoolOnboardingDraft?.schoolName ||
           workflowState.registeredSchoolRecord?.name ||
@@ -57,277 +191,265 @@ export default function TeacherDashboardPage() {
         setProfile(prof);
         setAssignedClasses(classes);
         setIncompleteCount(incomplete.length);
-        setCorrectionsCount(corrections.filter((c) => c.status === "pending_correction").length);
+        setCorrectionsCount(
+          corrections.filter((c) => c.status === "pending_correction").length
+        );
       }
       setIsOffline(sync.isOffline);
       setIsLoading(false);
     });
-  }, [isCustomSchool, workflowState?.customClasses, workflowState?.customStaff, workflowState?.schoolOnboardingDraft?.schoolName, workflowState?.registeredSchoolRecord?.name]);
-
-  const handleToggleOfflineSimulation = () => {
-    teacherService.toggleOfflineMode(!isOffline).then((state) => {
-      setIsOffline(state);
-    });
-  };
+  }, [
+    isCustomSchool,
+    isAuthenticatedTeacher,
+    authSession,
+    workflowState?.customClasses,
+    workflowState?.customStaff,
+    workflowState?.schoolOnboardingDraft?.schoolName,
+    workflowState?.registeredSchoolRecord?.name,
+  ]);
 
   if (isLoading) {
     return (
       <AppShell role="teacher">
-        <PageContainer title="Classroom Operations Hub">
-          <div className="p-8 text-center text-xs text-slate-500">
-            Loading assigned classroom cohorts...
+        <PageContainer title="Teacher Workspace">
+          <div className="py-10 text-center text-xs text-[var(--text-muted)]">
+            Loading classroom cohorts...
           </div>
         </PageContainer>
       </AppShell>
     );
   }
 
+  const totalStudents = isCustomSchool
+    ? (workflowState.customStudents || []).length
+    : assignedClasses.reduce((acc, c) => acc + c.totalStudents, 0);
+  const totalPhotos = isCustomSchool
+    ? (workflowState.customStudents || []).filter(
+        (s) => s.photoStatus === "approved"
+      ).length
+    : assignedClasses.reduce((acc, c) => acc + c.photoCount, 0);
+  const photoPercent =
+    totalStudents > 0
+      ? Math.round((totalPhotos / totalStudents) * 100)
+      : isCustomSchool
+      ? 0
+      : 88;
+  const attentionTotal =
+    incompleteCount + gformStats.incompleteResponses + correctionsCount;
+
+  const permissionLabels = grantedPermissions.map(
+    (permKey) =>
+      TEACHER_PERMISSION_OPTIONS.find((p) => p.key === permKey)?.label || permKey
+  );
+
   return (
     <AppShell role="teacher">
       <PageContainer
-        title="Classroom Operations & Photo Studio"
-        subtitle={`Welcome, ${profile?.name || "Teacher"}. Manage your assigned student cohorts, photo verification, and school submissions.`}
+        title="Classroom Workspace"
+        subtitle={profile?.schoolName || "DPS R.K. Puram"}
         actions={
-          <div className="flex items-center gap-2">
-            <Link
-              href="/teacher/photos"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-700 rounded-lg shadow-xs transition-colors"
-            >
-              <Camera className="w-3.5 h-3.5" />
-              <span>Camera Studio</span>
+          <div className="flex flex-wrap items-center gap-2">
+            {canEditRecords && (
+              <Link href="/teacher/students/new">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  leftIcon={<UserPlus className="w-3.5 h-3.5" />}
+                >
+                  Manual Entry
+                </Button>
+              </Link>
+            )}
+            <Link href="/teacher/students?mode=google-form">
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<ClipboardList className="w-3.5 h-3.5" />}
+              >
+                Google Forms{gformStats.totalReceived > 0 ? ` (${gformStats.totalReceived})` : ""}
+              </Button>
             </Link>
+            {canCapturePhotos && (
+              <Link href="/teacher/photos">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  leftIcon={<Camera className="w-3.5 h-3.5" />}
+                >
+                  Photo Studio
+                </Button>
+              </Link>
+            )}
           </div>
         }
       >
-        {/* OFFLINE ENGINE SIMULATION BANNER */}
-        {isOffline && (
-          <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-amber-900 shadow-xs">
-            <div className="flex items-center gap-2">
-              <WifiOff className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>
-                <strong>Offline Mode Enabled:</strong> Student record edits and
-                camera captures are being safely queued in local browser
-                storage (IndexedDB cache) and will sync once reconnected.
-              </span>
+        <div className="space-y-5">
+          {isOffline && (
+            <div className="px-4 py-2.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl flex items-center justify-between gap-2 text-xs text-[var(--text-primary)]">
+              <div className="flex items-center gap-2">
+                <WifiOff className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>Offline mode active. Edits are saved locally to sync later.</span>
+              </div>
+              <Link
+                href="/teacher/sync"
+                className="font-medium text-[var(--text-primary)] hover:underline shrink-0"
+              >
+                Sync queue →
+              </Link>
             </div>
-            <Link
-              href="/teacher/sync"
-              className="px-2.5 py-1 bg-amber-200/80 hover:bg-amber-300 rounded font-semibold text-[11px] text-amber-900 shrink-0"
-            >
-              View Sync Queue
-            </Link>
+          )}
+
+          {attentionTotal > 0 && (
+            <div className="px-4 py-2.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 text-[var(--text-primary)]">
+                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>
+                  {incompleteCount + gformStats.incompleteResponses} incomplete records and{" "}
+                  {correctionsCount} correction requests need attention
+                </span>
+              </div>
+              <div className="flex items-center gap-4 shrink-0">
+                <Link
+                  href="/teacher/incomplete"
+                  className="font-medium text-[var(--text-primary)] hover:underline"
+                >
+                  Fix incomplete
+                </Link>
+                {correctionsCount > 0 && (
+                  <Link
+                    href="/teacher/corrections"
+                    className="font-medium text-[var(--text-primary)] hover:underline"
+                  >
+                    Corrections ({correctionsCount})
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Compact Student Collection Summary */}
+          <div className="grid grid-cols-3 gap-4 py-3.5 px-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl">
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Students</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {totalStudents}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Photos Verified</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {photoPercent}%
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Form Responses</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {gformStats.totalReceived}
+              </div>
+            </div>
           </div>
-        )}
 
-        {(() => {
-          const totalStudents = isCustomSchool
-            ? (workflowState.customStudents || []).length
-            : assignedClasses.reduce((acc, c) => acc + c.totalStudents, 0);
-          const totalCompleted = isCustomSchool
-            ? (workflowState.customStudents || []).length
-            : assignedClasses.reduce((acc, c) => acc + c.completedCount, 0);
-          const totalPhotos = isCustomSchool
-            ? (workflowState.customStudents || []).filter((s) => s.photoStatus === "approved").length
-            : assignedClasses.reduce((acc, c) => acc + c.photoCount, 0);
-          const readyPercent = totalStudents > 0 ? Math.round((totalCompleted / totalStudents) * 100) : isCustomSchool ? 0 : 84;
-          const photoPercent = totalStudents > 0 ? Math.round((totalPhotos / totalStudents) * 100) : isCustomSchool ? 0 : 88;
+          {/* Primary Focus: Assigned Classes */}
+          <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+            <div className="px-4 pt-4 pb-2.5 flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                Assigned Classes ({assignedClasses.length})
+              </h2>
+              <Link
+                href="/teacher/students"
+                className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                All students →
+              </Link>
+            </div>
 
-          return (
-            <BentoDashboardTemplate
-              banner={<NextActionBanner role="teacher" />}
-              kpis={[
-                {
-                  category: "Assignments",
-                  title: "Assigned Cohorts",
-                  metricLabel: "Strict class boundary",
-                  value: `${assignedClasses.length} Classes`,
-                  delta: profile?.schoolName || "DPS R.K. Puram",
-                  tone: "cyan",
-                  icon: BuildingIcon,
-                  iconSize: 32,
-                  href: "/teacher/students",
-                },
-                {
-                  category: "Enrollment",
-                  title: "Total Students",
-                  metricLabel: "Across assigned sections",
-                  value: String(totalStudents),
-                  delta: `${totalCompleted} complete`,
-                  tone: "blue",
-                  icon: UsersThreeIcon,
-                  iconSize: 32,
-                  href: "/teacher/students",
-                },
-                {
-                  category: "Action Needed",
-                  title: "Missing Details",
-                  metricLabel: "Photo or blood group",
-                  value: String(incompleteCount),
-                  delta: "Needs update",
-                  deltaTone: incompleteCount > 0 ? "rose" : "emerald",
-                  tone: "rose",
-                  icon: WarningIcon,
-                  iconSize: 32,
-                  href: "/teacher/incomplete",
-                },
-                {
-                  category: "Admin Review",
-                  title: "Correction Requests",
-                  metricLabel: "Returned by Principal",
-                  value: String(correctionsCount),
-                  delta: correctionsCount > 0 ? "Review notes" : "All clear",
-                  deltaTone: correctionsCount > 0 ? "amber" : "emerald",
-                  tone: "amber",
-                  icon: SealCheckIcon,
-                  iconSize: 32,
-                  href: "/teacher/corrections",
-                },
-              ]}
-              performance={{
-                title: "Cohort Verification Progress",
-                defaultPeriod: "Today",
-                periods: {
-                  Today: {
-                    metrics: [
-                      { value: String(totalPhotos), label: "Photos Captured", trend: `${photoPercent}% coverage`, trendTone: "emerald" },
-                      { value: `${readyPercent}%`, label: "Roster Complete", trend: "300 DPI ready", trendTone: "emerald" },
-                      { value: String(incompleteCount), label: "Incomplete Rows", trend: "Pending capture", trendTone: "amber" },
-                    ],
-                    progressLabel: "Overall Cohort Sign-Off Readiness",
-                    progressPercent: readyPercent,
-                  },
-                  "This Week": {
-                    metrics: [
-                      { value: String(totalStudents), label: "Students Assigned", trend: "Classes 6A & 6B", trendTone: "blue" },
-                      { value: `${photoPercent}%`, label: "Photo Pass Rate", trend: "+9% this week", trendTone: "emerald" },
-                      { value: String(correctionsCount), label: "Open Corrections", trend: "Admin feedback", trendTone: "amber" },
-                    ],
-                    progressLabel: "Weekly Classroom Target",
-                    progressPercent: photoPercent,
-                  },
-                  "This Month": {
-                    metrics: [
-                      { value: "2", label: "Active Sections", trend: "2026-27 Cycle", trendTone: "emerald" },
-                      { value: "100%", label: "Schema Synced", trend: "School Form", trendTone: "emerald" },
-                      { value: isOffline ? "Offline" : "Online", label: "Storage Sync", trend: "IndexedDB safe", trendTone: "blue" },
-                    ],
-                    progressLabel: "Monthly Readiness SLA",
-                    progressPercent: 92,
-                  },
-                },
-                activities: [
-                  { text: `Captured 3:4 passport portraits for Class 6A cohort`, badge: "Cleared", tone: "emerald" },
-                  { text: `${incompleteCount} student records missing photo or blood group`, badge: "Review", tone: "amber" },
-                  { text: `${correctionsCount} admin correction note queued for follow-up`, badge: "Action", tone: "blue" },
-                ],
-                secondaryAction: {
-                  label: "Import CSV Roster",
-                  href: "/teacher/import",
-                },
-                primaryAction: {
-                  label: "Open Photo Studio",
-                  href: "/teacher/photos",
-                },
-              }}
-              allocation={{
-                title: "Portrait Capture Allocation",
-                tone: "emerald",
-                periods: {
-                  week: { percent: photoPercent, delta: "+7.4% captures this week", footerValue: `${totalPhotos} / ${totalStudents} photos` },
-                  month: { percent: readyPercent, delta: "+12% records verified", footerValue: `${totalCompleted} / ${totalStudents} verified` },
-                  year: { percent: 94, delta: "Academic Cycle 2026-27", footerValue: `${assignedClasses.length} Assigned Classes` },
-                },
-                footerLabel: "Studio Queue",
-                avatars: ["MK", "AS", "6A"],
-                membersLabel: "Faculty Capture",
-              }}
-              breakdown={{
-                title: "Student Record Readiness Mix",
-                periods: {
-                  week: {
-                    centerLabel: "Students",
-                    centerValue: String(totalStudents),
-                    segments: [
-                      { label: "Complete & Ready", displayValue: String(totalCompleted), share: `${readyPercent}%`, rawValue: totalCompleted, tone: "emerald" },
-                      { label: "Incomplete Fields", displayValue: String(incompleteCount), share: `${Math.max(1, 100 - readyPercent)}%`, rawValue: Math.max(1, incompleteCount), tone: "amber" },
-                      { label: "Admin Corrections", displayValue: String(correctionsCount), share: `${correctionsCount} items`, rawValue: Math.max(1, correctionsCount), tone: "rose" },
-                    ],
-                  },
-                  month: {
-                    centerLabel: "Photos",
-                    centerValue: `${photoPercent}%`,
-                    segments: [
-                      { label: "300 DPI Approved", displayValue: String(totalPhotos), share: `${photoPercent}%`, rawValue: totalPhotos, tone: "emerald" },
-                      { label: "Awaiting Retake", displayValue: String(Math.max(1, totalStudents - totalPhotos)), share: `${Math.max(1, 100 - photoPercent)}%`, rawValue: Math.max(1, totalStudents - totalPhotos), tone: "amber" },
-                      { label: "Synced Offline Drafts", displayValue: "2", share: "Local", rawValue: 2, tone: "blue" },
-                    ],
-                  },
-                  year: {
-                    centerLabel: "Cohorts",
-                    centerValue: String(assignedClasses.length),
-                    segments: [
-                      { label: "Submitted Cohorts", displayValue: String(assignedClasses.filter((c) => c.status === "submitted").length), share: "50%", rawValue: 50, tone: "emerald" },
-                      { label: "In Progress", displayValue: String(assignedClasses.filter((c) => c.status !== "submitted").length), share: "50%", rawValue: 50, tone: "blue" },
-                      { label: "Rejected", displayValue: "0", share: "0%", rawValue: 1, tone: "amber" },
-                    ],
-                  },
-                },
-              }}
-              queue={{
-                title: "My Assigned Classroom Cohorts",
-                recordLabel: "cohorts",
-                searchPlaceholder: "Search grade, section, or academic year...",
-                primaryAction: {
-                  label: "Add Student",
-                  href: "/teacher/students/new",
-                },
-                secondaryHref: "/teacher/drafts",
-                secondaryLabel: "Offline Drafts",
-                columns: ["Cohort ID", "Grade & Section", "Academic Cycle", "Readiness", "Photos", "Students", "Status"],
-                statusOptions: [
-                  { value: "submitted", label: "Submitted" },
-                  { value: "ready", label: "Ready for Sign-off" },
-                  { value: "incomplete", label: "In Progress" },
-                ],
-                rows: assignedClasses.map((cohort) => {
-                  const pct = cohort.totalStudents > 0 ? Math.round((cohort.completedCount / cohort.totalStudents) * 100) : 0;
-                  const statusKey =
-                    cohort.status === "submitted"
-                      ? "submitted"
-                      : cohort.status === "ready_for_submission"
-                      ? "ready"
-                      : "incomplete";
-                  return {
-                    id: cohort.id,
-                    code: cohort.id.toUpperCase(),
-                    subCode: `${cohort.consentCount}/${cohort.totalStudents} consents`,
-                    entity: `${cohort.grade} - Sec ${cohort.section}`,
-                    entitySub: profile?.schoolName || "DPS R.K. Puram",
-                    avatar: cohort.section || "CL",
-                    scope: cohort.academicYear,
-                    scopeSub: `${cohort.incompleteCount} incomplete`,
-                    stage: "Data Entry",
-                    progress: pct,
-                    stageTone: pct === 100 ? "emerald" : "cyan",
-                    tag: `${cohort.photoCount}/${cohort.totalStudents} photos`,
-                    tagTone: "cyan",
-                    metric: `${cohort.totalStudents}`,
-                    statusKey,
-                    statusLabel:
-                      statusKey === "submitted"
-                        ? "Submitted"
-                        : statusKey === "ready"
-                        ? "Ready"
-                        : "Pending",
-                    statusTone: statusKey === "submitted" || statusKey === "ready" ? "emerald" : "amber",
-                    statusSub: "Principal queue",
-                    href: `/teacher/classes/${cohort.id}`,
-                  };
-                }),
-              }}
-            />
-          );
-        })()}
+            {assignedClasses.length === 0 ? (
+              <div className="p-8">
+                <EmptyState
+                  title="No classes assigned yet"
+                  description="Your school administrator will assign class sections to your account."
+                />
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                      <th className="px-4 py-2.5">Class</th>
+                      <th className="px-4 py-2.5">Photos</th>
+                      <th className="px-4 py-2.5">Incomplete</th>
+                      <th className="px-4 py-2.5">Students</th>
+                      <th className="px-4 py-2.5">Status</th>
+                      <th className="px-4 py-2.5 w-24 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)] text-xs">
+                    {assignedClasses.map((cohort) => {
+                      const isDone =
+                        cohort.status === "submitted" ||
+                        cohort.status === "ready_for_submission";
+                      return (
+                        <tr
+                          key={cohort.id}
+                          className="hover:bg-[var(--bg-hover)] transition-colors"
+                        >
+                          <td className="px-4 py-3 font-medium text-[var(--text-primary)]">
+                            {cohort.grade} - Sec {cohort.section}
+                          </td>
+                          <td className="px-4 py-3 text-[var(--text-primary)] tabular-nums">
+                            {cohort.photoCount}/{cohort.totalStudents}
+                          </td>
+                          <td className="px-4 py-3 text-[var(--text-muted)] tabular-nums">
+                            {cohort.incompleteCount || 0}
+                          </td>
+                          <td className="px-4 py-3 font-medium text-[var(--text-primary)] tabular-nums">
+                            {cohort.totalStudents}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap">
+                            <span
+                              className={`inline-flex items-center gap-1.5 font-medium ${
+                                isDone
+                                  ? "text-emerald-700 dark:text-emerald-400"
+                                  : "text-blue-700 dark:text-blue-400"
+                              }`}
+                            >
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full ${
+                                  isDone ? "bg-emerald-600" : "bg-blue-600"
+                                }`}
+                              />
+                              <span>
+                                {cohort.status === "submitted"
+                                  ? "Submitted"
+                                  : cohort.status === "ready_for_submission"
+                                  ? "Ready"
+                                  : "In Progress"}
+                              </span>
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 text-right whitespace-nowrap">
+                            <Link
+                              href={`/teacher/classes/${cohort.id}`}
+                              className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                            >
+                              <span>Open</span>
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+
+          {/* Subtle Access Scope Line */}
+          <div className="text-[11px] text-[var(--text-muted)]">
+            Permissions: {permissionLabels.join(" · ")}
+          </div>
+        </div>
       </PageContainer>
     </AppShell>
   );

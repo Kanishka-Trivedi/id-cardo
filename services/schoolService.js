@@ -111,6 +111,10 @@ class SchoolService {
       isFictionalDemo: true,
     };
     this.students.unshift(newStu);
+    const matchedCls = this.classes.find((c) => c.grade === newStu.classGrade);
+    if (matchedCls) {
+      matchedCls.totalStudents = (matchedCls.totalStudents || 0) + 1;
+    }
     return Promise.resolve(newStu);
   }
 

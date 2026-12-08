@@ -3,30 +3,12 @@
 import React, { useState, useEffect } from "react";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
-import RoleBadge from "@/components/ui/RoleBadge";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
-import StatusChip from "@/components/ui/StatusChip";
-import EmptyState from "@/components/ui/EmptyState";
 import { platformService } from "@/services/platformService";
-import {
-  Receipt,
-  CreditCard,
-  Building2,
-  DollarSign,
-  TrendingUp,
-  ShieldCheck,
-  CheckCircle2,
-  AlertTriangle,
-  Download,
-  Info,
-  Clock,
-  ArrowRight,
-  FileCheck,
-} from "lucide-react";
+import { CheckCircle2, AlertTriangle, Download } from "@/components/ui/icons";
 
 export default function AdminFinancePage() {
-  const [activeTab, setActiveTab] = useState("invoices"); // 'invoices' | 'settlements' | 'refunds'
+  const [activeTab, setActiveTab] = useState("invoices");
   const [financeData, setFinanceData] = useState(null);
   const [toast, setToast] = useState(null);
 
@@ -46,320 +28,238 @@ export default function AdminFinancePage() {
   return (
     <AppShell initialRole="admin">
       <PageContainer
-        title="Commercial Settlements & Financial Governance"
-        subtitle="Manage nationwide school invoicing, reseller margin payouts post-delivery confirmation, GST tax accounting, and dual-custody refund authorizations."
-        badge={
-          <div className="flex items-center gap-2">
-            <RoleBadge role="admin" />
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Direct Billing Model
-            </span>
-          </div>
-        }
+        title="Finance & Settlements"
         actions={
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<Download className="w-3.5 h-3.5" />}
-              onClick={() => {
-                setToast("Downloaded financial settlement statement (CSV with SHA-256 digest).");
-                setTimeout(() => setToast(null), 4000);
-              }}
-            >
-              Export Financial Ledger
-            </Button>
-          </div>
+          <button
+            type="button"
+            title="Export Financial Ledger (CSV)"
+            aria-label="Export Financial Ledger"
+            onClick={() => {
+              setToast("Downloaded financial settlement statement (CSV with SHA-256 digest).");
+              setTimeout(() => setToast(null), 4000);
+            }}
+            className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
+          </button>
         }
       >
-        {/* Synthetic Demonstration Notice */}
-        <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs text-amber-950">
-          <div className="flex items-center gap-2 font-medium">
-            <Info className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>
-              <strong>Fictional Enterprise Demonstration Dataset:</strong> Financial billing values, invoice IDs, and partner margins are synthetic models for platform testing.
-            </span>
-          </div>
-          <span className="font-mono text-[10px] bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded font-bold uppercase shrink-0">
-            Mock Data
-          </span>
-        </div>
-
-        {/* Global Toast */}
-        {toast && (
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-center justify-between shadow-xs">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>{toast}</span>
+        <div className="space-y-5">
+          {toast && (
+            <div className="px-3.5 py-2 rounded-lg text-xs bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                <span>{toast}</span>
+              </div>
+              <button type="button" onClick={() => setToast(null)} className="text-xs font-medium hover:underline cursor-pointer">
+                Dismiss
+              </button>
             </div>
-            <button type="button" onClick={() => setToast(null)} className="text-xs font-bold text-emerald-700 hover:underline">
-              Dismiss
-            </button>
-          </div>
-        )}
+          )}
 
-        {/* 1. Finance Overview Strip */}
-        {stats && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <Card className="p-4">
-              <div className="text-xs font-semibold text-slate-500 uppercase">Gross Billing (Session)</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1">{stats.grossBillingSession}</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Direct to schools</div>
-            </Card>
-
-            <Card className="p-4">
-              <div className="text-xs font-semibold text-slate-500 uppercase">Reseller Margins Settled</div>
-              <div className="text-2xl font-bold text-emerald-600 mt-1">{stats.resellerMarginsPaid}</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Post delivery confirmation</div>
-            </Card>
-
-            <Card className="p-4">
-              <div className="text-xs font-semibold text-slate-500 uppercase">Margins Pending Release</div>
-              <div className="text-2xl font-bold text-amber-600 mt-1">{stats.resellerMarginsPending}</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Awaiting school delivery sign-off</div>
-            </Card>
-
-            <Card className="p-4">
-              <div className="text-xs font-semibold text-[#7A6A58] uppercase">Average Reseller Margin</div>
-              <div className="text-2xl font-bold text-[#8A5A2B] mt-1">{stats.averageGrossMargin}</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Across active partner tiers</div>
-            </Card>
-          </div>
-        )}
-
-        {/* Navigation Tabs */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5">
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs">
-            <button
-              type="button"
-              onClick={() => setActiveTab("invoices")}
-              className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
-                activeTab === "invoices" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              School Invoices
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("settlements")}
-              className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
-                activeTab === "settlements" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Reseller Settlements
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("refunds")}
-              className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
-                activeTab === "refunds" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Dual-Custody Refunds
-            </button>
-          </div>
-        </div>
-
-        {/* TAB 1: School Invoices */}
-        {activeTab === "invoices" && (
-          <Card>
-            <Card.Header>
-              <div className="flex items-center justify-between">
-                <div>
-                  <Card.Title>Commercial School Invoices</Card.Title>
-                  <Card.Description>
-                    ID Cardo directly invoices educational institutions. Invoices include verified 18% GST and student count breakdown.
-                  </Card.Description>
-                </div>
-                <span className="text-xs font-mono font-semibold text-slate-500 bg-slate-100 px-2 py-1 rounded">
-                  {invoices.length} Invoices
-                </span>
+          {/* Separated 4 Metric Cards */}
+          {stats && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+                <div className="text-[11px] font-medium text-[var(--text-muted)]">Gross Billing</div>
+                <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">{stats.grossBillingSession}</div>
+                <div className="text-[11px] text-[var(--text-muted)] mt-1">Direct to schools</div>
               </div>
-            </Card.Header>
 
-            <Card.Body className="p-0">
+              <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+                <div className="text-[11px] font-medium text-[var(--text-muted)]">Margins Settled</div>
+                <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">{stats.resellerMarginsPaid}</div>
+                <div className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1">Post delivery sign-off</div>
+              </div>
+
+              <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+                <div className="text-[11px] font-medium text-[var(--text-muted)]">Pending Release</div>
+                <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">{stats.resellerMarginsPending}</div>
+                <div className="text-[11px] text-amber-700 dark:text-amber-400 mt-1">Awaiting school receipt</div>
+              </div>
+
+              <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+                <div className="text-[11px] font-medium text-[var(--text-muted)]">Average Margin</div>
+                <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">{stats.averageGrossMargin}</div>
+                <div className="text-[11px] text-[var(--text-muted)] mt-1">Across partner tiers</div>
+              </div>
+            </div>
+          )}
+
+          {/* Ledger Section with Tabs */}
+          <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--border-subtle)]">
+              <div
+                role="tablist"
+                aria-label="Finance ledger sections"
+                className="inline-flex items-center bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-full p-1 gap-0.5 overflow-x-auto max-w-full text-xs"
+              >
+                {[
+                  { key: "invoices", label: "School Invoices", count: invoices.length },
+                  { key: "settlements", label: "Reseller Settlements", count: settlements.length },
+                  { key: "refunds", label: "Dual-Custody Refunds", count: 1 },
+                ].map((t) => {
+                  const isActive = activeTab === t.key;
+                  return (
+                    <button
+                      key={t.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveTab(t.key)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full whitespace-nowrap font-medium transition-all cursor-pointer border ${
+                        isActive
+                          ? "bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-subtle)] shadow-xs"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border-transparent"
+                      }`}
+                    >
+                      <span>{t.label}</span>
+                      <span
+                        className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] tabular-nums border ${
+                          isActive
+                            ? "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-primary)]"
+                            : "bg-transparent border-[var(--border-subtle)] text-[var(--text-muted)]"
+                        }`}
+                      >
+                        {t.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {activeTab === "invoices" && (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                      <th className="py-3 px-4">Invoice ID & Order</th>
-                      <th className="py-3 px-4">Billed School Entity</th>
-                      <th className="py-3 px-4">Commercial Amount</th>
-                      <th className="py-3 px-4">GST Tax Breakdown</th>
-                      <th className="py-3 px-4 text-center">Status</th>
-                      <th className="py-3 px-4 text-right">Invoiced Entity</th>
+                    <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
+                      <th className="py-2.5 px-4">Invoice & Order</th>
+                      <th className="py-2.5 px-4">Billed School</th>
+                      <th className="py-2.5 px-4">Amount</th>
+                      <th className="py-2.5 px-4">GST</th>
+                      <th className="py-2.5 px-4">Status</th>
+                      <th className="py-2.5 px-4 text-right">Billed By</th>
                     </tr>
                   </thead>
-
-                  <tbody className="divide-y divide-slate-100">
-                    {invoices.map((inv) => (
-                      <tr key={inv.id} className="hover:bg-slate-50/60 transition-colors">
-                        <td className="py-3.5 px-4 font-mono">
-                          <div className="font-bold text-[#8A5A2B] text-xs sm:text-sm">{inv.id}</div>
-                          <div className="text-[11px] text-slate-400">{inv.orderId} · {inv.date}</div>
-                        </td>
-
-                        <td className="py-3.5 px-4 text-xs">
-                          <div className="font-semibold text-slate-900">{inv.schoolName}</div>
-                          <div className="text-[11px] text-slate-400">Assigned Reseller: {inv.resellerName}</div>
-                        </td>
-
-                        <td className="py-3.5 px-4 text-xs">
-                          <div className="font-bold text-slate-900">{inv.totalWithTax}</div>
-                          <div className="text-[11px] text-slate-500">Base: {inv.amount}</div>
-                        </td>
-
-                        <td className="py-3.5 px-4 text-xs font-mono text-slate-600">
-                          {inv.gstAmount}
-                        </td>
-
-                        <td className="py-3.5 px-4 text-center">
-                          <StatusChip status={inv.status} size="sm" />
-                        </td>
-
-                        <td className="py-3.5 px-4 text-right text-xs text-slate-500">
-                          {inv.invoicedBy}
-                        </td>
-                      </tr>
-                    ))}
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {invoices.map((inv) => {
+                      const isPaid = inv.status === "paid" || inv.status === "settled";
+                      return (
+                        <tr key={inv.id} className="hover:bg-[var(--bg-hover)] transition-colors">
+                          <td className="py-3 px-4">
+                            <div className="font-medium text-[var(--text-primary)]">{inv.id}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{inv.orderId} · {inv.date}</div>
+                          </td>
+                          <td className="py-3 px-4">
+                            <div className="text-[var(--text-primary)]">{inv.schoolName}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{inv.resellerName}</div>
+                          </td>
+                          <td className="py-3 px-4 tabular-nums">
+                            <div className="font-medium text-[var(--text-primary)]">{inv.totalWithTax}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">Base: {inv.amount}</div>
+                          </td>
+                          <td className="py-3 px-4 font-mono text-[var(--text-muted)]">{inv.gstAmount}</td>
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <span className={`inline-flex items-center gap-1.5 font-medium capitalize ${isPaid ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}>
+                              <span className={`w-1.5 h-1.5 rounded-full ${isPaid ? "bg-emerald-600" : "bg-amber-500"}`} />
+                              <span>{inv.status}</span>
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-right text-[var(--text-muted)]">{inv.invoicedBy}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
-            </Card.Body>
-          </Card>
-        )}
+            )}
 
-        {/* TAB 2: Reseller Margin Settlements */}
-        {activeTab === "settlements" && (
-          <Card>
-            <Card.Header>
-              <div className="flex items-center justify-between">
-                <div>
-                  <Card.Title>Reseller Partner Settlements</Card.Title>
-                  <Card.Description>
-                    Commercial margins earned by authorized resellers. Settled via NEFT into verified bank accounts post school delivery confirmation.
-                  </Card.Description>
-                </div>
-                <span className="text-xs font-mono font-semibold text-slate-500 bg-slate-100 px-2 py-1 rounded">
-                  Dual-Custody Audit
-                </span>
-              </div>
-            </Card.Header>
-
-            <Card.Body className="p-0">
+            {activeTab === "settlements" && (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                      <th className="py-3 px-4">Settlement ID</th>
-                      <th className="py-3 px-4">Reseller Partner & ID</th>
-                      <th className="py-3 px-4">Delivered Order & Volume</th>
-                      <th className="py-3 px-4">Margin Calculation</th>
-                      <th className="py-3 px-4 text-center">Status</th>
-                      <th className="py-3 px-4 text-right">Action</th>
+                    <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
+                      <th className="py-2.5 px-4">Settlement</th>
+                      <th className="py-2.5 px-4">Reseller Partner</th>
+                      <th className="py-2.5 px-4">Delivered Batch</th>
+                      <th className="py-2.5 px-4">Margin Payable</th>
+                      <th className="py-2.5 px-4">Status</th>
+                      <th className="py-2.5 px-4 text-right">Action</th>
                     </tr>
                   </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {settlements.map((set) => {
+                      const dotClass = set.settlementStatus === "settled" ? "bg-emerald-600" : set.settlementStatus === "approved" ? "bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B]" : "bg-amber-500";
+                      const textClass = set.settlementStatus === "settled" ? "text-emerald-700 dark:text-emerald-400" : set.settlementStatus === "approved" ? "text-[var(--text-primary)]" : "text-amber-700 dark:text-amber-400";
+                      const label = set.settlementStatus === "settled" ? "NEFT Disbursed" : set.settlementStatus === "approved" ? "Approved" : "Pending Delivery";
 
-                  <tbody className="divide-y divide-slate-100">
-                    {settlements.map((set) => (
-                      <tr key={set.id} className="hover:bg-slate-50/60 transition-colors">
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-900 text-xs">
-                          {set.id}
-                        </td>
-
-                        <td className="py-3.5 px-4 text-xs">
-                          <div className="font-semibold text-[#2B2118]">{set.resellerName}</div>
-                          <div className="font-mono text-[10px] text-[#8A5A2B] bg-[#E9DFCF] px-1.5 py-0.2 rounded w-fit mt-0.5">
-                            {set.resellerId}
-                          </div>
-                        </td>
-
-                        <td className="py-3.5 px-4 text-xs">
-                          <div className="font-semibold text-slate-800">{set.schoolName}</div>
-                          <div className="text-[11px] font-mono text-slate-500">{set.orderId} · {set.cardsDelivered} cards</div>
-                        </td>
-
-                        <td className="py-3.5 px-4 text-xs">
-                          <div className="font-bold text-emerald-700">{set.marginPayable}</div>
-                          <div className="text-[10px] text-slate-400">Rate: {set.marginPercent} of {set.grossValue}</div>
-                        </td>
-
-                        <td className="py-3.5 px-4 text-center">
-                          <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${
-                              set.settlementStatus === "settled"
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : set.settlementStatus === "approved"
-                                ? "bg-blue-50 text-blue-700 border border-blue-200"
-                                : "bg-amber-50 text-amber-700 border border-amber-200"
-                            }`}
-                          >
-                            {set.settlementStatus === "settled" ? "NEFT Disbursed" : set.settlementStatus === "approved" ? "Approved" : "Pending Delivery"}
-                          </span>
-                        </td>
-
-                        <td className="py-3.5 px-4 text-right">
-                          {set.settlementStatus === "approved" && (
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              className="text-xs"
-                              onClick={() => handleApproveSettlement(set.id)}
-                            >
-                              Release Payout
-                            </Button>
-                          )}
-                          {set.settlementStatus === "settled" && (
-                            <span className="font-mono text-[10px] text-slate-400">{set.bankReference}</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
+                      return (
+                        <tr key={set.id} className="hover:bg-[var(--bg-hover)] transition-colors">
+                          <td className="py-3 px-4 font-mono font-medium text-[var(--text-primary)]">{set.id}</td>
+                          <td className="py-3 px-4">
+                            <div className="font-medium text-[var(--text-primary)]">{set.resellerName}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{set.resellerId}</div>
+                          </td>
+                          <td className="py-3 px-4">
+                            <div className="text-[var(--text-primary)]">{set.schoolName}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{set.orderId} · {set.cardsDelivered} cards</div>
+                          </td>
+                          <td className="py-3 px-4 tabular-nums">
+                            <div className="font-medium text-emerald-700 dark:text-emerald-400">{set.marginPayable}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{set.marginPercent} of {set.grossValue}</div>
+                          </td>
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <span className={`inline-flex items-center gap-1.5 font-medium ${textClass}`}>
+                              <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
+                              <span>{label}</span>
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                            {set.settlementStatus === "approved" && (
+                              <Button variant="secondary" size="sm" onClick={() => handleApproveSettlement(set.id)}>
+                                Release Payout
+                              </Button>
+                            )}
+                            {set.settlementStatus === "settled" && (
+                              <span className="font-mono text-[11px] text-[var(--text-muted)]">{set.bankReference}</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
-            </Card.Body>
-          </Card>
-        )}
+            )}
 
-        {/* TAB 3: Dual-Custody Refunds */}
-        {activeTab === "refunds" && (
-          <Card className="border-amber-200">
-            <Card.Header>
-              <div>
-                <Card.Title>Commercial Refund Authorizations</Card.Title>
-                <Card.Description>
-                  Two-person approval rule: Creator cannot unilaterally approve commercial refunds. Requires secondary officer validation against paper & plate setup policy.
-                </Card.Description>
-              </div>
-            </Card.Header>
-
-            <Card.Body className="space-y-4">
-              <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-xl flex items-start gap-3 text-xs text-amber-950">
-                <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <div className="font-bold text-sm text-amber-900">1 Refund Request Pending Secondary Sign-off:</div>
-                  <p className="text-slate-700 leading-relaxed">
-                    Order #ORD-2026-068 · ₹42,500 requested by Ananya Sen (Finance Desk). Cancelled prior to plate exposure at central manufacturing plant. Verified deduction of ₹2,100 for paper reservation.
-                  </p>
-                  <div className="pt-2">
+            {activeTab === "refunds" && (
+              <div className="p-5">
+                <div className="p-4 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl flex items-start gap-3 text-xs">
+                  <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+                  <div className="space-y-2">
+                    <div className="font-semibold text-[var(--text-primary)]">
+                      1 Refund Request Pending Secondary Sign-off
+                    </div>
+                    <p className="text-[var(--text-muted)] leading-relaxed">
+                      Order #ORD-2026-068 · ₹42,500 requested by Ananya Sen (Finance Desk). Cancelled prior to plate exposure at central manufacturing plant with verified deduction of ₹2,100.
+                    </p>
                     <Button
                       variant="primary"
                       size="sm"
-                      className="bg-amber-600 hover:bg-amber-700 text-xs"
                       onClick={() => {
                         setToast("Secondary dual-custody authorization recorded for Order #ORD-2026-068. Refund credit note issued.");
                         setTimeout(() => setToast(null), 5000);
                       }}
                     >
-                      Authorize Refund (Dual-Custody Sign-Off)
+                      Authorize Refund
                     </Button>
                   </div>
                 </div>
               </div>
-            </Card.Body>
-          </Card>
-        )}
+            )}
+          </section>
+        </div>
       </PageContainer>
     </AppShell>
   );

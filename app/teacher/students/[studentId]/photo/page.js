@@ -18,7 +18,7 @@ import {
   Check,
   XCircle,
   RefreshCw,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function StudentPhotoCaptureContent() {
   const params = useParams();
@@ -298,7 +298,7 @@ function StudentPhotoCaptureContent() {
     return (
       <AppShell role="teacher">
         <PageContainer title="Camera Capture Studio">
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">
             Loading camera interface...
           </div>
         </PageContainer>
@@ -314,7 +314,7 @@ function StudentPhotoCaptureContent() {
         actions={
           <Link
             href={`/teacher/classes/${student.classId || "class-6a"}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Cancel</span>
@@ -322,7 +322,7 @@ function StudentPhotoCaptureContent() {
         }
       >
         {toastMessage && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-xs">
+          <div className="mb-4 p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-xs">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{toastMessage}</span>
           </div>
@@ -330,8 +330,8 @@ function StudentPhotoCaptureContent() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start max-w-4xl mx-auto">
           {/* CAMERA VIEWFINDER (3:4 PASSPORT ASPECT RATIO) */}
-          <div className="bg-slate-900 rounded-2xl overflow-hidden shadow-xl p-4 flex flex-col items-center justify-between text-white border-2 border-slate-800">
-            <div className="w-full flex items-center justify-between text-[11px] text-slate-400 mb-2 px-1">
+          <div className="bg-slate-900 rounded-xl overflow-hidden shadow-xl p-4 flex flex-col items-center justify-between text-white border-2 border-slate-800">
+            <div className="w-full flex items-center justify-between text-[11px] text-[var(--text-muted)] mb-2 px-1">
               <span className="font-mono">ID CARDO 3:4 PASSPORT CROP</span>
               <span className="text-emerald-400 font-bold">300 DPI SAFE</span>
             </div>
@@ -365,7 +365,7 @@ function StudentPhotoCaptureContent() {
                 <div className="p-4 text-center text-xs text-slate-300 space-y-2">
                   <RefreshCw className="w-6 h-6 text-cyan-400 animate-spin mx-auto" />
                   <div className="font-medium text-slate-200">Starting Camera...</div>
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-[10px] text-[var(--text-muted)]">
                     Requesting hardware video stream permissions
                   </p>
                 </div>
@@ -388,7 +388,7 @@ function StudentPhotoCaptureContent() {
                     >
                       Retry Camera
                     </button>
-                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg cursor-pointer text-xs font-semibold">
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] text-white rounded-lg cursor-pointer text-xs font-semibold">
                       <Upload className="w-3.5 h-3.5" />
                       <span>Upload Photo File</span>
                       <input
@@ -438,7 +438,7 @@ function StudentPhotoCaptureContent() {
                   type="button"
                   onClick={handleCaptureShutter}
                   disabled={cameraState !== "active"}
-                  className="w-14 h-14 rounded-full bg-white hover:bg-slate-200 border-4 border-cyan-500 shadow-lg flex items-center justify-center active:scale-95 transition-transform disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-14 h-14 rounded-full bg-[var(--bg-card)] hover:bg-[var(--bg-secondary)] border-4 border-cyan-500 shadow-lg flex items-center justify-center active:scale-95 transition-transform disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   title="Capture Photo"
                 >
                   <div className="w-10 h-10 rounded-full bg-cyan-600" />
@@ -462,17 +462,17 @@ function StudentPhotoCaptureContent() {
 
           {/* RIGHT: QUALITY CONTROLS & SPEC CHECK */}
           <div className="space-y-4 text-xs">
-            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
-              <h3 className="text-sm font-bold text-slate-900">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs space-y-3">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">
                 Pre-Press Identity Photo Guidelines
               </h3>
-              <p className="text-slate-500 text-[11px] leading-relaxed">
+              <p className="text-[var(--text-muted)] text-[11px] leading-relaxed">
                 Photos are thermal-printed onto PVC CR80 smart cards at 300 DPI.
                 Ensure good frontal lighting, open eyes, and neutral expression.
               </p>
 
-              <div className="space-y-2 pt-2 border-t border-slate-100">
-                <label className="flex items-center justify-between p-2.5 bg-cyan-50/70 border border-cyan-100 rounded-lg cursor-pointer">
+              <div className="space-y-2 pt-2">
+                <label className="flex items-center justify-between p-2.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg cursor-pointer">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-cyan-600" />
                     <div>
@@ -488,12 +488,12 @@ function StudentPhotoCaptureContent() {
                     type="checkbox"
                     checked={autoWhitening}
                     onChange={(e) => setAutoWhitening(e.target.checked)}
-                    className="rounded border-slate-300 text-cyan-600 focus:ring-cyan-500"
+                    className="rounded border-[var(--border-subtle)] text-cyan-600 focus:ring-[#2563EB]/25"
                   />
                 </label>
 
-                <div className="p-3 bg-slate-50 rounded-lg space-y-1.5 text-slate-600">
-                  <div className="font-semibold text-slate-800 flex items-center gap-1.5">
+                <div className="p-3 bg-[var(--bg-workspace)] rounded-lg space-y-1.5 text-[var(--text-secondary)]">
+                  <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                     Pre-Flight Print Validation
                   </div>
@@ -513,12 +513,12 @@ function StudentPhotoCaptureContent() {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex items-center justify-between">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-4 shadow-2xs flex items-center justify-between">
               <div>
-                <div className="text-xs font-bold text-slate-800">
+                <div className="text-xs font-bold text-[var(--text-primary)]">
                   Ready to Commit Photo?
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-[11px] text-[var(--text-muted)]">
                   {capturedImage
                     ? "Photo captured. Click confirm to attach."
                     : "Capture or upload photo first."}
@@ -529,7 +529,7 @@ function StudentPhotoCaptureContent() {
                 type="button"
                 disabled={!capturedImage}
                 onClick={handleSaveAndApprove}
-                className="px-4 py-2 bg-cyan-600 text-white rounded-lg font-bold hover:bg-cyan-700 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                className="px-4 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg font-bold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Confirm & Attach</span>
@@ -546,7 +546,7 @@ export default function StudentPhotoCapturePage() {
   return (
     <React.Suspense
       fallback={
-        <div className="p-8 text-center text-xs text-slate-500">
+        <div className="p-8 text-center text-xs text-[var(--text-muted)]">
           Loading camera studio...
         </div>
       }

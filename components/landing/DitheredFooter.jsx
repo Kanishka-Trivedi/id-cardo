@@ -90,7 +90,7 @@ const DEFAULT_COLUMNS = [
       { label: "QR Verification Demo", href: "/verify/DEMO-CARD-TOKEN-881" },
       { label: "Visual Workflow", href: "/#workflow" },
       { label: "Stakeholder Value", href: "/#benefits" },
-      { label: "Portal Access", href: "/#signin" },
+      { label: "Portal Access", href: "/signin" },
     ],
   },
   {

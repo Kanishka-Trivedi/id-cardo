@@ -14,6 +14,7 @@ import {
   computeNextActionForRole,
 } from "@/services/workflowEngine";
 import { platformService } from "@/services/platformService";
+import { registerAccountRecord } from "@/services/authService";
 import { toast } from "@/components/ui/shadcn/overlays";
 
 const WorkflowContext = createContext(null);
@@ -230,9 +231,10 @@ export function WorkflowProvider({ children }) {
   );
 
   const registerUserAccount = useCallback(
-    ({ role, email, password, name, schoolName }) => {
+    ({ role, email, password, name, schoolName, phone, schoolId }) => {
       if (!email || !password) return;
       const normalizedEmail = String(email).trim().toLowerCase();
+      registerAccountRecord({ role, email: normalizedEmail, password, name, schoolName, phone, schoolId });
       persist((prev) => {
         const filtered = (prev.registeredAccounts || []).filter(
           (acc) => acc.email.toLowerCase() !== normalizedEmail || acc.role !== role
@@ -252,6 +254,83 @@ export function WorkflowProvider({ children }) {
           ],
         };
       });
+    },
+    [persist]
+  );
+
+  const syncAcceptedTeacherInvitation = useCallback(
+    (invitation) => {
+      if (!invitation) return;
+      persist((prev) => {
+        const classLabels = (invitation.assignedClasses || []).map(
+          (c) => c.label || c.grade || c.id
+        );
+        const staffEntry = {
+          id: invitation.id,
+          name: invitation.fullName,
+          email: invitation.email || invitation.phone,
+          phone: invitation.phone,
+          role: invitation.designation || "Class Teacher",
+          scope: classLabels.join(", ") || "Assigned Cohort",
+          assignedClasses: invitation.assignedClasses || [],
+          permissions: invitation.permissions || [],
+          status: "active",
+          mfaStatus: "OTP + Password Verified",
+          activatedAt: "Just now",
+        };
+        const withoutOld = (prev.customStaff || []).filter(
+          (s) =>
+            s.id !== invitation.id &&
+            (invitation.email ? s.email?.toLowerCase() !== invitation.email?.toLowerCase() : s.phone !== invitation.phone)
+        );
+        return {
+          ...prev,
+          customStaff: [staffEntry, ...withoutOld],
+          auditTrail: appendAudit(
+            prev,
+            invitation.fullName,
+            "teacher",
+            `Activated private WhatsApp invitation for ${invitation.schoolName} (${classLabels.join(", ")}).`
+          ),
+        };
+      });
+    },
+    [persist]
+  );
+
+  const recordTeacherBatchSubmission = useCallback(
+    (batchPayload) => {
+      const batch = {
+        id: `BAT-SUB-${Date.now().toString().slice(-5)}`,
+        classId: batchPayload.classId || "class-6a",
+        classGrade: batchPayload.classGrade || "Class 6",
+        section: batchPayload.section || "A",
+        teacherName: batchPayload.teacherName || "Assigned Class Teacher",
+        teacherEmail: batchPayload.teacherEmail || "",
+        schoolId: batchPayload.schoolId || "SCH-000101",
+        submittedAt: "Just now",
+        totalStudents: Number(batchPayload.totalStudents || 1),
+        consentVerifiedCount: Number(batchPayload.completedCount || batchPayload.totalStudents || 1),
+        consentPendingCount: 0,
+        photosApprovedCount: Number(batchPayload.photoCount || 0),
+        photosPendingCount: Math.max(0, Number(batchPayload.totalStudents || 1) - Number(batchPayload.photoCount || 0)),
+        status: "pending_review",
+        notes: batchPayload.notes || "Submitted from Teacher workspace.",
+      };
+      persist((prev) => ({
+        ...prev,
+        submittedTeacherBatches: [
+          batch,
+          ...(prev.submittedTeacherBatches || []).filter((b) => b.classId !== batch.classId || b.status !== "pending_review"),
+        ],
+        auditTrail: appendAudit(
+          prev,
+          batch.teacherName,
+          "teacher",
+          `Submitted ${batch.classGrade}-${batch.section} (${batch.totalStudents} students) for School Admin review.`
+        ),
+      }));
+      return batch;
     },
     [persist]
   );
@@ -878,6 +957,8 @@ export function WorkflowProvider({ children }) {
         activateSchoolByEmail,
         addSchoolClass,
         inviteTeacherStaff,
+        syncAcceptedTeacherInvitation,
+        recordTeacherBatchSubmission,
         addRosterStudent,
         createOrder,
         advanceOrderStage,

@@ -1,30 +1,29 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
-import BentoDashboardTemplate from "@/components/dashboard/BentoDashboardTemplate";
-import NextActionBanner from "@/components/guided/NextActionBanner";
+import EmptyState from "@/components/ui/EmptyState";
 import manufacturerService from "@/services/manufacturerService";
-import {
-  Layers,
-  Cpu,
-} from "lucide-react";
-import {
-  IdentificationCardIcon,
-  FactoryIcon,
-  SealCheckIcon,
-  TruckIcon,
-} from "@phosphor-icons/react";
+import { RefreshCw, Search, ChevronRight } from "@/components/ui/icons";
+
+const STAGE_TABS = [
+  { key: "all", label: "All" },
+  { key: "prepress", label: "Pre-Press" },
+  { key: "printing", label: "Printing" },
+  { key: "qc", label: "QC & Packing" },
+  { key: "clarification", label: "Clarification" },
+  { key: "dispatched", label: "Dispatched" },
+];
 
 export default function PlantDashboardPage() {
   const [orders, setOrders] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [stageTab, setStageTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [stageFilter, setStageFilter] = useState("all");
-  const [priorityFilter, setPriorityFilter] = useState("all");
 
   useEffect(() => {
     loadData();
@@ -42,300 +41,233 @@ export default function PlantDashboardPage() {
       console.error("Failed to load plant telemetry:", err);
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   };
 
-  const filteredOrders = orders.filter((o) => {
-    const matchesSearch =
-      o.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      o.schoolName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      o.batchName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      o.resellerName.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStage = stageFilter === "all" || o.stage === stageFilter;
-    const matchesPriority = priorityFilter === "all" || o.priority === priorityFilter;
-    return matchesSearch && matchesStage && matchesPriority;
-  });
-
-  const getStageBadge = (stage) => {
-    switch (stage) {
-      case "incoming":
-        return <StatusChip status="pending" label="Incoming Order" />;
-      case "prepress_review":
-        return <StatusChip status="in_review" label="Pre-press Review" />;
-      case "clarification":
-        return <StatusChip status="rejected" label="Clarification Hold" />;
-      case "accepted_queued":
-        return <StatusChip status="active" label="Accepted & Queued" />;
-      case "printing":
-        return <StatusChip status="active" label="Printing on Floor" />;
-      case "qc_pending":
-        return <StatusChip status="in_review" label="QC Pending" />;
-      case "packing_ready":
-        return <StatusChip status="pending" label="Ready for Packing" />;
-      case "dispatched":
-        return <StatusChip status="approved" label="Dispatched (Air)" />;
-      case "delivered":
-        return <StatusChip status="approved" label="Delivered" />;
-      default:
-        return <StatusChip status="neutral" label={stage} />;
-    }
+  const handleRefresh = () => {
+    setRefreshing(true);
+    loadData();
   };
+
+  const getStageGroup = (stage) => {
+    if (stage === "clarification") return "clarification";
+    if (stage === "incoming" || stage === "prepress_review") return "prepress";
+    if (stage === "qc_pending" || stage === "packing_ready") return "qc";
+    if (stage === "dispatched" || stage === "delivered") return "dispatched";
+    return "printing";
+  };
+
+  const getStationRoute = (ord) => {
+    if (ord.stage === "clarification")
+      return { href: `/plant/orders/${ord.id}/clarification`, label: "Resolve" };
+    if (ord.stage === "incoming" || ord.stage === "prepress_review")
+      return { href: `/plant/orders/${ord.id}/prepress`, label: "Pre-Press" };
+    if (ord.stage === "qc_pending")
+      return { href: `/plant/orders/${ord.id}/qc`, label: "Inspect QC" };
+    if (ord.stage === "packing_ready")
+      return { href: `/plant/orders/${ord.id}/packing`, label: "Pack" };
+    return { href: `/plant/jobs/${ord.id}`, label: "View Job" };
+  };
+
+  const filteredOrders = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return orders.filter((ord) => {
+      if (stageTab !== "all" && getStageGroup(ord.stage) !== stageTab)
+        return false;
+      if (!q) return true;
+      return [ord.id, ord.schoolName, ord.batchName, ord.resellerName]
+        .filter(Boolean)
+        .some((v) => String(v).toLowerCase().includes(q));
+    });
+  }, [orders, stageTab, searchQuery]);
+
+  if (loading) {
+    return (
+      <AppShell role="plant">
+        <PageContainer title="Manufacturing Floor">
+          <div className="py-10 text-center text-xs text-[var(--text-muted)]">
+            Loading production queue...
+          </div>
+        </PageContainer>
+      </AppShell>
+    );
+  }
 
   return (
-    <AppShell currentRole="plant">
+    <AppShell role="plant">
       <PageContainer
-        title="Manufacturing Floor Operations"
-        subtitle="ID Cardo Central Print Facility (NCR-NOIDA-01) • Pre-press validation, industrial press queue, and QC packaging"
+        title="Manufacturing Floor"
+        subtitle="NCR-NOIDA-01"
         actions={
           <div className="flex items-center gap-2">
-            <Link
-              href="/plant/queue"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+            <button
+              type="button"
+              onClick={handleRefresh}
+              title="Refresh floor queue"
+              aria-label="Refresh floor queue"
+              className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer"
             >
-              <Layers className="w-3.5 h-3.5 text-slate-500" />
-              <span>Production Queue</span>
-            </Link>
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${
+                  refreshing ? "animate-spin text-emerald-700 dark:text-emerald-400" : ""
+                }`}
+                strokeWidth={1.75}
+              />
+            </button>
             <Link
-              href="/plant/reports"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 shadow-sm transition-colors"
+              href="/plant/dispatch"
+              className="h-8 px-3 inline-flex items-center text-xs font-medium text-white bg-[#18181B] dark:bg-[#2C303A] hover:bg-[#3d3025] rounded-lg transition-colors"
             >
-              <Cpu className="w-3.5 h-3.5" />
-              <span>Plant Telemetry</span>
+              Dispatch Manifest
             </Link>
           </div>
         }
       >
-        {loading ? (
-          <div className="p-10 text-center text-xs text-slate-600 bg-white/80 rounded-2xl border border-[#E5B49A]/75">
-            Loading manufacturing floor telemetry...
+        <div className="space-y-5">
+          {/* Compact Production Summary */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 px-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl">
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Pre-Press</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {stats?.incomingCount ?? 2}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">Printing Queue</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {stats?.queuedCount ?? 2}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">QC Pending</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {stats?.qcPendingCount ?? 2}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] text-[var(--text-muted)]">First-Pass Yield</div>
+              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                {stats?.firstPassYield || "99.4%"}
+              </div>
+            </div>
           </div>
-        ) : (
-          <BentoDashboardTemplate
-            banner={<NextActionBanner role="plant" />}
-            kpis={[
-              {
-                category: "Pre-Press",
-                title: "Incoming & Preflight",
-                metricLabel: "Awaiting 300 DPI check",
-                value: `${stats?.incomingCount ?? 2} Orders`,
-                delta: "Ready for review",
-                tone: "blue",
-                icon: IdentificationCardIcon,
-                iconSize: 32,
-                href: "/plant/prepress",
-              },
-              {
-                category: "Press Lines",
-                title: "Printing Floor",
-                metricLabel: "Lines #1 & #2 running",
-                value: `${stats?.queuedCount ?? 2} Orders`,
-                delta: `${stats?.utilizationPercent || 74}% floor load`,
-                tone: "emerald",
-                icon: FactoryIcon,
-                iconSize: 32,
-                href: "/plant/queue",
-              },
-              {
-                category: "Assurance",
-                title: "QC & Packaging",
-                metricLabel: "Yield & barcode scan",
-                value: `${stats?.qcPendingCount ?? 2} Orders`,
-                delta: `${stats?.firstPassYield || "99.4%"} first-pass`,
-                tone: "amber",
-                icon: SealCheckIcon,
-                iconSize: 32,
-                href: "/plant/qc",
-              },
-              {
-                category: "Logistics",
-                title: "Dispatched (BlueDart)",
-                metricLabel: "Express Air Manifest",
-                value: `${stats?.dispatchedCount ?? 2} Orders`,
-                delta: "On-schedule AWB",
-                tone: "violet",
-                icon: TruckIcon,
-                iconSize: 28,
-                href: "/plant/dispatch",
-              },
-            ]}
-            performance={{
-              title: "Shift Production Performance",
-              defaultPeriod: "Today",
-              periods: {
-                Today: {
-                  metrics: [
-                    { value: String(orders.length), label: "Active Jobs", trend: "NCR-NOIDA-01", trendTone: "emerald" },
-                    { value: stats?.firstPassYield || "99.4%", label: "First-Pass Yield", trend: "+0.4 pts", trendTone: "emerald" },
-                    { value: `${stats?.utilizationPercent || 74}%`, label: "Press Floor Load", trend: "4 Dye-Sub lines", trendTone: "blue" },
-                  ],
-                  progressLabel: "Daily Shift Output Target",
-                  progressPercent: stats?.utilizationPercent || 74,
-                },
-                "This Week": {
-                  metrics: [
-                    { value: "14,200", label: "Cards Printed", trend: "+8.2% WoW", trendTone: "emerald" },
-                    { value: "99.2%", label: "QC Pass Rate", trend: "+0.3 pts", trendTone: "emerald" },
-                    { value: "1", label: "Clarification Hold", trend: "Reseller action", trendTone: "amber" },
-                  ],
-                  progressLabel: "Weekly Capacity Target",
-                  progressPercent: 86,
-                },
-                "This Month": {
-                  metrics: [
-                    { value: "58,400", label: "Cards Dispatched", trend: "+11.4% MoM", trendTone: "emerald" },
-                    { value: "99.5%", label: "On-Time AWB", trend: "BlueDart Air", trendTone: "emerald" },
-                    { value: "25,000/d", label: "Peak Capacity", trend: "4 Lines", trendTone: "blue" },
-                  ],
-                  progressLabel: "Monthly Plant SLA",
-                  progressPercent: 92,
-                },
-              },
-              activities: orders.slice(0, 3).map((ord) => ({
-                text: `${ord.id}: ${ord.schoolName} (${ord.totalQuantity} cards)`,
-                badge: ord.stage.replace("_", " ").toUpperCase(),
-                tone:
-                  ord.stage === "clarification"
-                    ? "rose"
-                    : ord.stage === "dispatched" || ord.stage === "delivered"
-                    ? "emerald"
-                    : "blue",
-              })),
-              secondaryAction: {
-                label: "Pre-Press Queue",
-                href: "/plant/prepress",
-              },
-              primaryAction: {
-                label: "Dispatch & Manifest",
-                href: "/plant/dispatch",
-              },
-            }}
-            allocation={{
-              title: "Press Line Capacity Allocation",
-              tone: "emerald",
-              periods: {
-                week: { percent: stats?.utilizationPercent || 74, delta: "+5.8% vs shift plan", footerValue: "4 Press Lines Active" },
-                month: { percent: 84, delta: "+6.2% vs prior month", footerValue: "58,400 cards printed" },
-                year: { percent: 91, delta: "+4.1% annual utilization", footerValue: "Peak 25k Cards/Day" },
-              },
-              footerLabel: "Facility",
-              avatars: ["AV", "P1", "QC"],
-              membersLabel: "NCR-NOIDA-01 Crew",
-            }}
-            breakdown={{
-              title: "Manufacturing Stage Flow",
-              periods: {
-                week: {
-                  centerLabel: "Orders",
-                  centerValue: String(orders.length),
-                  segments: [
-                    { label: "Printing & Queued", displayValue: String(stats?.queuedCount ?? 2), share: "42%", rawValue: 42, tone: "emerald" },
-                    { label: "Pre-Press & QC", displayValue: String((stats?.incomingCount ?? 2) + (stats?.qcPendingCount ?? 2)), share: "38%", rawValue: 38, tone: "blue" },
-                    { label: "Packing & Dispatch", displayValue: String(stats?.dispatchedCount ?? 2), share: "20%", rawValue: 20, tone: "amber" },
-                  ],
-                },
-                month: {
-                  centerLabel: "Yield",
-                  centerValue: "99.4%",
-                  segments: [
-                    { label: "First-Pass Approved", displayValue: "94%", share: "94%", rawValue: 94, tone: "emerald" },
-                    { label: "Re-Calibration Hold", displayValue: "4%", share: "4%", rawValue: 4, tone: "blue" },
-                    { label: "Clarification", displayValue: "2%", share: "2%", rawValue: 2, tone: "amber" },
-                  ],
-                },
-                year: {
-                  centerLabel: "Annual",
-                  centerValue: "2.4M",
-                  segments: [
-                    { label: "Standard CR80 PVC", displayValue: "68%", share: "68%", rawValue: 68, tone: "emerald" },
-                    { label: "Smart / NFC RFID", displayValue: "22%", share: "22%", rawValue: 22, tone: "blue" },
-                    { label: "Holographic Security", displayValue: "10%", share: "10%", rawValue: 10, tone: "violet" },
-                  ],
-                },
-              },
-            }}
-            queue={{
-              title: "Incoming Approved Production Orders",
-              recordLabel: "orders",
-              searchPlaceholder: "Search Order ID, school, batch, or reseller...",
-              primaryAction: {
-                label: "Open Production Queue",
-                href: "/plant/queue",
-              },
-              secondaryHref: "/plant/history",
-              secondaryLabel: "Production History",
-              columns: ["Order ID", "School & Batch", "Card Spec", "Stage Progress", "Priority", "Quantity", "State"],
-              statusOptions: [
-                { value: "printing", label: "Printing / Queued" },
-                { value: "prepress", label: "Incoming / Pre-Press" },
-                { value: "qc", label: "QC / Packing" },
-                { value: "clarification", label: "Clarification Hold" },
-                { value: "dispatched", label: "Dispatched / Delivered" },
-              ],
-              rows: orders.map((ord) => {
-                const statusKey =
-                  ord.stage === "clarification"
-                    ? "clarification"
-                    : ord.stage === "incoming" || ord.stage === "prepress_review"
-                    ? "prepress"
-                    : ord.stage === "qc_pending" || ord.stage === "packing_ready"
-                    ? "qc"
-                    : ord.stage === "dispatched" || ord.stage === "delivered"
-                    ? "dispatched"
-                    : "printing";
-                const progressMap = {
-                  incoming: 15,
-                  prepress_review: 30,
-                  clarification: 25,
-                  accepted_queued: 45,
-                  printing: 65,
-                  qc_pending: 78,
-                  packing_ready: 88,
-                  dispatched: 96,
-                  delivered: 100,
-                };
-                const routeHref =
-                  ord.stage === "clarification"
-                    ? `/plant/orders/${ord.id}/clarification`
-                    : ord.stage === "incoming" || ord.stage === "prepress_review"
-                    ? `/plant/orders/${ord.id}/prepress`
-                    : ord.stage === "qc_pending"
-                    ? `/plant/orders/${ord.id}/qc`
-                    : ord.stage === "packing_ready"
-                    ? `/plant/orders/${ord.id}/packing`
-                    : `/plant/jobs/${ord.id}`;
 
-                return {
-                  id: ord.id,
-                  code: ord.id,
-                  subCode: `Recv ${ord.receivedAt}`,
-                  entity: ord.schoolName,
-                  entitySub: `${ord.batchName} (${ord.resellerName})`,
-                  avatar: ord.schoolName.slice(0, 2).toUpperCase(),
-                  scope: ord.cardType,
-                  scopeSub: ord.templateName,
-                  stage: ord.stage.replace(/_/g, " "),
-                  progress: progressMap[ord.stage] || 50,
-                  stageTone: statusKey === "clarification" ? "rose" : statusKey === "dispatched" ? "emerald" : "blue",
-                  tag: ord.priority === "urgent" ? "Urgent" : "Standard",
-                  tagTone: ord.priority === "urgent" ? "rose" : "slate",
-                  metric: `${ord.totalQuantity} Cards`,
-                  statusKey,
-                  statusLabel: ord.stage.replace(/_/g, " "),
-                  statusTone:
-                    statusKey === "clarification"
-                      ? "rose"
-                      : statusKey === "dispatched"
-                      ? "emerald"
-                      : statusKey === "qc" || statusKey === "prepress"
-                      ? "amber"
-                      : "blue",
-                  statusSub: ord.assignedLine || "NCR-NOIDA-01",
-                  href: routeHref,
-                };
-              }),
-            }}
-          />
-        )}
+          {/* Production Queue Table with Stage Tabs */}
+          <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+                {STAGE_TABS.map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setStageTab(tab.key)}
+                    className={`pb-0.5 border-b-2 transition-colors cursor-pointer ${
+                      stageTab === tab.key
+                        ? "border-emerald-300 dark:border-emerald-500/40 text-[var(--text-primary)] font-semibold"
+                        : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search order or school..."
+                  className="w-full lg:w-52 pl-8 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-emerald-300 dark:border-emerald-500/40"
+                />
+              </div>
+            </div>
+
+            {filteredOrders.length === 0 ? (
+              <div className="p-8">
+                <EmptyState
+                  title="No orders in this stage"
+                  description="Select another stage tab or clear the search filter."
+                />
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                      <th className="px-4 py-2.5">Order & School</th>
+                      <th className="px-4 py-2.5">Spec</th>
+                      <th className="px-4 py-2.5">Qty</th>
+                      <th className="px-4 py-2.5">Stage</th>
+                      <th className="px-4 py-2.5 w-28 text-right">Station</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)] text-xs">
+                    {filteredOrders.map((ord) => {
+                      const group = getStageGroup(ord.stage);
+                      const station = getStationRoute(ord);
+                      const dotClass =
+                        group === "clarification"
+                          ? "bg-red-600"
+                          : group === "dispatched"
+                          ? "bg-emerald-600"
+                          : "bg-amber-500";
+                      const textClass =
+                        group === "clarification"
+                          ? "text-red-700 dark:text-red-400"
+                          : group === "dispatched"
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : "text-amber-700 dark:text-amber-400";
+
+                      return (
+                        <tr
+                          key={ord.id}
+                          className="hover:bg-[var(--bg-hover)] transition-colors"
+                        >
+                          <td className="px-4 py-3">
+                            <div className="font-medium text-[var(--text-primary)]">
+                              {ord.id} · {ord.schoolName}
+                            </div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                              {ord.batchName}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 text-[var(--text-primary)]">
+                            {ord.cardType}
+                          </td>
+                          <td className="px-4 py-3 font-medium text-[var(--text-primary)] tabular-nums">
+                            {ord.totalQuantity}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap">
+                            <span
+                              className={`inline-flex items-center gap-1.5 font-medium capitalize ${textClass}`}
+                            >
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full ${dotClass}`}
+                              />
+                              <span>{ord.stage.replace(/_/g, " ")}</span>
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 text-right whitespace-nowrap">
+                            <Link
+                              href={station.href}
+                              className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+                            >
+                              <span>{station.label}</span>
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        </div>
       </PageContainer>
     </AppShell>
   );

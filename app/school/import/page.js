@@ -15,7 +15,7 @@ import {
   RefreshCw,
   HelpCircle,
   ShieldAlert,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import Link from "next/link";
 
 const SAMPLE_CSV_ROWS = [
@@ -134,22 +134,6 @@ export default function BulkImportPage() {
         title="Bulk Student Import (CSV / Excel)"
         subtitle="Batch onboard entire cohorts or institutional student rosters with column mapping and dry-run validation."
       >
-        {/* STATUTORY INVARIANT BANNER */}
-        <div className="mb-6 p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl shadow-xs">
-          <div className="flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div className="text-xs text-amber-800">
-              <strong className="text-amber-900 font-semibold">
-                Import Validation Rules:
-              </strong>{" "}
-              Any CSV column containing &quot;Aadhaar&quot; or 12-digit national IDs
-              will be rejected at parsing. Newly imported students are created
-              in &quot;Draft&quot; status; parent digital consent invites will be spooled
-              automatically via SMS.
-            </div>
-          </div>
-        </div>
-
         {/* STEPPER WIDGET */}
         <div className="mb-8 max-w-3xl mx-auto">
           <div className="flex items-center justify-between">
@@ -162,12 +146,12 @@ export default function BulkImportPage() {
               <div key={s.num} className="flex items-center flex-1">
                 <div className="flex flex-col items-center">
                   <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs transition-colors ${
+                      className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs transition-colors ${
                       step === s.num
-                        ? "bg-blue-600 text-white shadow-md ring-4 ring-blue-100"
+                        ? "bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white shadow-sm"
                         : step > s.num
                         ? "bg-emerald-600 text-white"
-                        : "bg-slate-200 text-slate-500"
+                        : "bg-[var(--bg-secondary)] text-[var(--text-muted)]"
                     }`}
                   >
                     {step > s.num ? <Check className="w-4 h-4" /> : s.num}
@@ -194,18 +178,17 @@ export default function BulkImportPage() {
 
         {/* STEP 1: UPLOAD ZONE */}
         {step === 1 && (
-          <div className="bg-white border border-slate-200 rounded-xl p-8 max-w-2xl mx-auto shadow-xs text-center">
-            <div className="border-2 border-dashed border-slate-300 rounded-xl p-8 hover:border-blue-500 transition-colors bg-slate-50/50">
-              <UploadCloud className="w-12 h-12 text-blue-500 mx-auto mb-3" />
-              <h3 className="text-base font-bold text-slate-800 mb-1">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-8 max-w-2xl mx-auto shadow-2xs text-center">
+            <div className="border-2 border-dashed border-[var(--border-subtle)] rounded-xl p-8 hover:border-[var(--text-muted)] transition-colors bg-[var(--bg-workspace)]">
+              <UploadCloud className="w-10 h-10 text-[var(--text-muted)] mx-auto mb-3" />
+              <h3 className="text-base font-semibold text-[var(--text-primary)] mb-1">
                 Select CSV or Excel Workbook
               </h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto mb-4">
-                Upload your school administration export (.csv, .xlsx). Max file
-                size 10MB (approx 5,000 students per batch).
+              <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto mb-4">
+                Upload your school administration export (.csv, .xlsx) up to 10MB. Aadhaar / 12-digit national ID columns are rejected automatically; imported records start as Draft pending parent consent.
               </p>
 
-              <label className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700 cursor-pointer shadow-xs">
+              <label className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#18181B] hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:hover:bg-[var(--bg-card)] dark:text-[#18181B] text-white rounded-lg text-xs font-semibold cursor-pointer shadow-2xs transition-colors">
                 <span>Browse Local Files</span>
                 <input
                   type="file"
@@ -215,22 +198,22 @@ export default function BulkImportPage() {
                 />
               </label>
 
-              <div className="mt-4 pt-4 border-t border-slate-200 flex items-center justify-center gap-4">
+              <div className="mt-5 flex items-center justify-center gap-4">
                 <button
                   type="button"
                   onClick={handleUseDemoFile}
-                  className="text-xs text-blue-600 hover:underline font-medium"
+                  className="text-xs text-[var(--text-primary)] hover:underline font-medium cursor-pointer"
                 >
-                  ⚡ Load Demo CSV (DPS Class 6 Roster)
+                  Load Demo CSV (DPS Class 6 Roster)
                 </button>
-                <span className="text-slate-300">•</span>
+                <span className="text-[var(--border-subtle)]">·</span>
                 <a
                   href="#download-template"
                   onClick={(e) => {
                     e.preventDefault();
                     alert("Standard ID Cardo CSV Template downloaded.");
                   }}
-                  className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download Sample CSV Template
@@ -249,14 +232,14 @@ export default function BulkImportPage() {
 
         {/* STEP 2: COLUMN MAPPING */}
         {step === 2 && (
-          <div className="bg-white border border-slate-200 rounded-xl shadow-xs max-w-3xl mx-auto overflow-hidden">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs max-w-3xl mx-auto overflow-hidden">
+            <div className="p-4 bg-[var(--bg-workspace)] flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-800">
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">
                   Step 2: Map CSV Headers to ID Cardo Schema
                 </h3>
-                <p className="text-xs text-slate-500">
-                  File: <strong className="text-slate-700">{fileName}</strong> •
+                <p className="text-xs text-[var(--text-muted)]">
+                  File: <strong className="text-[var(--text-secondary)]">{fileName}</strong> •
                   Match each column to the target database field.
                 </p>
               </div>
@@ -279,10 +262,10 @@ export default function BulkImportPage() {
               ].map((field) => (
                 <div
                   key={field.key}
-                  className="flex items-center justify-between py-2 border-b border-slate-100 text-xs"
+                  className="flex items-center justify-between py-2 border-b border-[var(--border-subtle)] text-xs"
                 >
                   <div className="w-1/2">
-                    <span className="font-semibold text-slate-700">
+                    <span className="font-semibold text-[var(--text-secondary)]">
                       {field.label}
                     </span>
                     {field.req && (
@@ -290,7 +273,7 @@ export default function BulkImportPage() {
                     )}
                   </div>
                   <div className="w-1/2 flex items-center gap-2">
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                     <select
                       value={mappings[field.key]}
                       onChange={(e) =>
@@ -299,7 +282,7 @@ export default function BulkImportPage() {
                           [field.key]: e.target.value,
                         })
                       }
-                      className="w-full p-2 border border-slate-300 rounded-md bg-white font-mono text-xs focus:ring-1 focus:ring-blue-500"
+                      className="w-full p-2 border border-[var(--border-subtle)] rounded-md bg-[var(--bg-card)] font-mono text-xs focus:ring-2 focus:ring-[#2563EB]/25"
                     >
                       <option value={mappings[field.key]}>
                         Column: &quot;{mappings[field.key]}&quot; (100% Match)
@@ -311,18 +294,18 @@ export default function BulkImportPage() {
               ))}
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-between">
+            <div className="p-4 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex justify-between">
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-xs hover:bg-slate-100"
+                className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg text-xs hover:bg-[var(--bg-secondary)]"
               >
                 Back to File Upload
               </button>
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="px-5 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 inline-flex items-center gap-1.5"
+                className="px-5 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] inline-flex items-center gap-1.5"
               >
                 Proceed to Dry-Run Validation
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -333,13 +316,13 @@ export default function BulkImportPage() {
 
         {/* STEP 3: DRY RUN VALIDATION PREVIEW */}
         {step === 3 && (
-          <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden max-w-4xl mx-auto">
-            <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden max-w-4xl mx-auto">
+            <div className="p-4 bg-[var(--bg-workspace)] flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-800">
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">
                   Step 3: Dry-Run Validation Preview
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--text-muted)]">
                   5 preview records checked. 0 schema fatal errors, 1 auto-format
                   notice.
                 </p>
@@ -357,7 +340,7 @@ export default function BulkImportPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100/70 border-b border-slate-200 text-slate-600 uppercase font-semibold">
+                  <tr className="bg-[var(--bg-secondary)] border-b border-[var(--border-subtle)] text-[var(--text-secondary)] uppercase font-semibold">
                     <th className="py-2.5 px-3">Adm No</th>
                     <th className="py-2.5 px-3">Student Name</th>
                     <th className="py-2.5 px-3">Class/Sec</th>
@@ -368,22 +351,22 @@ export default function BulkImportPage() {
                     <th className="py-2.5 px-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-[var(--border-subtle)]">
                   {SAMPLE_CSV_ROWS.map((row, i) => (
-                    <tr key={i} className="hover:bg-slate-50">
-                      <td className="py-2.5 px-3 font-mono font-medium text-slate-900">
+                    <tr key={i} className="hover:bg-[var(--bg-workspace)]">
+                      <td className="py-2.5 px-3 font-mono font-medium text-[var(--text-primary)]">
                         {row.admissionNo}
                       </td>
-                      <td className="py-2.5 px-3 font-semibold text-slate-800">
+                      <td className="py-2.5 px-3 font-semibold text-[var(--text-primary)]">
                         {row.name}
                       </td>
                       <td className="py-2.5 px-3">
                         {row.classGrade} - {row.section}
                       </td>
                       <td className="py-2.5 px-3 font-mono">{row.rollNo}</td>
-                      <td className="py-2.5 px-3 text-slate-500">{row.dob}</td>
+                      <td className="py-2.5 px-3 text-[var(--text-muted)]">{row.dob}</td>
                       <td className="py-2.5 px-3 font-mono">{row.bloodGroup}</td>
-                      <td className="py-2.5 px-3 font-mono text-slate-600">
+                      <td className="py-2.5 px-3 font-mono text-[var(--text-secondary)]">
                         {row.emergencyContact}
                       </td>
                       <td className="py-2.5 px-3">
@@ -408,11 +391,11 @@ export default function BulkImportPage() {
               </table>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+            <div className="p-4 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex justify-between items-center">
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-xs hover:bg-slate-100"
+                className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg text-xs hover:bg-[var(--bg-secondary)]"
               >
                 Back to Mapping
               </button>
@@ -420,7 +403,7 @@ export default function BulkImportPage() {
                 type="button"
                 onClick={handleExecuteImport}
                 disabled={isUploading}
-                className="px-6 py-2.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 inline-flex items-center gap-2 shadow-xs"
+                className="px-6 py-2.5 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg text-xs font-bold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] inline-flex items-center gap-2 shadow-2xs"
               >
                 {isUploading ? (
                   <>
@@ -440,14 +423,14 @@ export default function BulkImportPage() {
 
         {/* STEP 4: IMPORT COMPLETE */}
         {step === 4 && (
-          <div className="bg-white border border-slate-200 rounded-xl p-8 max-w-xl mx-auto shadow-xs text-center">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-8 max-w-xl mx-auto shadow-2xs text-center">
             <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">
+            <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">
               Import Completed Successfully!
             </h3>
-            <p className="text-xs text-slate-600 mb-6 max-w-md mx-auto">
+            <p className="text-xs text-[var(--text-secondary)] mb-6 max-w-md mx-auto">
               <strong>{importCount} student records</strong> have been added to
               Delhi Public School&apos;s active 2026-27 roster. Parent DPDP consent
               links are scheduled for dispatch.
@@ -456,13 +439,13 @@ export default function BulkImportPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/school/students"
-                className="px-5 py-2.5 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors shadow-xs"
+                className="px-5 py-2.5 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] transition-colors shadow-2xs"
               >
                 View in Student Roster
               </Link>
               <button
                 onClick={() => setStep(1)}
-                className="px-4 py-2.5 border border-slate-300 text-slate-700 rounded-lg text-xs hover:bg-slate-50 transition-colors"
+                className="px-4 py-2.5 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg text-xs hover:bg-[var(--bg-workspace)] transition-colors"
               >
                 Import Another Cohort
               </button>

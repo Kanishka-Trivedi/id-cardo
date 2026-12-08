@@ -1,5 +1,6 @@
 @import url('https://api.fontshare.com/v2/css?f[]=boska@300,301,400,401,500,700&f[]=tanker@400&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
   font-family: 'Tanker';
@@ -29,15 +30,30 @@
   --font-boska: 'Boska', Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-atavian: 'Atavian', 'Boska', Georgia, serif;
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-ink: #2B2118;
-  --color-surface: #F6F1E9;
-  --color-cardo-blue: #8A5A2B;
-  --color-sand: #E9DFCF;
-  --color-card: #FBF8F3;
-  --color-sand-border: #D9CDB8;
-  --color-muted-ink: #7A6A58;
-  --color-espresso: #8A5A2B;
-  --color-caramel: #B5651D;
+
+  /* Centralized Semantic Surface, Ink & Border Tokens (Neutral Light Defaults) */
+  --bg-app: #ECEEF2;
+  --bg-sidebar: #FAFAFB;
+  --bg-workspace: #F5F6F8;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #EAECEF;
+  --bg-input: #F8F9FB;
+  --bg-topbar-search: #FFFFFF;
+  --bg-hover: #EBEEF2;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --border-subtle: #E2E5EC;
+
+  --color-ink: #111827;
+  --color-surface: #F5F6F8;
+  --color-cardo-blue: #2563EB;
+  --color-sand: #ECEEF2;
+  --color-card: #FFFFFF;
+  --color-sand-border: #E2E5EC;
+  --color-muted-ink: #6B7280;
+  --color-espresso: #18181B;
+  --color-caramel: #2563EB;
 
   /* Aceternity UI Background Boxes Color Tokens */
   --sky-300: #7dd3fc;
@@ -51,10 +67,58 @@
   --violet-300: #c4b5fd;
 }
 
+html.dark {
+  /* Coordinated Dark Theme Palette */
+  --bg-app: #191B20;
+  --bg-sidebar: #1C1E24;
+  --bg-workspace: #202229;
+  --bg-card: #262932;
+  --bg-secondary: #2C303A;
+  --bg-input: #242730;
+  --bg-topbar-search: #242730;
+  --bg-hover: #30343E;
+  --text-primary: #F0F0ED;
+  --text-secondary: #B4B6BF;
+  --text-muted: #9296A1;
+  --border-subtle: #383C46;
+
+  --color-ink: #F0F0ED;
+  --color-surface: #191B20;
+  --color-sidebar: #1C1E24;
+  --color-workspace: #202229;
+  --color-card: #262932;
+  --color-sand: #2C303A;
+  --color-sand-border: #383C46;
+  --color-muted-ink: #9296A1;
+  --color-espresso: #F4F4F5;
+  --color-caramel: #60A5FA;
+}
+
+html.dark [data-app-shell][data-role="admin"] {
+  --role-accent: #818CF8;
+  --role-accent-soft: rgba(129, 140, 248, 0.14);
+}
+html.dark [data-app-shell][data-role="school"] {
+  --role-accent: #60A5FA;
+  --role-accent-soft: rgba(96, 165, 250, 0.14);
+}
+html.dark [data-app-shell][data-role="teacher"] {
+  --role-accent: #38BDF8;
+  --role-accent-soft: rgba(56, 189, 248, 0.14);
+}
+html.dark [data-app-shell][data-role="reseller"] {
+  --role-accent: #FBBF24;
+  --role-accent-soft: rgba(251, 191, 36, 0.14);
+}
+html.dark [data-app-shell][data-role="plant"] {
+  --role-accent: #4ADE80;
+  --role-accent-soft: rgba(74, 222, 128, 0.14);
+}
+
 body {
   font-family: var(--font-inter);
-  background-color: var(--color-surface);
-  color: var(--color-ink);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -70,105 +134,533 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D9CDB8;
+  background: #D1D5DB;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8A5A2B;
+  background: #9CA3AF;
 }
 
-/* Uniform Palette 1 (Sand + Espresso) across all authenticated AppShell sections (excludes Landing page) */
-@layer utilities {
-  .app-warm-surface :is(div, section, article, aside, form, table, nav).bg-white,
-  .app-warm-surface :is(div, section, article, aside, form).bg-white\/95,
-  .app-warm-surface :is(div, section, article, aside, form).bg-white\/90,
-  .app-warm-surface :is(div, section, article, aside, form).bg-white\/85,
-  .app-warm-surface :is(div, section, article, aside, form).bg-white\/80,
-  .app-warm-surface :is(div, section, article, aside, form).bg-\[\#FAF6F0\] {
-    background-color: #FBF8F3;
-  }
+html.dark ::-webkit-scrollbar-thumb {
+  background: #383C46;
+}
 
-  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td, span, button).bg-slate-50,
-  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50\/80,
-  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50\/70,
-  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50\/60,
-  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-slate-50\/50,
-  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td, span, button).bg-slate-100,
-  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-\[\#F5EFE6\],
-  .app-warm-surface :is(div, section, article, aside, form, thead, tr, th, td).bg-\[\#F4E9CD\] {
-    background-color: #E9DFCF;
-  }
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #525866;
+}
 
-  .app-warm-surface :is(div, section, article, aside, form, table, input, select, textarea, button).border-slate-200,
-  .app-warm-surface :is(div, section, article, aside, form, table, input, select, textarea, button).border-slate-300,
-  .app-warm-surface :is(div, section, article, aside, form, thead, tbody, tr, th, td).border-slate-100,
-  .app-warm-surface :is(div, section, article, aside, form, table).border-\[\#E6DACB\],
-  .app-warm-surface :is(div, section, article, aside, form, table).border-\[\#DFD2C1\],
-  .app-warm-surface :is(tbody, div, ul).divide-slate-100 > :not(:last-child),
-  .app-warm-surface :is(tbody, div, ul).divide-slate-200 > :not(:last-child) {
-    border-color: #D9CDB8;
-  }
+/* ============================================================================
+ * UNLAYERED NEUTRAL LIGHT FOUNDATION (Eliminates warm beige/peach tints globally)
+ * Excludes [data-landing-navbar] and [data-signin-animation-panel].
+ * ============================================================================ */
+html:not(.dark) :is(.bg-\[\#E9DFCF\], .bg-\[\#EFE8DC\], .bg-\[\#F5EFE6\], .bg-\[\#F4E9CD\], .bg-\[\#F5F0E6\]):not([data-navbar-surface]):not([data-navbar-mobile-card]) {
+  background-color: #EAECEF;
+}
 
-  .app-warm-surface :is(h1, h2, h3, h4, p, span, div, td, th, label, a, button).text-slate-900,
-  .app-warm-surface :is(h1, h2, h3, h4, p, span, div, td, th, label, a, button).text-slate-950,
-  .app-warm-surface :is(h1, h2, h3, h4, p, span, div, td, th, label, a, button).text-slate-800 {
-    color: #2B2118;
-  }
+html:not(.dark) :is(.bg-\[\#E9DFCF\]\/70, .bg-\[\#E9DFCF\]\/65, .bg-\[\#E9DFCF\]\/60, .bg-\[\#E9DFCF\]\/55, .bg-\[\#E9DFCF\]\/50, .bg-\[\#E9DFCF\]\/45, .bg-\[\#E9DFCF\]\/35, .bg-\[\#E9DFCF\]\/25, .bg-\[\#EFE8DC\]\/70, .bg-\[\#EFE8DC\]\/60) {
+  background-color: rgba(234, 236, 239, 0.72);
+}
 
-  .app-warm-surface :is(p, span, div, td, th, label, a, button).text-slate-600,
-  .app-warm-surface :is(p, span, div, td, th, label, a, button).text-slate-500,
-  .app-warm-surface :is(p, span, div, td, th, label, a, button).text-slate-400 {
-    color: #7A6A58;
-  }
+html:not(.dark) :is(.bg-\[\#F6F1E9\], .bg-\[\#F6F1E9\]\/95, .bg-\[\#F6F1E9\]\/90, .bg-\[\#F6F1E9\]\/85, .bg-\[\#F6F1E9\]\/80, .bg-\[\#FAF6F0\]):not([data-navbar-surface]):not([data-navbar-mobile-card]):not([data-landing-navbar] *) {
+  background-color: #F5F6F8;
+}
 
-  /* Replace non-matching purple / violet / indigo / cool-blue highlights inside AppShell workspace */
-  .app-warm-surface :is(button, a, div, span).bg-violet-600,
-  .app-warm-surface :is(button, a, div, span).bg-purple-600,
-  .app-warm-surface :is(button, a, div, span).bg-indigo-600,
-  .app-warm-surface :is(button, a, div, span).bg-blue-600,
-  .app-warm-surface :is(button, a, div, span).bg-cyan-600 {
-    background-color: #8A5A2B;
-  }
+html:not(.dark) :is(.bg-\[\#F6F1E9\]\/70, .bg-\[\#F6F1E9\]\/65, .bg-\[\#F6F1E9\]\/60, .bg-\[\#F6F1E9\]\/55, .bg-\[\#F6F1E9\]\/50, .bg-\[\#F6F1E9\]\/45, .bg-\[\#F6F1E9\]\/40, .bg-\[\#F6F1E9\]\/35):not([data-landing-navbar] *) {
+  background-color: #F8F9FB;
+}
 
-  .app-warm-surface :is(button, a, div, span).bg-violet-700,
-  .app-warm-surface :is(button, a, div, span).bg-purple-700,
-  .app-warm-surface :is(button, a, div, span).bg-blue-700 {
-    background-color: #8A5A2B;
-  }
+html:not(.dark) :is(.bg-\[\#FBF8F3\], .bg-\[\#FFFDF8\]):not([data-signin-animation-panel]) {
+  background-color: #FFFFFF;
+}
 
-  .app-warm-surface :is(button, a, div, span).bg-slate-900 {
-    background-color: #2B2118;
-  }
+html:not(.dark) [data-sidebar-surface].bg-\[\#FBF8F3\] {
+  background-color: #FAFAFB;
+}
 
-  .app-warm-surface :is(div, span, button, a, p).bg-violet-50,
-  .app-warm-surface :is(div, span, button, a, p).bg-violet-100,
-  .app-warm-surface :is(div, span, button, a, p).bg-purple-50,
-  .app-warm-surface :is(div, span, button, a, p).bg-indigo-50,
-  .app-warm-surface :is(div, span, button, a, p).bg-blue-50,
-  .app-warm-surface :is(div, span, button, a, p).bg-blue-100,
-  .app-warm-surface :is(div, span, button, a, p).bg-cyan-50 {
-    background-color: #E9DFCF;
-  }
+html:not(.dark) .app-warm-surface :is(div, section, article, aside, form, table, input, select, textarea).bg-slate-50 {
+  background-color: #F8F9FB;
+}
 
-  .app-warm-surface :is(div, span, button, a, p).border-violet-200,
-  .app-warm-surface :is(div, span, button, a, p).border-purple-200,
-  .app-warm-surface :is(div, span, button, a, p).border-indigo-200,
-  .app-warm-surface :is(div, span, button, a, p).border-blue-200,
-  .app-warm-surface :is(div, span, button, a, p).border-cyan-200 {
-    border-color: #D9CDB8;
-  }
+html:not(.dark) .app-warm-surface :is(div, span, button).bg-slate-100 {
+  background-color: #EAECEF;
+}
 
-  .app-warm-surface :is(span, a, button, div, p, svg).text-violet-700,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-violet-600,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-purple-700,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-purple-600,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-indigo-700,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-indigo-600,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-blue-700,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-blue-600,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-cyan-700,
-  .app-warm-surface :is(span, a, button, div, p, svg).text-cyan-600 {
-    color: #8A5A2B;
-  }
+html:not(.dark) :is(.hover\:bg-\[\#E9DFCF\], .hover\:bg-\[\#E9DFCF\]\/70, .hover\:bg-\[\#E9DFCF\]\/60, .hover\:bg-\[\#E9DFCF\]\/50, .hover\:bg-\[\#E9DFCF\]\/45, .hover\:bg-\[\#EFE8DC\], .hover\:bg-\[\#EFE8DC\]\/60, .hover\:bg-\[\#E5DBCA\], .hover\:bg-\[\#DFD2BD\], .hover\:bg-\[\#F6F1E9\], .hover\:bg-\[\#F6F1E9\]\/70, .hover\:bg-\[\#F6F1E9\]\/65, .hover\:bg-\[\#F6F1E9\]\/60, .hover\:bg-\[\#F6F1E9\]\/55):hover:not([data-landing-navbar] *) {
+  background-color: #EBEEF2;
+}
+
+html:not(.dark) :is(.border-\[\#D9CDB8\], .border-\[\#D9CDB8\]\/90, .border-\[\#D9CDB8\]\/85, .border-\[\#D9CDB8\]\/80, .border-\[\#D9CDB8\]\/75, .border-\[\#D9CDB8\]\/70, .border-\[\#D9CDB8\]\/65, .border-\[\#D9CDB8\]\/60, .border-\[\#D9CDB8\]\/50, .border-\[\#DFD2C1\], .border-\[\#E6DACB\], .border-\[\#EDE0D1\], .border-\[\#EADCCF\]):not([data-navbar-mobile-card]):not([data-signin-animation-panel]) {
+  border-color: #E2E5EC;
+}
+
+html:not(.dark) :is(.divide-\[\#D9CDB8\], .divide-\[\#D9CDB8\]\/70, .divide-\[\#D9CDB8\]\/65, .divide-\[\#D9CDB8\]\/60, .divide-\[\#D9CDB8\]\/50) > :not(:last-child) {
+  border-color: #E2E5EC;
+}
+
+html:not(.dark) :is(.text-\[\#2B2118\], .text-\[\#2B2118\]\/80, .text-\[\#2B2118\]\/75, .text-slate-900, .text-slate-950):not([data-navbar-surface]):not([data-navbar-link]):not([data-navbar-mobile-card]) {
+  color: #111827;
+}
+
+html:not(.dark) :is(.text-\[\#5E5143\], .text-slate-700):not([data-navbar-link]) {
+  color: #4B5563;
+}
+
+html:not(.dark) :is(.text-\[\#7A6A58\], .text-\[\#7A6A58\]\/80, .text-\[\#7A6A58\]\/70, .text-slate-500, .text-slate-600) {
+  color: #6B7280;
+}
+
+html:not(.dark) .bg-\[\#2B2118\] {
+  background-color: #111827;
+  color: #FFFFFF;
+}
+
+/* Restrained Neutral / Blue Primary Action Mapping inside Legacy App Pages */
+html:not(.dark) .app-warm-surface :is(button, a).bg-violet-600,
+html:not(.dark) .app-warm-surface :is(button, a).bg-blue-600,
+html:not(.dark) .app-warm-surface :is(button, a).bg-cyan-600,
+html:not(.dark) .app-warm-surface :is(button, a).bg-indigo-600 {
+  background-color: #18181B;
+}
+
+html:not(.dark) .app-warm-surface :is(button, a).bg-violet-600:hover,
+html:not(.dark) .app-warm-surface :is(button, a).bg-blue-600:hover,
+html:not(.dark) .app-warm-surface :is(button, a).bg-cyan-600:hover,
+html:not(.dark) .app-warm-surface :is(button, a).bg-indigo-600:hover {
+  background-color: #27272A;
+}
+
+/* Neutralize non-CTA decorative purple/cyan/violet tints inside legacy pages in Light Mode */
+html:not(.dark) .app-warm-surface :is(div, span).bg-violet-50,
+html:not(.dark) .app-warm-surface :is(div, span).bg-purple-50,
+html:not(.dark) .app-warm-surface :is(div, span).bg-indigo-50,
+html:not(.dark) .app-warm-surface :is(div, span).bg-cyan-50 {
+  background-color: #F3F4F6;
+  border-color: #E2E5EC;
+  color: #4B5563;
+}
+
+/* ============================================================================
+ * UNLAYERED DARK MODE SYSTEM (guaranteed cascade priority over @layer utilities)
+ * Scoped strictly to html.dark so Light Mode remains 100% untouched.
+ * ============================================================================ */
+
+html.dark body,
+html.dark body > .bg-slate-50 {
+  background-color: #191B20;
+  color: #F0F0ED;
+}
+
+/* 1. Outer Application Background (#191B20) */
+html.dark [data-app-shell],
+html.dark [data-app-shell].bg-\[\#E9DFCF\] {
+  background-color: #191B20;
+  color: #F0F0ED;
+}
+
+/* 2. Sidebar & Icon Rail Surface (#1C1E24) */
+html.dark [data-sidebar-surface],
+html.dark [data-sidebar-surface].bg-\[\#FBF8F3\] {
+  background-color: #1C1E24;
+  border-color: #383C46;
+}
+
+html.dark [data-sidebar-surface] :is(a, button).bg-\[\#F6F1E9\] {
+  background-color: #2C303A;
+}
+
+html.dark [data-sidebar-surface] :is(div).bg-\[\#F6F1E9\] {
+  background-color: #242730;
+}
+
+/* 3. Main Workspace Surface (#202229) */
+html.dark .bg-\[\#F6F1E9\],
+html.dark .bg-\[\#F6F1E9\]\/90,
+html.dark .bg-\[\#F6F1E9\]\/85,
+html.dark .bg-\[\#F6F1E9\]\/80,
+html.dark main.app-warm-surface,
+html.dark .bg-slate-50 {
+  background-color: #202229;
+}
+
+html.dark .bg-\[\#F6F1E9\]\/95 {
+  background-color: rgba(32, 34, 41, 0.94);
+}
+
+/* 4. Elevated Card, Drawer, Modal, Dropdown & Popover Surfaces (#262932) */
+html.dark .bg-\[\#FBF8F3\],
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80,
+html.dark .bg-\[\#FAF6F0\] {
+  background-color: #262932;
+}
+
+/* 5. Secondary Surfaces, Pill Tracks & Table Headers (#2C303A) */
+html.dark .bg-\[\#E9DFCF\],
+html.dark .bg-\[\#EFE8DC\],
+html.dark .bg-\[\#DFD2C1\],
+html.dark .bg-slate-100,
+html.dark .bg-slate-200,
+html.dark .bg-slate-200\/80,
+html.dark .bg-\[\#F5EFE6\],
+html.dark .bg-\[\#F4E9CD\] {
+  background-color: #2C303A;
+}
+
+html.dark .bg-\[\#E9DFCF\]\/70,
+html.dark .bg-\[\#E9DFCF\]\/65,
+html.dark .bg-\[\#E9DFCF\]\/60,
+html.dark .bg-\[\#E9DFCF\]\/55,
+html.dark .bg-\[\#E9DFCF\]\/50,
+html.dark .bg-\[\#E9DFCF\]\/45,
+html.dark .bg-\[\#E9DFCF\]\/35,
+html.dark .bg-\[\#E9DFCF\]\/25,
+html.dark .bg-\[\#EFE8DC\]\/70,
+html.dark .bg-\[\#EFE8DC\]\/60 {
+  background-color: rgba(44, 48, 58, 0.72);
+}
+
+/* 6. Inputs & Recessed Inset Rows inside Cards (#242730) */
+html.dark :is(input, select, textarea, button).bg-\[\#F6F1E9\],
+html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/70,
+html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/65,
+html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/60,
+html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/55,
+html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/50,
+html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/45,
+html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/40,
+html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/35,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/50 {
+  background-color: #242730;
+}
+
+/* Active Pill Tabs inside #2C303A pill tracks lift subtly (#343946) */
+html.dark [role="tablist"] button[aria-selected="true"],
+html.dark [role="group"] button[aria-pressed="true"] {
+  background-color: #343946;
+  border-color: #484D5B;
+  color: #F0F0ED;
+}
+
+/* High-contrast small badges, tooltips & compact period toggles (#30343E) */
+html.dark .bg-\[\#2B2118\],
+html.dark .bg-slate-900 {
+  background-color: #30343E;
+  color: #F0F0ED;
+}
+
+/* Breadcrumbs cleanly integrated without pill backgrounds in dark mode */
+html.dark nav[aria-label="Breadcrumb"] a {
+  background-color: transparent;
+  border-color: transparent;
+  color: #B4B6BF;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0;
+}
+
+html.dark nav[aria-label="Breadcrumb"] a:hover {
+  background-color: transparent;
+  color: #F0F0ED;
+}
+
+html.dark nav[aria-label="Breadcrumb"] span {
+  background-color: transparent;
+  border-color: transparent;
+  color: #F0F0ED;
+  font-weight: 600;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0;
+}
+
+/* 7. Hover Surfaces (#30343E) */
+html.dark .hover\:bg-\[\#E9DFCF\]:hover,
+html.dark .hover\:bg-\[\#E9DFCF\]\/70:hover,
+html.dark .hover\:bg-\[\#E9DFCF\]\/60:hover,
+html.dark .hover\:bg-\[\#E9DFCF\]\/50:hover,
+html.dark .hover\:bg-\[\#E9DFCF\]\/45:hover,
+html.dark .hover\:bg-\[\#E9DFCF\]\/35:hover,
+html.dark .hover\:bg-\[\#EFE8DC\]:hover,
+html.dark .hover\:bg-\[\#EFE8DC\]\/60:hover,
+html.dark .hover\:bg-\[\#E5DBCA\]:hover,
+html.dark .hover\:bg-\[\#DFD2BD\]:hover,
+html.dark .hover\:bg-\[\#F6F1E9\]:hover,
+html.dark .hover\:bg-\[\#F6F1E9\]\/70:hover,
+html.dark .hover\:bg-\[\#F6F1E9\]\/65:hover,
+html.dark .hover\:bg-\[\#F6F1E9\]\/60:hover,
+html.dark .hover\:bg-\[\#F6F1E9\]\/55:hover,
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/70:hover,
+html.dark .hover\:bg-slate-50\/60:hover,
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #30343E;
+}
+
+/* 8. Borders & Dividers (#383C46) */
+html.dark .border-\[\#D9CDB8\],
+html.dark .border-\[\#D9CDB8\]\/90,
+html.dark .border-\[\#D9CDB8\]\/85,
+html.dark .border-\[\#D9CDB8\]\/80,
+html.dark .border-\[\#D9CDB8\]\/75,
+html.dark .border-\[\#D9CDB8\]\/70,
+html.dark .border-\[\#D9CDB8\]\/65,
+html.dark .border-\[\#D9CDB8\]\/60,
+html.dark .border-\[\#D9CDB8\]\/50,
+html.dark .border-\[\#DFD2C1\],
+html.dark .border-\[\#E6DACB\],
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .divide-\[\#D9CDB8\] > :not(:last-child),
+html.dark .divide-\[\#D9CDB8\]\/70 > :not(:last-child),
+html.dark .divide-\[\#D9CDB8\]\/60 > :not(:last-child),
+html.dark .divide-\[\#D9CDB8\]\/50 > :not(:last-child),
+html.dark .divide-slate-100 > :not(:last-child),
+html.dark .divide-slate-200 > :not(:last-child) {
+  border-color: #383C46;
+}
+
+html.dark .ring-\[\#F6F1E9\],
+html.dark .ring-\[\#FBF8F3\] {
+  --tw-ring-color: #262932;
+}
+
+/* 9. Typography Hierarchy (#F0F0ED Primary, #B4B6BF Secondary, #9296A1 Muted) */
+html.dark .text-\[\#2B2118\],
+html.dark .text-\[\#2B2118\]\/90,
+html.dark .text-\[\#2B2118\]\/75,
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #F0F0ED;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #B4B6BF;
+}
+
+html.dark .text-\[\#7A6A58\],
+html.dark .text-slate-500,
+html.dark .text-slate-400,
+html.dark .text-\[\#7A6A58\]\/75,
+html.dark .text-\[\#7A6A58\]\/70,
+html.dark .text-\[\#D9CDB8\],
+html.dark .placeholder\:text-\[\#7A6A58\]\/70::placeholder {
+  color: #9296A1;
+}
+
+html.dark .hover\:text-\[\#2B2118\]:hover,
+html.dark .hover\:text-slate-950:hover,
+html.dark .hover\:text-slate-900:hover {
+  color: #F0F0ED;
+}
+
+/* Bright Text Preservation on Solid Buttons & Badges (respects explicit dark:text-*) */
+html.dark .text-\[\#FBF8F3\],
+html.dark .text-white:not([class*="dark:text-"]) {
+  color: #F0F0ED;
+}
+
+/* 10. Primary Brand & Role Accents adapted cleanly */
+html.dark .text-\[\#8A5A2B\],
+html.dark .app-warm-surface :is(span, a, button, div, p, svg).text-violet-700,
+html.dark .app-warm-surface :is(span, a, button, div, p, svg).text-violet-600,
+html.dark .app-warm-surface :is(span, a, button, div, p, svg).text-blue-700,
+html.dark .app-warm-surface :is(span, a, button, div, p, svg).text-blue-600,
+html.dark .app-warm-surface :is(span, a, button, div, p, svg).text-cyan-700,
+html.dark .app-warm-surface :is(span, a, button, div, p, svg).text-cyan-600 {
+  color: var(--role-accent, #60A5FA);
+}
+
+html.dark [data-app-shell] .border-\[\#8A5A2B\] {
+  border-color: var(--role-accent, #60A5FA);
+}
+
+html.dark [data-app-shell] .border-l-\[\#8A5A2B\] {
+  border-left-color: var(--role-accent, #60A5FA);
+}
+
+html.dark .bg-\[\#8A5A2B\] {
+  background-color: #F4F4F5;
+  color: #18181B;
+}
+html.dark .hover\:bg-\[\#B5651D\]:hover,
+html.dark .hover\:bg-\[\#8A5A2B\]:hover,
+html.dark .hover\:bg-\[\#734A22\]:hover {
+  background-color: #E4E4E7;
+}
+
+/* 11. Semantic Status Accents adapted for Dark Surfaces */
+html.dark .text-\[\#4E6E58\],
+html.dark .text-emerald-700,
+html.dark .text-emerald-600,
+html.dark .text-emerald-800 {
+  color: #68B084;
+}
+html.dark .bg-\[\#4E6E58\] {
+  background-color: #4E8A65;
+}
+
+html.dark .text-\[\#B5651D\],
+html.dark .text-amber-700,
+html.dark .text-amber-600,
+html.dark .text-amber-800 {
+  color: #E09A52;
+}
+html.dark .bg-\[\#B5651D\] {
+  background-color: #C97B2E;
+}
+
+html.dark .text-\[\#A84A3A\],
+html.dark .text-rose-600,
+html.dark .text-rose-700 {
+  color: #E58476;
+}
+html.dark .bg-\[\#A84A3A\],
+html.dark .bg-\[\#9C4436\] {
+  background-color: #B44D3E;
+}
+html.dark .hover\:bg-\[\#85372B\]:hover,
+html.dark .hover\:bg-\[\#8E3C2E\]:hover {
+  background-color: #C85949;
+}
+
+/* Tinted Alert / Banner Surfaces in Dark Mode */
+html.dark .bg-\[\#F5E4E1\],
+html.dark .bg-\[\#F5E4E1\]\/70,
+html.dark .bg-\[\#F5E4E1\]\/50,
+html.dark .bg-\[\#F5E4E1\]\/40,
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/30,
+html.dark .bg-rose-50\/20,
+html.dark .bg-rose-100,
+html.dark .bg-red-100,
+html.dark .hover\:bg-\[\#F5E4E1\]\/70:hover,
+html.dark .hover\:bg-rose-50:hover {
+  background-color: rgba(229, 132, 118, 0.14);
+}
+html.dark .text-red-600 {
+  color: #E58476;
+}
+html.dark .ring-red-50 {
+  --tw-ring-color: rgba(229, 132, 118, 0.1);
+}
+html.dark .ring-amber-50 {
+  --tw-ring-color: rgba(224, 154, 82, 0.1);
+}
+html.dark .border-\[\#E0C2BC\],
+html.dark .border-rose-200,
+html.dark .border-rose-300 {
+  border-color: rgba(229, 132, 118, 0.35);
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/80,
+html.dark .bg-amber-100 {
+  background-color: rgba(224, 154, 82, 0.14);
+}
+html.dark .border-amber-200,
+html.dark .border-amber-300 {
+  border-color: rgba(224, 154, 82, 0.35);
+}
+html.dark .text-amber-900,
+html.dark .text-amber-950 {
+  color: #F3C48C;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+html.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900,
+html.dark .text-emerald-950 {
+  color: #6EE7B7;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/30,
+html.dark .bg-rose-50\/20,
+html.dark .bg-rose-100,
+html.dark .bg-red-100 {
+  background-color: rgba(244, 63, 94, 0.14);
+}
+html.dark .text-rose-700,
+html.dark .text-rose-800 {
+  color: #FDA4AF;
+}
+
+html.dark .bg-blue-50,
+html.dark .border-blue-200 {
+  background-color: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+html.dark .text-blue-700 {
+  color: #93C5FD;
+}
+
+html.dark .bg-\[\#F3F4F6\],
+html.dark .bg-\[\#EAEDF1\] {
+  background-color: #2C303A;
+}
+html.dark .text-\[\#4B5563\],
+html.dark .text-\[\#374151\],
+html.dark .text-\[\#6B7280\] {
+  color: #B4B6BF;
+}
+html.dark .border-\[\#E2E5EC\] {
+  border-color: #383C46;
+}
+
+html.dark .bg-blue-50,
+html.dark .bg-violet-50,
+html.dark .bg-cyan-50 {
+  background-color: var(--role-accent-soft, rgba(96, 165, 250, 0.14));
+}
+
+/* Native form controls & Landing SVG adaptation in Dark Mode */
+html.dark select option {
+  background-color: #262932;
+  color: #F0F0ED;
+}
+
+/* Preserve the approved Warm Sand Landing Navbar & Logo unchanged across all themes */
+[data-landing-navbar] [data-navbar-surface] {
+  background-color: #F6F1E9 !important;
+  color: #2B2118 !important;
+}
+[data-landing-navbar] [data-navbar-ear] {
+  fill: #F6F1E9 !important;
+}
+[data-landing-navbar] [data-navbar-link] {
+  color: #334155 !important;
+}
+[data-landing-navbar] [data-navbar-link]:hover {
+  color: #020617 !important;
+}
+[data-landing-navbar] [data-navbar-mobile-card] {
+  background-color: #F6F1E9 !important;
+  border-color: #D9CDB8 !important;
+  color: #2B2118 !important;
+}
+
+/* Pre-hydration lock for collapsed desktop sidebar so page loads/navigations never flash open */
+html.sidebar-collapsed [data-desktop-sidebar] {
+  width: 46px !important;
+  transition: none !important;
+}
+html.sidebar-collapsed [data-sidebar-panel] {
+  display: none !important;
 }

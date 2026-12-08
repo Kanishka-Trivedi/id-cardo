@@ -7,6 +7,7 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import teacherService from "@/services/teacherService";
 import { useWorkflow } from "@/context/WorkflowContext";
+import { getAuthSession } from "@/services/authService";
 import {
   Send,
   ArrowLeft,
@@ -14,12 +15,13 @@ import {
   AlertTriangle,
   ShieldCheck,
   Lock,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function SubmitClassForApprovalContent() {
   const params = useParams();
   const router = useRouter();
-  const { workflowState, advanceOrderStage } = useWorkflow();
+  const { workflowState, advanceOrderStage, recordTeacherBatchSubmission } = useWorkflow();
+  const authSession = typeof window !== "undefined" ? getAuthSession() : null;
   const classId = params?.classId || "class-6a";
 
   const [cohort, setCohort] = useState(null);
@@ -63,6 +65,18 @@ function SubmitClassForApprovalContent() {
     e.preventDefault();
     setIsSubmitting(true);
     teacherService.submitClassForApproval(classId, teacherNotes).then(() => {
+      recordTeacherBatchSubmission({
+        classId,
+        classGrade: cohort?.grade || "Class 6",
+        section: cohort?.section || "A",
+        teacherName: authSession?.name || "Class Teacher",
+        teacherEmail: authSession?.email || authSession?.phone || "",
+        schoolId: authSession?.schoolId || "SCH-000101",
+        totalStudents: cohort?.totalStudents || 1,
+        completedCount: cohort?.completedCount || 1,
+        photoCount: cohort?.photoCount || 0,
+        notes: teacherNotes,
+      });
       const pendingOrder = (workflowState.orders || []).find(
         (o) => o.currentStageKey === "teacher_data_entry" || o.currentStageKey === "teacher_submitted"
       );
@@ -70,7 +84,7 @@ function SubmitClassForApprovalContent() {
         advanceOrderStage(
           pendingOrder.id,
           "school_data_approved",
-          "Class Teacher",
+          authSession?.name || "Class Teacher",
           `Submitted ${cohort?.grade || "Class"}-${cohort?.section || ""} roster to School Admin for verification`
         );
       }
@@ -88,7 +102,7 @@ function SubmitClassForApprovalContent() {
     return (
       <AppShell role="teacher">
         <PageContainer title="Submit for Approval">
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">
             Loading cohort summary...
           </div>
         </PageContainer>
@@ -109,7 +123,7 @@ function SubmitClassForApprovalContent() {
         actions={
           <Link
             href="/teacher"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Cancel</span>
@@ -117,7 +131,7 @@ function SubmitClassForApprovalContent() {
         }
       >
         {successToast && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-xs">
+          <div className="mb-4 p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-xs">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{successToast}</span>
           </div>
@@ -125,33 +139,33 @@ function SubmitClassForApprovalContent() {
 
         <div className="max-w-2xl mx-auto space-y-6">
           {/* COHORT SUMMARY CARD */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs text-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-6 shadow-2xs text-xs space-y-4">
+            <div className="flex items-center justify-between pb-3">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">
                   {cohort.grade} - Section {cohort.section} Roster Summary
                 </h3>
-                <span className="text-slate-500">
+                <span className="text-[var(--text-muted)]">
                   Academic Cycle: {cohort.academicYear}
                 </span>
               </div>
-              <span className="px-2.5 py-1 rounded bg-cyan-50 text-cyan-800 font-bold">
+              <span className="px-2.5 py-1 rounded bg-[var(--bg-secondary)] text-[var(--text-secondary)] font-bold">
                 {cohort.totalStudents} Students
               </span>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              <div className="p-3 bg-slate-50 rounded-lg text-center">
-                <div className="text-[10px] text-slate-400 uppercase">
+              <div className="p-3 bg-[var(--bg-workspace)] rounded-lg text-center">
+                <div className="text-[10px] text-[var(--text-muted)] uppercase">
                   Complete Profiles
                 </div>
-                <div className="text-base font-bold text-slate-900 mt-0.5">
+                <div className="text-base font-bold text-[var(--text-primary)] mt-0.5">
                   {cohort.completedCount} / {cohort.totalStudents}
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-lg text-center">
-                <div className="text-[10px] text-slate-400 uppercase">
+              <div className="p-3 bg-[var(--bg-workspace)] rounded-lg text-center">
+                <div className="text-[10px] text-[var(--text-muted)] uppercase">
                   Photos Attached
                 </div>
                 <div className="text-base font-bold text-cyan-700 mt-0.5">
@@ -159,8 +173,8 @@ function SubmitClassForApprovalContent() {
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-lg text-center">
-                <div className="text-[10px] text-slate-400 uppercase">
+              <div className="p-3 bg-[var(--bg-workspace)] rounded-lg text-center">
+                <div className="text-[10px] text-[var(--text-muted)] uppercase">
                   DPDP Consents
                 </div>
                 <div className="text-base font-bold text-emerald-700 mt-0.5">
@@ -173,9 +187,9 @@ function SubmitClassForApprovalContent() {
           {/* PRE-SUBMISSION CHECKLIST */}
           <form
             onSubmit={handleSubmit}
-            className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4 text-xs"
+            className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-6 shadow-2xs space-y-4 text-xs"
           >
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-200 pb-3">
+            <h3 className="text-sm font-bold text-[var(--text-primary)] pb-3">
               Mandatory Teacher Attestation
             </h3>
 
@@ -190,9 +204,9 @@ function SubmitClassForApprovalContent() {
                       rosterComplete: e.target.checked,
                     })
                   }
-                  className="mt-0.5 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500"
+                  className="mt-0.5 rounded border-[var(--border-subtle)] text-[#18181B] focus:ring-[#2563EB]/30"
                 />
-                <span className="text-slate-700 leading-relaxed">
+                <span className="text-[var(--text-secondary)] leading-relaxed">
                   I confirm that all student names, roll numbers, and blood
                   groups match the official institutional attendance register.
                 </span>
@@ -208,9 +222,9 @@ function SubmitClassForApprovalContent() {
                       photosChecked: e.target.checked,
                     })
                   }
-                  className="mt-0.5 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500"
+                  className="mt-0.5 rounded border-[var(--border-subtle)] text-[#18181B] focus:ring-[#2563EB]/30"
                 />
-                <span className="text-slate-700 leading-relaxed">
+                <span className="text-[var(--text-secondary)] leading-relaxed">
                   I have visually verified that student identity photos meet
                   3:4 passport aspect framing and clear frontal eye visibility.
                 </span>
@@ -226,9 +240,9 @@ function SubmitClassForApprovalContent() {
                       consentsVerified: e.target.checked,
                     })
                   }
-                  className="mt-0.5 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500"
+                  className="mt-0.5 rounded border-[var(--border-subtle)] text-[#18181B] focus:ring-[#2563EB]/30"
                 />
-                <span className="text-slate-700 leading-relaxed">
+                <span className="text-[var(--text-secondary)] leading-relaxed">
                   Parent emergency phone numbers have been validated for DPDP
                   statutory digital consent verification links.
                 </span>
@@ -236,26 +250,26 @@ function SubmitClassForApprovalContent() {
             </div>
 
             <div>
-              <label className="block font-medium text-slate-700 mb-1">
+              <label className="block font-medium text-[var(--text-secondary)] mb-1">
                 Teacher Notes for Principal (Optional)
               </label>
               <textarea
                 rows={3}
                 value={teacherNotes}
                 onChange={(e) => setTeacherNotes(e.target.value)}
-                className="w-full p-2.5 border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg text-xs"
               />
             </div>
 
-            <div className="pt-4 border-t border-slate-200 flex justify-between items-center">
-              <span className="text-[11px] text-slate-400">
+            <div className="pt-4 flex justify-between items-center">
+              <span className="text-[11px] text-[var(--text-muted)]">
                 Enforces Two-Tier Approval Model
               </span>
 
               <button
                 type="submit"
                 disabled={!allChecked || isSubmitting}
-                className="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg font-bold inline-flex items-center gap-2 shadow-xs transition-colors disabled:opacity-50"
+                className="px-5 py-2.5 bg-[#18181B] hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:hover:bg-[var(--bg-card)] dark:text-[#18181B] text-white rounded-lg font-semibold inline-flex items-center gap-2 shadow-2xs transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Cohort to School Admin</span>
@@ -272,7 +286,7 @@ export default function SubmitClassForApprovalPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="p-8 text-center text-xs text-slate-500">
+        <div className="p-8 text-center text-xs text-[var(--text-muted)]">
           Loading cohort summary...
         </div>
       }

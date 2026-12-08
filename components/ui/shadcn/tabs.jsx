@@ -3,7 +3,7 @@
 import React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export const Tabs = TabsPrimitive.Root;
@@ -13,7 +13,7 @@ export function TabsList({ className, ...props }) {
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        "inline-flex items-center gap-1 rounded-xl bg-[#E9DFCF] border border-[#D9CDB8] p-1 text-[#7A6A58]",
+        "inline-flex items-center gap-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] p-1 text-[var(--text-muted)]",
         className
       )}
       {...props}
@@ -26,7 +26,7 @@ export function TabsTrigger({ className, ...props }) {
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer data-[state=active]:bg-[#FBF8F3] data-[state=active]:text-[#2B2118] data-[state=active]:shadow-2xs",
+        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer data-[state=active]:bg-[var(--bg-card)] data-[state=active]:text-[var(--text-primary)] data-[state=active]:shadow-2xs",
         className
       )}
       {...props}
@@ -50,7 +50,7 @@ export function AccordionItem({ className, ...props }) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b border-[#D9CDB8]", className)}
+      className={cn("border-b border-[var(--border-subtle)]", className)}
       {...props}
     />
   );
@@ -61,13 +61,13 @@ export function AccordionTrigger({ className, children, ...props }) {
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "flex flex-1 items-center justify-between py-3 text-xs sm:text-sm font-semibold text-[#2B2118] text-left transition-all hover:text-[#8A5A2B] cursor-pointer [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 items-center justify-between py-3 text-xs sm:text-sm font-semibold text-[var(--text-primary)] text-left transition-all hover:text-[var(--text-primary)] cursor-pointer [&[data-state=open]>svg]:rotate-180",
           className
         )}
         {...props}
       >
         {children}
-        <ChevronDown className="h-4 w-4 shrink-0 text-[#7A6A58] transition-transform duration-200" />
+        <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

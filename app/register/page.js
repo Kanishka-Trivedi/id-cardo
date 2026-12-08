@@ -1,11 +1,11 @@
-import MultiRoleRegistration from "@/components/auth/MultiRoleRegistration";
+import { redirect } from "next/navigation";
 
 export const metadata = {
-  title: "Register Workspace | ID Cardo",
+  title: "School Registration | ID Cardo",
   description:
-    "Multi-role onboarding experience for School Administrators, Teachers, Reseller Partners, and Manufacturing Plants.",
+    "Enroll your school institution with UDISE verification and administrator setup on ID Cardo.",
 };
 
 export default function RegisterPage() {
-  return <MultiRoleRegistration initialRole="school" />;
+  redirect("/register/school");
 }

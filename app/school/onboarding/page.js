@@ -6,14 +6,14 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import SchoolOnboardingWizard from "@/components/guided/SchoolOnboardingWizard";
 import { Button } from "@/components/ui/shadcn/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/components/ui/icons";
 
 export default function SchoolOnboardingPage() {
   return (
     <AppShell initialRole="school">
       <PageContainer
-        title="School Onboarding & Setup Workspace"
-        subtitle="Guided institutional verification, reseller territory confirmation, student form configuration, and DPDP compliance setup."
+        title="Guided Setup"
+        subtitle="Your school's setup progress and next steps."
         actions={
           <Button asChild variant="outline" size="sm">
             <Link href="/school">

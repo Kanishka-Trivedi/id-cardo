@@ -24,7 +24,7 @@ import {
   Lock,
   QrCode,
   Building2,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function WatermarkedProofContent() {
   const params = useParams();
@@ -106,9 +106,9 @@ function WatermarkedProofContent() {
 
   if (loading) {
     return (
-      <AppShell currentRole="reseller">
+      <AppShell role="reseller">
         <PageContainer title="Loading Watermarked Proof...">
-          <div className="p-8 text-center text-xs text-slate-400">Loading proof stream...</div>
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">Loading proof stream...</div>
         </PageContainer>
       </AppShell>
     );
@@ -116,13 +116,13 @@ function WatermarkedProofContent() {
 
   if (!batch) {
     return (
-      <AppShell currentRole="reseller">
+      <AppShell role="reseller">
         <PageContainer title="Batch Not Found">
           <div className="p-8 text-center space-y-3">
             <p className="text-xs text-rose-600 font-semibold">The requested batch could not be found.</p>
             <Link
               href="/reseller/batches"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Batches</span>
@@ -134,7 +134,7 @@ function WatermarkedProofContent() {
   }
 
   return (
-    <AppShell currentRole="reseller">
+    <AppShell role="reseller">
       <PageContainer
         title="Watermarked Proof Inspector"
         subtitle={`Batch: ${batch.batchName} (${batch.id}) • Watermark: ${batch.proofWatermark}`}
@@ -142,7 +142,7 @@ function WatermarkedProofContent() {
           <div className="flex items-center gap-2">
             <Link
               href={`/reseller/batches/${batch.id}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Batch Details</span>
@@ -150,7 +150,7 @@ function WatermarkedProofContent() {
 
             <Link
               href="/reseller/downloads"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF Proof</span>
@@ -159,7 +159,7 @@ function WatermarkedProofContent() {
             {batch.status === "proof_generated" && (
               <button
                 onClick={handleSubmitProof}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-amber-600 rounded-lg hover:bg-amber-700 shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] rounded-lg hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs transition-colors"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Submit to School</span>
@@ -170,45 +170,44 @@ function WatermarkedProofContent() {
       >
         {/* Success Alert */}
         {actionSuccess && (
-          <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2 text-xs font-medium">
+          <div className="p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-xl flex items-center gap-2 text-xs font-medium">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>{actionSuccess}</span>
           </div>
         )}
 
-        {/* Security Watermark Banner (Decision D2) */}
-        <div className="p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-start gap-3">
-          <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-          <div className="text-xs text-amber-900 leading-relaxed">
-            <span className="font-semibold">Security Policy (Decision D2):</span> This proof viewer enforces an indelible diagonal watermark (<em>DIGITAL PROOF - NOT FOR ISSUE</em>) and renders at 150 DPI preview resolution. Production-grade un-watermarked 300 DPI dye-sublimation files are strictly released only to certified manufacturing plants upon School Admin digital approval.
-          </div>
-        </div>
+        <p className="text-xs text-[var(--text-muted)] flex items-center gap-1.5">
+          <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+          <span>
+            Watermarked 150 DPI proof preview (Decision D2); 300 DPI print files dispatch directly to plant upon school approval.
+          </span>
+        </p>
 
         {/* Card Inspector Controls */}
-        <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Card Carousel Navigation */}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setCardIndex((prev) => Math.max(prev - 1, 0))}
               disabled={cardIndex === 0}
-              className="p-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+              className="p-1.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] disabled:opacity-40"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs font-semibold text-slate-800">
+            <span className="text-xs font-semibold text-[var(--text-primary)]">
               Card {cardIndex + 1} of {sampleCards.length} in Sample (Batch Total: {batch.cardCount})
             </span>
             <button
               onClick={() => setCardIndex((prev) => Math.min(prev + 1, sampleCards.length - 1))}
               disabled={cardIndex === sampleCards.length - 1}
-              className="p-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+              className="p-1.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] disabled:opacity-40"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
           {/* Front / Back Toggle */}
-          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+          <div className="flex items-center gap-1 bg-[var(--bg-secondary)] p-1 rounded-lg">
             <button
               onClick={() => setViewSide("front")}
               className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
@@ -235,22 +234,22 @@ function WatermarkedProofContent() {
           <div className="flex items-center gap-1.5">
             <button
               onClick={() => setZoomLevel((prev) => Math.max(prev - 25, 75))}
-              className="p-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100"
+              className="p-1.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]"
               title="Zoom Out"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
-            <span className="text-xs font-mono text-slate-600 w-12 text-center">{zoomLevel}%</span>
+            <span className="text-xs font-mono text-[var(--text-secondary)] w-12 text-center">{zoomLevel}%</span>
             <button
               onClick={() => setZoomLevel((prev) => Math.min(prev + 25, 150))}
-              className="p-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100"
+              className="p-1.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]"
               title="Zoom In"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
             <button
               onClick={() => setZoomLevel(100)}
-              className="p-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100"
+              className="p-1.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]"
               title="Actual 1:1 Scale"
             >
               <RotateCcw className="w-4 h-4" />
@@ -259,7 +258,7 @@ function WatermarkedProofContent() {
         </div>
 
         {/* Visual Watermarked Proof Viewport */}
-        <div className="bg-slate-900/90 rounded-2xl p-4 sm:p-8 min-h-[380px] sm:min-h-[460px] flex items-center justify-center relative overflow-x-auto border border-slate-800 shadow-inner w-full">
+        <div className="bg-slate-900/90 rounded-xl p-4 sm:p-8 min-h-[380px] sm:min-h-[460px] flex items-center justify-center relative overflow-x-auto border border-slate-800 shadow-inner w-full">
           {/* Simulated 1:1 CR80 ID Card with scale */}
           <div
             style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "center center" }}
@@ -285,7 +284,7 @@ function WatermarkedProofContent() {
 
                 {/* School Header */}
                 <div className="flex items-center gap-2.5 z-10">
-                  <div className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xs font-black border border-white/40">
+                  <div className="w-9 h-9 rounded-full bg-[var(--bg-card)]/20 backdrop-blur-md flex items-center justify-center text-xs font-black border border-white/40">
                     DPS
                   </div>
                   <div>
@@ -299,7 +298,7 @@ function WatermarkedProofContent() {
                   <img
                     src={currentStudent.photo}
                     alt="Student"
-                    className="w-16 h-20 rounded-md object-cover border-2 border-white/50 shadow-md"
+                    className="w-16 h-20 rounded-md object-cover border-2 border-white/50 shadow-2xs"
                   />
                   <div className="text-left space-y-1">
                     <div className="text-sm font-bold text-amber-200">{currentStudent.name}</div>
@@ -321,7 +320,7 @@ function WatermarkedProofContent() {
                     <ShieldCheck className="w-3 h-3 text-emerald-300" />
                     <span>DIGITAL PROOF COPY</span>
                   </div>
-                  <div className="flex items-center gap-1 bg-white/10 px-2 py-0.5 rounded">
+                  <div className="flex items-center gap-1 bg-[var(--bg-card)]/10 px-2 py-0.5 rounded">
                     <QrCode className="w-3 h-3" />
                     <span className="font-mono text-[8px]">VALID 2026-27</span>
                   </div>
@@ -344,7 +343,7 @@ function WatermarkedProofContent() {
 
                 <div className="text-center border-b border-slate-700 pb-2 z-10">
                   <div className="text-xs font-bold text-amber-300">GENERAL TERMS & CONDITIONS</div>
-                  <div className="text-[9px] text-slate-400">This card remains the property of the school.</div>
+                  <div className="text-[9px] text-[var(--text-muted)]">This card remains the property of the school.</div>
                 </div>
 
                 <div className="text-left text-[10px] text-slate-300 space-y-1 z-10">
@@ -356,11 +355,11 @@ function WatermarkedProofContent() {
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-slate-700 z-10">
-                  <div className="text-[9px] text-slate-400">
+                  <div className="text-[9px] text-[var(--text-muted)]">
                     <div>Authorized Signatory</div>
-                    <div className="text-[8px] text-slate-500 font-mono">DIGITALLY SIGNED</div>
+                    <div className="text-[8px] text-[var(--text-muted)] font-mono">DIGITALLY SIGNED</div>
                   </div>
-                  <div className="w-12 h-12 bg-white/10 rounded flex items-center justify-center p-1">
+                  <div className="w-12 h-12 bg-[var(--bg-card)]/10 rounded flex items-center justify-center p-1">
                     <QrCode className="w-10 h-10 text-slate-300" />
                   </div>
                 </div>
@@ -370,11 +369,11 @@ function WatermarkedProofContent() {
         </div>
 
         {/* Proof Metadata Footer */}
-        <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 gap-3">
+        <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--text-secondary)] gap-3">
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-slate-400" />
+            <Lock className="w-4 h-4 text-[var(--text-muted)]" />
             <span>Pre-Press Cryptographic Hash:</span>
-            <span className="font-mono text-slate-900 font-semibold">{batch.hashDigest.slice(0, 32)}...</span>
+            <span className="font-mono text-[var(--text-primary)] font-semibold">{batch.hashDigest.slice(0, 32)}...</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -394,8 +393,8 @@ export default function ResellerWatermarkedProofPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
-          <div className="text-xs font-semibold text-slate-400">Loading proof viewer...</div>
+        <div className="min-h-screen bg-[var(--bg-workspace)] flex items-center justify-center p-8">
+          <div className="text-xs font-semibold text-[var(--text-muted)]">Loading proof viewer...</div>
         </div>
       }
     >

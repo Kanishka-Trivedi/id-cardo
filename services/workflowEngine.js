@@ -679,6 +679,8 @@ export function computeNextActionForRole(role, state) {
         orderId: dataApprovalAwait.id,
         actionLabel: "Review Student Approvals",
         actionRoute: "/school/approvals",
+        secondaryLabel: "View Orders",
+        secondaryRoute: "/school/orders",
         isWaitingOnOtherRole: false,
       };
     }
@@ -696,6 +698,8 @@ export function computeNextActionForRole(role, state) {
         orderId: grantAwait.id,
         actionLabel: "Authorize Sharing Grant",
         actionRoute: "/school/sharing",
+        secondaryLabel: "View Orders",
+        secondaryRoute: "/school/orders",
         isWaitingOnOtherRole: false,
       };
     }
@@ -713,6 +717,8 @@ export function computeNextActionForRole(role, state) {
         orderId: deliveryAwait.id,
         actionLabel: "Track & Confirm Delivery",
         actionRoute: "/school/orders",
+        secondaryLabel: "View Orders",
+        secondaryRoute: "/school/orders",
         isWaitingOnOtherRole: false,
       };
     }
@@ -723,13 +729,15 @@ export function computeNextActionForRole(role, state) {
         role: "school",
         status: "waiting",
         title: "Waiting for teachers to complete student records",
-        explanation: `Order ${teacherWaiting.id} (${teacherWaiting.orderName}) is assigned to class teachers for student record completion and photo capture.`,
+        explanation: "Teachers are completing student details and photo capture for the active order.",
         responsibleRole: "Class Teacher",
         pendingCount: 1,
         progress: calculateOrderProgress(teacherWaiting).percent,
         orderId: teacherWaiting.id,
         actionLabel: "Inspect Order Progress",
         actionRoute: "/school/orders",
+        secondaryLabel: "View Orders",
+        secondaryRoute: "/school/orders",
         isWaitingOnOtherRole: true,
       };
     }

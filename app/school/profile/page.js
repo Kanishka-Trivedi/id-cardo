@@ -18,7 +18,7 @@ import {
   Plus,
   X,
   Info,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function SchoolProfilePage() {
   const [activeTab, setActiveTab] = useState("profile"); // 'profile' | 'academic-years'
@@ -50,35 +50,22 @@ export default function SchoolProfilePage() {
           </div>
         }
       >
-        {/* Synthetic Demonstration Notice */}
-        <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs text-amber-950">
-          <div className="flex items-center gap-2 font-medium">
-            <Info className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>
-              <strong>Fictional Enterprise Demonstration Dataset:</strong> Delhi Public School R.K. Puram affiliation details and sessions are synthetic models for UI/UX testing.
-            </span>
-          </div>
-          <span className="font-mono text-[10px] bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded font-bold uppercase shrink-0">
-            Demo Mock
-          </span>
-        </div>
-
         {/* Global Toast */}
         {toast && (
-          <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-center justify-between shadow-xs">
+          <div className="p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-xs sm:text-sm flex items-center justify-between shadow-2xs">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{toast}</span>
             </div>
-            <button type="button" onClick={() => setToast(null)} className="text-xs font-bold text-blue-700 hover:underline">
+            <button type="button" onClick={() => setToast(null)} className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline cursor-pointer">
               Dismiss
             </button>
           </div>
         )}
 
         {/* Tabs */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5">
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs">
+        <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border-subtle)] shadow-2xs p-3.5">
+          <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] p-1 text-xs">
             <button
               type="button"
               onClick={() => setActiveTab("profile")}
@@ -112,57 +99,57 @@ export default function SchoolProfilePage() {
               <Card.Body className="space-y-4 text-xs sm:text-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 text-xs">Full Legal School Name</label>
+                    <label className="font-semibold text-[var(--text-secondary)] text-xs">Full Legal School Name</label>
                     <input
                       type="text"
                       defaultValue={profile.name}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 text-xs">UDISE+ Registration Code</label>
+                    <label className="font-semibold text-[var(--text-secondary)] text-xs">UDISE+ Registration Code</label>
                     <input
                       type="text"
                       disabled
                       defaultValue={profile.udise}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-100 font-mono text-xs sm:text-sm text-slate-500 cursor-not-allowed"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-mono text-xs sm:text-sm text-[var(--text-muted)] cursor-not-allowed"
                     />
-                    <p className="text-[10px] text-slate-400">Locked to ID Cardo headquarters verification</p>
+                    <p className="text-[10px] text-[var(--text-muted)]">Locked to ID Cardo headquarters verification</p>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 text-xs">Affiliation Board & Number</label>
+                    <label className="font-semibold text-[var(--text-secondary)] text-xs">Affiliation Board & Number</label>
                     <input
                       type="text"
                       defaultValue={profile.affiliationNo}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-mono"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm font-mono"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 text-xs">Campus Postal Code (PIN)</label>
+                    <label className="font-semibold text-[var(--text-secondary)] text-xs">Campus Postal Code (PIN)</label>
                     <input
                       type="text"
                       disabled
                       defaultValue={profile.pincode}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-100 font-mono text-xs sm:text-sm text-slate-500 cursor-not-allowed"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-mono text-xs sm:text-sm text-[var(--text-muted)] cursor-not-allowed"
                     />
-                    <p className="text-[10px] text-slate-400">Determines exclusive reseller allocation (110022)</p>
+                    <p className="text-[10px] text-[var(--text-muted)]">Determines exclusive reseller allocation (110022)</p>
                   </div>
 
                   <div className="space-y-1 col-span-1 sm:col-span-2">
-                    <label className="font-semibold text-slate-700 text-xs">Campus Address</label>
+                    <label className="font-semibold text-[var(--text-secondary)] text-xs">Campus Address</label>
                     <input
                       type="text"
                       defaultValue={`${profile.address}, ${profile.city}, ${profile.state} - ${profile.pincode}`}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="pt-2 flex justify-end">
-                  <Button variant="primary" size="sm" type="submit" className="bg-blue-600 hover:bg-blue-700" leftIcon={<Save className="w-3.5 h-3.5" />}>
+                  <Button variant="primary" size="sm" type="submit" className="" leftIcon={<Save className="w-3.5 h-3.5" />}>
                     Save Changes
                   </Button>
                 </div>
@@ -187,28 +174,28 @@ export default function SchoolProfilePage() {
             </Card.Header>
 
             <Card.Body className="p-0">
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-[var(--border-subtle)]">
                 {academicYears.map((ay) => (
-                  <div key={ay.id} className="p-4 flex items-center justify-between hover:bg-slate-50/60 transition-colors text-xs">
+                  <div key={ay.id} className="p-4 flex items-center justify-between hover:bg-[var(--bg-workspace)] transition-colors text-xs">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-900 text-sm">Session {ay.name}</span>
+                        <span className="font-bold text-[var(--text-primary)] text-sm">Session {ay.name}</span>
                         {ay.isCurrent && (
                           <span className="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
                             Current Active
                           </span>
                         )}
                       </div>
-                      <div className="text-slate-500 text-[11px]">
+                      <div className="text-[var(--text-muted)] text-[11px]">
                         Period: {ay.startDate} to {ay.endDate}
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <div className="font-mono font-bold text-slate-800 text-xs sm:text-sm">
+                      <div className="font-mono font-bold text-[var(--text-primary)] text-xs sm:text-sm">
                         {ay.enrolledCount.toLocaleString()} Students Enrolled
                       </div>
-                      <div className="text-[10px] text-slate-400 capitalize">Status: {ay.status}</div>
+                      <div className="text-[10px] text-[var(--text-muted)] capitalize">Status: {ay.status}</div>
                     </div>
                   </div>
                 ))}

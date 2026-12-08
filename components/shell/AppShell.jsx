@@ -7,10 +7,14 @@ import TopBar from "./TopBar";
 import CommandPalette from "./CommandPalette";
 
 function AppShellInner({ children }) {
-  const { isMobileNavOpen, setIsMobileNavOpen } = useRole();
+  const { isMobileNavOpen, setIsMobileNavOpen, currentRole } = useRole();
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#E9DFCF] text-[#2B2118] lg:p-2.5 lg:gap-2.5">
+    <div
+      data-app-shell
+      data-role={currentRole}
+      className="flex h-screen overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)] lg:p-2.5 lg:gap-2.5"
+    >
       {/* Desktop Fixed/Collapsible Sidebar (lg:flex) */}
       <Sidebar isMobile={false} />
 
@@ -24,7 +28,7 @@ function AppShellInner({ children }) {
         >
           {/* Backdrop blur overlay */}
           <div
-            className="fixed inset-0 bg-[#2B2118]/45 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
             onClick={() => setIsMobileNavOpen(false)}
             aria-hidden="true"
           />
@@ -36,13 +40,13 @@ function AppShellInner({ children }) {
         </div>
       )}
 
-      {/* Main Inset Page Sheet (#F6F1E9) */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#F6F1E9] lg:rounded-2xl lg:border lg:border-[#D9CDB8] lg:shadow-xs">
+      {/* Main Inset Page Sheet */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-[var(--bg-workspace)] lg:rounded-2xl lg:border lg:border-[var(--border-subtle)] lg:shadow-xs">
         {/* Top Navigation Bar */}
         <TopBar onOpenMobileNav={() => setIsMobileNavOpen(true)} />
 
         {/* Page Content Viewport */}
-        <main className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#F6F1E9] app-warm-surface">
+        <main className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[var(--bg-workspace)] app-warm-surface">
           {children}
         </main>
       </div>
@@ -53,12 +57,12 @@ function AppShellInner({ children }) {
   );
 }
 
-export default function AppShell({ children, role, initialRole = "school" }) {
-  const activeRole = role || initialRole;
+export default function AppShell({ children, role, currentRole, initialRole = "school" }) {
+  const activeRole = role || currentRole || initialRole;
   return (
     <React.Suspense
       fallback={
-        <div className="h-screen w-full bg-[#E9DFCF] flex items-center justify-center text-xs font-medium text-[#7A6A58]">
+        <div className="h-screen w-full bg-[var(--bg-app)] flex items-center justify-center text-xs font-medium text-[var(--text-muted)]">
           Loading ID Cardo workspace...
         </div>
       }

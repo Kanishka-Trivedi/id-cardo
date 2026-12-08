@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Search, X, ArrowRight, CornerDownLeft, Shield, Building2, GraduationCap, Store, Factory } from "lucide-react";
+import { Search, X, ArrowRight, CornerDownLeft, Shield, Building2, GraduationCap, Store, Factory } from "@/components/ui/icons";
 import { useRole } from "@/context/RoleContext";
 import { ROLE_DEFINITIONS } from "@/config/navigation";
 
@@ -99,7 +99,7 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 p-2.5 sm:p-4 bg-[#2B2118]/50 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 p-2.5 sm:p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsCommandPaletteOpen(false);
       }}
@@ -107,10 +107,10 @@ export default function CommandPalette() {
       aria-modal="true"
       aria-label="Global Search and Command Palette"
     >
-      <div className="w-full max-w-xl max-h-[85vh] flex flex-col bg-[#FBF8F3] rounded-2xl shadow-2xl border border-[#D9CDB8] overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="w-full max-w-xl max-h-[85vh] flex flex-col bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3 sm:py-3.5 border-b border-[#D9CDB8] bg-[#FBF8F3] shrink-0">
-          <Search className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#7A6A58] shrink-0 mr-2.5 sm:mr-3" />
+        <div className="flex items-center px-4 py-3 sm:py-3.5 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
+          <Search className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[var(--text-muted)] shrink-0 mr-2.5 sm:mr-3" />
           <input
             ref={inputRef}
             type="text"
@@ -120,12 +120,12 @@ export default function CommandPalette() {
               setSelectedIndex(0);
             }}
             placeholder="Search pages or workflows... (e.g. 'orders', 'form')"
-            className="flex-1 text-xs sm:text-sm text-[#2B2118] placeholder:text-[#7A6A58]/70 focus:outline-none bg-transparent"
+            className="flex-1 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none bg-transparent"
           />
           <button
             type="button"
             onClick={() => setIsCommandPaletteOpen(false)}
-            className="p-1 rounded-md text-[#7A6A58] hover:text-[#2B2118] hover:bg-[#E9DFCF]"
+            className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
             aria-label="Close search"
           >
             <X className="w-4 h-4" />
@@ -133,9 +133,9 @@ export default function CommandPalette() {
         </div>
 
         {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-2 divide-y divide-[#D9CDB8]/60">
+        <div className="flex-1 overflow-y-auto p-2 divide-y divide-[var(--border-subtle)]">
           {filteredItems.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#7A6A58]">
+            <div className="py-8 text-center text-xs text-[var(--text-muted)]">
               No matching pages or actions found for "{query}"
             </div>
           ) : (
@@ -147,21 +147,21 @@ export default function CommandPalette() {
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`flex items-center justify-between px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs cursor-pointer transition-colors ${
-                    isSelected ? "bg-[#E9DFCF] text-[#2B2118] font-medium" : "text-[#2B2118] hover:bg-[#F6F1E9]"
+                    isSelected ? "bg-[var(--bg-secondary)] text-[var(--text-primary)] font-medium" : "text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                   }`}
                 >
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 mr-2">
-                    <span className="text-[10px] uppercase font-semibold text-[#7A6A58] tracking-wider w-20 sm:w-24 shrink-0 truncate">
+                    <span className="text-[10px] uppercase font-semibold text-[var(--text-muted)] tracking-wider w-20 sm:w-24 shrink-0 truncate">
                       {item.category}
                     </span>
-                    <span className="font-medium text-xs sm:text-sm text-[#2B2118] truncate">{item.label}</span>
+                    <span className="font-medium text-xs sm:text-sm text-[var(--text-primary)] truncate">{item.label}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-[#E9DFCF] text-[#7A6A58]">
+                    <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)]">
                       {item.badge}
                     </span>
-                    {isSelected && <CornerDownLeft className="w-3.5 h-3.5 text-[#8A5A2B]" />}
+                    {isSelected && <CornerDownLeft className="w-3.5 h-3.5 text-[var(--text-primary)]" />}
                   </div>
                 </div>
               );
@@ -170,13 +170,13 @@ export default function CommandPalette() {
         </div>
 
         {/* Palette Footer */}
-        <div className="px-4 py-2 sm:py-2.5 bg-[#E9DFCF]/60 border-t border-[#D9CDB8] flex items-center justify-between text-[11px] text-[#7A6A58] shrink-0">
+        <div className="px-4 py-2 sm:py-2.5 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-muted)] shrink-0">
           <div className="hidden sm:flex items-center gap-3">
-            <span><kbd className="px-1.5 py-0.5 rounded bg-[#FBF8F3] border border-[#D9CDB8] text-[#2B2118] font-mono">↑↓</kbd> navigate</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-[#FBF8F3] border border-[#D9CDB8] text-[#2B2118] font-mono">↵</kbd> select</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-[#FBF8F3] border border-[#D9CDB8] text-[#2B2118] font-mono">esc</kbd> close</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-mono">↑↓</kbd> navigate</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-mono">↵</kbd> select</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-mono">esc</kbd> close</span>
           </div>
-          <span className="font-mono text-[10px] sm:text-[11px] text-[#7A6A58]">ID Cardo Command Palette</span>
+          <span className="font-mono text-[10px] sm:text-[11px] text-[var(--text-muted)]">ID Cardo Command Palette</span>
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import React from "react";
 
 /**
  * Reusable Main Page Content Container
- * Provides uniform responsive padding, max-width boundary, and page header slot.
+ * Restrained layout spacing and clean typographic page header.
  */
 export default function PageContainer({
   title,
@@ -15,40 +15,38 @@ export default function PageContainer({
   className = "",
 }) {
   return (
-    <div className={`flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7 space-y-6 max-w-7xl w-full mx-auto bg-[#F6F1E9] ${className}`}>
-      {/* Standard Page Header Slot */}
+    <div
+      className={`flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-6 space-y-5 max-w-7xl w-full mx-auto bg-[var(--bg-workspace)] ${className}`}
+    >
       {(title || subtitle || actions) && (
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#D9CDB8]">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">
+          <div className="min-w-0">
             {badge && (
               <div className="flex items-center gap-2 mb-1 empty:hidden">
                 {badge}
               </div>
             )}
             {title && (
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#2B2118] tracking-tight">
+              <h1 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight">
                 {title}
               </h1>
             )}
             {subtitle && (
-              <p className="text-xs sm:text-sm text-[#7A6A58] mt-1 max-w-3xl leading-relaxed">
+              <p className="text-xs text-[var(--text-muted)] mt-0.5 max-w-2xl">
                 {subtitle}
               </p>
             )}
           </div>
 
           {actions && (
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-center">
+            <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
               {actions}
             </div>
           )}
         </div>
       )}
 
-      {/* Main Body Slot */}
-      <div className="space-y-6">
-        {children}
-      </div>
+      <div className="space-y-5">{children}</div>
     </div>
   );
 }

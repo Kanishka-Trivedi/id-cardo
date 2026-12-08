@@ -18,7 +18,7 @@ import {
   Hash,
   Eye,
   FileSpreadsheet,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function ProductionHistoryPage() {
   const [historyOrders, setHistoryOrders] = useState([]);
@@ -49,121 +49,123 @@ export default function ProductionHistoryPage() {
   };
 
   return (
-    <AppShell currentRole="plant">
+    <AppShell role="plant">
       <PageContainer
         title="Production Order History & Audit Archive"
         subtitle="Searchable electronic manifest of all completed, QC-certified, and courier-delivered card production runs (NCR-NOIDA-01)"
         actions={
           <button
+            type="button"
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors shadow-xs"
+            title="Export Production Archive (CSV)"
+            aria-label="Export Production Archive (CSV)"
+            className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Export Production Archive (CSV)</span>
+            <FileSpreadsheet className="w-4 h-4 text-emerald-700 dark:text-emerald-400" strokeWidth={1.75} />
           </button>
         }
       >
         {/* Export Feedback */}
         {exportNotice && (
-          <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2 text-xs font-medium">
+          <div className="p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-xl flex items-center gap-2 text-xs font-medium">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>{exportNotice}</span>
           </div>
         )}
 
         {/* Filter and Search Bar */}
-        <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-between">
+        <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs flex items-center justify-between">
           <div className="relative w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Search history by Order ID, School, or AWB..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
             />
           </div>
-          <span className="text-xs text-slate-500 font-medium">
+          <span className="text-xs text-[var(--text-muted)] font-medium">
             {filtered.length} Completed Batches Archived
           </span>
         </div>
 
         {/* History Table */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden">
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-400">Loading production archive...</div>
+            <div className="p-8 text-center text-xs text-[var(--text-muted)]">Loading production archive...</div>
           ) : filtered.length === 0 ? (
-            <div className="p-12 text-center text-xs text-slate-400">No completed orders found in archive.</div>
+            <div className="p-12 text-center text-xs text-[var(--text-muted)]">No completed orders found in archive.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500">
-                    <th className="py-3 px-4">Order ID & Batch</th>
-                    <th className="py-3 px-4">Client School</th>
-                    <th className="py-3 px-4">Manufactured Volume</th>
-                    <th className="py-3 px-4">Carrier & Air Waybill</th>
-                    <th className="py-3 px-4">Signed Receipt (POD)</th>
-                    <th className="py-3 px-4">Status</th>
-                    <th className="py-3 px-4 text-right">Actions</th>
+                  <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    <th className="py-2.5 px-4">Order ID & Batch</th>
+                    <th className="py-2.5 px-4">Client School</th>
+                    <th className="py-2.5 px-4">Manufactured Volume</th>
+                    <th className="py-2.5 px-4">Carrier & Air Waybill</th>
+                    <th className="py-2.5 px-4">Signed Receipt (POD)</th>
+                    <th className="py-2.5 px-4">Status</th>
+                    <th className="py-2.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[var(--border-subtle)]">
                   {filtered.map((ord) => (
-                    <tr key={ord.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-3.5 px-4">
+                    <tr key={ord.id} className="hover:bg-[var(--bg-workspace)] transition-colors">
+                      <td className="py-3 px-4">
                         <Link
                           href={`/plant/jobs/${ord.id}`}
-                          className="font-bold text-slate-900 hover:text-emerald-600 font-mono block"
+                          className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] font-mono block"
                         >
                           {ord.id}
                         </Link>
-                        <span className="font-mono text-[10px] text-slate-400">Batch: {ord.batchId}</span>
+                        <span className="font-mono text-[10px] text-[var(--text-muted)]">Batch: {ord.batchId}</span>
                       </td>
 
-                      <td className="py-3.5 px-4">
-                        <div className="font-semibold text-slate-800">{ord.schoolName}</div>
-                        <div className="text-[10px] text-slate-500">{ord.batchName}</div>
+                      <td className="py-3 px-4">
+                        <div className="font-semibold text-[var(--text-primary)]">{ord.schoolName}</div>
+                        <div className="text-[10px] text-[var(--text-muted)]">{ord.batchName}</div>
                       </td>
 
-                      <td className="py-3.5 px-4">
-                        <span className="font-bold text-slate-900 font-mono">
+                      <td className="py-3 px-4">
+                        <span className="font-bold text-[var(--text-primary)] font-mono">
                           {ord.totalQuantity} Cards
                         </span>
                         <div className="text-[10px] text-emerald-700">100% Passed QC</div>
                       </td>
 
-                      <td className="py-3.5 px-4">
-                        <div className="font-medium text-slate-700">
+                      <td className="py-3 px-4">
+                        <div className="font-medium text-[var(--text-secondary)]">
                           {ord.dispatchDetails?.carrier || "BlueDart Express"}
                         </div>
-                        <div className="font-mono text-[10px] text-slate-500">
+                        <div className="font-mono text-[10px] text-[var(--text-muted)]">
                           AWB: {ord.dispatchDetails?.trackingAwb}
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         {ord.dispatchDetails?.signedBy ? (
                           <div className="text-emerald-800 font-medium">
                             {ord.dispatchDetails.signedBy}
-                            <div className="text-[10px] text-slate-400">{ord.dispatchDetails.deliveredAt}</div>
+                            <div className="text-[10px] text-[var(--text-muted)]">{ord.dispatchDetails.deliveredAt}</div>
                           </div>
                         ) : (
                           <span className="text-amber-700 font-medium">In Transit</span>
                         )}
                       </td>
 
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         <StatusChip
                           status={ord.stage === "delivered" ? "approved" : "active"}
                           label={ord.stage === "delivered" ? "Delivered" : "Dispatched"}
                         />
                       </td>
 
-                      <td className="py-3.5 px-4 text-right">
+                      <td className="py-3 px-4 text-right">
                         <Link
                           href={`/plant/jobs/${ord.id}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-md hover:bg-slate-100"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-md hover:bg-[var(--bg-secondary)]"
                         >
                           <Eye className="w-3 h-3" />
                           <span>Inspect</span>

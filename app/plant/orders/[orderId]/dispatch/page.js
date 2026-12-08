@@ -21,7 +21,7 @@ import {
   ExternalLink,
   ShieldCheck,
   Send,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function DispatchManifestContent() {
   const params = useParams();
@@ -93,9 +93,9 @@ function DispatchManifestContent() {
 
   if (loading) {
     return (
-      <AppShell currentRole="plant">
+      <AppShell role="plant">
         <PageContainer title="Loading Dispatch Workstation...">
-          <div className="p-8 text-center text-xs text-slate-400">Loading courier manifest...</div>
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">Loading courier manifest...</div>
         </PageContainer>
       </AppShell>
     );
@@ -103,13 +103,13 @@ function DispatchManifestContent() {
 
   if (!order) {
     return (
-      <AppShell currentRole="plant">
+      <AppShell role="plant">
         <PageContainer title="Order Not Found">
           <div className="p-8 text-center space-y-3">
             <p className="text-xs text-rose-600 font-semibold">Production order not found.</p>
             <Link
               href="/plant"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Floor</span>
@@ -121,7 +121,7 @@ function DispatchManifestContent() {
   }
 
   return (
-    <AppShell currentRole="plant">
+    <AppShell role="plant">
       <PageContainer
         title={`Logistics Dispatch: ${order.id}`}
         subtitle={`${order.schoolName} • Batch ${order.batchId} (${order.totalQuantity} Cards)`}
@@ -129,7 +129,7 @@ function DispatchManifestContent() {
           <div className="flex items-center gap-2">
             <Link
               href="/plant/dispatch"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Shipments</span>
@@ -139,7 +139,7 @@ function DispatchManifestContent() {
       >
         {/* Success Alert */}
         {actionSuccess && (
-          <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2 text-xs font-medium">
+          <div className="p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-xl flex items-center gap-2 text-xs font-medium">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>{actionSuccess}</span>
           </div>
@@ -148,26 +148,26 @@ function DispatchManifestContent() {
         {/* Dispatch Form and Shipping Label Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Dispatch Input Form */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-5">
-            <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs space-y-5">
+            <div className="pb-3 flex items-center justify-between">
               <div>
-                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                   Carrier Air Manifest Details
                 </h3>
-                <p className="text-[11px] text-slate-500">Record logistics courier assignment & Air Waybill</p>
+                <p className="text-[11px] text-[var(--text-muted)]">Record logistics courier assignment & Air Waybill</p>
               </div>
               <StatusChip status="pending" label="Ready for Courier" />
             </div>
 
             <form onSubmit={handleConfirmDispatch} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                   Designated Courier Partner:
                 </label>
                 <select
                   value={carrier}
                   onChange={(e) => setCarrier(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-1 focus:ring-emerald-500"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 focus:ring-2 focus:ring-[#2563EB]/25"
                 >
                   <option value="BlueDart Express">BlueDart Express (Priority Air Freight)</option>
                   <option value="Delhivery Surface">Delhivery Surface Cargo</option>
@@ -176,40 +176,40 @@ function DispatchManifestContent() {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                   Air Waybill (AWB) Barcode Number:
                 </label>
                 <input
                   type="text"
                   value={awbNumber}
                   onChange={(e) => setAwbNumber(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-900 font-bold focus:ring-1 focus:ring-emerald-500"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 font-mono text-[var(--text-primary)] font-bold focus:ring-2 focus:ring-[#2563EB]/25"
                   required
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                   Estimated Delivery Date to School:
                 </label>
                 <input
                   type="text"
                   value={estimatedDelivery}
                   onChange={(e) => setEstimatedDelivery(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-slate-900 focus:ring-1 focus:ring-emerald-500"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 font-mono text-[var(--text-primary)] focus:ring-2 focus:ring-[#2563EB]/25"
                   required
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">
+                <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                   Destination Delivery Address:
                 </label>
                 <textarea
                   rows={3}
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:ring-1 focus:ring-emerald-500"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 focus:ring-2 focus:ring-[#2563EB]/25"
                   required
                 />
               </div>
@@ -217,7 +217,7 @@ function DispatchManifestContent() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-xl shadow-2xs transition-colors"
                 >
                   <Truck className="w-4 h-4" />
                   <span>Confirm Hand-off to Carrier & Dispatch</span>
@@ -227,15 +227,15 @@ function DispatchManifestContent() {
           </div>
 
           {/* Printable Shipping Label Preview */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 flex flex-col justify-between">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs space-y-4 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              <div className="flex items-center justify-between pb-3">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                   Industrial Shipping Label Preview
                 </h3>
                 <button
                   onClick={() => alert("Printing thermal adhesive shipping label")}
-                  className="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 flex items-center gap-1"
+                  className="text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] flex items-center gap-1"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Label</span>
@@ -243,33 +243,33 @@ function DispatchManifestContent() {
               </div>
 
               {/* Thermal Label Graphic Box */}
-              <div className="p-6 bg-slate-100 rounded-xl my-4">
-                <div className="bg-white border-2 border-black rounded-lg p-4 text-black space-y-3 font-sans shadow-md">
+              <div className="p-6 bg-[var(--bg-secondary)] rounded-xl my-4">
+                <div className="bg-[var(--bg-card)] border-2 border-black rounded-lg p-4 text-black space-y-3 font-sans shadow-2xs">
                   <div className="flex items-center justify-between border-b-2 border-black pb-2">
                     <div className="font-black text-sm tracking-wider">ID CARDO DISPATCH</div>
                     <div className="font-mono text-xs font-bold">{carrier.toUpperCase()}</div>
                   </div>
 
                   <div className="text-xs space-y-1">
-                    <div className="text-[10px] uppercase font-bold text-slate-500">SHIP TO:</div>
+                    <div className="text-[10px] uppercase font-bold text-[var(--text-muted)]">SHIP TO:</div>
                     <div className="font-black text-sm">{order.schoolName}</div>
-                    <div className="text-[11px] text-slate-700">{shippingAddress}</div>
+                    <div className="text-[11px] text-[var(--text-secondary)]">{shippingAddress}</div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 border-t border-b border-black py-2 text-[10px]">
                     <div>
-                      <span className="text-slate-500">ORDER REF:</span>
+                      <span className="text-[var(--text-muted)]">ORDER REF:</span>
                       <div className="font-mono font-bold text-xs">{order.id}</div>
                     </div>
                     <div>
-                      <span className="text-slate-500">TOTAL QUANTITY:</span>
+                      <span className="text-[var(--text-muted)]">TOTAL QUANTITY:</span>
                       <div className="font-mono font-bold text-xs">{order.totalQuantity} CR80 CARDS</div>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
                     <div>
-                      <div className="text-[9px] text-slate-500 font-mono">AWB: {awbNumber}</div>
+                      <div className="text-[9px] text-[var(--text-muted)] font-mono">AWB: {awbNumber}</div>
                       <div className="font-mono font-bold text-xs">PRIORITY AIR SHIPMENT</div>
                     </div>
                     <QrCode className="w-10 h-10" />
@@ -278,7 +278,7 @@ function DispatchManifestContent() {
               </div>
             </div>
 
-            <div className="text-xs text-slate-500 text-center">
+            <div className="text-xs text-[var(--text-muted)] text-center">
               Automated notifications with live GPS link dispatched to School Admin & Reseller upon hand-off.
             </div>
           </div>
@@ -292,8 +292,8 @@ export default function DispatchManifestPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
-          <div className="text-xs font-semibold text-slate-400">Loading dispatch workstation...</div>
+        <div className="min-h-screen bg-[var(--bg-workspace)] flex items-center justify-center p-8">
+          <div className="text-xs font-semibold text-[var(--text-muted)]">Loading dispatch workstation...</div>
         </div>
       }
     >

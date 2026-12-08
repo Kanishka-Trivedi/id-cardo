@@ -1,11 +1,41 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo, useSyncExternalStore, useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ROLE_DEFINITIONS } from "@/config/navigation";
 import { useWorkflow } from "@/context/WorkflowContext";
+import { AUTH_CHANGED_EVENT, getAuthSession } from "@/services/authService";
 
 const RoleContext = createContext(null);
+const SIDEBAR_STORAGE_KEY = "id_cardo_sidebar_collapsed";
+const SIDEBAR_COLLAPSE_EVENT = "id-cardo-sidebar-collapse-change";
+
+function getSidebarSnapshot() {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function getSidebarServerSnapshot() {
+  return false;
+}
+
+function subscribeSidebar(callback) {
+  if (typeof window === "undefined") return () => {};
+  const handler = (e) => {
+    if (e?.type === "storage" && e.key !== SIDEBAR_STORAGE_KEY) return;
+    callback();
+  };
+  window.addEventListener(SIDEBAR_COLLAPSE_EVENT, handler);
+  window.addEventListener("storage", handler);
+  return () => {
+    window.removeEventListener(SIDEBAR_COLLAPSE_EVENT, handler);
+    window.removeEventListener("storage", handler);
+  };
+}
 
 export function RoleProvider({ children, initialRole = "school" }) {
   const pathname = usePathname();
@@ -24,9 +54,47 @@ export function RoleProvider({ children, initialRole = "school" }) {
   };
 
   const [currentRole, setCurrentRole] = useState(() => getRoleFromPath(pathname));
+  const [authSession, setAuthSession] = useState(null);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const isSidebarCollapsed = useSyncExternalStore(
+    subscribeSidebar,
+    getSidebarSnapshot,
+    getSidebarServerSnapshot
+  );
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+
+  // Sync root class with collapsed state for zero-flash hydration
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.toggle("sidebar-collapsed", isSidebarCollapsed);
+    }
+  }, [isSidebarCollapsed]);
+
+  const setIsSidebarCollapsed = useCallback((val) => {
+    const prev = getSidebarSnapshot();
+    const next = typeof val === "function" ? val(prev) : Boolean(val);
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+    } catch {}
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.toggle("sidebar-collapsed", next);
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(SIDEBAR_COLLAPSE_EVENT));
+    }
+  }, []);
+
+  // Hydrate & subscribe to authenticated session changes
+  useEffect(() => {
+    const syncAuth = () => setAuthSession(getAuthSession());
+    syncAuth();
+    window.addEventListener(AUTH_CHANGED_EVENT, syncAuth);
+    window.addEventListener("storage", syncAuth);
+    return () => {
+      window.removeEventListener(AUTH_CHANGED_EVENT, syncAuth);
+      window.removeEventListener("storage", syncAuth);
+    };
+  }, [pathname]);
 
   // Sync role when pathname changes
   useEffect(() => {
@@ -79,6 +147,50 @@ export function RoleProvider({ children, initialRole = "school" }) {
   const baseRoleMeta = ROLE_DEFINITIONS[currentRole] || ROLE_DEFINITIONS.school;
 
   const { roleMeta, currentUser } = useMemo(() => {
+    // 1. Honor active authenticated Teacher session (school, classes, permissions)
+    if (currentRole === "teacher" && authSession?.role === "teacher") {
+      const classSummary =
+        (authSession.assignedClasses || [])
+          .map((c) => c.label || c.grade || c.id)
+          .join(", ") || "Assigned Cohort";
+      const teacherUser = {
+        ...baseRoleMeta.sampleUser,
+        name: authSession.name || "Assigned Class Teacher",
+        email: authSession.email || authSession.phone || baseRoleMeta.sampleUser.email,
+        designation: authSession.designation || "Class Teacher",
+        organization: authSession.schoolName || baseRoleMeta.sampleUser.organization,
+      };
+      return {
+        roleMeta: {
+          ...baseRoleMeta,
+          defaultIdentifier: authSession.schoolId ? `SCHOOL: ${authSession.schoolId}` : baseRoleMeta.defaultIdentifier,
+          partnerCard: {
+            type: "Assigned Scope",
+            name: classSummary,
+          },
+          sampleUser: teacherUser,
+        },
+        currentUser: teacherUser,
+      };
+    }
+
+    // 2. Honor active authenticated School Admin session if matching schoolId
+    if (currentRole === "school" && authSession?.role === "school" && authSession.schoolName) {
+      const schoolUser = {
+        ...baseRoleMeta.sampleUser,
+        name: authSession.name || baseRoleMeta.sampleUser.name,
+        email: authSession.email || baseRoleMeta.sampleUser.email,
+        organization: authSession.schoolName,
+      };
+      return {
+        roleMeta: {
+          ...baseRoleMeta,
+          sampleUser: schoolUser,
+        },
+        currentUser: schoolUser,
+      };
+    }
+
     const isCustomSchoolSession =
       workflowState && workflowState.scenario !== "existing_school";
     if (!isCustomSchoolSession) {
@@ -145,12 +257,13 @@ export function RoleProvider({ children, initialRole = "school" }) {
       roleMeta: dynamicMeta,
       currentUser: dynamicUser,
     };
-  }, [currentRole, baseRoleMeta, workflowState]);
+  }, [currentRole, baseRoleMeta, workflowState, authSession]);
 
   return (
     <RoleContext.Provider
       value={{
         currentRole,
+        authSession,
         setCurrentRole,
         switchRole,
         roleMeta,

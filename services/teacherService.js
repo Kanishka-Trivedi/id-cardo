@@ -89,6 +89,22 @@ class TeacherService {
     };
 
     this.students.unshift(newStudent);
+    const matchedCls = this.profile.assignedClasses.find(
+      (c) =>
+        c.id === newStudent.classId ||
+        (c.grade === newStudent.classGrade && c.section === newStudent.section)
+    );
+    if (matchedCls) {
+      matchedCls.totalStudents = (matchedCls.totalStudents || 0) + 1;
+      if (newStudent.completionStatus === "complete") {
+        matchedCls.completedCount = (matchedCls.completedCount || 0) + 1;
+      } else {
+        matchedCls.incompleteCount = (matchedCls.incompleteCount || 0) + 1;
+      }
+      if (newStudent.photoStatus === "approved") {
+        matchedCls.photoCount = (matchedCls.photoCount || 0) + 1;
+      }
+    }
     if (this.isOfflineMode) {
       this.syncLogs.unshift({
         id: `SYNC-${Date.now()}`,

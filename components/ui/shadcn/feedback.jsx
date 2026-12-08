@@ -12,7 +12,7 @@ export function Progress({ className, indicatorClassName, value = 0, ...props })
     <ProgressPrimitive.Root
       data-slot="progress"
       className={cn(
-        "relative h-2 w-full overflow-hidden rounded-full bg-[#E9DFCF]",
+        "relative h-2 w-full overflow-hidden rounded-full bg-[var(--bg-secondary)]",
         className
       )}
       {...props}
@@ -20,7 +20,7 @@ export function Progress({ className, indicatorClassName, value = 0, ...props })
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className={cn(
-          "h-full w-full flex-1 bg-[#8A5A2B] transition-all duration-300",
+          "h-full w-full flex-1 bg-[#18181B] dark:bg-[#F4F4F5] transition-all duration-300",
           indicatorClassName
         )}
         style={{ transform: `translateX(-${100 - clamped}%)` }}
@@ -36,7 +36,7 @@ export function Separator({ className, orientation = "horizontal", decorative = 
       decorative={decorative}
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-[#D9CDB8]",
+        "shrink-0 bg-[var(--border-subtle)]",
         orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
         className
       )}
@@ -49,22 +49,22 @@ export function Skeleton({ className, ...props }) {
   return (
     <div
       data-slot="skeleton"
-      className={cn("animate-pulse rounded-xl bg-[#E9DFCF]/80", className)}
+      className={cn("animate-pulse rounded-xl bg-[var(--bg-secondary)]", className)}
       {...props}
     />
   );
 }
 
 const alertVariants = cva(
-  "relative w-full rounded-xl border p-4 text-xs sm:text-sm flex items-start gap-3",
+  "relative w-full rounded-xl border p-3.5 text-xs sm:text-sm flex items-start gap-3",
   {
     variants: {
       variant: {
-        default: "bg-[#FBF8F3] border-[#D9CDB8] text-[#2B2118]",
-        info: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
-        success: "bg-[#E9DFCF]/70 border-[#D9CDB8] text-[#2B2118]",
-        warning: "bg-[#E9DFCF] border-[#B5651D]/40 text-[#2B2118]",
-        destructive: "bg-[#F5E4E1] border-[#E0C2BC] text-[#A84A3A]",
+        default: "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-primary)]",
+        info: "bg-[var(--bg-workspace)] border-[var(--border-subtle)] text-[var(--text-primary)]",
+        success: "bg-[var(--bg-card)] border-emerald-300/70 text-[var(--text-primary)] dark:border-emerald-500/35",
+        warning: "bg-[var(--bg-card)] border-amber-300/80 text-[var(--text-primary)] dark:border-amber-500/35",
+        destructive: "bg-red-50/70 border-red-200 text-red-900 dark:bg-red-500/10 dark:border-red-500/30 dark:text-red-200",
       },
     },
     defaultVariants: {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { AlertTriangle, AlertCircle, X } from "lucide-react";
+import { AlertTriangle, AlertCircle, X } from "@/components/ui/icons";
 import Button from "./Button";
 
 /**
@@ -95,12 +95,12 @@ export default function ConfirmDialog({
 
   const severityConfigs = {
     medium: {
-      iconBg: "bg-amber-100 text-amber-600 ring-8 ring-amber-50",
+      iconBg: "bg-amber-50 text-amber-600 border border-amber-200",
       icon: AlertTriangle,
       confirmButtonVariant: "warning",
     },
     danger: {
-      iconBg: "bg-red-100 text-red-600 ring-8 ring-red-50",
+      iconBg: "bg-rose-50 text-rose-600 border border-rose-200",
       icon: AlertCircle,
       confirmButtonVariant: "danger",
     },
@@ -124,37 +124,37 @@ export default function ConfirmDialog({
     >
       <div
         ref={dialogRef}
-        className="relative w-full max-w-md max-h-[90vh] flex flex-col bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150"
+        className="relative w-full max-w-md max-h-[90vh] flex flex-col bg-[var(--bg-card)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-150"
       >
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
           disabled={isLoading}
-          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 z-10"
+          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 z-10 cursor-pointer"
           aria-label="Close dialog"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        <div className="p-4 sm:p-6 overflow-y-auto">
-          <div className="flex items-start gap-3 sm:gap-4">
+        <div className="p-5 sm:p-6 overflow-y-auto">
+          <div className="flex items-start gap-3.5 sm:gap-4">
             <div
-              className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl flex items-center justify-center ${currentSeverity.iconBg}`}
+              className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${currentSeverity.iconBg}`}
             >
-              <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" />
+              <IconComponent className="w-5 h-5" />
             </div>
 
             <div className="flex-1 pr-3 sm:pr-4">
               <h3
                 id="dialog-title"
-                className="text-sm sm:text-base font-semibold text-slate-900 tracking-tight"
+                className="text-sm sm:text-base font-semibold text-[var(--text-primary)] tracking-tight"
               >
                 {title}
               </h3>
               <p
                 id="dialog-description"
-                className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed"
+                className="mt-1.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed"
               >
                 {description}
               </p>
@@ -163,7 +163,7 @@ export default function ConfirmDialog({
         </div>
 
         {/* Action Footer */}
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-2.5 sm:gap-3 shrink-0">
+        <div className="px-5 sm:px-6 py-3.5 bg-[var(--bg-workspace)]/60 border-t border-[var(--border-subtle)] flex items-center justify-end gap-2.5 shrink-0">
           <Button
             ref={cancelBtnRef}
             variant="secondary"

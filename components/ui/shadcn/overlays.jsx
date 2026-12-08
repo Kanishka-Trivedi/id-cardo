@@ -5,7 +5,7 @@ import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as AvatarPrimitive from "@radix-ui/react-avatar";
 import { Toaster as SonnerToaster, toast } from "sonner";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 export const TooltipProvider = TooltipPrimitive.Provider;
@@ -18,7 +18,7 @@ export function TooltipContent({ className, sideOffset = 6, ...props }) {
       <TooltipPrimitive.Content
         sideOffset={sideOffset}
         className={cn(
-          "z-50 overflow-hidden rounded-lg bg-[#2B2118] px-3 py-1.5 text-[11px] font-medium text-[#FBF8F3] shadow-md",
+          "z-50 overflow-hidden rounded-lg bg-[#18181B] dark:bg-[#2C303A] px-3 py-1.5 text-[11px] font-medium text-white shadow-md",
           className
         )}
         {...props}
@@ -37,7 +37,7 @@ export function PopoverContent({ className, align = "center", sideOffset = 6, ..
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-72 rounded-2xl border border-[#D9CDB8] bg-[#FBF8F3] p-4 text-[#2B2118] shadow-xl outline-none",
+          "z-50 w-72 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 text-[var(--text-primary)] shadow-xl outline-none",
           className
         )}
         {...props}
@@ -59,7 +59,7 @@ export function AvatarFallback({ className, ...props }) {
   return (
     <AvatarPrimitive.Fallback
       className={cn(
-        "flex h-full w-full items-center justify-center rounded-full bg-[#2B2118] text-xs font-bold text-[#FBF8F3]",
+        "flex h-full w-full items-center justify-center rounded-full bg-[#18181B] dark:bg-[#2C303A] text-xs font-bold text-white",
         className
       )}
       {...props}
@@ -73,7 +73,7 @@ export function Breadcrumb({ ...props }) {
 
 export function BreadcrumbList({ className, ...props }) {
   return (
-    <ol className={cn("flex flex-wrap items-center gap-1.5 text-xs text-[#7A6A58]", className)} {...props} />
+    <ol className={cn("flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-muted)]", className)} {...props} />
   );
 }
 
@@ -95,7 +95,7 @@ export function Toaster(props) {
       position="bottom-right"
       richColors
       toastOptions={{
-        className: "rounded-xl border border-[#DFD2C1] font-sans",
+        className: "rounded-xl border border-[var(--border-subtle)] font-sans",
       }}
       {...props}
     />

@@ -20,7 +20,7 @@ import {
   ArrowRight,
   ShieldCheck,
   Plus,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function SchoolDetailContent() {
   const params = useParams();
@@ -41,7 +41,7 @@ function SchoolDetailContent() {
     return (
       <AppShell role="reseller">
         <PageContainer title="School Detail">
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">
             Loading school dossier...
           </div>
         </PageContainer>
@@ -58,7 +58,7 @@ function SchoolDetailContent() {
           <div className="flex items-center gap-2">
             <Link
               href="/reseller/schools"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Schools</span>
@@ -66,7 +66,7 @@ function SchoolDetailContent() {
 
             <Link
               href={`/reseller/batches/new?school=${school.id}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-lg shadow-2xs"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Create Card Batch</span>
@@ -75,18 +75,18 @@ function SchoolDetailContent() {
         }
       >
         {/* HEADER INFORMATION CARD */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 mb-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 mb-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
           <div className="space-y-1">
-            <div className="text-slate-500 flex items-center gap-2">
+            <div className="text-[var(--text-muted)] flex items-center gap-2">
               <span>Principal: <strong>{school.principalName}</strong></span>
               <span>•</span>
               <span>PIN: {school.pinCode}</span>
             </div>
-            <div className="text-slate-500 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <div className="text-[var(--text-muted)] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
               <span>{school.address}</span>
             </div>
-            <div className="text-slate-500 flex items-center gap-3 pt-1">
+            <div className="text-[var(--text-muted)] flex items-center gap-3 pt-1">
               <span className="flex items-center gap-1">
                 <Phone className="w-3 h-3" />
                 {school.phone}
@@ -100,11 +100,11 @@ function SchoolDetailContent() {
           </div>
 
           <div className="flex gap-2 shrink-0">
-            <span className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold text-center">
+            <span className="px-3 py-1.5 rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)] border border-[var(--border-subtle)] text-xs font-bold text-center">
               {school.sharedGroups?.length || 0}
               <div className="text-[10px] text-blue-600 font-normal">Active Grants</div>
             </span>
-            <span className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold text-center">
+            <span className="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-subtle)] text-xs font-bold text-center">
               {school.batches?.length || 0}
               <div className="text-[10px] text-amber-600 font-normal">Batches</div>
             </span>
@@ -112,7 +112,7 @@ function SchoolDetailContent() {
         </div>
 
         {/* TABS HEADER */}
-        <div className="flex items-center gap-4 border-b border-slate-200 mb-6 text-xs">
+        <div className="flex items-center gap-4 border-b border-[var(--border-subtle)] mb-5 text-xs">
           <button
             onClick={() => setActiveTab("groups")}
             className={`pb-3 font-bold transition-colors flex items-center gap-2 border-b-2 ${
@@ -156,31 +156,31 @@ function SchoolDetailContent() {
             {school.sharedGroups?.map((group) => (
               <div
                 key={group.id}
-                className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs"
+                className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-slate-900">
+                    <span className="font-bold text-sm text-[var(--text-primary)]">
                       {group.name}
                     </span>
-                    <span className="font-mono text-[10px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                    <span className="font-mono text-[10px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                       {group.id}
                     </span>
                     <StatusChip status="active" label="Grant Active" />
                   </div>
 
-                  <div className="mt-2 text-slate-600">
+                  <div className="mt-2 text-[var(--text-secondary)]">
                     Cohorts:{" "}
                     <strong>{group.cohorts?.join(", ")}</strong> •{" "}
                     {group.studentCount} Students
                   </div>
 
                   <div className="mt-2 flex flex-wrap gap-1 text-[11px]">
-                    <span className="text-slate-400 mr-1">Permitted:</span>
+                    <span className="text-[var(--text-muted)] mr-1">Permitted:</span>
                     {group.permittedFields?.map((f, i) => (
                       <span
                         key={i}
-                        className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-medium"
+                        className="px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-subtle)] font-medium"
                       >
                         {f}
                       </span>
@@ -196,7 +196,7 @@ function SchoolDetailContent() {
                 <div className="shrink-0">
                   <Link
                     href={`/reseller/groups/${group.id}`}
-                    className="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold text-xs inline-flex items-center gap-1.5 shadow-xs"
+                    className="px-3.5 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] text-white rounded-lg font-bold text-xs inline-flex items-center gap-1.5 shadow-2xs"
                   >
                     <span>Inspect Student Records</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -206,7 +206,7 @@ function SchoolDetailContent() {
             ))}
 
             {(!school.sharedGroups || school.sharedGroups.length === 0) && (
-              <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-400 text-xs">
+              <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-8 text-center text-[var(--text-muted)] text-xs">
                 No active data sharing grants yet from {school.name}.
               </div>
             )}
@@ -219,11 +219,11 @@ function SchoolDetailContent() {
             {school.batches?.map((b) => (
               <div
                 key={b.id}
-                className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex items-center justify-between text-xs"
+                className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs flex items-center justify-between text-xs"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-slate-900">
+                    <span className="font-bold text-sm text-[var(--text-primary)]">
                       {b.batchName}
                     </span>
                     <StatusChip
@@ -237,17 +237,17 @@ function SchoolDetailContent() {
                       }
                     />
                   </div>
-                  <div className="mt-1 text-slate-500">
+                  <div className="mt-1 text-[var(--text-muted)]">
                     {b.templateName} • {b.cardCount} Cards
                   </div>
-                  <div className="mt-1 font-mono text-[10px] text-slate-400">
+                  <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
                     Hash: {b.hashDigest}
                   </div>
                 </div>
 
                 <Link
                   href={`/reseller/batches/${b.id}`}
-                  className="px-3 py-1.5 border border-slate-300 rounded text-slate-700 hover:bg-slate-50 font-semibold"
+                  className="px-3 py-1.5 border border-[var(--border-subtle)] rounded text-[var(--text-secondary)] hover:bg-[var(--bg-workspace)] font-semibold"
                 >
                   View Batch
                 </Link>
@@ -255,7 +255,7 @@ function SchoolDetailContent() {
             ))}
 
             {(!school.batches || school.batches.length === 0) && (
-              <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-400 text-xs">
+              <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-8 text-center text-[var(--text-muted)] text-xs">
                 No batches created for this school yet.
               </div>
             )}
@@ -268,29 +268,29 @@ function SchoolDetailContent() {
             {school.quotes?.map((q) => (
               <div
                 key={q.id}
-                className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs text-xs space-y-2"
+                className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs text-xs space-y-2"
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="font-mono text-slate-400 text-[10px]">
+                    <span className="font-mono text-[var(--text-muted)] text-[10px]">
                       {q.id}
                     </span>
-                    <h4 className="font-bold text-slate-900">{q.title}</h4>
-                    <span className="text-slate-500">
+                    <h4 className="font-bold text-[var(--text-primary)]">{q.title}</h4>
+                    <span className="text-[var(--text-muted)]">
                       Quantity: {q.cardQuantity} Sets
                     </span>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-sm font-bold text-slate-900">
+                    <div className="font-mono text-sm font-bold text-[var(--text-primary)]">
                       {q.grandTotal}
                     </div>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-[var(--text-muted)]">
                       Incl. 18% GST
                     </span>
                   </div>
                 </div>
 
-                <div className="p-2.5 bg-slate-50 rounded text-[11px] text-slate-600">
+                <div className="p-2.5 bg-[var(--bg-workspace)] rounded text-[11px] text-[var(--text-secondary)]">
                   {q.directInvoicingNotice}
                 </div>
               </div>
@@ -306,7 +306,7 @@ export default function ResellerSchoolDetailPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="p-8 text-center text-xs text-slate-500">
+        <div className="p-8 text-center text-xs text-[var(--text-muted)]">
           Loading school dossier...
         </div>
       }

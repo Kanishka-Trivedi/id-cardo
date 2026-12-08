@@ -19,7 +19,7 @@ import {
   QrCode,
   Sliders,
   Check,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function TemplateEditorContent() {
   const params = useParams();
@@ -79,7 +79,7 @@ function TemplateEditorContent() {
     return (
       <AppShell role="reseller">
         <PageContainer title="Template Studio">
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">
             Loading design studio workspace...
           </div>
         </PageContainer>
@@ -98,7 +98,7 @@ function TemplateEditorContent() {
           <div className="flex items-center gap-2">
             <Link
               href="/reseller/templates"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back</span>
@@ -106,7 +106,7 @@ function TemplateEditorContent() {
 
             <button
               onClick={() => handleSaveTemplate("draft")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)] shadow-2xs"
             >
               <Save className="w-3.5 h-3.5" />
               <span>Save Draft</span>
@@ -114,7 +114,7 @@ function TemplateEditorContent() {
 
             <button
               onClick={() => handleSaveTemplate("published")}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-lg shadow-2xs transition-colors"
             >
               <Check className="w-3.5 h-3.5" />
               <span>Publish Template</span>
@@ -123,7 +123,7 @@ function TemplateEditorContent() {
         }
       >
         {isSaved && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-xs">
+          <div className="mb-4 p-3 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-xs">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>Template changes and layer configurations saved!</span>
           </div>
@@ -131,12 +131,12 @@ function TemplateEditorContent() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* LEFT 2 COLS: INTERACTIVE CARD CANVAS */}
-          <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col items-center justify-between">
+          <div className="lg:col-span-2 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-4 sm:p-6 shadow-2xs flex flex-col items-center justify-between">
             {/* CANVAS TOOLBAR */}
-            <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3 mb-6">
+            <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-5">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-700">Side:</span>
-                <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+                <span className="text-xs font-bold text-[var(--text-secondary)]">Side:</span>
+                <div className="inline-flex rounded-lg border border-[var(--border-subtle)] p-0.5 bg-[var(--bg-workspace)]">
                   <button
                     onClick={() => setActiveSide("front")}
                     className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
@@ -160,12 +160,12 @@ function TemplateEditorContent() {
                 </div>
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={showBleed}
                   onChange={(e) => setShowBleed(e.target.checked)}
-                  className="rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                  className="rounded border-[var(--border-subtle)] text-amber-600 focus:ring-[#2563EB]/25"
                 />
                 <span>3mm Print Bleed Guides</span>
               </label>
@@ -203,7 +203,7 @@ function TemplateEditorContent() {
                   <div className="flex items-center justify-between border-b border-white/20 pb-2">
                     <div className="flex items-center gap-2.5">
                       {enabledLayers.crest && (
-                        <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-slate-900 font-black text-[10px] shadow-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[var(--bg-card)] flex items-center justify-center text-[var(--text-primary)] font-black text-[10px] shadow-2xs shrink-0">
                           DPS
                         </div>
                       )}
@@ -218,7 +218,7 @@ function TemplateEditorContent() {
                         </div>
                       )}
                     </div>
-                    <span className="text-[9px] font-mono bg-white/20 px-1.5 py-0.5 rounded">
+                    <span className="text-[9px] font-mono bg-[var(--bg-card)]/20 px-1.5 py-0.5 rounded">
                       2026-27
                     </span>
                   </div>
@@ -226,7 +226,7 @@ function TemplateEditorContent() {
                   {/* BODY LAYER */}
                   <div className="flex items-center gap-4 my-auto">
                     {enabledLayers.photo && (
-                      <div className="w-20 h-26 bg-white/90 rounded-lg overflow-hidden border-2 border-white shrink-0 shadow-md flex items-center justify-center text-slate-500 text-[10px]">
+                      <div className="w-20 h-26 bg-[var(--bg-card)] rounded-lg overflow-hidden border-2 border-white shrink-0 shadow-2xs flex items-center justify-center text-[var(--text-muted)] text-[10px]">
                         <img
                           src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&h=400&fit=crop"
                           alt="Student placeholder"
@@ -292,12 +292,12 @@ function TemplateEditorContent() {
                 </div>
               ) : (
                 /* CARD BACK LAYERS */
-                <div className="relative z-10 h-full flex flex-col justify-between text-slate-900">
-                  <div className="border-b border-slate-200 pb-2">
+                <div className="relative z-10 h-full flex flex-col justify-between text-[var(--text-primary)]">
+                  <div className="pb-2">
                     <div className="text-[10px] font-bold uppercase">
                       Institutional Instructions
                     </div>
-                    <p className="text-[9px] text-slate-500 leading-tight mt-0.5">
+                    <p className="text-[9px] text-[var(--text-muted)] leading-tight mt-0.5">
                       This ID card is school property. If found, please return
                       to Delhi Public School, Sector XII, R.K. Puram, New Delhi.
                     </p>
@@ -311,13 +311,13 @@ function TemplateEditorContent() {
                     </div>
 
                     {enabledLayers.qrCode && (
-                      <div className="w-16 h-16 bg-slate-100 border border-slate-300 rounded flex items-center justify-center shrink-0">
-                        <QrCode className="w-12 h-12 text-slate-800" />
+                      <div className="w-16 h-16 bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded flex items-center justify-center shrink-0">
+                        <QrCode className="w-12 h-12 text-[var(--text-primary)]" />
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[9px] text-slate-500">
+                  <div className="pt-2 flex items-center justify-between text-[9px] text-[var(--text-muted)]">
                     <div className="italic">Principal Signatory</div>
                     <div className="font-mono">CR80 SECURE</div>
                   </div>
@@ -326,7 +326,7 @@ function TemplateEditorContent() {
             </div>
             </div>
 
-            <div className="mt-6 text-slate-400 text-xs font-mono text-center">
+            <div className="mt-6 text-[var(--text-muted)] text-xs font-mono text-center">
               Trim Size: 85.60 × 53.98 mm • Corner Radius: 3.18 mm • 300 DPI
             </div>
           </div>
@@ -334,15 +334,15 @@ function TemplateEditorContent() {
           {/* RIGHT COL: STUDIO CONTROLS & LAYERS */}
           <div className="space-y-4 text-xs">
             {/* COLOR THEME */}
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3">
-              <h4 className="font-bold text-slate-800 flex items-center gap-1.5">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-4 shadow-2xs space-y-3">
+              <h4 className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
                 <Palette className="w-4 h-4 text-amber-600" />
                 Color Theme Customizer
               </h4>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] text-slate-500 mb-1">
+                  <label className="block text-[11px] text-[var(--text-muted)] mb-1">
                     Primary Brand Color
                   </label>
                   <div className="flex items-center gap-2">
@@ -350,19 +350,19 @@ function TemplateEditorContent() {
                       type="color"
                       value={primaryColor}
                       onChange={(e) => setPrimaryColor(e.target.value)}
-                      className="w-8 h-8 p-0.5 border border-slate-300 rounded cursor-pointer"
+                      className="w-8 h-8 p-0.5 border border-[var(--border-subtle)] rounded cursor-pointer"
                     />
                     <input
                       type="text"
                       value={primaryColor}
                       onChange={(e) => setPrimaryColor(e.target.value)}
-                      className="w-full p-1.5 border border-slate-300 rounded font-mono text-[11px]"
+                      className="w-full p-1.5 border border-[var(--border-subtle)] rounded font-mono text-[11px]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-slate-500 mb-1">
+                  <label className="block text-[11px] text-[var(--text-muted)] mb-1">
                     Accent Color
                   </label>
                   <div className="flex items-center gap-2">
@@ -370,13 +370,13 @@ function TemplateEditorContent() {
                       type="color"
                       value={accentColor}
                       onChange={(e) => setAccentColor(e.target.value)}
-                      className="w-8 h-8 p-0.5 border border-slate-300 rounded cursor-pointer"
+                      className="w-8 h-8 p-0.5 border border-[var(--border-subtle)] rounded cursor-pointer"
                     />
                     <input
                       type="text"
                       value={accentColor}
                       onChange={(e) => setAccentColor(e.target.value)}
-                      className="w-full p-1.5 border border-slate-300 rounded font-mono text-[11px]"
+                      className="w-full p-1.5 border border-[var(--border-subtle)] rounded font-mono text-[11px]"
                     />
                   </div>
                 </div>
@@ -384,13 +384,13 @@ function TemplateEditorContent() {
             </div>
 
             {/* DYNAMIC LAYERS TOGGLE */}
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2">
-              <h4 className="font-bold text-slate-800 flex items-center gap-1.5">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-4 shadow-2xs space-y-2">
+              <h4 className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-amber-600" />
                 Visible Elements & Data Placeholders
               </h4>
 
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-[var(--border-subtle)]">
                 {[
                   { id: "crest", label: "School Crest / Logo" },
                   { id: "schoolName", label: "School Name & Board Tag" },
@@ -406,12 +406,12 @@ function TemplateEditorContent() {
                     key={lyr.id}
                     className="flex items-center justify-between py-2 cursor-pointer"
                   >
-                    <span className="text-slate-700">{lyr.label}</span>
+                    <span className="text-[var(--text-secondary)]">{lyr.label}</span>
                     <input
                       type="checkbox"
                       checked={enabledLayers[lyr.id]}
                       onChange={() => handleToggleLayer(lyr.id)}
-                      className="rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                      className="rounded border-[var(--border-subtle)] text-amber-600 focus:ring-[#2563EB]/25"
                     />
                   </label>
                 ))}
@@ -419,7 +419,7 @@ function TemplateEditorContent() {
             </div>
 
             {/* PRE-FLIGHT VALIDATION CHECK */}
-            <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl text-emerald-900 space-y-1">
+            <div className="p-4 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl text-[var(--text-primary)] space-y-1">
               <div className="font-bold flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 Pre-Flight Print Validation OK
@@ -440,7 +440,7 @@ export default function ResellerTemplateEditorPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="p-8 text-center text-xs text-slate-500">
+        <div className="p-8 text-center text-xs text-[var(--text-muted)]">
           Loading design studio workspace...
         </div>
       }

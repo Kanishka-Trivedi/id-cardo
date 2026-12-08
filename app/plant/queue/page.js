@@ -22,7 +22,7 @@ import {
   Sliders,
   Cpu,
   RefreshCw,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function ProductionQueuePage() {
   const { workflowState, advanceOrderStage } = useWorkflow();
@@ -88,23 +88,25 @@ export default function ProductionQueuePage() {
   ];
 
   return (
-    <AppShell currentRole="plant">
+    <AppShell role="plant">
       <PageContainer
         title="Production Queue & Floor Scheduling"
         subtitle="Manage industrial dye-sublimation card printing lines, machine throughput, and batch sequence"
         actions={
           <button
+            type="button"
             onClick={loadQueue}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+            title="Refresh Queue"
+            aria-label="Refresh Queue"
+            className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
-            <span>Refresh Queue</span>
+            <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} />
           </button>
         }
       >
         {/* Success Alert */}
         {actionSuccess && (
-          <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2 text-xs font-medium">
+          <div className="p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-xl flex items-center gap-2 text-xs font-medium">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>{actionSuccess}</span>
           </div>
@@ -116,11 +118,11 @@ export default function ProductionQueuePage() {
             <div
               key={line.id}
               className={`p-4 rounded-xl border bg-white shadow-sm space-y-2 ${
-                line.status === "online" ? "border-slate-200" : "border-amber-200 bg-amber-50/20"
+                line.status === "online" ? "border-[var(--border-subtle)]" : "border-[var(--border-subtle)] bg-[var(--bg-workspace)]"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-xs text-slate-900">{line.id}</span>
+                <span className="font-bold text-xs text-[var(--text-primary)]">{line.id}</span>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                   line.status === "online"
                     ? "bg-emerald-100 text-emerald-800"
@@ -129,81 +131,81 @@ export default function ProductionQueuePage() {
                   {line.status.toUpperCase()}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-600 font-medium truncate">{line.machine}</div>
-              <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-100">
+              <div className="text-[11px] text-[var(--text-secondary)] font-medium truncate">{line.machine}</div>
+              <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
                 <span>Speed: {line.speed}</span>
-                <span className="font-semibold text-slate-700">{line.load}</span>
+                <span className="font-semibold text-[var(--text-secondary)]">{line.load}</span>
               </div>
             </div>
           ))}
         </div>
 
         {/* Scheduled Print Jobs Table */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden">
+          <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
               <Layers className="w-4 h-4 text-emerald-600" />
               <span>Active Scheduled Jobs in Production Queue ({queueOrders.length})</span>
             </div>
-            <span className="text-[11px] text-slate-500 font-medium">
+            <span className="text-[11px] text-[var(--text-muted)] font-medium">
               Pre-press validated batches scheduled for print run
             </span>
           </div>
 
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-400">Loading production queue...</div>
+            <div className="p-8 text-center text-xs text-[var(--text-muted)]">Loading production queue...</div>
           ) : queueOrders.length === 0 ? (
-            <div className="p-12 text-center text-xs text-slate-400">No print jobs currently in queue.</div>
+            <div className="p-12 text-center text-xs text-[var(--text-muted)]">No print jobs currently in queue.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500">
-                    <th className="py-3 px-4">Order / Job Ref</th>
-                    <th className="py-3 px-4">Client Institution</th>
-                    <th className="py-3 px-4">Assigned Press Line</th>
-                    <th className="py-3 px-4">Progress / Yield</th>
-                    <th className="py-3 px-4">Status</th>
-                    <th className="py-3 px-4 text-right">Floor Actions</th>
+                  <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    <th className="py-2.5 px-4">Order / Job Ref</th>
+                    <th className="py-2.5 px-4">Client Institution</th>
+                    <th className="py-2.5 px-4">Assigned Press Line</th>
+                    <th className="py-2.5 px-4">Progress / Yield</th>
+                    <th className="py-2.5 px-4">Status</th>
+                    <th className="py-2.5 px-4 text-right">Floor Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[var(--border-subtle)]">
                   {queueOrders.map((ord) => {
                     const printed = ord.printedCount || 0;
                     const percent = Math.min(Math.round((printed / ord.totalQuantity) * 100), 100);
 
                     return (
-                      <tr key={ord.id} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="py-3.5 px-4">
+                      <tr key={ord.id} className="hover:bg-[var(--bg-workspace)] transition-colors">
+                        <td className="py-3 px-4">
                           <Link
                             href={`/plant/jobs/${ord.id}`}
-                            className="font-bold text-slate-900 hover:text-emerald-600 font-mono block"
+                            className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] font-mono block"
                           >
                             {ord.id}
                           </Link>
-                          <span className="font-mono text-[10px] text-slate-400">
+                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
                             Batch: {ord.batchId}
                           </span>
                         </td>
 
-                        <td className="py-3.5 px-4">
-                          <div className="font-semibold text-slate-800">{ord.schoolName}</div>
-                          <div className="text-[10px] text-slate-500">{ord.batchName}</div>
+                        <td className="py-3 px-4">
+                          <div className="font-semibold text-[var(--text-primary)]">{ord.schoolName}</div>
+                          <div className="text-[10px] text-[var(--text-muted)]">{ord.batchName}</div>
                         </td>
 
-                        <td className="py-3.5 px-4">
-                          <div className="font-medium text-slate-700">{ord.assignedLine || "Unassigned"}</div>
+                        <td className="py-3 px-4">
+                          <div className="font-medium text-[var(--text-secondary)]">{ord.assignedLine || "Unassigned"}</div>
                           <div className="text-[10px] text-emerald-700">{ord.cardType}</div>
                         </td>
 
-                        <td className="py-3.5 px-4">
+                        <td className="py-3 px-4">
                           <div className="flex items-center justify-between text-[11px] mb-1">
-                            <span className="font-bold text-slate-800">
+                            <span className="font-bold text-[var(--text-primary)]">
                               {printed} / {ord.totalQuantity} Cards
                             </span>
-                            <span className="text-slate-500">{percent}%</span>
+                            <span className="text-[var(--text-muted)]">{percent}%</span>
                           </div>
-                          <div className="w-36 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="w-36 h-1.5 bg-[var(--bg-secondary)] rounded-full overflow-hidden">
                             <div
                               className="h-full bg-emerald-500 transition-all duration-300"
                               style={{ width: `${percent}%` }}
@@ -211,19 +213,19 @@ export default function ProductionQueuePage() {
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4">
+                        <td className="py-3 px-4">
                           <StatusChip
                             status={ord.stage === "printing" ? "active" : "pending"}
                             label={ord.stage === "printing" ? "Printing Floor" : "Queued"}
                           />
                         </td>
 
-                        <td className="py-3.5 px-4 text-right">
+                        <td className="py-3 px-4 text-right">
                           <div className="inline-flex items-center justify-end gap-1.5">
                             {ord.stage === "accepted_queued" && (
                               <button
                                 onClick={() => handleStartPrint(ord.id)}
-                                className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm"
+                                className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-lg shadow-2xs"
                               >
                                 <PlayCircle className="w-3.5 h-3.5" />
                                 <span>Start Run</span>
@@ -232,7 +234,7 @@ export default function ProductionQueuePage() {
 
                             <Link
                               href={`/plant/jobs/${ord.id}`}
-                              className="p-1.5 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                              className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-workspace)] rounded-lg transition-colors"
                               title="Inspect Approved Records"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -240,7 +242,7 @@ export default function ProductionQueuePage() {
 
                             <Link
                               href={`/plant/orders/${ord.id}/qc`}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-hover)]"
                             >
                               <ShieldCheck className="w-3.5 h-3.5" />
                               <span>QC</span>

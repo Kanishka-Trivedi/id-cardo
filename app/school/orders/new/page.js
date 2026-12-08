@@ -6,7 +6,7 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import CreateOrderWizard from "@/components/guided/CreateOrderWizard";
 import { Button } from "@/components/ui/shadcn/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/components/ui/icons";
 
 export default function CreateNewOrderPage() {
   return (

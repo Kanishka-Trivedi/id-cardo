@@ -1,30 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import StatusChip from "@/components/ui/StatusChip";
-import Button from "@/components/ui/Button";
-import {
-  Store,
-  MapPin,
-  Building2,
-  Package,
-  ShieldCheck,
-  ShieldAlert,
-  ArrowUpDown,
-  ExternalLink,
-  ChevronRight,
-  MoreVertical,
-  Sliders,
-  CheckCircle2,
-  AlertTriangle,
-  UserCheck,
-} from "lucide-react";
+import { ArrowUpDown, ChevronRight } from "@/components/ui/icons";
 
 export default function ResellerListTable({
   resellers = [],
   onSelectReseller,
   onChangeStatus,
-  onManageTerritory,
 }) {
   const [sortField, setSortField] = useState("name");
   const [sortDirection, setSortDirection] = useState("asc");
@@ -59,251 +41,159 @@ export default function ResellerListTable({
   });
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
+    <section className="bg-[var(--bg-card)] rounded-xl border border-[var(--border-subtle)] overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse text-xs sm:text-sm" aria-label="Reseller Partner Directory">
+        <table className="w-full text-left border-collapse text-xs" aria-label="Reseller Partner Directory">
           <thead>
-            <tr className="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wide">
-              {/* Reseller & ID */}
-              <th className="py-3 px-4 cursor-pointer hover:bg-slate-100/70" onClick={() => handleSort("name")}>
-                <div className="flex items-center gap-1.5">
-                  <span>Reseller & Permanent ID</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
-                </div>
+            <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
+              <th className="py-2.5 px-4 cursor-pointer hover:text-[var(--text-primary)]" onClick={() => handleSort("name")}>
+                <span className="inline-flex items-center gap-1">
+                  Reseller Partner
+                  <ArrowUpDown className="w-3 h-3" />
+                </span>
               </th>
-
-              {/* Territory */}
-              <th className="py-3 px-4">
-                <span>Primary Territory & PINs</span>
+              <th className="py-2.5 px-4">Territory & PINs</th>
+              <th className="py-2.5 px-4 cursor-pointer hover:text-[var(--text-primary)]" onClick={() => handleSort("assignedSchools")}>
+                <span className="inline-flex items-center gap-1">
+                  Schools / Batches
+                  <ArrowUpDown className="w-3 h-3" />
+                </span>
               </th>
-
-              {/* Workload */}
-              <th
-                className="py-3 px-4 text-center cursor-pointer hover:bg-slate-100/70"
-                onClick={() => handleSort("assignedSchools")}
-              >
-                <div className="flex items-center justify-center gap-1.5">
-                  <span>Schools</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
-                </div>
+              <th className="py-2.5 px-4 cursor-pointer hover:text-[var(--text-primary)]" onClick={() => handleSort("capacity")}>
+                <span className="inline-flex items-center gap-1">
+                  Capacity
+                  <ArrowUpDown className="w-3 h-3" />
+                </span>
               </th>
-
-              <th className="py-3 px-4 text-center">
-                <span>Active Batches</span>
+              <th className="py-2.5 px-4 cursor-pointer hover:text-[var(--text-primary)]" onClick={() => handleSort("status")}>
+                <span className="inline-flex items-center gap-1">
+                  Status
+                  <ArrowUpDown className="w-3 h-3" />
+                </span>
               </th>
-
-              {/* Capacity */}
-              <th
-                className="py-3 px-4 cursor-pointer hover:bg-slate-100/70"
-                onClick={() => handleSort("capacity")}
-              >
-                <div className="flex items-center gap-1.5">
-                  <span>Capacity Load</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
-                </div>
-              </th>
-
-              {/* Compliance & KYC */}
-              <th className="py-3 px-4">
-                <span>KYC & DPA</span>
-              </th>
-
-              {/* Status */}
-              <th
-                className="py-3 px-4 text-center cursor-pointer hover:bg-slate-100/70"
-                onClick={() => handleSort("status")}
-              >
-                <div className="flex items-center justify-center gap-1.5">
-                  <span>Status</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
-                </div>
-              </th>
-
-              {/* Actions */}
-              <th className="py-3 px-4 text-right">
-                <span>Actions</span>
-              </th>
+              <th className="py-2.5 px-4 text-right">Actions</th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[var(--border-subtle)]">
             {sortedResellers.map((reseller) => {
-              const capacityNum = reseller.capacity || 0;
-              const capacityBarColor =
-                capacityNum > 85
-                  ? "bg-rose-500"
-                  : capacityNum > 70
+              const cap = reseller.capacity || 0;
+              const capColor = cap > 85 ? "bg-red-600" : cap > 70 ? "bg-amber-500" : cap > 0 ? "bg-emerald-600" : "bg-[var(--bg-secondary)]";
+              const dotClass =
+                reseller.status === "active"
+                  ? "bg-emerald-600"
+                  : reseller.status === "pending" || reseller.status === "suspension_pending"
                   ? "bg-amber-500"
-                  : capacityNum > 0
-                  ? "bg-emerald-500"
-                  : "bg-slate-300";
+                  : "bg-red-600";
+              const textClass =
+                reseller.status === "active"
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : reseller.status === "pending" || reseller.status === "suspension_pending"
+                  ? "text-amber-700 dark:text-amber-400"
+                  : "text-red-700 dark:text-red-400";
+              const statusText =
+                reseller.status === "active"
+                  ? "Active"
+                  : reseller.status === "pending"
+                  ? "Pending KYC"
+                  : reseller.status === "suspension_pending"
+                  ? "Suspension Requested"
+                  : "Suspended";
 
               return (
                 <tr
                   key={reseller.id}
-                  className="hover:bg-slate-50/70 transition-colors group cursor-pointer"
+                  className="hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
                   onClick={() => onSelectReseller?.(reseller)}
                 >
-                  {/* Name, Trade Name & Permanent ID */}
-                  <td className="py-3.5 px-4 max-w-xs">
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-[#2B2118] text-sm group-hover:text-[#8A5A2B] transition-colors">
-                          {reseller.name}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2 mt-0.5">
-                        <span className="font-mono text-[11px] font-bold text-[#8A5A2B] bg-[#E9DFCF] px-1.5 py-0.2 rounded border border-[#D9CDB8]">
-                          {reseller.id}
-                        </span>
-                        <span className="text-[11px] text-slate-500 font-medium truncate">
-                          {reseller.tradeName}
-                        </span>
-                      </div>
-
-                      <div className="text-[11px] text-slate-400 mt-0.5 truncate">
-                        Owner: {reseller.owner} · {reseller.city}, {reseller.state}
-                      </div>
+                  <td className="py-3 px-4">
+                    <div className="font-medium text-[var(--text-primary)]">{reseller.name}</div>
+                    <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      {reseller.id} · {reseller.owner}
                     </div>
                   </td>
 
-                  {/* Primary Territory & PINs */}
-                  <td className="py-3.5 px-4 text-xs text-slate-600 max-w-xs">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 font-medium text-[#2B2118]">
-                        <MapPin className="w-3.5 h-3.5 text-[#8A5A2B] shrink-0" />
-                        <span className="truncate">{reseller.territory.description}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10px] font-semibold bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded">
-                          {reseller.primaryZone}
-                        </span>
-                        <span className="text-[10px] font-mono text-slate-500">
-                          {reseller.territory.pins.length} PINs mapped
-                        </span>
-                      </div>
+                  <td className="py-3 px-4">
+                    <div className="text-[var(--text-primary)] truncate max-w-[220px]">
+                      {reseller.territory.description}
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      {reseller.primaryZone} · {reseller.territory.pins.length} PINs
                     </div>
                   </td>
 
-                  {/* Assigned Schools */}
-                  <td className="py-3.5 px-4 text-center">
-                    <span className="font-bold text-slate-800 text-sm">
-                      {reseller.assignedSchoolsCount}
+                  <td className="py-3 px-4 tabular-nums">
+                    <div className="font-medium text-[var(--text-primary)]">{reseller.assignedSchoolsCount} schools</div>
+                    <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{reseller.activeOrdersCount} active batches</div>
+                  </td>
+
+                  <td className="py-3 px-4 min-w-[110px]">
+                    <div className="flex items-center justify-between text-[11px] mb-1">
+                      <span className="font-medium text-[var(--text-primary)] tabular-nums">{cap}%</span>
+                      <span className="text-[var(--text-muted)]">{reseller.cardsDelivered}</span>
+                    </div>
+                    <div className="w-full h-1.5 bg-[var(--bg-secondary)] rounded-full overflow-hidden">
+                      <div className={`h-full rounded-full ${capColor}`} style={{ width: `${Math.min(cap, 100)}%` }} />
+                    </div>
+                  </td>
+
+                  <td className="py-3 px-4 whitespace-nowrap">
+                    <span className={`inline-flex items-center gap-1.5 font-medium ${textClass}`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
+                      <span>{statusText}</span>
                     </span>
-                    <div className="text-[10px] text-slate-400">Schools</div>
-                  </td>
-
-                  {/* Active Orders */}
-                  <td className="py-3.5 px-4 text-center">
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold font-mono ${
-                        reseller.activeOrdersCount > 0
-                          ? "bg-[#E9DFCF] text-[#8A5A2B] border border-[#D9CDB8]"
-                          : "bg-[#E9DFCF]/50 text-[#7A6A58]"
-                      }`}
-                    >
-                      {reseller.activeOrdersCount}
-                    </span>
-                  </td>
-
-                  {/* Capacity Load Gauge */}
-                  <td className="py-3.5 px-4">
-                    <div className="space-y-1 min-w-[100px]">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-slate-700 font-mono">
-                          {reseller.capacity}%
-                        </span>
-                        <span className="text-[10px] text-slate-400">
-                          {reseller.capacity > 85 ? "Overload" : reseller.capacity > 0 ? "Normal" : "Idle"}
-                        </span>
-                      </div>
-                      <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full ${capacityBarColor}`}
-                          style={{ width: `${Math.min(reseller.capacity, 100)}%` }}
-                        />
-                      </div>
-                      <div className="text-[10px] text-slate-400 font-mono">
-                        {reseller.cardsDelivered} cards
-                      </div>
+                    <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      {reseller.kyc.dpaSigned ? "DPA Verified" : "DPA Flagged"}
                     </div>
                   </td>
 
-                  {/* KYC & Compliance */}
-                  <td className="py-3.5 px-4 text-xs">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-1.5">
-                        {reseller.kyc.dpaSigned ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
-                            <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                            DPA Verified
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 bg-rose-50 px-1.5 py-0.2 rounded border border-rose-200">
-                            <ShieldAlert className="w-3 h-3 text-rose-600" />
-                            DPA Flagged
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-[11px] font-mono text-slate-500">
-                        GST: {reseller.kyc.gstin}
-                      </div>
-                    </div>
-                  </td>
-
-                  {/* Status */}
-                  <td className="py-3.5 px-4 text-center">
-                    <StatusChip status={reseller.status} size="sm" />
-                  </td>
-
-                  {/* Actions */}
-                  <td
-                    className="py-3.5 px-4 text-right"
-                    onClick={(e) => e.stopPropagation()} // Prevent row click
-                  >
-                    <div className="flex items-center justify-end gap-1.5">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => onSelectReseller?.(reseller)}
-                        className="text-xs text-[#7A6A58] hover:text-[#8A5A2B]"
-                      >
-                        Dossier
-                      </Button>
-
+                  <td className="py-3 px-4 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                    <div className="inline-flex items-center gap-2">
                       {reseller.status === "pending" && (
-                        <Button
-                          variant="secondary"
-                          size="sm"
+                        <button
+                          type="button"
                           onClick={() => onChangeStatus?.(reseller, "active")}
-                          className="text-xs text-amber-700 bg-amber-50 hover:bg-amber-100 border-amber-200"
+                          className="text-xs font-medium text-[var(--text-primary)] hover:underline cursor-pointer"
                         >
                           Approve
-                        </Button>
+                        </button>
                       )}
-
+                      {reseller.status === "suspension_pending" && (
+                        <button
+                          type="button"
+                          onClick={() => onChangeStatus?.(reseller, "review_suspension")}
+                          className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+                        >
+                          Review Request
+                        </button>
+                      )}
                       {reseller.status === "active" && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
+                        <button
+                          type="button"
                           onClick={() => onChangeStatus?.(reseller, "suspended")}
-                          className="text-xs text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                          className="text-xs font-medium text-red-700 dark:text-red-400 hover:underline cursor-pointer"
                         >
                           Suspend
-                        </Button>
+                        </button>
                       )}
-
                       {reseller.status === "suspended" && (
-                        <Button
-                          variant="secondary"
-                          size="sm"
+                        <button
+                          type="button"
                           onClick={() => onChangeStatus?.(reseller, "active")}
-                          className="text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border-emerald-200"
+                          className="text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
                         >
                           Reinstate
-                        </Button>
+                        </button>
                       )}
+                      <button
+                        type="button"
+                        onClick={() => onSelectReseller?.(reseller)}
+                        title={`Inspect ${reseller.name}`}
+                        aria-label={`Inspect ${reseller.name}`}
+                        className="inline-flex items-center justify-center w-7 h-7 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -312,6 +202,6 @@ export default function ResellerListTable({
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   );
 }

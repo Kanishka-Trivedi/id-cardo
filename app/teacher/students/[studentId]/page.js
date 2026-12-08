@@ -18,7 +18,7 @@ import {
   WifiOff,
   Clock,
   Lock,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function StudentDetailContent() {
   const params = useParams();
@@ -79,7 +79,7 @@ function StudentDetailContent() {
     return (
       <AppShell role="teacher">
         <PageContainer title="Student Record">
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">
             Loading student dossier...
           </div>
         </PageContainer>
@@ -93,16 +93,16 @@ function StudentDetailContent() {
         <PageContainer title="Access Restricted">
           <div className="p-8 text-center max-w-md mx-auto">
             <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-2" />
-            <h3 className="text-sm font-bold text-slate-900 mb-1">
+            <h3 className="text-sm font-bold text-[var(--text-primary)] mb-1">
               {errorMsg || "Record Not Found"}
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-[var(--text-muted)] mb-4">
               Under strict role-based class boundary isolation, teachers
               cannot access records outside their assigned cohorts.
             </p>
             <Link
               href="/teacher/students"
-              className="px-4 py-2 bg-cyan-600 text-white rounded-lg text-xs font-semibold"
+              className="px-4 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg text-xs font-semibold"
             >
               Back to My Students
             </Link>
@@ -121,7 +121,7 @@ function StudentDetailContent() {
           <div className="flex items-center gap-2">
             <Link
               href={`/teacher/classes/${student.classId}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Class</span>
@@ -129,7 +129,7 @@ function StudentDetailContent() {
 
             <Link
               href={`/teacher/students/${student.id}/photo`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-700 rounded-lg shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-lg shadow-2xs"
             >
               <Camera className="w-3.5 h-3.5" />
               <span>Update Photo</span>
@@ -138,7 +138,7 @@ function StudentDetailContent() {
         }
       >
         {successToast && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-xs">
+          <div className="mb-4 p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-xs">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{successToast}</span>
           </div>
@@ -147,8 +147,8 @@ function StudentDetailContent() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* LEFT: STUDENT PHOTO & STATUS CARD */}
           <div className="lg:col-span-1 space-y-4">
-            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs text-center">
-              <div className="relative w-36 h-48 mx-auto bg-slate-100 rounded-xl overflow-hidden border-2 border-slate-200 flex items-center justify-center shadow-xs">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs text-center">
+              <div className="relative w-36 h-48 mx-auto bg-[var(--bg-secondary)] rounded-xl overflow-hidden border-2 border-[var(--border-subtle)] flex items-center justify-center shadow-2xs">
                 {student.photoUrl ? (
                   <img
                     src={student.photoUrl}
@@ -158,7 +158,7 @@ function StudentDetailContent() {
                 ) : (
                   <div className="p-4 text-center">
                     <Camera className="w-8 h-8 text-slate-300 mx-auto mb-1" />
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[var(--text-muted)]">
                       No Photo Uploaded
                     </span>
                   </div>
@@ -177,23 +177,23 @@ function StudentDetailContent() {
               </div>
 
               <div className="mt-4">
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">
                   {student.name}
                 </h3>
-                <span className="text-xs font-mono text-slate-500">
+                <span className="text-xs font-mono text-[var(--text-muted)]">
                   Roll No: {student.rollNo} • {student.admissionNo}
                 </span>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs text-left">
+              <div className="mt-4 pt-3 space-y-2 text-xs text-left">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Cohort:</span>
-                  <strong className="text-slate-800">
+                  <span className="text-[var(--text-muted)]">Cohort:</span>
+                  <strong className="text-[var(--text-primary)]">
                     {student.classGrade} - {student.section}
                   </strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Parent DPDP Consent:</span>
+                  <span className="text-[var(--text-muted)]">Parent DPDP Consent:</span>
                   <span
                     className={`font-semibold ${
                       student.consentStatus === "verified"
@@ -207,7 +207,7 @@ function StudentDetailContent() {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Record Readiness:</span>
+                  <span className="text-[var(--text-muted)]">Record Readiness:</span>
                   <StatusChip
                     status={
                       student.completionStatus === "complete"
@@ -226,7 +226,7 @@ function StudentDetailContent() {
               <div className="mt-5">
                 <Link
                   href={`/teacher/students/${student.id}/photo`}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-cyan-700 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 rounded-lg transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-workspace)] hover:bg-cyan-100 border border-[var(--border-subtle)] rounded-lg transition-colors"
                 >
                   <Camera className="w-3.5 h-3.5" />
                   Launch Camera Studio
@@ -235,9 +235,9 @@ function StudentDetailContent() {
             </div>
 
             {/* SENSITIVE ADMINISTRATIVE FIELDS NOTICE */}
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-500 space-y-1">
-              <div className="font-semibold text-slate-700 flex items-center gap-1">
-                <Lock className="w-3 h-3 text-slate-400" />
+            <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl text-[11px] text-[var(--text-muted)] space-y-1">
+              <div className="font-semibold text-[var(--text-secondary)] flex items-center gap-1">
+                <Lock className="w-3 h-3 text-[var(--text-muted)]" />
                 Administrative Scope Masking
               </div>
               <div>
@@ -251,20 +251,20 @@ function StudentDetailContent() {
           <div className="lg:col-span-2">
             <form
               onSubmit={handleSave}
-              className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4 text-xs"
+              className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-6 shadow-2xs space-y-4 text-xs"
             >
-              <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-slate-900">
+              <div className="pb-3 flex items-center justify-between">
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">
                   Student Identity & Emergency Information
                 </h3>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[var(--text-muted)]">
                   Last updated: {student.updatedAt}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
                     Student Full Name *
                   </label>
                   <input
@@ -274,12 +274,12 @@ function StudentDetailContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
                     Class Roll Number *
                   </label>
                   <input
@@ -289,12 +289,12 @@ function StudentDetailContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, rollNo: e.target.value })
                     }
-                    className="w-full p-2.5 border border-slate-300 rounded-lg font-mono focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg font-mono focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
                     Date of Birth *
                   </label>
                   <input
@@ -305,12 +305,12 @@ function StudentDetailContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, dob: e.target.value })
                     }
-                    className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
                     Gender
                   </label>
                   <select
@@ -318,7 +318,7 @@ function StudentDetailContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, gender: e.target.value })
                     }
-                    className="w-full p-2.5 border border-slate-300 rounded-lg bg-white"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)]"
                   >
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -327,7 +327,7 @@ function StudentDetailContent() {
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
                     Blood Group (Required for ID Card) *
                   </label>
                   <select
@@ -335,7 +335,7 @@ function StudentDetailContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, bloodGroup: e.target.value })
                     }
-                    className="w-full p-2.5 border border-slate-300 rounded-lg bg-white font-mono"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)] font-mono"
                   >
                     <option value="">-- Select Blood Group --</option>
                     <option value="A+">A+</option>
@@ -350,7 +350,7 @@ function StudentDetailContent() {
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
                     Parent Emergency Phone *
                   </label>
                   <input
@@ -364,12 +364,12 @@ function StudentDetailContent() {
                         emergencyContact: e.target.value,
                       })
                     }
-                    className="w-full p-2.5 border border-slate-300 rounded-lg font-mono focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg font-mono focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
                     Father / Guardian Full Name
                   </label>
                   <input
@@ -378,12 +378,12 @@ function StudentDetailContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, fatherName: e.target.value })
                     }
-                    className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
                     Mother Full Name
                   </label>
                   <input
@@ -392,13 +392,13 @@ function StudentDetailContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, motherName: e.target.value })
                     }
-                    className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Residential Address (Prints on ID Card Back)
                 </label>
                 <textarea
@@ -407,20 +407,20 @@ function StudentDetailContent() {
                   onChange={(e) =>
                     setFormData({ ...formData, address: e.target.value })
                   }
-                  className="w-full p-2.5 border border-slate-300 rounded-lg text-xs"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg text-xs"
                 />
               </div>
 
-              <div className="pt-4 border-t border-slate-200 flex justify-end gap-2">
+              <div className="pt-4 flex justify-end gap-2">
                 <Link
                   href={`/teacher/classes/${student.classId}`}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
                 >
                   Cancel
                 </Link>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-cyan-600 text-white rounded-lg font-bold hover:bg-cyan-700 inline-flex items-center gap-1.5 shadow-xs transition-colors"
+                  className="px-5 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg font-bold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] inline-flex items-center gap-1.5 shadow-2xs transition-colors"
                 >
                   <Save className="w-4 h-4" />
                   Save Student Record
@@ -438,7 +438,7 @@ export default function StudentDetailPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="p-8 text-center text-xs text-slate-500">
+        <div className="p-8 text-center text-xs text-[var(--text-muted)]">
           Loading student dossier...
         </div>
       }

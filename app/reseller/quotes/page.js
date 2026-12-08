@@ -22,7 +22,7 @@ import {
   Trash2,
   ShieldCheck,
   Info,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function ResellerQuotesPage() {
   const [quotes, setQuotes] = useState([]);
@@ -109,14 +109,14 @@ export default function ResellerQuotesPage() {
   };
 
   return (
-    <AppShell currentRole="reseller">
+    <AppShell role="reseller">
       <PageContainer
         title="Quotations & Accessory Margins"
         subtitle="Commercial proposals for value-added school accessories (Lanyards, RFID encoding, Smart Holders) under direct billing policy"
         actions={
           <button
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-amber-600 rounded-lg hover:bg-amber-700 shadow-sm transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] rounded-lg hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Create New Quotation</span>
@@ -125,76 +125,68 @@ export default function ResellerQuotesPage() {
       >
         {/* Success Alert */}
         {actionSuccess && (
-          <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2 text-xs font-medium">
+          <div className="p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-xl flex items-center gap-2 text-xs font-medium">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>{actionSuccess}</span>
           </div>
         )}
 
-        {/* Decision D3 Institutional Invoicing Policy Banner */}
-        <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-start gap-3">
-          <Info className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
-          <div className="text-xs text-amber-900 leading-relaxed">
-            <span className="font-semibold">Direct Institutional Invoicing Policy:</span> Base PVC card printing (₹45/card base + 18% GST) is billed directly to the school by ID Cardo Technologies Pvt Ltd. As an authorized reseller, you issue these supplementary quotes to bill the school directly for customized woven lanyards, RFID encoding keys, metal clips, and design customization margins.
-          </div>
-        </div>
-
         {/* Quotes List Table */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden">
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-400">Loading quotations...</div>
+            <div className="p-8 text-center text-xs text-[var(--text-muted)]">Loading quotations...</div>
           ) : quotes.length === 0 ? (
-            <div className="p-12 text-center text-xs text-slate-400">No quotations found.</div>
+            <div className="p-12 text-center text-xs text-[var(--text-muted)]">No quotations found.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500">
-                    <th className="py-3 px-4">Quote Details</th>
-                    <th className="py-3 px-4">Client School</th>
-                    <th className="py-3 px-4">Volume & Scope</th>
-                    <th className="py-3 px-4">Financials (excl. Base PVC)</th>
-                    <th className="py-3 px-4">Status</th>
-                    <th className="py-3 px-4 text-right">Actions</th>
+                  <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    <th className="py-2.5 px-4">Quote Details</th>
+                    <th className="py-2.5 px-4">Client School</th>
+                    <th className="py-2.5 px-4">Volume & Scope</th>
+                    <th className="py-2.5 px-4">Financials (excl. Base PVC)</th>
+                    <th className="py-2.5 px-4">Status</th>
+                    <th className="py-2.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
+                <tbody className="divide-y divide-[var(--border-subtle)] text-xs">
                   {quotes.map((q) => (
-                    <tr key={q.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-3.5 px-4">
-                        <div className="font-semibold text-slate-900">{q.title}</div>
-                        <div className="font-mono text-[10px] text-slate-400">Ref: {q.id} • Issued: {q.sentAt}</div>
+                    <tr key={q.id} className="hover:bg-[var(--bg-workspace)] transition-colors">
+                      <td className="py-3 px-4">
+                        <div className="font-semibold text-[var(--text-primary)]">{q.title}</div>
+                        <div className="font-mono text-[10px] text-[var(--text-muted)]">Ref: {q.id} • Issued: {q.sentAt}</div>
                       </td>
-                      <td className="py-3.5 px-4">
-                        <div className="text-slate-800 font-medium">{q.schoolName}</div>
-                        <div className="text-[10px] text-slate-400">Valid till: {q.validTill}</div>
+                      <td className="py-3 px-4">
+                        <div className="text-[var(--text-primary)] font-medium">{q.schoolName}</div>
+                        <div className="text-[10px] text-[var(--text-muted)]">Valid till: {q.validTill}</div>
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         <div className="font-semibold text-amber-700">{q.cardQuantity} Units</div>
-                        <div className="text-[10px] text-slate-500">{q.services?.length || 0} line items</div>
+                        <div className="text-[10px] text-[var(--text-muted)]">{q.services?.length || 0} line items</div>
                       </td>
-                      <td className="py-3.5 px-4">
-                        <div className="font-bold text-slate-900">{q.grandTotal}</div>
-                        <div className="text-[10px] text-slate-400">Subtotal: {q.subtotal} + GST ({q.gst})</div>
+                      <td className="py-3 px-4">
+                        <div className="font-bold text-[var(--text-primary)]">{q.grandTotal}</div>
+                        <div className="text-[10px] text-[var(--text-muted)]">Subtotal: {q.subtotal} + GST ({q.gst})</div>
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3 px-4">
                         <StatusChip
                           status={q.status === "accepted" ? "approved" : "pending"}
                           label={q.status === "accepted" ? "Accepted by School" : "Sent to School"}
                         />
                       </td>
-                      <td className="py-3.5 px-4 text-right">
+                      <td className="py-3 px-4 text-right">
                         <div className="inline-flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => alert(`Downloading formal PDF proposal for ${q.id}`)}
-                            className="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] rounded-lg transition-colors"
                             title="Download Quote PDF"
                           >
                             <Download className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => alert(`Quote reminder resent to ${q.schoolName}`)}
-                            className="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] rounded-lg transition-colors"
                             title="Resend to School"
                           >
                             <Send className="w-3.5 h-3.5" />
@@ -212,15 +204,15 @@ export default function ResellerQuotesPage() {
         {/* Modal: Create New Quote */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="bg-[var(--bg-card)] rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center gap-2">
                   <Receipt className="w-4 h-4 text-amber-600" />
-                  <h3 className="text-sm font-bold text-slate-900">Create Supplementary Quotation</h3>
+                  <h3 className="text-sm font-bold text-[var(--text-primary)]">Create Supplementary Quotation</h3>
                 </div>
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="text-slate-400 hover:text-slate-600 font-bold"
+                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] font-bold"
                 >
                   ✕
                 </button>
@@ -228,11 +220,11 @@ export default function ResellerQuotesPage() {
 
               <form onSubmit={handleCreateQuote} className="space-y-4 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Target Client School</label>
+                  <label className="block font-semibold text-[var(--text-secondary)] mb-1">Target Client School</label>
                   <select
                     value={newQuoteSchoolId}
                     onChange={(e) => setNewQuoteSchoolId(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500"
+                    className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2 focus:ring-2 focus:ring-[#2563EB]/25"
                   >
                     {schools.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -244,22 +236,22 @@ export default function ResellerQuotesPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Quotation Title</label>
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">Quotation Title</label>
                     <input
                       type="text"
                       value={newQuoteTitle}
                       onChange={(e) => setNewQuoteTitle(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500"
+                      className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2 focus:ring-2 focus:ring-[#2563EB]/25"
                       required
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Quantity (Units / Cards)</label>
+                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">Quantity (Units / Cards)</label>
                     <input
                       type="number"
                       value={newQuoteQuantity}
                       onChange={(e) => setNewQuoteQuantity(Number(e.target.value) || 0)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 focus:ring-1 focus:ring-amber-500"
+                      className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2 focus:ring-2 focus:ring-[#2563EB]/25"
                       required
                     />
                   </div>
@@ -267,7 +259,7 @@ export default function ResellerQuotesPage() {
 
                 {/* Line Items Builder */}
                 <div className="space-y-2 pt-2">
-                  <div className="flex items-center justify-between font-semibold text-slate-800">
+                  <div className="flex items-center justify-between font-semibold text-[var(--text-primary)]">
                     <span>Supplementary Line Items</span>
                     <button
                       type="button"
@@ -281,22 +273,22 @@ export default function ResellerQuotesPage() {
 
                   <div className="space-y-2">
                     {lineItems.map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                      <div key={idx} className="flex items-center gap-2 bg-[var(--bg-workspace)] p-2 rounded-lg border border-[var(--border-subtle)]">
                         <input
                           type="text"
                           value={item.name}
                           onChange={(e) => handleUpdateLineItem(idx, "name", e.target.value)}
-                          className="flex-1 bg-white border border-slate-200 rounded p-1.5 text-xs"
+                          className="flex-1 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded p-1.5 text-xs"
                           placeholder="Service or accessory description"
                           required
                         />
                         <div className="flex items-center gap-1 w-28">
-                          <span className="text-slate-500">₹</span>
+                          <span className="text-[var(--text-muted)]">₹</span>
                           <input
                             type="number"
                             value={item.unitPrice}
                             onChange={(e) => handleUpdateLineItem(idx, "unitPrice", e.target.value)}
-                            className="w-full bg-white border border-slate-200 rounded p-1.5 text-xs text-right font-mono"
+                            className="w-full bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded p-1.5 text-xs text-right font-mono"
                             placeholder="Unit ₹"
                             required
                           />
@@ -305,7 +297,7 @@ export default function ResellerQuotesPage() {
                           <button
                             type="button"
                             onClick={() => handleRemoveLineItem(idx)}
-                            className="p-1 text-slate-400 hover:text-rose-600 rounded"
+                            className="p-1 text-[var(--text-muted)] hover:text-rose-600 rounded"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -316,32 +308,32 @@ export default function ResellerQuotesPage() {
                 </div>
 
                 {/* Financial Summary */}
-                <div className="p-3 bg-slate-50 rounded-xl space-y-1.5 border border-slate-200 text-xs">
-                  <div className="flex justify-between text-slate-600">
+                <div className="p-3 bg-[var(--bg-workspace)] rounded-xl space-y-1.5 border border-[var(--border-subtle)] text-xs">
+                  <div className="flex justify-between text-[var(--text-secondary)]">
                     <span>Subtotal ({newQuoteQuantity} sets):</span>
-                    <span className="font-mono font-semibold text-slate-900">₹{subtotal.toLocaleString("en-IN")}</span>
+                    <span className="font-mono font-semibold text-[var(--text-primary)]">₹{subtotal.toLocaleString("en-IN")}</span>
                   </div>
-                  <div className="flex justify-between text-slate-600">
+                  <div className="flex justify-between text-[var(--text-secondary)]">
                     <span>Goods & Services Tax (GST 18%):</span>
-                    <span className="font-mono text-slate-700">₹{gstAmount.toLocaleString("en-IN")}</span>
+                    <span className="font-mono text-[var(--text-secondary)]">₹{gstAmount.toLocaleString("en-IN")}</span>
                   </div>
-                  <div className="flex justify-between text-slate-900 font-bold pt-1 border-t border-slate-200 text-sm">
+                  <div className="flex justify-between text-[var(--text-primary)] font-bold pt-1 border-t border-[var(--border-subtle)] text-sm">
                     <span>Total Proposal Value:</span>
                     <span className="font-mono text-amber-700">₹{grandTotal.toLocaleString("en-IN")}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <div className="flex items-center justify-end gap-2 pt-3">
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg"
+                    className="px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] rounded-lg"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-sm"
+                    className="px-4 py-2 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-lg shadow-2xs"
                   >
                     Submit Proposal to Principal
                   </button>

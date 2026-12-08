@@ -1,54 +1,47 @@
 "use client";
 
 import React from "react";
-import Card from "@/components/ui/Card";
-import { Store, CheckCircle2, Clock, AlertTriangle, Cpu, TrendingUp } from "lucide-react";
 
-export default function ResellerKpiStrip({ stats, onFilterStatus }) {
+export default function ResellerKpiStrip({ stats, activeStatus, onFilterStatus }) {
   const cards = [
     {
       id: "total",
-      label: "Total Registered Partners",
+      label: "Total Partners",
       value: stats.total,
-      subtext: "Immutable Reseller IDs issued",
-      icon: Store,
-      accent: "text-slate-700 bg-slate-50 border-slate-200",
+      subtext: "Immutable IDs issued",
+      toneClass: "text-[var(--text-muted)]",
       statusKey: "all",
     },
     {
       id: "active",
-      label: "Active & Operational",
+      label: "Active Partners",
       value: stats.active,
-      subtext: `${stats.totalAssignedSchools} verified schools allocated`,
-      icon: CheckCircle2,
-      accent: "text-emerald-700 bg-emerald-50 border-emerald-200",
+      subtext: `${stats.totalAssignedSchools} schools allocated`,
+      toneClass: "text-emerald-700 dark:text-emerald-400",
       statusKey: "active",
     },
     {
       id: "pending",
-      label: "Pending KYC Review",
+      label: "Pending KYC",
       value: stats.pending,
-      subtext: "Requires 2nd Admin approval",
-      icon: Clock,
-      accent: "text-amber-700 bg-amber-50 border-amber-200",
+      subtext: "Requires 2nd Admin sign-off",
+      toneClass: "text-amber-700 dark:text-amber-400",
       statusKey: "pending",
     },
     {
       id: "suspended",
-      label: "Suspended / Flagged",
+      label: "Suspended",
       value: stats.suspended,
-      subtext: "Data grants revoked immediately",
-      icon: AlertTriangle,
-      accent: "text-rose-700 bg-rose-50 border-rose-200",
+      subtext: "Grants revoked immediately",
+      toneClass: "text-red-700 dark:text-red-400",
       statusKey: "suspended",
     },
     {
       id: "capacity",
-      label: "Fleet Capacity Utilization",
+      label: "Fleet Utilization",
       value: `${stats.avgCapacity}%`,
-      subtext: `${stats.totalActiveOrders} live production batches`,
-      icon: Cpu,
-      accent: "text-[#8A5A2B] bg-[#E9DFCF] border-[#D9CDB8]",
+      subtext: `${stats.totalActiveOrders} live batches`,
+      toneClass: "text-[var(--text-muted)]",
       statusKey: null,
     },
   ];
@@ -56,32 +49,31 @@ export default function ResellerKpiStrip({ stats, onFilterStatus }) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
       {cards.map((c) => {
-        const Icon = c.icon;
+        const Tag = c.statusKey ? "button" : "div";
+        const isActive = c.statusKey && activeStatus === c.statusKey;
         return (
-          <Card
+          <Tag
             key={c.id}
-            className={`p-4 transition-all border-slate-200/90 ${
-              c.statusKey ? "hover:shadow-sm cursor-pointer group" : ""
-            }`}
+            type={c.statusKey ? "button" : undefined}
             onClick={() => c.statusKey && onFilterStatus?.(c.statusKey)}
+            className={`text-left bg-[var(--bg-card)] border rounded-xl px-4 py-3.5 transition-colors ${
+              isActive
+                ? "border-[#18181B] dark:border-[#F4F4F5]"
+                : "border-[var(--border-subtle)]"
+            } ${
+              c.statusKey ? "hover:border-[var(--text-muted)] cursor-pointer" : ""
+            }`}
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide truncate">
-                {c.label}
-              </span>
-              <div className={`p-1.5 rounded-lg border ${c.accent}`}>
-                <Icon className="w-3.5 h-3.5" />
-              </div>
+            <div className="text-[11px] font-medium text-[var(--text-muted)] truncate">
+              {c.label}
             </div>
-
-            <div className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">
               {c.value}
             </div>
-
-            <div className="mt-1 text-[11px] text-slate-500 truncate font-medium">
+            <div className={`text-[11px] mt-1.5 truncate ${c.toneClass}`}>
               {c.subtext}
             </div>
-          </Card>
+          </Tag>
         );
       })}
     </div>

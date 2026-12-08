@@ -30,7 +30,7 @@ import {
   Truck,
   XCircle,
   RotateCcw,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 const NEXT_STAGE_BY_KEY = {
   order_created: { next: "teacher_data_entry", label: "Send Order to Teachers" },
@@ -130,26 +130,26 @@ export default function OrderLifecycleDrawer({
 
         <div className="py-4 space-y-5 flex-1">
           {/* Progress */}
-          <div className="p-3.5 rounded-xl bg-[#FBF8F3] border border-[#D9CDB8] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#7A6A58]">
+              <span className="font-semibold text-[var(--text-muted)]">
                 Order Lifecycle ({prog.index + 1} / {prog.total} stages)
               </span>
-              <span className="font-bold text-[#2B2118] tabular-nums">{prog.percent}%</span>
+              <span className="font-bold text-[var(--text-primary)] tabular-nums">{prog.percent}%</span>
             </div>
             <Progress value={prog.percent} />
-            <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-[#7A6A58]">
+            <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-[var(--text-muted)]">
               <div>
-                <span className="text-[#7A6A58] block">Template Version</span>
-                <strong className="text-[#2B2118]">{order.templateName} ({order.templateVersion})</strong>
+                <span className="text-[var(--text-muted)] block">Template Version</span>
+                <strong className="text-[var(--text-primary)]">{order.templateName} ({order.templateVersion})</strong>
               </div>
               <div>
-                <span className="text-[#7A6A58] block">Dataset Snapshot</span>
-                <strong className="text-[#2B2118]">{order.datasetVersion}</strong>
+                <span className="text-[var(--text-muted)] block">Dataset Snapshot</span>
+                <strong className="text-[var(--text-primary)]">{order.datasetVersion}</strong>
               </div>
               <div>
-                <span className="text-[#7A6A58] block">Order Total (GST incl.)</span>
-                <strong className="text-[#2B2118]">
+                <span className="text-[var(--text-muted)] block">Order Total (GST incl.)</span>
+                <strong className="text-[var(--text-primary)]">
                   {order.formattedTotal || `₹${((order.studentCount || 0) * (order.unitPrice || 45) * 1.18).toFixed(0)}`}
                 </strong>
               </div>
@@ -190,7 +190,7 @@ export default function OrderLifecycleDrawer({
 
           {/* Next Responsible Role Control */}
           {!order.blocker && order.currentStageKey !== "delivered" && (
-            <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-3">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs font-bold text-slate-900">
                   Current Responsible Role: {ROLE_LABELS[currentStageMeta.owner]}
@@ -287,7 +287,7 @@ export default function OrderLifecycleDrawer({
                         : isCurrent
                         ? "bg-white border-blue-300 text-slate-950 shadow-2xs"
                         : isDone
-                        ? "bg-[#F5EFE6]/80 border-[#E6DACB] text-slate-700"
+                        ? "bg-[var(--bg-secondary)] border-[var(--border-subtle)] text-slate-700"
                         : "bg-transparent border-transparent text-slate-400"
                     }`}
                   >

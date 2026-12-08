@@ -14,7 +14,7 @@ import {
   ArrowRight,
   User,
   Check,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function TeacherCorrectionsPage() {
   const [corrections, setCorrections] = useState([]);
@@ -48,38 +48,38 @@ export default function TeacherCorrectionsPage() {
         subtitle="Review records returned by Principal Dr. Sunita Rao with specific revision instructions."
       >
         {toastMessage && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-xs">
+          <div className="mb-4 p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-xs">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{toastMessage}</span>
           </div>
         )}
 
-        <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-          <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden">
+          <div className="p-4 bg-[var(--bg-workspace)] flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">
               Revision Notes ({corrections.filter((c) => c.status !== "resolved").length} Pending)
             </h3>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[var(--text-muted)]">
               Returned from Institutional Sign-Off Queue
             </span>
           </div>
 
-          <div className="divide-y divide-slate-100 text-xs">
+          <div className="divide-y divide-[var(--border-subtle)] text-xs">
             {corrections.map((corr) => {
               const isResolved = corr.status === "resolved";
 
               return (
                 <div
                   key={corr.id}
-                  className="p-5 hover:bg-slate-50/70 transition-colors"
+                  className="p-5 hover:bg-[var(--bg-workspace)] transition-colors"
                 >
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                     <div className="space-y-2 max-w-2xl">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-bold text-sm text-slate-900">
+                        <span className="font-bold text-sm text-[var(--text-primary)]">
                           {corr.studentName}
                         </span>
-                        <span className="font-mono text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                        <span className="font-mono text-[11px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                           {corr.admissionNo} • {corr.classGrade}-{corr.section}
                         </span>
                         <StatusChip
@@ -88,14 +88,14 @@ export default function TeacherCorrectionsPage() {
                         />
                       </div>
 
-                      <div className="text-[11px] text-slate-500 flex items-center gap-2">
+                      <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-2">
                         <span>Feedback by: <strong>{corr.returnedBy}</strong></span>
                         <span>•</span>
                         <span>{corr.returnedAt}</span>
                       </div>
 
                       {/* FEEDBACK BLOCK */}
-                      <div className="p-3 bg-amber-50 border border-amber-200/80 rounded-lg text-amber-900 flex items-start gap-2">
+                      <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] flex items-start gap-2">
                         <MessageSquare className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                         <div className="leading-relaxed">
                           <strong>Admin Instruction:</strong> &quot;{corr.reason}&quot;
@@ -108,7 +108,7 @@ export default function TeacherCorrectionsPage() {
                         corr.field === "photo" ? (
                           <Link
                             href={`/teacher/students/${corr.studentId}/photo`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-600 text-white rounded-lg font-bold hover:bg-cyan-700 shadow-xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg text-xs font-medium hover:bg-[var(--bg-hover)] transition-colors"
                           >
                             <Camera className="w-3.5 h-3.5" />
                             <span>Retake Photo</span>
@@ -125,11 +125,11 @@ export default function TeacherCorrectionsPage() {
                               }
                               onFocus={() => setSelectedCorrection(corr)}
                               onChange={(e) => setUpdatedValue(e.target.value)}
-                              className="p-1.5 border border-slate-300 rounded text-xs w-40 focus:ring-1 focus:ring-cyan-500"
+                              className="p-1.5 border border-[var(--border-subtle)] rounded text-xs w-40 focus:ring-2 focus:ring-[#2563EB]/25"
                             />
                             <button
                               onClick={() => handleResolve(corr)}
-                              className="px-3 py-1.5 bg-emerald-600 text-white rounded font-bold hover:bg-emerald-700 shadow-xs"
+                              className="px-3 py-1.5 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded font-bold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs"
                             >
                               Update
                             </button>

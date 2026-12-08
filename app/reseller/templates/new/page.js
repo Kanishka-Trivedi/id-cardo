@@ -13,7 +13,7 @@ import {
   CreditCard,
   Layers,
   ArrowRight,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function CreateTemplatePage() {
   const router = useRouter();
@@ -50,7 +50,7 @@ export default function CreateTemplatePage() {
         actions={
           <Link
             href="/reseller/templates"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Cancel</span>
@@ -82,14 +82,14 @@ export default function CreateTemplatePage() {
                 onClick={() => setPreset(opt.id)}
                 className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                   preset === opt.id
-                    ? "border-amber-500 bg-amber-50/40 shadow-xs ring-2 ring-amber-100"
+                    ? "border-[#18181B] dark:border-[#F4F4F5] bg-[var(--bg-workspace)]"
                     : "border-slate-200 bg-white hover:border-slate-300"
                 }`}
               >
-                <div className="font-bold text-sm text-slate-900 mb-1">
+                <div className="font-bold text-sm text-[var(--text-primary)] mb-1">
                   {opt.title}
                 </div>
-                <div className="text-[11px] text-slate-500 leading-relaxed">
+                <div className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                   {opt.desc}
                 </div>
               </div>
@@ -99,14 +99,14 @@ export default function CreateTemplatePage() {
           {/* CONFIGURATION FORM */}
           <form
             onSubmit={handleCreate}
-            className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4 text-xs"
+            className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-6 shadow-2xs space-y-4 text-xs"
           >
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-200 pb-3">
+            <h3 className="text-sm font-bold text-[var(--text-primary)] pb-3">
               Template Specifications
             </h3>
 
             <div>
-              <label className="block font-medium text-slate-700 mb-1">
+              <label className="block font-medium text-[var(--text-secondary)] mb-1">
                 Template Name *
               </label>
               <input
@@ -115,19 +115,19 @@ export default function CreateTemplatePage() {
                 placeholder="e.g. Modern School Senior RFID 2026-27"
                 value={templateName}
                 onChange={(e) => setTemplateName(e.target.value)}
-                className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Card Physical Medium
                 </label>
                 <select
                   value={cardType}
                   onChange={(e) => setCardType(e.target.value)}
-                  className="w-full p-2.5 border border-slate-300 rounded-lg bg-white"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)]"
                 >
                   <option value="CR80 PVC (85.60 × 53.98 mm)">
                     CR80 Solid-Core PVC (85.60 × 53.98 mm)
@@ -142,7 +142,7 @@ export default function CreateTemplatePage() {
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
                   Theme Brand Color
                 </label>
                 <div className="flex items-center gap-2">
@@ -150,29 +150,29 @@ export default function CreateTemplatePage() {
                     type="color"
                     value={primaryColor}
                     onChange={(e) => setPrimaryColor(e.target.value)}
-                    className="w-10 h-9 p-0.5 border border-slate-300 rounded cursor-pointer"
+                    className="w-10 h-9 p-0.5 border border-[var(--border-subtle)] rounded cursor-pointer"
                   />
                   <input
                     type="text"
                     value={primaryColor}
                     onChange={(e) => setPrimaryColor(e.target.value)}
-                    className="w-full p-2 border border-slate-300 rounded-lg font-mono"
+                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg font-mono"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-200 flex justify-end gap-2">
+            <div className="pt-4 flex justify-end gap-2">
               <Link
                 href="/reseller/templates"
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg hover:bg-[var(--bg-workspace)]"
               >
                 Cancel
               </Link>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold inline-flex items-center gap-1.5 shadow-xs"
+                className="px-5 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] text-white rounded-lg font-bold inline-flex items-center gap-1.5 shadow-2xs"
               >
                 <span>Open in Studio Editor</span>
                 <ArrowRight className="w-3.5 h-3.5" />

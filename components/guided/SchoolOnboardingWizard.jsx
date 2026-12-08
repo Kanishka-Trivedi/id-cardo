@@ -35,8 +35,8 @@ import {
   Alert,
   AlertTitle,
   AlertDescription,
-  Separator,
 } from "@/components/ui/shadcn/feedback";
+import OrderLifecycleDrawer from "./OrderLifecycleDrawer";
 import {
   CheckCircle2,
   Clock,
@@ -44,18 +44,14 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  ChevronRight,
   Save,
   Building2,
   ShieldCheck,
   Store,
   Sparkles,
-  Layers,
   Users,
-  Camera,
-  Share2,
-  ClipboardCheck,
-  Plus,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 const STATUS_BADGE = {
   completed: { label: "Completed", variant: "success" },
@@ -103,6 +99,7 @@ export default function SchoolOnboardingWizard() {
   const [stepIdx, setStepIdx] = useState(initialIndex === -1 ? 0 : initialIndex);
   const [formState, setFormState] = useState(draft);
   const [errorMsg, setErrorMsg] = useState("");
+  const [inspectOrderId, setInspectOrderId] = useState(null);
   const [classes, setClasses] = useState([]);
   const [staff, setStaff] = useState([]);
   const [newClassInput, setNewClassInput] = useState({ grade: "", sections: "A, B", teacher: "" });
@@ -171,89 +168,241 @@ export default function SchoolOnboardingWizard() {
     }
   }, [currentStep?.id, workflowState.schoolSetupComplete, markStepViewed]);
 
-  // Existing-school recognition: NEVER force an already verified school through onboarding again
+  // Existing-school recognition: clean operational workspace with one clear next step & compact Setup Overview
   if (workflowState.schoolSetupComplete) {
     const nextAction = getNextAction("school");
-    return (
-      <div className="space-y-6">
-        <Alert variant="success">
-          <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-700" />
-          <div className="flex-1 space-y-2">
-            <AlertTitle className="text-base">Your school setup is complete.</AlertTitle>
-            <AlertDescription>
-              ID Cardo recognized your existing verified institutional record ({draft.schoolName || "Delhi Public School, R.K. Puram"}, UDISE {draft.udise || "07040200101"}), authorized reseller assignment, configured form template, classes, staff, and active DPDP sharing grants. You do not need to repeat onboarding.
-            </AlertDescription>
-          </div>
-        </Alert>
+    const activeOrder = nextAction?.orderId
+      ? (workflowState.orders || []).find((o) => o.id === nextAction.orderId)
+      : (workflowState.orders || [])[0] || null;
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <Card className="lg:col-span-7">
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <Badge variant="success" className="mb-1.5">100% Configured</Badge>
-                  <CardTitle>Recommended Next Step</CardTitle>
+    const overviewMilestones = [
+      {
+        id: "profile",
+        title: "School Profile",
+        href: "/school/profile",
+        completed: stepsMap.profile?.status === STEP_STATES.COMPLETED,
+      },
+      {
+        id: "verification",
+        title: "Institutional Verification",
+        href: "/school/profile",
+        completed: stepsMap.verification?.status === STEP_STATES.COMPLETED,
+      },
+      {
+        id: "reseller",
+        title: "Reseller Assignment",
+        href: "/school/profile",
+        completed: stepsMap.reseller?.status === STEP_STATES.COMPLETED,
+      },
+      {
+        id: "classes",
+        title: "Classes & Sections",
+        href: "/school/classes",
+        completed: stepsMap.classes?.status === STEP_STATES.COMPLETED,
+      },
+      {
+        id: "staff",
+        title: "Staff & Teachers",
+        href: "/school/staff",
+        completed: stepsMap.staff?.status === STEP_STATES.COMPLETED,
+      },
+      {
+        id: "collection",
+        title: "Student Data Collection",
+        href: "/school/students",
+        completed: stepsMap.collection?.status === STEP_STATES.COMPLETED,
+      },
+      {
+        id: "consent",
+        title: "Permissions & Consent",
+        href: "/school/sharing",
+        completed:
+          stepsMap.consent?.status === STEP_STATES.COMPLETED &&
+          stepsMap.sharing?.status === STEP_STATES.COMPLETED,
+      },
+    ];
+
+    const isWaitingOnOrder =
+      nextAction?.status === "waiting" ||
+      (Boolean(activeOrder) && nextAction?.actionRoute !== "/school/orders/new");
+
+    const statusIndicatorLabel =
+      nextAction?.status === "blocked"
+        ? "Action Required"
+        : nextAction?.status === "waiting"
+        ? `Waiting on ${nextAction.responsibleRole}`
+        : nextAction?.status === "ready"
+        ? "Ready"
+        : nextAction?.responsibleRole || "Next Step";
+
+    return (
+      <>
+        <div className="space-y-5">
+          {/* Compact Completion Indicator */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)]">
+            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>School setup complete</span>
+              </span>
+              <span className="text-[var(--text-muted)] hidden sm:inline">·</span>
+              <span className="text-xs text-[var(--text-muted)]">
+                Your institution is ready to manage student ID card orders.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => switchScenario("new_school")}
+              className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline cursor-pointer shrink-0"
+            >
+              Preview Onboarding Wizard
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            {/* Primary Focus: Recommended Next Action */}
+            <section
+              aria-label="Recommended Next Action"
+              className="lg:col-span-7 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 sm:p-6 space-y-4"
+            >
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+                  <span>Recommended Next Action</span>
+                  <span>·</span>
+                  <span
+                    className={`inline-flex items-center gap-1.5 font-medium ${
+                      nextAction?.status === "blocked"
+                        ? "text-red-700 dark:text-red-400"
+                        : nextAction?.status === "waiting"
+                        ? "text-amber-700 dark:text-amber-400"
+                        : "text-emerald-700 dark:text-emerald-400"
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        nextAction?.status === "blocked"
+                          ? "bg-red-600"
+                          : nextAction?.status === "waiting"
+                          ? "bg-amber-500"
+                          : "bg-emerald-600"
+                      }`}
+                    />
+                    <span>{statusIndicatorLabel}</span>
+                  </span>
                 </div>
-                <Button asChild variant="default" size="sm">
-                  <Link href="/school/orders/new">
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>Create New ID Card Order</span>
-                  </Link>
-                </Button>
+
+                <h2 className="text-base sm:text-lg font-semibold text-[var(--text-primary)] tracking-tight pt-1">
+                  {nextAction?.title}
+                </h2>
+                {nextAction?.explanation && (
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                    {nextAction.explanation}
+                  </p>
+                )}
               </div>
-              <CardDescription>
-                Live recommendation based on your school's current active orders and pending reviews.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-2">
-                <div className="text-sm font-bold text-slate-950">{nextAction?.title}</div>
-                <p className="text-xs text-slate-600 leading-relaxed">{nextAction?.explanation}</p>
-                <div className="pt-2 flex flex-wrap gap-2">
+
+              {activeOrder && (
+                <div className="px-3.5 py-3 rounded-lg bg-[var(--bg-workspace)] border border-[var(--border-subtle)] space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-mono font-medium text-[var(--text-primary)]">
+                        {activeOrder.id}
+                      </span>
+                      <span className="text-[var(--text-muted)]">·</span>
+                      <span className="text-[var(--text-secondary)] truncate">
+                        {activeOrder.orderName}
+                      </span>
+                    </div>
+                    <span className="text-[var(--text-muted)] tabular-nums shrink-0">
+                      {activeOrder.studentCount} cards · {nextAction?.progress || 0}%
+                    </span>
+                  </div>
+                  <Progress value={nextAction?.progress || 0} className="h-1.5" />
+                </div>
+              )}
+
+              <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                {activeOrder && nextAction?.actionRoute === "/school/orders" ? (
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="sm"
+                    onClick={() => setInspectOrderId(activeOrder.id)}
+                  >
+                    <span>{nextAction?.actionLabel || "Inspect Order Progress"}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Button>
+                ) : (
                   <Button asChild variant="primary" size="sm">
-                    <Link href={nextAction?.actionRoute || "/school/proofs"}>
-                      <span>{nextAction?.actionLabel || "Review Proofs"}</span>
+                    <Link href={nextAction?.actionRoute || "/school/orders"}>
+                      <span>{nextAction?.actionLabel || "Inspect Order Progress"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </Button>
-                  <Button asChild variant="outline" size="sm">
-                    <Link href="/school/orders">View All Orders</Link>
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+                )}
 
-          <Card className="lg:col-span-5">
-            <CardHeader>
-              <CardTitle>Verified Campus Checklist</CardTitle>
-              <CardDescription>All prerequisite setup milestones preserved intact.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              {SCHOOL_ONBOARDING_STEPS.slice(1, 10).map((s) => (
-                <div key={s.id} className="flex items-center justify-between text-xs py-1.5 border-b border-[#EDE3D6] last:border-b-0">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span className="font-medium text-slate-800 truncate">{s.title}</span>
-                  </div>
-                  <span className="text-[11px] text-slate-500 shrink-0">Verified</span>
-                </div>
-              ))}
-              <div className="pt-3">
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  className="w-full"
-                  onClick={() => switchScenario("new_school")}
-                >
-                  Preview First-Time School Onboarding Wizard (Demo)
-                </Button>
+                {isWaitingOnOrder ? (
+                  <Button asChild variant="outline" size="sm">
+                    <Link href="/school/orders">View Orders</Link>
+                  </Button>
+                ) : (
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={nextAction?.secondaryRoute || "/school/orders"}>
+                      {nextAction?.secondaryLabel || "View Orders"}
+                    </Link>
+                  </Button>
+                )}
               </div>
-            </CardContent>
-          </Card>
+            </section>
+
+            {/* Secondary: Compact Setup Overview */}
+            <aside
+              aria-label="Setup Overview"
+              className="lg:col-span-5 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 space-y-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                  Setup Overview
+                </h3>
+                <span className="text-xs text-[var(--text-muted)] tabular-nums">
+                  {overviewMilestones.filter((m) => m.completed).length}/{overviewMilestones.length} complete
+                </span>
+              </div>
+
+              <div className="divide-y divide-[var(--border-subtle)]">
+                {overviewMilestones.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="group flex items-center justify-between gap-3 py-2.5 text-xs hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {item.completed ? (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      ) : (
+                        <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                      )}
+                      <span className="font-medium text-[var(--text-primary)] truncate">
+                        {item.title}
+                      </span>
+                    </div>
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] shrink-0 transition-colors" />
+                  </Link>
+                ))}
+              </div>
+            </aside>
+          </div>
         </div>
-      </div>
+
+        <OrderLifecycleDrawer
+          orderId={inspectOrderId}
+          open={Boolean(inspectOrderId)}
+          onOpenChange={(open) => {
+            if (!open) setInspectOrderId(null);
+          }}
+          viewerRole="school"
+        />
+      </>
     );
   }
 
@@ -372,17 +521,17 @@ export default function SchoolOnboardingWizard() {
               </div>
             </Alert>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-white border border-[#DFD2C1]">
+              <div className="p-3.5 rounded-xl bg-white border border-[var(--border-subtle)]">
                 <Building2 className="w-4 h-4 text-blue-600 mb-2" />
                 <div className="font-bold text-slate-900">1. Verify Institution</div>
                 <p className="text-slate-600 mt-1">Register UDISE+ details & receive deterministic PIN reseller routing.</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-white border border-[#DFD2C1]">
+              <div className="p-3.5 rounded-xl bg-white border border-[var(--border-subtle)]">
                 <Users className="w-4 h-4 text-cyan-600 mb-2" />
                 <div className="font-bold text-slate-900">2. Configure & Collect</div>
                 <p className="text-slate-600 mt-1">Set student fields (Aadhaar blocked), add classes, and invite teachers.</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-white border border-[#DFD2C1]">
+              <div className="p-3.5 rounded-xl bg-white border border-[var(--border-subtle)]">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 mb-2" />
                 <div className="font-bold text-slate-900">3. Approve & Order</div>
                 <p className="text-slate-600 mt-1">Enable DPDP parent consents and authorize data sharing for card proofs.</p>
@@ -464,7 +613,7 @@ export default function SchoolOnboardingWizard() {
       case "verification":
         return (
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-3">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-900">Institutional Recognition Document</span>
                 <Badge variant={isVerificationComplete ? "success" : stepsMap.verification?.status === STEP_STATES.WAITING ? "warning" : "outline"}>
@@ -522,7 +671,7 @@ export default function SchoolOnboardingWizard() {
       case "reseller":
         return (
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-2">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Store className="w-4 h-4 text-amber-600" />
@@ -556,7 +705,7 @@ export default function SchoolOnboardingWizard() {
                 </AlertDescription>
               </div>
             </Alert>
-            <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] flex items-center justify-between gap-4">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] flex items-center justify-between gap-4">
               <div>
                 <div className="text-sm font-bold text-slate-900">11 Standard Student Card Fields Configured</div>
                 <p className="text-xs text-slate-600 mt-0.5">
@@ -573,7 +722,7 @@ export default function SchoolOnboardingWizard() {
       case "classes":
         return (
           <div className="space-y-4">
-            <form onSubmit={handleAddClass} className="grid grid-cols-1 sm:grid-cols-4 gap-2 p-3.5 rounded-xl bg-white border border-[#DFD2C1]">
+            <form onSubmit={handleAddClass} className="grid grid-cols-1 sm:grid-cols-4 gap-2 p-3.5 rounded-xl bg-white border border-[var(--border-subtle)]">
               <Input
                 value={newClassInput.grade}
                 onChange={(e) => setNewClassInput({ ...newClassInput, grade: e.target.value })}
@@ -602,7 +751,7 @@ export default function SchoolOnboardingWizard() {
       case "staff":
         return (
           <div className="space-y-4">
-            <form onSubmit={handleInviteStaff} className="grid grid-cols-1 sm:grid-cols-4 gap-2 p-3.5 rounded-xl bg-white border border-[#DFD2C1]">
+            <form onSubmit={handleInviteStaff} className="grid grid-cols-1 sm:grid-cols-4 gap-2 p-3.5 rounded-xl bg-white border border-[var(--border-subtle)]">
               <Input
                 value={newStaffInput.name}
                 onChange={(e) => setNewStaffInput({ ...newStaffInput, name: e.target.value })}
@@ -631,7 +780,7 @@ export default function SchoolOnboardingWizard() {
 
       case "collection":
         return (
-          <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-3 text-xs">
+          <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-3 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-bold text-sm text-slate-950">Choose Student Onboarding Channels</span>
               <Badge variant="info">Teachers / School Admin</Badge>
@@ -652,7 +801,7 @@ export default function SchoolOnboardingWizard() {
 
       case "consent":
         return (
-          <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-3 text-xs">
+          <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-3 text-xs">
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-bold text-sm text-slate-950">Mandatory DPDP Verifiable Parental Consent</div>
@@ -690,7 +839,7 @@ export default function SchoolOnboardingWizard() {
 
       case "sharing":
         return (
-          <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] space-y-3 text-xs">
+          <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] space-y-3 text-xs">
             <div className="font-bold text-sm text-slate-950">Field-Level Reseller Data-Sharing Policy</div>
             <p className="text-slate-600">
               Only explicitly selected print attributes and approved portraits are shared via time-bound grants with{" "}
@@ -707,7 +856,7 @@ export default function SchoolOnboardingWizard() {
       case "review":
         return (
           <div className="space-y-3">
-            <div className="p-4 rounded-xl bg-white border border-[#DFD2C1] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <span className="text-slate-400 block">Institution</span>
                 <strong className="text-slate-950">{formState.schoolName || "Delhi Public School, R.K. Puram"}</strong>
@@ -784,12 +933,12 @@ export default function SchoolOnboardingWizard() {
                 }}
                 className={`w-full text-left px-3 py-2 rounded-xl border text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                   isActive
-                    ? "bg-[#FBF8F3] border-[#8A5A2B] shadow-2xs text-[#2B2118]"
-                    : "bg-transparent border-transparent hover:bg-[#FBF8F3]/70 text-[#7A6A58]"
+                    ? "bg-[var(--bg-card)] border-[#18181B] dark:border-[#F4F4F5] shadow-2xs text-[var(--text-primary)]"
+                    : "bg-transparent border-transparent hover:bg-[var(--bg-card)] text-[var(--text-muted)]"
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-5 h-5 rounded-full bg-[#EFE7DB] text-[10px] font-bold flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[var(--bg-secondary)] text-[var(--text-primary)] text-[10px] font-bold flex items-center justify-center shrink-0">
                     {st === STEP_STATES.COMPLETED ? "✓" : idx + 1}
                   </span>
                   <span className="font-semibold truncate">{s.title}</span>

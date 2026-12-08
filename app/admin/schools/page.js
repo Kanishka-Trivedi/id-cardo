@@ -3,10 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
-import RoleBadge from "@/components/ui/RoleBadge";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
-import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
 import { platformService } from "@/services/platformService";
 import { MOCK_RESELLERS } from "@/data/mockResellersData";
@@ -14,32 +11,25 @@ import { useWorkflow } from "@/context/WorkflowContext";
 import {
   Building2,
   Search,
-  Filter,
   CheckCircle2,
-  XCircle,
   Clock,
   AlertTriangle,
   FileText,
   MapPin,
   RefreshCw,
   X,
-  ExternalLink,
   ChevronRight,
-  ShieldCheck,
-  UserCheck,
-  Download,
-  Info,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function AdminSchoolsPage() {
   const { workflowState, adminApproveVerification } = useWorkflow();
-  const [activeTab, setActiveTab] = useState("all"); // 'all' | 'verification' | 'unassigned'
+  const [activeTab, setActiveTab] = useState("all");
   const [schools, setSchools] = useState([]);
   const [search, setSearch] = useState("");
   const [zoneFilter, setZoneFilter] = useState("all");
   const [selectedSchool, setSelectedSchool] = useState(null);
   const [isDossierOpen, setIsDossierOpen] = useState(false);
-  const [reassignModalTarget, setReassignModalTarget] = useState(null); // school object
+  const [reassignModalTarget, setReassignModalTarget] = useState(null);
   const [reassignResellerId, setReassignResellerId] = useState("");
   const [reassignReason, setReassignReason] = useState("");
   const [toast, setToast] = useState(null);
@@ -52,7 +42,9 @@ export default function AdminSchoolsPage() {
           : workflowState?.registeredSchoolRecord
           ? [workflowState.registeredSchoolRecord]
           : [];
-      const uniqueReg = regList.filter((reg) => reg && !data.some((s) => s.id === reg.id));
+      const uniqueReg = regList.filter(
+        (reg) => reg && !data.some((s) => s.id === reg.id)
+      );
       setSchools([...uniqueReg, ...data]);
     });
   };
@@ -61,14 +53,10 @@ export default function AdminSchoolsPage() {
     fetchSchools();
   }, [workflowState?.registeredSchools, workflowState?.registeredSchoolRecord]);
 
-  // Filtered lists
   const filteredSchools = useMemo(() => {
     return schools.filter((s) => {
-      // Tab filter
       if (activeTab === "verification" && s.verificationStatus !== "pending_verification") return false;
       if (activeTab === "unassigned" && s.verificationStatus !== "unassigned") return false;
-
-      // Search
       if (search.trim()) {
         const q = search.toLowerCase().trim();
         const matchName = s.name.toLowerCase().includes(q);
@@ -77,10 +65,7 @@ export default function AdminSchoolsPage() {
         const matchPin = s.pincode.includes(q);
         if (!matchName && !matchUdise && !matchCity && !matchPin) return false;
       }
-
-      // Zone
       if (zoneFilter !== "all" && s.zone !== zoneFilter) return false;
-
       return true;
     });
   }, [schools, activeTab, search, zoneFilter]);
@@ -111,8 +96,8 @@ export default function AdminSchoolsPage() {
       setToast({
         type: "success",
         text: approved
-          ? "Newly registered school verified! Territory auto-allocation confirmed and School Admin unlocked."
-          : "Institution verification rejected. Notification sent to institution principal.",
+          ? "Newly registered school verified and territory allocation confirmed."
+          : "Institution verification rejected.",
       });
       setTimeout(() => setToast(null), 4000);
       return;
@@ -125,8 +110,8 @@ export default function AdminSchoolsPage() {
       setToast({
         type: "success",
         text: approved
-          ? "Institution verified successfully. Territory auto-allocation confirmed."
-          : "Institution verification rejected. Notification sent to institution principal.",
+          ? "Institution verified and territory auto-allocation confirmed."
+          : "Institution verification rejected.",
       });
       setTimeout(() => setToast(null), 4000);
     });
@@ -178,7 +163,7 @@ export default function AdminSchoolsPage() {
         setReassignReason("");
         setToast({
           type: "success",
-          text: `School reassigned successfully. Assignment history logged in immutable audit trail.`,
+          text: "School reassigned and logged in immutable audit trail.",
         });
         setTimeout(() => setToast(null), 5000);
       });
@@ -187,401 +172,394 @@ export default function AdminSchoolsPage() {
   return (
     <AppShell initialRole="admin">
       <PageContainer
-        title="Institution Directory & Verification Governance"
-        subtitle="Oversight of nationwide schools, credential verification dossiers, UDISE validation, and deterministic reseller territory allocations."
-        badge={
-          <div className="flex items-center gap-2">
-            <RoleBadge role="admin" />
-          </div>
-        }
+        title="Schools & Verification"
         actions={
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-              onClick={fetchSchools}
-            >
-              Refresh
-            </Button>
-          </div>
+          <button
+            type="button"
+            onClick={fetchSchools}
+            title="Refresh schools list"
+            aria-label="Refresh schools list"
+            className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} />
+          </button>
         }
       >
-        {/* Synthetic Demonstration Notice */}
-        <div className="bg-amber-50/80 border border-amber-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs text-amber-950">
-          <div className="flex items-center gap-2 font-medium">
-            <Info className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>
-              <strong>Fictional Enterprise Demonstration Dataset:</strong> Indian schools, UDISE numbers, and affiliation documents are synthetic mocks for platform UI/UX verification.
-            </span>
-          </div>
-          <span className="font-mono text-[10px] bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded font-bold uppercase shrink-0">
-            Mock Data
-          </span>
-        </div>
-
-        {/* Global Toast */}
-        {toast && (
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-center justify-between shadow-xs">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>{toast.text}</span>
-            </div>
-            <button type="button" onClick={() => setToast(null)} className="text-xs font-bold text-emerald-700 hover:underline">
-              Dismiss
-            </button>
-          </div>
-        )}
-
-        {/* KPI Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-          <Card
-            className={`p-4 cursor-pointer hover:shadow-xs transition-all ${
-              activeTab === "all" ? "ring-2 ring-[#8A5A2B] bg-[#E9DFCF]/45" : ""
-            }`}
-            onClick={() => setActiveTab("all")}
-          >
-            <div className="text-xs font-semibold text-slate-500 uppercase">Total Institutions</div>
-            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.total}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Across 28 states & UTs</div>
-          </Card>
-
-          <Card
-            className={`p-4 cursor-pointer hover:shadow-xs transition-all ${
-              activeTab === "verification" ? "ring-2 ring-[#8A5A2B] bg-[#E9DFCF]/45" : ""
-            }`}
-            onClick={() => setActiveTab("verification")}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase">Pending Verification</span>
-              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-            </div>
-            <div className="text-2xl font-bold text-amber-600 mt-1">{stats.pending}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Awaiting credential review</div>
-          </Card>
-
-          <Card
-            className={`p-4 cursor-pointer hover:shadow-xs transition-all ${
-              activeTab === "unassigned" ? "ring-2 ring-[#8A5A2B] bg-[#E9DFCF]/45" : ""
-            }`}
-            onClick={() => setActiveTab("unassigned")}
-          >
-            <div className="text-xs font-semibold text-slate-500 uppercase">Unassigned Queue</div>
-            <div className="text-2xl font-bold text-rose-600 mt-1">{stats.unassigned}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Manual allocation required</div>
-          </Card>
-
-          <Card className="p-4">
-            <div className="text-xs font-semibold text-slate-500 uppercase">Verified Active</div>
-            <div className="text-2xl font-bold text-emerald-600 mt-1">{stats.verified}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Operational schools</div>
-          </Card>
-        </div>
-
-        {/* View Tabs & Filter Bar */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            {/* View Tabs */}
-            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs">
-              <button
-                type="button"
-                onClick={() => setActiveTab("all")}
-                className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
-                  activeTab === "all" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                All Institutions ({stats.total})
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("verification")}
-                className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
-                  activeTab === "verification" ? "bg-white text-amber-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Verification Queue ({stats.pending})
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("unassigned")}
-                className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
-                  activeTab === "unassigned" ? "bg-white text-rose-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Unassigned Queue ({stats.unassigned})
-              </button>
-            </div>
-
-            {/* Filter controls */}
-            <div className="flex items-center gap-2">
-              <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Search name, UDISE, city..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="text-xs sm:text-sm pl-9 pr-3 py-1.5 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] focus:outline-none focus:ring-2 focus:ring-[#8A5A2B] w-48 sm:w-64"
-                />
+        <div className="space-y-5">
+          {toast && (
+            <div className="px-3.5 py-2 rounded-lg text-xs bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                <span>{toast.text}</span>
               </div>
-
-              <select
-                value={zoneFilter}
-                onChange={(e) => setZoneFilter(e.target.value)}
-                className="text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-medium text-slate-700 focus:outline-none cursor-pointer"
-              >
-                <option value="all">All Zones</option>
-                <option value="North Zone">North Zone</option>
-                <option value="West Zone">West Zone</option>
-                <option value="South Zone">South Zone</option>
-                <option value="East Zone">East Zone</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Schools Table */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
-          {filteredSchools.length === 0 ? (
-            <EmptyState
-              icon={Building2}
-              title="No Institutions Found"
-              description="No schools match the selected filters or verification queue state."
-              primaryAction={{
-                label: "Reset Filters",
-                onClick: () => {
-                  setSearch("");
-                  setZoneFilter("all");
-                  setActiveTab("all");
-                },
-              }}
-            />
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr className="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                    <th className="py-3 px-4">Institution Name & UDISE</th>
-                    <th className="py-3 px-4">Location & PIN</th>
-                    <th className="py-3 px-4">Assigned Reseller Partner</th>
-                    <th className="py-3 px-4 text-center">Students</th>
-                    <th className="py-3 px-4 text-center">Status</th>
-                    <th className="py-3 px-4 text-right">Actions</th>
-                  </tr>
-                </thead>
-
-                <tbody className="divide-y divide-slate-100">
-                  {filteredSchools.map((school) => (
-                    <tr
-                      key={school.id}
-                      className="hover:bg-slate-50/70 transition-colors group cursor-pointer"
-                      onClick={() => {
-                        setSelectedSchool(school);
-                        setIsDossierOpen(true);
-                      }}
-                    >
-                      <td className="py-3.5 px-4">
-                        <div className="font-bold text-[#2B2118] group-hover:text-[#8A5A2B] transition-colors">
-                          {school.name}
-                        </div>
-                        <div className="text-[11px] font-mono text-slate-500 mt-0.5 flex items-center gap-2">
-                          <span className="font-semibold text-slate-700">UDISE: {school.udise}</span>
-                          <span>· Board: {school.board}</span>
-                        </div>
-                      </td>
-
-                      <td className="py-3.5 px-4 text-xs text-slate-600">
-                        <div className="flex items-center gap-1 font-medium text-slate-800">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                          <span>{school.city}, {school.state}</span>
-                        </div>
-                        <div className="text-[11px] font-mono text-slate-400 mt-0.5">
-                          PIN: {school.pincode} ({school.zone})
-                        </div>
-                      </td>
-
-                      <td className="py-3.5 px-4 text-xs">
-                        {school.assignedResellerId ? (
-                          <div>
-                            <div className="font-semibold text-[#2B2118]">{school.assignedResellerName}</div>
-                            <div className="font-mono text-[10px] text-[#8A5A2B] bg-[#E9DFCF] px-1.5 py-0.5 rounded w-fit mt-0.5 border border-[#D9CDB8]">
-                              {school.assignedResellerId}
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="text-rose-600 font-semibold flex items-center gap-1">
-                            <AlertTriangle className="w-3.5 h-3.5" />
-                            <span>Unassigned Fallback Queue</span>
-                          </div>
-                        )}
-                      </td>
-
-                      <td className="py-3.5 px-4 text-center">
-                        <span className="font-bold text-slate-800 text-xs sm:text-sm">
-                          {school.studentCount.toLocaleString()}
-                        </span>
-                      </td>
-
-                      <td className="py-3.5 px-4 text-center">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${
-                            school.verificationStatus === "verified"
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              : school.verificationStatus === "pending_verification"
-                              ? "bg-amber-50 text-amber-700 border border-amber-200"
-                              : "bg-rose-50 text-rose-700 border border-rose-200"
-                          }`}
-                        >
-                          {school.verificationStatus === "verified"
-                            ? "Verified"
-                            : school.verificationStatus === "pending_verification"
-                            ? "Pending Review"
-                            : "Unassigned Queue"}
-                        </span>
-                      </td>
-
-                      <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-end gap-1.5">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              setSelectedSchool(school);
-                              setIsDossierOpen(true);
-                            }}
-                          >
-                            Inspect
-                          </Button>
-
-                          {school.verificationStatus === "unassigned" && (
-                            <Button
-                              variant="primary"
-                              size="sm"
-                              className="text-xs"
-                              onClick={() => setReassignModalTarget(school)}
-                            >
-                              Allocate Reseller
-                            </Button>
-                          )}
-
-                          {school.verificationStatus === "verified" && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-xs text-[#7A6A58] hover:text-[#8A5A2B]"
-                              onClick={() => setReassignModalTarget(school)}
-                            >
-                              Reassign
-                            </Button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <button type="button" onClick={() => setToast(null)} className="text-xs font-medium hover:underline cursor-pointer">
+                Dismiss
+              </button>
             </div>
           )}
+
+          {/* Separated 4 Metric Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <button
+              type="button"
+              onClick={() => setActiveTab("all")}
+              className={`text-left bg-[var(--bg-card)] border rounded-xl px-4 py-3.5 transition-colors cursor-pointer ${
+                activeTab === "all" ? "border-[#18181B] dark:border-[#F4F4F5]" : "border-[var(--border-subtle)] hover:border-[var(--text-muted)]"
+              }`}
+            >
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Total Institutions</div>
+              <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">{stats.total}</div>
+              <div className="text-[11px] text-[var(--text-muted)] mt-1">Across 28 states & UTs</div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab("verification")}
+              className={`text-left bg-[var(--bg-card)] border rounded-xl px-4 py-3.5 transition-colors cursor-pointer ${
+                activeTab === "verification" ? "border-[#18181B] dark:border-[#F4F4F5]" : "border-[var(--border-subtle)] hover:border-[var(--text-muted)]"
+              }`}
+            >
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Pending Verification</div>
+              <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">{stats.pending}</div>
+              <div className="text-[11px] text-amber-700 dark:text-amber-400 mt-1">Awaiting credential review</div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab("unassigned")}
+              className={`text-left bg-[var(--bg-card)] border rounded-xl px-4 py-3.5 transition-colors cursor-pointer ${
+                activeTab === "unassigned" ? "border-[#18181B] dark:border-[#F4F4F5]" : "border-[var(--border-subtle)] hover:border-[var(--text-muted)]"
+              }`}
+            >
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Unassigned Queue</div>
+              <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">{stats.unassigned}</div>
+              <div className="text-[11px] text-red-700 dark:text-red-400 mt-1">Manual allocation required</div>
+            </button>
+
+            <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl px-4 py-3.5">
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Verified Active</div>
+              <div className="text-xl font-semibold text-[var(--text-primary)] tabular-nums mt-1">{stats.verified}</div>
+              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1">Operational schools</div>
+            </div>
+          </div>
+
+          {/* Schools Directory Table */}
+          <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+              <div
+                role="tablist"
+                aria-label="Filter schools by queue"
+                className="inline-flex items-center bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-lg p-1 gap-0.5 overflow-x-auto max-w-full text-xs"
+              >
+                {[
+                  { key: "all", label: "All Institutions", count: stats.total },
+                  { key: "verification", label: "Verification Queue", count: stats.pending },
+                  { key: "unassigned", label: "Unassigned Queue", count: stats.unassigned },
+                ].map((t) => {
+                  const isActive = activeTab === t.key;
+                  return (
+                    <button
+                      key={t.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveTab(t.key)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md whitespace-nowrap font-medium transition-all cursor-pointer border ${
+                        isActive
+                          ? "bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-subtle)] shadow-2xs"
+                          : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border-transparent"
+                      }`}
+                    >
+                      <span>{t.label}</span>
+                      <span
+                        className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-md text-[11px] tabular-nums border ${
+                          isActive
+                            ? "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-primary)]"
+                            : "bg-transparent border-[var(--border-subtle)] text-[var(--text-muted)]"
+                        }`}
+                      >
+                        {t.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="relative flex-1 sm:flex-initial">
+                  <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="search"
+                    placeholder="Search name, UDISE, city..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full sm:w-56 pl-8 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#9CA3AF]"
+                  />
+                </div>
+
+                <select
+                  value={zoneFilter}
+                  onChange={(e) => setZoneFilter(e.target.value)}
+                  className="py-1.5 px-2.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] focus:outline-none focus:border-[#9CA3AF] cursor-pointer"
+                >
+                  <option value="all">All Zones</option>
+                  <option value="North Zone">North Zone</option>
+                  <option value="West Zone">West Zone</option>
+                  <option value="South Zone">South Zone</option>
+                  <option value="East Zone">East Zone</option>
+                </select>
+              </div>
+            </div>
+
+            {filteredSchools.length === 0 ? (
+              <div className="p-8">
+                <EmptyState
+                  icon={Building2}
+                  title="No Institutions Found"
+                  description="No schools match the selected filters."
+                  primaryAction={{
+                    label: "Reset Filters",
+                    onClick: () => {
+                      setSearch("");
+                      setZoneFilter("all");
+                      setActiveTab("all");
+                    },
+                  }}
+                />
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wider">
+                      <th className="py-2.5 px-4">Institution</th>
+                      <th className="py-2.5 px-4">Location & PIN</th>
+                      <th className="py-2.5 px-4">Assigned Partner</th>
+                      <th className="py-2.5 px-4">Students</th>
+                      <th className="py-2.5 px-4">Status</th>
+                      <th className="py-2.5 px-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {filteredSchools.map((school) => {
+                      const isVerified = school.verificationStatus === "verified";
+                      const isPending = school.verificationStatus === "pending_verification";
+                      const dotClass = isVerified ? "bg-emerald-600" : isPending ? "bg-amber-500" : "bg-red-600";
+                      const textClass = isVerified ? "text-emerald-700 dark:text-emerald-400" : isPending ? "text-amber-700 dark:text-amber-400" : "text-red-700 dark:text-red-400";
+
+                      return (
+                        <tr
+                          key={school.id}
+                          className="hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
+                          onClick={() => {
+                            setSelectedSchool(school);
+                            setIsDossierOpen(true);
+                          }}
+                        >
+                          <td className="py-3 px-4">
+                            <div className="font-medium text-[var(--text-primary)]">{school.name}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                              UDISE {school.udise} · {school.board}
+                            </div>
+                          </td>
+
+                          <td className="py-3 px-4">
+                            <div className="text-[var(--text-primary)]">{school.city}, {school.state}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                              PIN {school.pincode} · {school.zone}
+                            </div>
+                          </td>
+
+                          <td className="py-3 px-4">
+                            {school.assignedResellerId ? (
+                              <div>
+                                <div className="font-medium text-[var(--text-primary)]">{school.assignedResellerName}</div>
+                                <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{school.assignedResellerId}</div>
+                              </div>
+                            ) : (
+                              <span className="text-red-700 dark:text-red-400 font-medium">Unassigned Hold</span>
+                            )}
+                          </td>
+
+                          <td className="py-3 px-4 font-medium text-[var(--text-primary)] tabular-nums">
+                            {school.studentCount.toLocaleString()}
+                          </td>
+
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            <span className={`inline-flex items-center gap-1.5 font-medium ${textClass}`}>
+                              <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
+                              <span>{isVerified ? "Verified" : isPending ? "Pending Review" : "Unassigned Hold"}</span>
+                            </span>
+                          </td>
+
+                          <td className="py-3 px-4 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                            <div className="inline-flex items-center gap-2">
+                              {school.verificationStatus === "unassigned" && (
+                                <button
+                                  type="button"
+                                  onClick={() => setReassignModalTarget(school)}
+                                  className="text-xs font-medium text-[var(--text-primary)] hover:underline cursor-pointer"
+                                >
+                                  Allocate
+                                </button>
+                              )}
+                              {school.verificationStatus === "verified" && (
+                                <button
+                                  type="button"
+                                  onClick={() => setReassignModalTarget(school)}
+                                  className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                                >
+                                  Reassign
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSelectedSchool(school);
+                                  setIsDossierOpen(true);
+                                }}
+                                title={`Inspect ${school.name}`}
+                                aria-label={`Inspect ${school.name}`}
+                                className="inline-flex items-center justify-center w-7 h-7 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
+                              >
+                                <ChevronRight className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
         </div>
       </PageContainer>
 
       {/* School Detail Dossier Drawer */}
       {isDossierOpen && selectedSchool && (
         <div
-          className="fixed inset-0 z-50 overflow-hidden bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 overflow-hidden bg-black/50 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
-          <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-            <div className="w-screen max-w-xl bg-white shadow-2xl border-l border-slate-200 flex flex-col animate-in slide-in-from-right duration-200">
-              {/* Header */}
-              <div className="px-6 py-5 bg-[#2B2118] text-[#FBF8F3] shrink-0">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1">
-                    <span className="font-mono text-xs font-bold text-[#E9DFCF] bg-[#8A5A2B] px-2 py-0.5 rounded border border-[#B5651D]/50">
-                      UDISE: {selectedSchool.udise}
+          <div className="absolute inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
+            <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] sm:rounded-l-2xl overflow-hidden flex flex-col">
+              <div className="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-4 shrink-0">
+                <div className="space-y-1.5 min-w-0">
+                  <h2 className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate">
+                    {selectedSchool.name}
+                  </h2>
+                  <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-[var(--text-muted)]">
+                    <span className="tabular-nums">UDISE {selectedSchool.udise}</span>
+                    <span className="text-[var(--text-muted)]">·</span>
+                    <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          selectedSchool.verificationStatus === "verified"
+                            ? "bg-emerald-600"
+                            : selectedSchool.verificationStatus === "pending_verification"
+                            ? "bg-amber-500"
+                            : "bg-red-600"
+                        }`}
+                      />
+                      {selectedSchool.verificationStatus === "verified"
+                        ? "Verified"
+                        : selectedSchool.verificationStatus === "pending_verification"
+                        ? "Pending Review"
+                        : selectedSchool.verificationStatus === "unassigned"
+                        ? "Unassigned Hold"
+                        : selectedSchool.verificationStatus}
                     </span>
-                    <h2 className="text-lg font-bold text-white tracking-tight">{selectedSchool.name}</h2>
-                    <div className="text-xs text-slate-400">
-                      {selectedSchool.city}, {selectedSchool.state} · PIN {selectedSchool.pincode}
-                    </div>
+                    {selectedSchool.zone && (
+                      <>
+                        <span className="text-[var(--text-muted)]">·</span>
+                        <span>{selectedSchool.zone}</span>
+                      </>
+                    )}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setIsDossierOpen(false)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
+                  <div className="text-xs text-[var(--text-muted)]">
+                    {selectedSchool.city}, {selectedSchool.state} · PIN {selectedSchool.pincode}
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsDossierOpen(false)}
+                  className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer shrink-0"
+                  aria-label="Close dossier"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
 
-              {/* Body */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-4 text-xs sm:text-sm">
-                {/* Status card */}
-                <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Verification Status:</span>
-                    <span className="font-bold text-slate-900 uppercase">{selectedSchool.verificationStatus}</span>
+              <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
+                <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                  <div className="px-4 py-3 flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">Board Affiliation</span>
+                    <span className="font-medium text-[var(--text-primary)] text-right">
+                      {selectedSchool.board} ({selectedSchool.affiliationNo})
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Board Affiliation:</span>
-                    <span className="font-semibold text-slate-800">{selectedSchool.board} ({selectedSchool.affiliationNo})</span>
+                  <div className="px-4 py-3 flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">Principal / Head</span>
+                    <span className="font-medium text-[var(--text-primary)] text-right">
+                      {selectedSchool.principalName}
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Principal / Head:</span>
-                    <span className="font-semibold text-slate-800">{selectedSchool.principalName}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Contact Email:</span>
-                    <span className="font-mono text-slate-700">{selectedSchool.email}</span>
-                  </div>
-                </div>
-
-                {/* Reseller Territory Mapping */}
-                <div className="p-3.5 bg-[#FBF8F3] rounded-xl border border-[#D9CDB8] space-y-2">
-                  <div className="font-bold text-[#2B2118] text-xs flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#8A5A2B]" />
-                    Territory Allocation
-                  </div>
-                  <div className="text-xs text-[#7A6A58]">
-                    Assigned Partner: <strong className="text-[#2B2118]">{selectedSchool.assignedResellerName}</strong>
-                  </div>
-                  <div className="text-xs text-[#7A6A58]">
-                    Allocation Rule: <span className="font-mono text-[#2B2118]">{selectedSchool.allocationType}</span>
+                  <div className="px-4 py-3 flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">Contact Email</span>
+                    <span className="font-medium text-[var(--text-primary)] text-right">
+                      {selectedSchool.email}
+                    </span>
                   </div>
                 </div>
 
-                {/* Uploaded Affiliation Document */}
-                <div className="p-3.5 bg-[#E9DFCF]/60 rounded-xl border border-[#D9CDB8] space-y-2">
-                  <div className="font-bold text-[#2B2118] text-xs flex items-center gap-1.5">
-                    <FileText className="w-4 h-4 text-[#8A5A2B]" />
-                    Uploaded Government Recognition Document
+                <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] p-4 space-y-2">
+                  <div className="font-semibold text-[var(--text-primary)]">Territory Allocation</div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">Assigned Partner</span>
+                    <span className="font-medium text-[var(--text-primary)] text-right">
+                      {selectedSchool.assignedResellerName}
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between bg-[#FBF8F3] p-2.5 rounded-lg border border-[#D9CDB8] text-xs">
-                    <span className="font-mono text-[#2B2118] truncate">{selectedSchool.certificateDoc}</span>
-                    <Button variant="ghost" size="sm" className="text-[#8A5A2B] hover:text-[#B5651D]">
-                      View Document
-                    </Button>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">Allocation Rule</span>
+                    <span className="font-medium text-[var(--text-primary)] text-right">
+                      {selectedSchool.allocationType}
+                    </span>
                   </div>
                 </div>
 
-                {/* Pending Verification Actions */}
+                <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] p-4 space-y-2">
+                  <div className="font-semibold text-[var(--text-primary)]">
+                    Government Recognition Document
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[var(--text-primary)] font-medium truncate">
+                      {selectedSchool.certificateDoc}
+                    </span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium shrink-0">
+                      Verified Attachment
+                    </span>
+                  </div>
+                </div>
+
                 {selectedSchool.verificationStatus === "pending_verification" && (
-                  <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 space-y-3">
-                    <div className="font-bold text-amber-900 text-xs flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-amber-700" />
+                  <div className="p-4 bg-[var(--bg-workspace)] rounded-2xl border border-[var(--border-subtle)] space-y-3">
+                    <div className="font-semibold text-[var(--text-primary)]">
                       Pending Administrative Sign-Off
                     </div>
-                    <p className="text-xs text-amber-800 leading-relaxed">
+                    <p className="text-[var(--text-muted)] leading-relaxed">
                       Confirming verification activates the school account and authorizes deterministic territory allocation.
                     </p>
                     <div className="flex items-center gap-2 pt-1">
                       <Button
                         variant="primary"
                         size="sm"
-                        className="bg-emerald-600 hover:bg-emerald-700 text-xs flex-1"
+                        className="flex-1 text-xs rounded-lg"
                         onClick={() => handleVerify(selectedSchool.id, true)}
                       >
                         Approve & Allocate Reseller
@@ -589,29 +567,29 @@ export default function AdminSchoolsPage() {
                       <Button
                         variant="secondary"
                         size="sm"
-                        className="text-xs text-rose-600 hover:bg-rose-50"
+                        className="text-xs text-red-700 dark:text-red-400 rounded-lg"
                         onClick={() => handleVerify(selectedSchool.id, false)}
                       >
-                        Reject Submission
+                        Reject
                       </Button>
                     </div>
                   </div>
                 )}
               </div>
 
-              {/* Footer */}
-              <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+              <div className="px-6 py-3.5 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex items-center justify-between shrink-0">
                 <Button
                   variant="secondary"
                   size="sm"
+                  className="rounded-lg"
                   onClick={() => {
                     setIsDossierOpen(false);
                     setReassignModalTarget(selectedSchool);
                   }}
                 >
-                  Reassign Reseller Partner
+                  Reassign Partner
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setIsDossierOpen(false)}>
+                <Button variant="ghost" size="sm" className="rounded-lg" onClick={() => setIsDossierOpen(false)}>
                   Close
                 </Button>
               </div>
@@ -620,45 +598,45 @@ export default function AdminSchoolsPage() {
         </div>
       )}
 
-      {/* Reassign School Modal (A-11 / Flow 14) */}
+      {/* Reassign School Modal */}
       {reassignModalTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden p-6 space-y-4">
-            <div className="flex items-start justify-between">
+          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                   {reassignModalTarget.verificationStatus === "unassigned" ? "Allocate Reseller Partner" : "Reassign School Partner"}
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Institution: <strong>{reassignModalTarget.name}</strong> ({reassignModalTarget.city}, {reassignModalTarget.state})
+                <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                  {reassignModalTarget.name} ({reassignModalTarget.city}, {reassignModalTarget.state})
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setReassignModalTarget(null)}
-                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleReassignSubmit} className="space-y-3.5 text-xs sm:text-sm">
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed">
-                Administrative reassignments record previous reseller, new reseller, timestamp, and mandatory operational justification in the immutable assignment audit ledger.
-              </div>
+            <form onSubmit={handleReassignSubmit} className="p-5 space-y-3.5 text-xs">
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                Administrative reassignments record previous partner, new partner, and mandatory operational reason in the audit ledger.
+              </p>
 
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 text-xs">
-                  Select New Authorized Reseller Partner <span className="text-rose-500">*</span>
+                <label className="font-medium text-[var(--text-primary)] text-xs">
+                  Authorized Reseller Partner <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <select
                   value={reassignResellerId}
                   onChange={(e) => setReassignResellerId(e.target.value)}
-                  className="w-full p-2.5 rounded-lg border border-[#D9CDB8] text-xs bg-[#FBF8F3] focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
+                  className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] text-xs bg-[var(--bg-workspace)] text-[var(--text-primary)] focus:outline-none focus:border-[#9CA3AF]"
                   required
                 >
                   <option value="">-- Choose Authorized Reseller --</option>
@@ -671,20 +649,20 @@ export default function AdminSchoolsPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[#2B2118] text-xs">
-                  Operational Reason for Reassignment <span className="text-[#A84A3A]">*</span>
+                <label className="font-medium text-[var(--text-primary)] text-xs">
+                  Operational Reason <span className="text-red-700 dark:text-red-400">*</span>
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="e.g. Territory boundary realignment requested by school principal; or resolving unassigned fallback queue."
+                  placeholder="Enter reason for manual allocation or reassignment..."
                   value={reassignReason}
                   onChange={(e) => setReassignReason(e.target.value)}
-                  className="w-full p-2.5 rounded-lg border border-[#D9CDB8] bg-[#FBF8F3] text-xs focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]"
+                  className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs focus:outline-none focus:border-[#9CA3AF]"
                   required
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-2 border-t border-[#D9CDB8]">
+              <div className="pt-2 flex items-center justify-end gap-2 border-t border-[var(--border-subtle)]">
                 <Button variant="ghost" size="sm" type="button" onClick={() => setReassignModalTarget(null)}>
                   Cancel
                 </Button>
@@ -694,7 +672,7 @@ export default function AdminSchoolsPage() {
                   type="submit"
                   disabled={!reassignResellerId || !reassignReason.trim()}
                 >
-                  Confirm Reassignment
+                  Confirm Allocation
                 </Button>
               </div>
             </form>

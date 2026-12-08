@@ -26,7 +26,7 @@ import {
   Layers,
   ZoomIn,
   ZoomOut,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 function PrepressValidationContent() {
   const params = useParams();
@@ -142,9 +142,9 @@ function PrepressValidationContent() {
 
   if (loading) {
     return (
-      <AppShell currentRole="plant">
+      <AppShell role="plant">
         <PageContainer title="Loading Pre-press Check...">
-          <div className="p-8 text-center text-xs text-slate-400">Loading pre-press file telemetry...</div>
+          <div className="p-8 text-center text-xs text-[var(--text-muted)]">Loading pre-press file telemetry...</div>
         </PageContainer>
       </AppShell>
     );
@@ -152,13 +152,13 @@ function PrepressValidationContent() {
 
   if (!order) {
     return (
-      <AppShell currentRole="plant">
+      <AppShell role="plant">
         <PageContainer title="Order Not Found">
           <div className="p-8 text-center space-y-3">
             <p className="text-xs text-rose-600 font-semibold">Production order not found in plant manifest.</p>
             <Link
               href="/plant"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Floor</span>
@@ -170,7 +170,7 @@ function PrepressValidationContent() {
   }
 
   return (
-    <AppShell currentRole="plant">
+    <AppShell role="plant">
       <PageContainer
         title={`Pre-press Validation: ${order.id}`}
         subtitle={`${order.schoolName} • Batch ${order.batchId} (${order.totalQuantity} Cards)`}
@@ -178,7 +178,7 @@ function PrepressValidationContent() {
           <div className="flex items-center gap-2">
             <Link
               href="/plant"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg hover:bg-[var(--bg-workspace)] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Incoming</span>
@@ -195,7 +195,7 @@ function PrepressValidationContent() {
             <button
               onClick={handlePassPrepress}
               disabled={!allPassed}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 shadow-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] rounded-lg hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Approve & Schedule to Queue</span>
@@ -205,14 +205,14 @@ function PrepressValidationContent() {
       >
         {/* Success Alert */}
         {actionSuccess && (
-          <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-2 text-xs font-medium">
+          <div className="p-3.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-xl flex items-center gap-2 text-xs font-medium">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>{actionSuccess}</span>
           </div>
         )}
 
         {/* Cryptographic Pre-Press Integrity Card */}
-        <div className="p-4 bg-slate-900 text-white rounded-xl shadow-sm space-y-2">
+        <div className="p-4 bg-slate-900 text-white rounded-xl shadow-2xs space-y-2">
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
@@ -225,7 +225,7 @@ function PrepressValidationContent() {
           <div className="font-mono text-xs text-emerald-300 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 break-all select-all">
             {order.sha256Hash}
           </div>
-          <div className="text-[11px] text-slate-400 flex items-center justify-between">
+          <div className="text-[11px] text-[var(--text-muted)] flex items-center justify-between">
             <span>Approved by: {order.schoolApprovalSignOff}</span>
             <span className="text-slate-300">Reseller: {order.resellerName} ({order.resellerId})</span>
           </div>
@@ -234,13 +234,13 @@ function PrepressValidationContent() {
         {/* Main Pre-Press Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left Column: 6-Point Industrial Preflight Checklist */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between pb-3">
               <div>
-                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                   Industrial Pre-Press Checklist
                 </h3>
-                <p className="text-[11px] text-slate-500">6 criteria required before sending to dye-sublimation print floor</p>
+                <p className="text-[11px] text-[var(--text-muted)]">6 criteria required before sending to dye-sublimation print floor</p>
               </div>
               <span className={`text-xs font-bold px-2 py-0.5 rounded ${
                 allPassed ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
@@ -313,14 +313,14 @@ function PrepressValidationContent() {
             </div>
 
             {/* Line Selection */}
-            <div className="pt-2 border-t border-slate-100 space-y-2">
-              <label className="block text-xs font-semibold text-slate-700">
+            <div className="pt-2 space-y-2">
+              <label className="block text-xs font-semibold text-[var(--text-secondary)]">
                 Target Production Line Assignment:
               </label>
               <select
                 value={assignedLine}
                 onChange={(e) => setAssignedLine(e.target.value)}
-                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg p-2 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
               >
                 <option value="Press Line #1">Press Line #1 (Fargo HDP8500 Dual High-Speed)</option>
                 <option value="Press Line #2">Press Line #2 (Zebra ZXP Series 9 RFID Re-Transfer)</option>
@@ -331,10 +331,10 @@ function PrepressValidationContent() {
           </div>
 
           {/* Right Column: Visual Artwork Inspector with Bleed Overlay */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 flex flex-col justify-between">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl p-5 shadow-2xs space-y-4 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              <div className="flex items-center justify-between pb-3">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                   Artwork Visual Preflight Viewport
                 </h3>
                 <button
@@ -350,11 +350,11 @@ function PrepressValidationContent() {
               </div>
 
               {/* Visual Card Canvas with Bleed Guides */}
-              <div className="p-8 bg-slate-100 rounded-xl my-4 flex items-center justify-center relative overflow-hidden">
+              <div className="p-8 bg-[var(--bg-secondary)] rounded-xl my-4 flex items-center justify-center relative overflow-hidden">
                 <div className="relative">
                   {/* Outer Bleed 3mm Outline */}
                   {showBleedOverlay && (
-                    <div className="absolute -inset-3 border-2 border-dashed border-rose-400 rounded-2xl pointer-events-none flex items-start justify-end p-1">
+                    <div className="absolute -inset-3 border-2 border-dashed border-rose-400 rounded-xl pointer-events-none flex items-start justify-end p-1">
                       <span className="text-[8px] font-mono font-bold text-rose-600 bg-rose-50 px-1 rounded">
                         +3mm Bleed Limit
                       </span>
@@ -374,7 +374,7 @@ function PrepressValidationContent() {
 
                     {/* School Header */}
                     <div className="flex items-center gap-2 z-10">
-                      <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold">
+                      <div className="w-7 h-7 rounded-full bg-[var(--bg-card)]/20 flex items-center justify-center text-[10px] font-bold">
                         DPS
                       </div>
                       <div className="text-[11px] font-bold leading-tight">
@@ -384,7 +384,7 @@ function PrepressValidationContent() {
 
                     {/* Student Portrait & Details */}
                     <div className="flex items-center gap-3 my-auto z-10">
-                      <div className="w-14 h-16 bg-white/30 rounded border border-white/40 flex items-center justify-center text-[9px] text-white/80">
+                      <div className="w-14 h-16 bg-[var(--bg-card)]/30 rounded border border-white/40 flex items-center justify-center text-[9px] text-white/80">
                         300 DPI
                       </div>
                       <div className="text-left text-xs space-y-0.5">
@@ -404,39 +404,39 @@ function PrepressValidationContent() {
               </div>
 
               {/* Preflight Legend */}
-              <div className="p-3 bg-slate-50 rounded-xl space-y-1.5 text-[11px] text-slate-600 border border-slate-200">
-                <div className="font-semibold text-slate-800">Preflight Margin Guide:</div>
+              <div className="p-3 bg-[var(--bg-workspace)] rounded-xl space-y-1.5 text-[11px] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                <div className="font-semibold text-[var(--text-primary)]">Preflight Margin Guide:</div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                     <span>Red Dashed: Outer Bleed Boundary (3.0 mm)</span>
                   </span>
-                  <span className="font-mono text-slate-700">91.6 × 59.98 mm</span>
+                  <span className="font-mono text-[var(--text-secondary)]">91.6 × 59.98 mm</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
                     <span>Card Border: Finished Die-Cut Line</span>
                   </span>
-                  <span className="font-mono text-slate-700">85.6 × 53.98 mm</span>
+                  <span className="font-mono text-[var(--text-secondary)]">85.6 × 53.98 mm</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                     <span>Green Inner: Safe Graphic Zone (-3.0 mm)</span>
                   </span>
-                  <span className="font-mono text-slate-700">79.6 × 47.98 mm</span>
+                  <span className="font-mono text-[var(--text-secondary)]">79.6 × 47.98 mm</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs text-slate-500">
-                Status: <strong className="text-slate-800">{order.stage}</strong>
+            <div className="pt-4 flex items-center justify-between">
+              <span className="text-xs text-[var(--text-muted)]">
+                Status: <strong className="text-[var(--text-primary)]">{order.stage}</strong>
               </span>
               <Link
                 href={`/plant/jobs/${order.id}`}
-                className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+                className="text-xs font-semibold text-emerald-600 hover:text-[var(--text-primary)] flex items-center gap-1"
               >
                 <span>Inspect All {order.totalQuantity} Student Records</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -448,27 +448,27 @@ function PrepressValidationContent() {
         {/* Modal: Raise Query with Reseller */}
         {queryModalOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="bg-[var(--bg-card)] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4">
+              <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center gap-2">
                   <MessageSquare className="w-4 h-4 text-rose-600" />
-                  <h3 className="text-sm font-bold text-slate-900">Raise Pre-press Query</h3>
+                  <h3 className="text-sm font-bold text-[var(--text-primary)]">Raise Pre-press Query</h3>
                 </div>
                 <button
                   onClick={() => setQueryModalOpen(false)}
-                  className="text-slate-400 hover:text-slate-600 font-bold"
+                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] font-bold"
                 >
                   ✕
                 </button>
               </div>
 
               <form onSubmit={handleRaiseQuery} className="space-y-4 text-xs">
-                <p className="text-slate-500">
+                <p className="text-[var(--text-muted)]">
                   This puts order <strong>{order.id}</strong> on Clarification Hold and posts directly into the reseller&apos;s support inbox.
                 </p>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">
+                  <label className="block font-semibold text-[var(--text-secondary)] mb-1">
                     Defect / Specification Issue:
                   </label>
                   <textarea
@@ -476,12 +476,12 @@ function PrepressValidationContent() {
                     value={queryText}
                     onChange={(e) => setQueryText(e.target.value)}
                     placeholder="Describe specific issue (e.g. Bleed margin clipping crest, low resolution photo in Class 9B, CMYK out of gamut)..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-1 focus:ring-rose-500 text-xs"
+                    className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs"
                     required
                   />
                 </div>
 
-                <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-900 text-[11px]">
+                <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl text-[var(--text-primary)] text-[11px]">
                   <span className="font-semibold">Reapproval Policy:</span> If the reseller modifies visible artwork or crest placement, the school principal must re-approve the proof before production can resume.
                 </div>
 
@@ -489,13 +489,13 @@ function PrepressValidationContent() {
                   <button
                     type="button"
                     onClick={() => setQueryModalOpen(false)}
-                    className="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg"
+                    className="px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] rounded-lg"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-sm"
+                    className="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-2xs"
                   >
                     Send Clarification Query
                   </button>
@@ -513,8 +513,8 @@ export default function PrepressValidationPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
-          <div className="text-xs font-semibold text-slate-400">Loading pre-press validator...</div>
+        <div className="min-h-screen bg-[var(--bg-workspace)] flex items-center justify-center p-8">
+          <div className="text-xs font-semibold text-[var(--text-muted)]">Loading pre-press validator...</div>
         </div>
       }
     >

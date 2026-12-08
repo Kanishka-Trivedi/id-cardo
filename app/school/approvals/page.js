@@ -20,7 +20,7 @@ import {
   MessageSquare,
   Lock,
   Eye,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 const MOCK_TEACHER_BATCHES = [
   {
@@ -82,8 +82,9 @@ export default function TeacherApprovalsPage() {
   const [successToast, setSuccessToast] = useState("");
 
   useEffect(() => {
+    const submittedFromTeachers = workflowState?.submittedTeacherBatches || [];
     if (!isCustomSchool) {
-      setBatches(MOCK_TEACHER_BATCHES);
+      setBatches([...submittedFromTeachers, ...MOCK_TEACHER_BATCHES]);
       return;
     }
     const awaiting = (workflowState?.orders || []).filter(
@@ -105,8 +106,8 @@ export default function TeacherApprovalsPage() {
       status: "ready_for_approval",
       notes: `Submitted for order ${ord.id} (${ord.orderName}). Cost: ${ord.formattedTotal || "Calculated"}.`,
     }));
-    setBatches(customList);
-  }, [isCustomSchool, workflowState?.orders, workflowState?.customStaff, workflowState?.customStudents]);
+    setBatches([...submittedFromTeachers, ...customList]);
+  }, [isCustomSchool, workflowState?.orders, workflowState?.customStaff, workflowState?.customStudents, workflowState?.submittedTeacherBatches]);
 
   const handleApproveBatch = (batchId) => {
     const principalLabel =
@@ -161,7 +162,7 @@ export default function TeacherApprovalsPage() {
         subtitle="Review, verify, and authorize class student rosters submitted by assigned class teachers."
       >
         {successToast && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-sm">
+          <div className="mb-4 p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-sm">
             <CheckCircle2 className="w-5 h-5 text-emerald-600" />
             <span>{successToast}</span>
           </div>
@@ -169,58 +170,58 @@ export default function TeacherApprovalsPage() {
 
         {/* SUMMARY METRICS */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider">
               Pending Principal Sign-off
             </div>
             <div className="text-2xl font-bold text-blue-600 mt-1">
               {batches.filter((b) => b.status !== "approved").length} Batches
             </div>
-            <div className="text-xs text-slate-400 mt-1">
+            <div className="text-xs text-[var(--text-muted)] mt-1">
               125 student records awaiting review
             </div>
           </div>
 
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider">
               DPDP Compliance Check
             </div>
             <div className="text-2xl font-bold text-emerald-600 mt-1">
               96% Ready
             </div>
-            <div className="text-xs text-slate-400 mt-1">
+            <div className="text-xs text-[var(--text-muted)] mt-1">
               120 of 125 parent consents recorded
             </div>
           </div>
 
-          <div className="bg-white p-4 border border-slate-200 rounded-xl shadow-xs">
-            <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+          <div className="bg-[var(--bg-card)] p-4 border border-[var(--border-subtle)] rounded-xl shadow-2xs">
+            <div className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider">
               Production Frozen Batches
             </div>
-            <div className="text-2xl font-bold text-slate-700 mt-1">
+            <div className="text-2xl font-bold text-[var(--text-secondary)] mt-1">
               {batches.filter((b) => b.status === "approved").length} Batches
             </div>
-            <div className="text-xs text-slate-400 mt-1">
+            <div className="text-xs text-[var(--text-muted)] mt-1">
               Locked against accidental teacher edits
             </div>
           </div>
         </div>
 
         {/* BATCHES LIST */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-          <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs overflow-hidden">
+          <div className="p-4 bg-[var(--bg-workspace)] flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-slate-800">
+              <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                 Teacher Submission Batches
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--text-muted)]">
                 Approving a batch locks all student records and signs off for
                 reseller proof generation.
               </p>
             </div>
           </div>
 
-          <div className="divide-y divide-slate-200">
+          <div className="divide-y divide-[var(--border-subtle)]">
             {batches.map((batch) => {
               const isApproved = batch.status === "approved";
               const isRevision = batch.status === "revision_requested";
@@ -228,15 +229,15 @@ export default function TeacherApprovalsPage() {
               return (
                 <div
                   key={batch.id}
-                  className="p-5 hover:bg-slate-50/60 transition-colors"
+                  className="p-5 hover:bg-[var(--bg-workspace)] transition-colors"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2.5">
-                        <span className="text-base font-bold text-slate-900">
+                        <span className="text-base font-bold text-[var(--text-primary)]">
                           {batch.classGrade} - Section {batch.section}
                         </span>
-                        <span className="font-mono text-xs px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                        <span className="font-mono text-xs px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                           {batch.id}
                         </span>
                         {isApproved ? (
@@ -254,10 +255,10 @@ export default function TeacherApprovalsPage() {
                         )}
                       </div>
 
-                      <div className="mt-1 text-xs text-slate-500 flex flex-wrap items-center gap-x-4 gap-y-1">
+                      <div className="mt-1 text-xs text-[var(--text-muted)] flex flex-wrap items-center gap-x-4 gap-y-1">
                         <span>
                           Class Teacher:{" "}
-                          <strong className="text-slate-700">
+                          <strong className="text-[var(--text-secondary)]">
                             {batch.teacherName}
                           </strong>{" "}
                           ({batch.teacherEmail})
@@ -267,7 +268,7 @@ export default function TeacherApprovalsPage() {
                       </div>
 
                       <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                        <span className="px-2.5 py-1 bg-slate-100 rounded-md font-medium text-slate-700">
+                        <span className="px-2.5 py-1 bg-[var(--bg-secondary)] rounded-md font-medium text-[var(--text-secondary)]">
                           Total: {batch.totalStudents} Students
                         </span>
                         <span
@@ -293,7 +294,7 @@ export default function TeacherApprovalsPage() {
                       </div>
 
                       {batch.notes && (
-                        <p className="mt-2 text-xs italic text-slate-500 bg-slate-50 p-2 rounded border border-slate-200/60 max-w-2xl">
+                        <p className="mt-2 text-xs italic text-[var(--text-muted)] bg-[var(--bg-workspace)] p-2 rounded border border-[var(--border-subtle)] max-w-2xl">
                           &quot;{batch.notes}&quot;
                         </p>
                       )}
@@ -313,7 +314,7 @@ export default function TeacherApprovalsPage() {
                           </button>
                           <button
                             onClick={() => handleApproveBatch(batch.id)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors shadow-xs"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] rounded-lg hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] transition-colors shadow-2xs"
                           >
                             <Lock className="w-3.5 h-3.5" />
                             Lock & Authorize for Production
@@ -321,7 +322,7 @@ export default function TeacherApprovalsPage() {
                         </>
                       )}
                       {isApproved && (
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-emerald-700 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                           Ready for Pre-Press Proof
                         </div>
@@ -337,11 +338,11 @@ export default function TeacherApprovalsPage() {
         {/* RETURN REVISION MODAL */}
         {showRejectModal && selectedBatch && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-            <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 animate-in fade-in duration-200">
-              <h3 className="text-base font-bold text-slate-900 mb-1">
+            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl max-w-md w-full p-6 animate-in fade-in duration-200">
+              <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">
                 Return Cohort to Class Teacher
               </h3>
-              <p className="text-xs text-slate-500 mb-4">
+              <p className="text-xs text-[var(--text-muted)] mb-4">
                 Returning{" "}
                 <strong>
                   {selectedBatch.classGrade} - Section {selectedBatch.section}
@@ -350,7 +351,7 @@ export default function TeacherApprovalsPage() {
               </p>
 
               <div className="space-y-3">
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-xs font-medium text-[var(--text-secondary)]">
                   Revision Reason & Specific Instructions *
                 </label>
                 <textarea
@@ -359,7 +360,7 @@ export default function TeacherApprovalsPage() {
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder="e.g. 3 photos are blur/low resolution; verify parent contact number for roll no 14."
-                  className="w-full text-xs p-3 border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                  className="w-full text-xs p-3 border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
               </div>
 
@@ -367,7 +368,7 @@ export default function TeacherApprovalsPage() {
                 <button
                   type="button"
                   onClick={() => setShowRejectModal(false)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-xs hover:bg-slate-50"
+                  className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg text-xs hover:bg-[var(--bg-workspace)]"
                 >
                   Cancel
                 </button>

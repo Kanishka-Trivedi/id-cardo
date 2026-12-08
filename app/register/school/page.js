@@ -2,27 +2,45 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useWorkflow } from "@/context/WorkflowContext";
+import SignInAnimation from "@/components/auth/SignInAnimation";
 import {
-  Building2,
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
   UploadCloud,
   FileText,
-  ShieldCheck,
-  Lock,
-  Phone,
-  Mail,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
+  Eye,
+  EyeOff,
+  AlertCircle,
+  ChevronDown,
+} from "@/components/ui/icons";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const STEPS = [
+  {
+    id: 1,
+    heading: "Register your institution",
+    subtitle: "Enter your school identity, UDISE code, and campus location to begin verification.",
+  },
+  {
+    id: 2,
+    heading: "Principal & contacts",
+    subtitle: "Set up administrator details and sign-in credentials for your ID Cardo workspace.",
+  },
+  {
+    id: 3,
+    heading: "Affiliation & documents",
+    subtitle: "Attach your board affiliation certificate and official crest for 24-hour verification.",
+  },
+];
 
 export default function SchoolRegistrationPage() {
-  const router = useRouter();
   const { switchScenario, submitVerificationForAdmin, registerUserAccount } = useWorkflow();
   const [step, setStep] = useState(1);
+  const [showPassword, setShowPassword] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [formData, setFormData] = useState({
     schoolName: "",
     udiseNumber: "",
@@ -35,15 +53,51 @@ export default function SchoolRegistrationPage() {
     designation: "Principal",
     password: "",
   });
+  const [affiliationFileName, setAffiliationFileName] = useState("CBSE_Affiliation_2026.pdf (1.8 MB attached)");
+  const [crestFileName, setCrestFileName] = useState("BBPS_Official_Crest.png (Attached)");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
 
+  const currentStepMeta = STEPS[step - 1] || STEPS[0];
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    if (errorMsg) setErrorMsg("");
+  };
+
+  const handleFileChange = (setter) => (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+      setter(`${file.name} (${sizeMb} MB attached)`);
+    }
+  };
+
+  const validateCurrentStep = () => {
+    if (step === 1) {
+      if (!formData.schoolName.trim()) return "Full school name is required.";
+      if (!formData.udiseNumber.trim()) return "11-digit UDISE code is required.";
+      if (!formData.address.trim()) return "Campus address is required.";
+      if (!/^\d{6}$/.test(formData.pinCode.trim())) return "Please enter a valid 6-digit postal PIN code.";
+    }
+    if (step === 2) {
+      if (!formData.principalName.trim()) return "Principal / Administrator name is required.";
+      if (!EMAIL_RE.test(formData.email.trim())) return "Please enter a valid official institutional email.";
+      if (formData.phone.replace(/\D/g, "").length < 10) return "Please enter a valid 10-digit mobile / WhatsApp number.";
+      if (formData.password.length < 8) return "Login password must be at least 8 characters long.";
+    }
+    return "";
   };
 
   const handleNext = (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    const validationError = validateCurrentStep();
+    if (validationError) {
+      setErrorMsg(validationError);
+      return;
+    }
+    setErrorMsg("");
     if (step < 3) {
       setStep(step + 1);
     } else {
@@ -72,7 +126,7 @@ export default function SchoolRegistrationPage() {
           principalEmail: formData.email,
           principalPhone: formData.phone,
           termsAccepted: true,
-          verificationDocName: "Registration_UDISE_Document.pdf",
+          verificationDocName: affiliationFileName.split(" (")[0] || "Registration_UDISE_Document.pdf",
         });
         setIsSubmitting(false);
         setIsCompleted(true);
@@ -80,302 +134,500 @@ export default function SchoolRegistrationPage() {
     }
   };
 
+  const darkInputClass =
+    "w-full h-[46px] px-4 rounded-full text-[13.5px] text-[#F8FAFC] placeholder:text-[#64748B] border focus:outline-none transition-colors";
+
+  const darkInputStyle = {
+    backgroundColor: "#121B2F",
+    borderColor: "#23304C",
+  };
+
+  const handleFocus = (e) => {
+    e.currentTarget.style.backgroundColor = "#162139";
+    e.currentTarget.style.borderColor = "#64748B";
+  };
+
+  const handleBlur = (e) => {
+    e.currentTarget.style.backgroundColor = "#121B2F";
+    e.currentTarget.style.borderColor = "#23304C";
+  };
+
   return (
-    <div className="min-h-screen bg-[#F6F1E9] text-[#2B2118] flex flex-col justify-between">
-      {/* Header */}
-      <header className="border-b border-[#D9CDB8] bg-[#E9DFCF]/90 backdrop-blur-md px-6 py-4">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#8A5A2B] flex items-center justify-center font-bold text-[#FBF8F3] text-sm">
-              IC
-            </div>
-            <span className="font-extrabold text-[#2B2118] text-base">ID Cardo</span>
-            <span className="text-xs text-[#7A6A58]">| School Onboarding</span>
-          </Link>
+    <div
+      className="min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col lg:flex-row overflow-x-hidden selection:bg-white selection:text-[#0B1222]"
+      style={{ backgroundColor: "#0B1222", color: "#F8FAFC", colorScheme: "dark" }}
+    >
+      {/* Left Column — Exact same alignment, proportions & typography scale as /signin */}
+      <main className="w-full lg:w-1/2 flex flex-col justify-center px-6 sm:px-10 md:px-14 lg:px-12 xl:px-20 py-8 lg:py-0 shrink-0">
+        <div className="w-full max-w-[408px] mx-auto">
+          {/* ID Cardo Brand Logo */}
+          <div>
+            <Link href="/" className="inline-flex items-center focus:outline-none">
+              <img
+                src="/brand/iCardo Logo Dark.svg"
+                alt="ID Cardo"
+                className="h-[26px] w-auto object-contain"
+                style={{ filter: "none" }}
+              />
+            </Link>
+          </div>
 
-          <Link href="/" className="text-xs text-[#7A6A58] hover:text-[#2B2118] flex items-center gap-1">
-            <span>Back to Portal</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </header>
-
-      {/* Main Registration Wizard (PUB-02) */}
-      <main className="max-w-2xl mx-auto px-4 py-8 flex-1 w-full">
-        {!isCompleted ? (
-          <div className="bg-[#FBF8F3] text-[#2B2118] rounded-3xl p-6 sm:p-8 shadow-xl border border-[#D9CDB8] space-y-6">
-            {/* Step Indicators */}
-            <div className="flex items-center justify-between border-b border-[#D9CDB8] pb-4">
-              <div>
-                <span className="text-[10px] font-bold uppercase text-[#8A5A2B] tracking-wider">Step {step} of 3</span>
-                <h1 className="text-base font-bold text-[#2B2118]">
-                  {step === 1 && "Institution Details & UDISE"}
-                  {step === 2 && "Principal & Official Contacts"}
-                  {step === 3 && "Affiliation & Identity Documents"}
-                </h1>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                {[1, 2, 3].map((s) => (
-                  <div
-                    key={s}
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${s === step
-                      ? "bg-[#8A5A2B] text-[#FBF8F3]"
-                      : s < step
-                        ? "bg-[#4E6E58] text-[#FBF8F3]"
-                        : "bg-[#E9DFCF] text-[#7A6A58]"
-                      }`}
-                  >
-                    {s < step ? "✓" : s}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <form onSubmit={handleNext} className="space-y-4 text-xs">
-              {/* STEP 1: School Identity */}
-              {step === 1 && (
-                <div className="space-y-3.5">
-                  <div>
-                    <label className="block font-semibold text-[#2B2118] mb-1">Full School Name</label>
-                    <input
-                      type="text"
-                      name="schoolName"
-                      value={formData.schoolName}
-                      onChange={handleChange}
-                      className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                      required
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-semibold text-[#2B2118] mb-1">11-Digit UDISE Code</label>
-                      <input
-                        type="text"
-                        name="udiseNumber"
-                        value={formData.udiseNumber}
-                        onChange={handleChange}
-                        className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-[#2B2118] mb-1">Board Affiliation</label>
-                      <select
-                        name="board"
-                        value={formData.board}
-                        onChange={handleChange}
-                        className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                      >
-                        <option value="CBSE">CBSE (Central Board)</option>
-                        <option value="ICSE">ICSE / ISC</option>
-                        <option value="State Board">State Secondary Board</option>
-                        <option value="IB">International Baccalaureate</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className="col-span-2">
-                      <label className="block font-semibold text-[#2B2118] mb-1">Campus Address</label>
-                      <input
-                        type="text"
-                        name="address"
-                        value={formData.address}
-                        onChange={handleChange}
-                        className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-[#2B2118] mb-1">Postal PIN Code</label>
-                      <input
-                        type="text"
-                        name="pinCode"
-                        value={formData.pinCode}
-                        onChange={handleChange}
-                        className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                        required
-                      />
-                    </div>
-                  </div>
+          {!isCompleted ? (
+            <div className="mt-5 sm:mt-6">
+              {/* Segmented 3-Step Progress Indicator */}
+              <div className="space-y-2">
+                <div className="text-[12px]">
+                  <span className="font-medium text-[#F8FAFC]">Step {step} of 3</span>
                 </div>
-              )}
-
-              {/* STEP 2: Principal / Admin Contacts */}
-              {step === 2 && (
-                <div className="space-y-3.5">
-                  <div>
-                    <label className="block font-semibold text-[#2B2118] mb-1">Head of Institution / Principal Name</label>
-                    <input
-                      type="text"
-                      name="principalName"
-                      value={formData.principalName}
-                      onChange={handleChange}
-                      className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                      required
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-semibold text-[#2B2118] mb-1">Official Institutional Email</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-[#2B2118] mb-1">Direct Mobile / WhatsApp</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-[#2B2118] mb-1">Create Login Password (min 8 chars)</label>
-                    <input
-                      type="password"
-                      name="password"
-                      minLength={8}
-                      value={formData.password}
-                      onChange={handleChange}
-                      className="w-full bg-[#F6F1E9] border border-[#D9CDB8] rounded-lg p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#8A5A2B]/30"
-                      required
-                    />
-                  </div>
-
-                  <div className="p-3 bg-[#E9DFCF] border border-[#D9CDB8] rounded-xl text-[#2B2118] text-[11px] leading-relaxed">
-                    <span className="font-semibold">Two-Factor Authentication:</span> Official credentials and digital sign-off OTP tokens will be delivered to this verified email and mobile phone.
-                  </div>
-                </div>
-              )}
-
-              {/* STEP 3: Document Verification Upload */}
-              {step === 3 && (
-                <div className="space-y-4">
-                  <div className="p-4 border-2 border-dashed border-[#D9CDB8] rounded-2xl text-center space-y-2 hover:border-[#8A5A2B] transition-colors bg-[#E9DFCF]/45">
-                    <UploadCloud className="w-8 h-8 text-[#8A5A2B] mx-auto" />
-                    <div className="font-bold text-[#2B2118] text-xs">Upload Board Affiliation Certificate (PDF)</div>
-                    <p className="text-[10px] text-[#7A6A58]">Official recognition order showing school name and affiliation number</p>
-                    <span className="inline-block text-[10px] text-[#4E6E58] font-bold bg-[#E9DFCF] px-2.5 py-0.5 rounded border border-[#D9CDB8]">
-                      CBSE_Affiliation_2026.pdf (1.8 MB attached)
-                    </span>
-                  </div>
-
-                  <div className="p-4 border-2 border-dashed border-[#D9CDB8] rounded-2xl text-center space-y-2 hover:border-[#8A5A2B] transition-colors bg-[#E9DFCF]/45">
-                    <FileText className="w-8 h-8 text-[#B5651D] mx-auto" />
-                    <div className="font-bold text-[#2B2118] text-xs">Upload School Crest / Emblem Vector (PNG/SVG)</div>
-                    <p className="text-[10px] text-[#7A6A58]">High-resolution logo for ID card printing (min 300 DPI)</p>
-                    <span className="inline-block text-[10px] text-[#4E6E58] font-bold bg-[#E9DFCF] px-2.5 py-0.5 rounded border border-[#D9CDB8]">
-                      BBPS_Official_Crest.png (Attached)
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* Buttons */}
-              <div className="flex items-center justify-between pt-4 border-t border-[#D9CDB8]">
-                {step > 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => setStep(step - 1)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#2B2118] bg-[#FBF8F3] border border-[#D9CDB8] rounded-lg hover:bg-[#E9DFCF] cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Previous</span>
-                  </button>
-                ) : <div />}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] rounded-xl shadow-sm transition-all cursor-pointer"
+                <div
+                  className="grid grid-cols-3 gap-2"
+                  role="progressbar"
+                  aria-valuenow={step}
+                  aria-valuemin={1}
+                  aria-valuemax={3}
+                  aria-label="Registration progress"
                 >
-                  <span>{step === 3 ? (isSubmitting ? "Submitting Registration..." : "Submit for Verification") : "Continue"}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                  {STEPS.map((item) => {
+                    const isCurrent = item.id === step;
+                    const isDone = item.id < step;
+                    return (
+                      <div
+                        key={item.id}
+                        className="h-1 rounded-full transition-colors duration-200"
+                        style={{
+                          backgroundColor: isCurrent
+                            ? "#F8FAFC"
+                            : isDone
+                              ? "#64748B"
+                              : "#23304C",
+                        }}
+                      />
+                    );
+                  })}
+                </div>
               </div>
-            </form>
-          </div>
-        ) : (
-          /* Confirmation Success Screen */
-          <div className="bg-[#FBF8F3] text-[#2B2118] rounded-3xl p-8 shadow-xl border border-[#D9CDB8] text-center space-y-5">
-            <div className="w-14 h-14 bg-[#E9DFCF] text-[#4E6E58] rounded-full flex items-center justify-center mx-auto border border-[#D9CDB8]">
-              <CheckCircle2 className="w-8 h-8" />
-            </div>
 
-            <div className="space-y-1">
-              <h2 className="text-lg font-bold text-[#2B2118]">Registration Successfully Submitted!</h2>
-              <p className="text-xs text-[#7A6A58]">
-                Application Ref: <span className="font-mono font-bold text-[#2B2118]">APP-2026-BBPS08</span>
+              {/* Single-Line Editorial Serif Heading */}
+              <h1 className="mt-5 font-['Boska',Georgia,serif] font-normal text-[27px] sm:text-[34px] xl:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#F8FAFC] whitespace-nowrap">
+                {currentStepMeta.heading}
+              </h1>
+
+              {/* Supporting Copy — Exact same font size as /signin */}
+              <p className="mt-2.5 text-[15px] sm:text-[15.5px] leading-[1.45] text-[#94A3B8] max-w-[388px]">
+                {currentStepMeta.subtitle}
               </p>
-            </div>
 
-            <div className="p-4 bg-[#E9DFCF]/60 border border-[#D9CDB8] rounded-2xl text-left text-xs space-y-2 max-w-md mx-auto">
-              <div className="flex justify-between">
-                <span className="text-[#7A6A58]">Institution:</span>
-                <span className="font-bold text-[#2B2118]">{formData.schoolName}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#7A6A58]">UDISE Code:</span>
-                <span className="font-mono text-[#2B2118]">{formData.udiseNumber}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#7A6A58]">Allocated Territory:</span>
-                <span className="font-semibold text-[#4E6E58]">Central Delhi PIN 110060</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#7A6A58]">Status:</span>
-                <span className="font-bold text-[#B5651D] bg-[#E9DFCF] px-2 py-0.5 rounded border border-[#D9CDB8]">
-                  Queued in Admin Verification
-                </span>
+              {/* Multi-Step Form */}
+              <form onSubmit={handleNext} noValidate className="mt-5 space-y-3.5">
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="rounded-2xl border px-4 py-2.5 text-[12.5px] font-medium flex items-center gap-2"
+                    style={{
+                      backgroundColor: "rgba(220, 38, 38, 0.14)",
+                      borderColor: "rgba(248, 113, 113, 0.35)",
+                      color: "#FCA5A5",
+                    }}
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
+                {/* STEP 1: Institution Identity */}
+                {step === 1 && (
+                  <div className="space-y-3.5">
+                    <div>
+                      <label htmlFor="schoolName" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                        Full school name
+                      </label>
+                      <input
+                        id="schoolName"
+                        type="text"
+                        name="schoolName"
+                        value={formData.schoolName}
+                        onChange={handleChange}
+                        placeholder="e.g. Delhi Public School, R.K. Puram"
+                        className={darkInputClass}
+                        style={darkInputStyle}
+                        onFocus={handleFocus}
+                        onBlur={handleBlur}
+                        required
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label htmlFor="udiseNumber" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                          11-digit UDISE code
+                        </label>
+                        <input
+                          id="udiseNumber"
+                          type="text"
+                          name="udiseNumber"
+                          value={formData.udiseNumber}
+                          onChange={handleChange}
+                          placeholder="07070108201"
+                          className={`${darkInputClass} font-mono`}
+                          style={darkInputStyle}
+                          onFocus={handleFocus}
+                          onBlur={handleBlur}
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="board" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                          Board affiliation
+                        </label>
+                        <div className="relative">
+                          <select
+                            id="board"
+                            name="board"
+                            value={formData.board}
+                            onChange={handleChange}
+                            className={`${darkInputClass} appearance-none pr-9 cursor-pointer`}
+                            style={darkInputStyle}
+                            onFocus={handleFocus}
+                            onBlur={handleBlur}
+                          >
+                            <option value="CBSE" style={{ backgroundColor: "#121B2F", color: "#F8FAFC" }}>CBSE (Central Board)</option>
+                            <option value="ICSE" style={{ backgroundColor: "#121B2F", color: "#F8FAFC" }}>ICSE / ISC</option>
+                            <option value="State Board" style={{ backgroundColor: "#121B2F", color: "#F8FAFC" }}>State Secondary Board</option>
+                            <option value="IB" style={{ backgroundColor: "#121B2F", color: "#F8FAFC" }}>International Baccalaureate</option>
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-[#94A3B8] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="sm:col-span-2">
+                        <label htmlFor="address" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                          Campus address
+                        </label>
+                        <input
+                          id="address"
+                          type="text"
+                          name="address"
+                          value={formData.address}
+                          onChange={handleChange}
+                          placeholder="Sector 12, R.K. Puram, New Delhi"
+                          className={darkInputClass}
+                          style={darkInputStyle}
+                          onFocus={handleFocus}
+                          onBlur={handleBlur}
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="pinCode" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                          Postal PIN
+                        </label>
+                        <input
+                          id="pinCode"
+                          type="text"
+                          name="pinCode"
+                          value={formData.pinCode}
+                          onChange={handleChange}
+                          placeholder="110022"
+                          className={`${darkInputClass} font-mono`}
+                          style={darkInputStyle}
+                          onFocus={handleFocus}
+                          onBlur={handleBlur}
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* STEP 2: Principal & Official Contacts */}
+                {step === 2 && (
+                  <div className="space-y-3.5">
+                    <div>
+                      <label htmlFor="principalName" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                        Head of institution / Principal name
+                      </label>
+                      <input
+                        id="principalName"
+                        type="text"
+                        name="principalName"
+                        value={formData.principalName}
+                        onChange={handleChange}
+                        placeholder="Dr. Sunita Rao"
+                        className={darkInputClass}
+                        style={darkInputStyle}
+                        onFocus={handleFocus}
+                        onBlur={handleBlur}
+                        required
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label htmlFor="email" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                          Official institutional email
+                        </label>
+                        <input
+                          id="email"
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="principal@school.edu.in"
+                          className={darkInputClass}
+                          style={darkInputStyle}
+                          onFocus={handleFocus}
+                          onBlur={handleBlur}
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="phone" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                          Direct mobile / WhatsApp
+                        </label>
+                        <input
+                          id="phone"
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          placeholder="+91 98104 77210"
+                          className={darkInputClass}
+                          style={darkInputStyle}
+                          onFocus={handleFocus}
+                          onBlur={handleBlur}
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="password" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
+                        Create login password (min 8 chars)
+                      </label>
+                      <div className="relative">
+                        <input
+                          id="password"
+                          type={showPassword ? "text" : "password"}
+                          name="password"
+                          minLength={8}
+                          value={formData.password}
+                          onChange={handleChange}
+                          placeholder="Minimum 8 characters"
+                          className={`${darkInputClass} pr-11`}
+                          style={darkInputStyle}
+                          onFocus={handleFocus}
+                          onBlur={handleBlur}
+                          required
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
+                        >
+                          {showPassword ? (
+                            <EyeOff className="w-4 h-4" strokeWidth={1.75} />
+                          ) : (
+                            <Eye className="w-4 h-4" strokeWidth={1.75} />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    <p className="text-[12px] text-[#94A3B8] leading-snug">
+                      <span className="text-[#E2E8F0] font-medium">Two-Factor Authentication:</span>{" "}
+                      Official credentials and sign-off OTP tokens will be sent to this email and phone.
+                    </p>
+                  </div>
+                )}
+
+                {/* STEP 3: Affiliation & Identity Documents */}
+                {step === 3 && (
+                  <div className="space-y-3">
+                    <label
+                      className="block rounded-2xl border border-dashed p-3.5 transition-colors cursor-pointer"
+                      style={{ backgroundColor: "#121B2F", borderColor: "#2C3B5B" }}
+                    >
+                      <input
+                        type="file"
+                        accept=".pdf"
+                        onChange={handleFileChange(setAffiliationFileName)}
+                        className="sr-only"
+                      />
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-[#1A2640] border border-[#2C3B5B] flex items-center justify-center shrink-0">
+                          <UploadCloud className="w-4 h-4 text-[#93C5FD]" strokeWidth={1.75} />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[13px] font-medium text-[#F8FAFC]">
+                            Upload Board Affiliation Certificate (PDF)
+                          </div>
+                          <p className="text-[11.5px] text-[#94A3B8] mt-0.5">
+                            Official recognition order showing school name and affiliation number
+                          </p>
+                          <div className="mt-1.5 inline-flex items-center text-[11px] font-medium text-[#86EFAC] bg-[#142D24] border border-[#244E3D] px-2.5 py-0.5 rounded-full">
+                            {affiliationFileName}
+                          </div>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label
+                      className="block rounded-2xl border border-dashed p-3.5 transition-colors cursor-pointer"
+                      style={{ backgroundColor: "#121B2F", borderColor: "#2C3B5B" }}
+                    >
+                      <input
+                        type="file"
+                        accept="image/png,image/svg+xml"
+                        onChange={handleFileChange(setCrestFileName)}
+                        className="sr-only"
+                      />
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-[#1A2640] border border-[#2C3B5B] flex items-center justify-center shrink-0">
+                          <FileText className="w-4 h-4 text-[#FCD34D]" strokeWidth={1.75} />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[13px] font-medium text-[#F8FAFC]">
+                            Upload School Crest / Emblem Vector (PNG/SVG)
+                          </div>
+                          <p className="text-[11.5px] text-[#94A3B8] mt-0.5">
+                            High-resolution logo for ID card printing (min 300 DPI)
+                          </p>
+                          <div className="mt-1.5 inline-flex items-center text-[11px] font-medium text-[#86EFAC] bg-[#142D24] border border-[#244E3D] px-2.5 py-0.5 rounded-full">
+                            {crestFileName}
+                          </div>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                )}
+
+                {/* Navigation Actions — Exact /signin pill button aesthetic */}
+                <div className="pt-1.5 flex items-center justify-between gap-3">
+                  {step > 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setErrorMsg("");
+                        setStep(step - 1);
+                      }}
+                      className="h-[48px] px-5 rounded-full border border-[#23304C] bg-[#121B2F] hover:bg-[#192540] text-[14px] font-medium text-[#E2E8F0] inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+                    >
+                      <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
+                      <span>Back</span>
+                    </button>
+                  ) : null}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`h-[48px] px-6 rounded-full text-[14px] font-medium transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer bg-[#F8FAFC] hover:bg-[#FFFFFF] active:bg-[#E2E8F0] text-[#0B1222] ${
+                      step > 1 ? "flex-1" : "w-full"
+                    }`}
+                  >
+                    <span>
+                      {step === 3
+                        ? isSubmitting
+                          ? "Submitting..."
+                          : "Submit for verification"
+                        : "Continue"}
+                    </span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+                  </button>
+                </div>
+              </form>
+
+              {/* Bottom Link & Copyright — Matches /signin bottom section */}
+              <div className="mt-5 text-center space-y-2.5">
+                <p className="text-[13px] text-[#94A3B8]">
+                  Already registered?{" "}
+                  <Link
+                    href="/signin"
+                    className="text-[#F8FAFC] font-medium underline underline-offset-4 decoration-white/35 hover:decoration-white transition-colors"
+                  >
+                    Sign in to your workspace
+                  </Link>
+                </p>
+                <p className="text-[12px] text-[#64748B]">© 2026 ID Cardo</p>
               </div>
             </div>
+          ) : (
+            /* Confirmation Success Screen */
+            <div className="mt-6 space-y-5">
+              <div className="w-11 h-11 rounded-2xl bg-[#142D24] border border-[#244E3D] text-[#86EFAC] flex items-center justify-center">
+                <CheckCircle2 className="w-5 h-5" strokeWidth={1.75} />
+              </div>
 
-            <p className="text-xs text-[#7A6A58] max-w-md mx-auto">
-              Our headquarters operations team will cross-verify your UDISE documents against national registries within 24 hours. Once verified, access credentials will be activated.
-            </p>
+              <div>
+                <h1 className="font-['Boska',Georgia,serif] font-normal text-[27px] sm:text-[34px] xl:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#F8FAFC] whitespace-nowrap">
+                  Registration submitted
+                </h1>
+                <p className="mt-2.5 text-[14px] text-[#94A3B8]">
+                  Application Ref:{" "}
+                  <span className="font-mono font-medium text-[#F8FAFC]">APP-2026-BBPS08</span>
+                </p>
+              </div>
 
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/school/onboarding"
-                className="px-4 py-2 text-xs font-semibold text-[#FBF8F3] bg-[#8A5A2B] hover:bg-[#B5651D] rounded-xl shadow-sm"
+              <div
+                className="rounded-2xl border p-4 space-y-2 text-[13px]"
+                style={{ backgroundColor: "#121B2F", borderColor: "#23304C" }}
               >
-                Start School Guided Setup
-              </Link>
-              <Link
-                href="/admin/schools"
-                className="px-4 py-2 text-xs font-semibold text-[#FBF8F3] bg-[#B5651D] hover:bg-[#8A5A2B] rounded-xl shadow-sm"
-              >
-                Approve in Admin Queue
-              </Link>
-              <Link
-                href="/#signin"
-                className="px-4 py-2 text-xs font-medium text-[#2B2118] bg-[#FBF8F3] border border-[#D9CDB8] rounded-xl hover:bg-[#E9DFCF]"
-              >
-                Sign In with Created Password
-              </Link>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[#94A3B8]">Institution</span>
+                  <span className="font-medium text-[#F8FAFC] text-right">{formData.schoolName}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[#94A3B8]">UDISE Code</span>
+                  <span className="font-mono text-[#F8FAFC]">{formData.udiseNumber}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[#94A3B8]">Allocated Territory</span>
+                  <span className="font-medium text-[#86EFAC]">Central Delhi PIN 110060</span>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[#94A3B8]">Status</span>
+                  <span className="text-[12px] font-medium text-[#FCD34D] bg-[#2C2415] border border-[#4D3D1E] px-2.5 py-0.5 rounded-full">
+                    Queued in Admin Verification
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-[13.5px] leading-relaxed text-[#94A3B8]">
+                Our headquarters operations team will cross-verify your UDISE documents against national registries within 24 hours.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center gap-3">
+                <Link
+                  href="/school/onboarding"
+                  className="w-full sm:flex-1 h-[48px] px-5 rounded-full bg-[#F8FAFC] hover:bg-[#FFFFFF] text-[#0B1222] text-[13.5px] font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  <span>Start School Guided Setup</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/signin"
+                  className="w-full sm:w-auto h-[48px] px-5 rounded-full border border-[#23304C] bg-[#121B2F] hover:bg-[#192540] text-[13.5px] font-medium text-[#E2E8F0] inline-flex items-center justify-center transition-colors whitespace-nowrap"
+                >
+                  Sign In with Created Password
+                </Link>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </main>
 
-      {/* Footer */}
-      <footer className="py-4 text-center text-xs text-[#7A6A58] border-t border-[#D9CDB8]">
-        © 2026-27 ID Cardo Technologies Pvt Ltd • Institutional Enrollment Portal
-      </footer>
+      {/* Right Column — Exact same alignment, proportions & solid cream animation panel as /signin */}
+      <section
+        className="w-full lg:w-1/2 p-4 pt-2 sm:p-6 sm:pt-2 lg:p-5 xl:p-6 flex items-stretch"
+        aria-label="ID Cardo visual backdrop"
+      >
+        <SignInAnimation className="w-full h-[260px] sm:h-[340px] lg:h-full !border-white/10" />
+      </section>
     </div>
   );
 }

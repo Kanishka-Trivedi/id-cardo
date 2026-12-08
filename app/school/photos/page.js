@@ -21,7 +21,7 @@ import {
   RefreshCw,
   Sliders,
   ShieldCheck,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export default function PhotoQCPage() {
   const [photos, setPhotos] = useState([]);
@@ -80,7 +80,7 @@ export default function PhotoQCPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={handleBulkApprove}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-xs transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] rounded-lg hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs transition-colors"
             >
               <CheckCircle2 className="w-4 h-4" />
               Batch Approve Compliant Photos
@@ -89,7 +89,7 @@ export default function PhotoQCPage() {
         }
       >
         {toastMessage && (
-          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg flex items-center gap-2 text-xs">
+          <div className="mb-4 p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg flex items-center gap-2 text-xs">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{toastMessage}</span>
           </div>
@@ -97,51 +97,51 @@ export default function PhotoQCPage() {
 
         {/* STATS STRIP */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-          <div className="bg-white p-3.5 border border-slate-200 rounded-xl">
-            <div className="text-[11px] font-medium text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-3.5 border border-[var(--border-subtle)] rounded-xl">
+            <div className="text-[11px] font-medium text-[var(--text-muted)] uppercase">
               Pre-Press Approved
             </div>
             <div className="text-xl font-bold text-emerald-600 mt-0.5">
               {photos.filter((p) => p.qcStatus === "approved").length}
             </div>
-            <div className="text-[10px] text-slate-400">
+            <div className="text-[10px] text-[var(--text-muted)]">
               300 DPI CMYK ready
             </div>
           </div>
 
-          <div className="bg-white p-3.5 border border-slate-200 rounded-xl">
-            <div className="text-[11px] font-medium text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-3.5 border border-[var(--border-subtle)] rounded-xl">
+            <div className="text-[11px] font-medium text-[var(--text-muted)] uppercase">
               Crop / Framing Needed
             </div>
             <div className="text-xl font-bold text-amber-600 mt-0.5">
               {photos.filter((p) => p.qcStatus === "crop_needed").length}
             </div>
-            <div className="text-[10px] text-slate-400">Off-center / ratio</div>
+            <div className="text-[10px] text-[var(--text-muted)]">Off-center / ratio</div>
           </div>
 
-          <div className="bg-white p-3.5 border border-slate-200 rounded-xl">
-            <div className="text-[11px] font-medium text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-3.5 border border-[var(--border-subtle)] rounded-xl">
+            <div className="text-[11px] font-medium text-[var(--text-muted)] uppercase">
               Low-Res Flagged
             </div>
             <div className="text-xl font-bold text-red-600 mt-0.5">
               {photos.filter((p) => p.qcStatus === "flagged").length}
             </div>
-            <div className="text-[10px] text-slate-400">&lt; 150 DPI blur</div>
+            <div className="text-[10px] text-[var(--text-muted)]">&lt; 150 DPI blur</div>
           </div>
 
-          <div className="bg-white p-3.5 border border-slate-200 rounded-xl">
-            <div className="text-[11px] font-medium text-slate-500 uppercase">
+          <div className="bg-[var(--bg-card)] p-3.5 border border-[var(--border-subtle)] rounded-xl">
+            <div className="text-[11px] font-medium text-[var(--text-muted)] uppercase">
               Missing Photos
             </div>
-            <div className="text-xl font-bold text-slate-600 mt-0.5">
+            <div className="text-xl font-bold text-[var(--text-secondary)] mt-0.5">
               {photos.filter((p) => p.qcStatus === "missing").length}
             </div>
-            <div className="text-[10px] text-slate-400">SMS upload links sent</div>
+            <div className="text-[10px] text-[var(--text-muted)]">SMS upload links sent</div>
           </div>
         </div>
 
         {/* FILTER BAR */}
-        <div className="flex flex-wrap items-center gap-2 mb-4 bg-white p-2 border border-slate-200 rounded-lg">
+        <div className="inline-flex flex-wrap items-center gap-1 mb-4 bg-[var(--bg-secondary)] p-1 border border-[var(--border-subtle)] rounded-lg">
           {[
             { id: "all", label: "All Photos" },
             { id: "crop_needed", label: "Crop Needed" },
@@ -152,10 +152,10 @@ export default function PhotoQCPage() {
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+              className={`px-3 py-1.5 text-xs rounded-md transition-colors cursor-pointer ${
                 filter === tab.id
-                  ? "bg-blue-600 text-white"
-                  : "text-slate-600 hover:bg-slate-100"
+                  ? "bg-[var(--bg-card)] text-[var(--text-primary)] font-semibold shadow-2xs"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
               {tab.label}
@@ -174,23 +174,23 @@ export default function PhotoQCPage() {
             return (
               <div
                 key={item.id}
-                className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+                className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden shadow-2xs flex flex-col justify-between hover:shadow-2xs transition-shadow"
               >
                 <div className="p-3">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-slate-900 truncate">
+                    <span className="text-xs font-bold text-[var(--text-primary)] truncate">
                       {item.studentName}
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-[var(--text-muted)]">
                       {item.admissionNo}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-500 mb-3">
+                  <div className="text-[11px] text-[var(--text-muted)] mb-3">
                     {item.classGrade} - Section {item.section}
                   </div>
 
                   {/* PHOTO PREVIEW BOX */}
-                  <div className="relative aspect-3/4 bg-slate-100 rounded-lg overflow-hidden border border-slate-200 flex items-center justify-center">
+                  <div className="relative aspect-3/4 bg-[var(--bg-secondary)] rounded-lg overflow-hidden border border-[var(--border-subtle)] flex items-center justify-center">
                     {item.photoUrl ? (
                       <div className="relative w-full h-full">
                         <img
@@ -204,7 +204,7 @@ export default function PhotoQCPage() {
                     ) : (
                       <div className="text-center p-4">
                         <Camera className="w-8 h-8 text-slate-300 mx-auto mb-1" />
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-[var(--text-muted)]">
                           No Photo Uploaded
                         </span>
                       </div>
@@ -213,17 +213,17 @@ export default function PhotoQCPage() {
                     {/* STATUS BADGE OVERLAY */}
                     <div className="absolute top-2 right-2">
                       {isApproved && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-600 text-white shadow-xs">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-600 text-white shadow-2xs">
                           300 DPI OK
                         </span>
                       )}
                       {isCrop && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500 text-white shadow-xs">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500 text-white shadow-2xs">
                           Crop Needed
                         </span>
                       )}
                       {isFlagged && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-600 text-white shadow-xs">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-600 text-white shadow-2xs">
                           Low Res
                         </span>
                       )}
@@ -231,20 +231,20 @@ export default function PhotoQCPage() {
                   </div>
 
                   {/* ISSUE NOTE */}
-                  <div className="mt-3 text-[11px] text-slate-600 min-h-[32px] line-clamp-2">
+                  <div className="mt-3 text-[11px] text-[var(--text-secondary)] min-h-[32px] line-clamp-2">
                     {item.issue}
                   </div>
                 </div>
 
                 {/* CARD ACTIONS */}
-                <div className="p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="p-3 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
                   {item.photoUrl ? (
                     <>
                       <button
                         onClick={() => handleOpenCropper(item)}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-100"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-md hover:bg-[var(--bg-secondary)]"
                       >
-                        <Crop className="w-3.5 h-3.5 text-slate-500" />
+                        <Crop className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                         Adjust & Crop
                       </button>
                       {!isApproved && (
@@ -280,20 +280,20 @@ export default function PhotoQCPage() {
         {/* S-12 INTERACTIVE CROPPER MODAL */}
         {cropperModalOpen && selectedPhoto && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-            <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-              <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div className="bg-[var(--bg-card)] rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+              <div className="p-4 flex items-center justify-between bg-[var(--bg-workspace)]">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
                     Photo Pre-Press Adjustment Studio
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--text-muted)]">
                     {selectedPhoto.studentName} ({selectedPhoto.admissionNo}) •{" "}
                     {selectedPhoto.classGrade}
                   </p>
                 </div>
                 <button
                   onClick={() => setCropperModalOpen(false)}
-                  className="text-slate-400 hover:text-slate-600 text-lg leading-none p-1"
+                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] text-lg leading-none p-1"
                 >
                   ✕
                 </button>
@@ -318,7 +318,7 @@ export default function PhotoQCPage() {
                       Safe Print Zone 300 DPI
                     </div>
                   </div>
-                  <span className="text-[11px] text-slate-400 mt-2">
+                  <span className="text-[11px] text-[var(--text-muted)] mt-2">
                     Aspect Ratio: 3:4 (Passport Standard)
                   </span>
                 </div>
@@ -326,40 +326,40 @@ export default function PhotoQCPage() {
                 {/* CONTROLS */}
                 <div className="space-y-4 text-xs">
                   <div>
-                    <div className="flex justify-between font-medium text-slate-700 mb-1">
+                    <div className="flex justify-between font-medium text-[var(--text-secondary)] mb-1">
                       <span>Zoom / Scaling</span>
                       <span>{zoomLevel}%</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <ZoomOut className="w-4 h-4 text-slate-400" />
+                      <ZoomOut className="w-4 h-4 text-[var(--text-muted)]" />
                       <input
                         type="range"
                         min="80"
                         max="160"
                         value={zoomLevel}
                         onChange={(e) => setZoomLevel(Number(e.target.value))}
-                        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                        className="w-full h-1.5 bg-[var(--bg-secondary)] rounded-lg appearance-none cursor-pointer accent-blue-600"
                       />
-                      <ZoomIn className="w-4 h-4 text-slate-400" />
+                      <ZoomIn className="w-4 h-4 text-[var(--text-muted)]" />
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex justify-between font-medium text-slate-700 mb-1">
+                    <div className="flex justify-between font-medium text-[var(--text-secondary)] mb-1">
                       <span>Rotation</span>
                       <span>{rotation}°</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setRotation((prev) => (prev + 90) % 360)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-secondary)] hover:bg-[var(--bg-secondary)] rounded-md text-[var(--text-secondary)]"
                     >
                       <RotateCw className="w-3.5 h-3.5" />
                       Rotate 90° Clockwise
                     </button>
                   </div>
 
-                  <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-100 space-y-2">
+                  <div className="p-3 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)] space-y-2">
                     <label className="flex items-center justify-between cursor-pointer">
                       <span className="font-semibold text-blue-900 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-blue-600" />
@@ -369,7 +369,7 @@ export default function PhotoQCPage() {
                         type="checkbox"
                         checked={autoRemoveBg}
                         onChange={(e) => setAutoRemoveBg(e.target.checked)}
-                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-[var(--border-subtle)] text-blue-600 focus:ring-[#2563EB]/25"
                       />
                     </label>
                     <p className="text-[10px] text-blue-700">
@@ -378,8 +378,8 @@ export default function PhotoQCPage() {
                     </p>
                   </div>
 
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-600 space-y-1">
-                    <div className="font-semibold text-slate-800 flex items-center gap-1">
+                  <div className="p-3 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] space-y-1">
+                    <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                       Quality Check Verification
                     </div>
@@ -393,18 +393,18 @@ export default function PhotoQCPage() {
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+              <div className="p-4 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setCropperModalOpen(false)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-xs hover:bg-slate-100"
+                  className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg text-xs hover:bg-[var(--bg-secondary)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={() => handleApprovePhoto(selectedPhoto.id)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 shadow-xs"
+                  className="px-4 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs"
                 >
                   Apply Crop & Approve for Print
                 </button>
