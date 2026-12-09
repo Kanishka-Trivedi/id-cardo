@@ -485,7 +485,24 @@ export function WorkflowProvider({ children }) {
         const match =
           list.find((s) => s.email?.toLowerCase() === targetEmail) ||
           (acc?.schoolName ? list.find((s) => s.name === acc.schoolName) : null);
-        if (!match) return prev;
+
+        if (!match) {
+          const builtInDemoEmails = [
+            "principal@dpsrkp.edu.in",
+            "principal@dpsrkp.net",
+            "m.krishnan@dpsrkp.edu.in",
+          ];
+          if (builtInDemoEmails.includes(targetEmail)) {
+            const baseExisting = buildScenarioState("existing_school");
+            return {
+              ...baseExisting,
+              registeredAccounts: prev.registeredAccounts || [],
+              registeredSchools: prev.registeredSchools || [],
+              registeredSchoolRecord: null,
+            };
+          }
+          return prev;
+        }
 
         const isVerified = match.verificationStatus === "verified";
         const hasReseller = Boolean(match.assignedResellerId);

@@ -36,7 +36,7 @@ export default function SignInPage() {
       return;
     }
 
-    if (result.user?.role === "school" && result.user?.email) {
+    if ((result.user?.role === "school" || result.user?.schoolId === "SCH-000101") && result.user?.email) {
       activateSchoolByEmail(result.user.email);
     }
 
