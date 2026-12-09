@@ -113,8 +113,17 @@ export default function NotificationDropdown() {
         setIsOpen(false);
       }
     }
+    function handleEscape(e) {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const unreadCount = notifications.filter((n) => n.unread).length;
@@ -140,7 +149,7 @@ export default function NotificationDropdown() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-[var(--bg-card)] rounded-2xl shadow-lg border border-[var(--border-subtle)] overflow-hidden z-50">
+        <div className="absolute right-0 mt-2 w-80 bg-[var(--bg-card)] rounded-2xl shadow-lg border border-[var(--border-subtle)] overflow-hidden z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150">
           <div className="px-4 py-2.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
             <span className="text-xs font-semibold text-[var(--text-primary)]">
               Notifications{unreadCount > 0 ? ` (${unreadCount})` : ""}

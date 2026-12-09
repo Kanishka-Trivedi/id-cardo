@@ -155,7 +155,7 @@ export default function ResellerQuotesPage() {
                     <tr key={q.id} className="hover:bg-[var(--bg-workspace)] transition-colors">
                       <td className="py-3 px-4">
                         <div className="font-semibold text-[var(--text-primary)]">{q.title}</div>
-                        <div className="font-mono text-[10px] text-[var(--text-muted)]">Ref: {q.id} • Issued: {q.sentAt}</div>
+                        <div className="tabular-nums text-[10px] text-[var(--text-muted)]">Ref: {q.id} • Issued: {q.sentAt}</div>
                       </td>
                       <td className="py-3 px-4">
                         <div className="text-[var(--text-primary)] font-medium">{q.schoolName}</div>
@@ -203,8 +203,8 @@ export default function ResellerQuotesPage() {
 
         {/* Modal: Create New Quote */}
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-[var(--bg-card)] rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 animate-in fade-in duration-150">
+            <div className="bg-[var(--bg-card)] rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4 max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center gap-2">
                   <Receipt className="w-4 h-4 text-amber-600" />
@@ -288,7 +288,7 @@ export default function ResellerQuotesPage() {
                             type="number"
                             value={item.unitPrice}
                             onChange={(e) => handleUpdateLineItem(idx, "unitPrice", e.target.value)}
-                            className="w-full bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded p-1.5 text-xs text-right font-mono"
+                            className="w-full bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded p-1.5 text-xs text-right tabular-nums"
                             placeholder="Unit ₹"
                             required
                           />
@@ -311,15 +311,15 @@ export default function ResellerQuotesPage() {
                 <div className="p-3 bg-[var(--bg-workspace)] rounded-xl space-y-1.5 border border-[var(--border-subtle)] text-xs">
                   <div className="flex justify-between text-[var(--text-secondary)]">
                     <span>Subtotal ({newQuoteQuantity} sets):</span>
-                    <span className="font-mono font-semibold text-[var(--text-primary)]">₹{subtotal.toLocaleString("en-IN")}</span>
+                    <span className="tabular-nums font-semibold text-[var(--text-primary)]">₹{subtotal.toLocaleString("en-IN")}</span>
                   </div>
                   <div className="flex justify-between text-[var(--text-secondary)]">
                     <span>Goods & Services Tax (GST 18%):</span>
-                    <span className="font-mono text-[var(--text-secondary)]">₹{gstAmount.toLocaleString("en-IN")}</span>
+                    <span className="tabular-nums text-[var(--text-secondary)]">₹{gstAmount.toLocaleString("en-IN")}</span>
                   </div>
                   <div className="flex justify-between text-[var(--text-primary)] font-bold pt-1 border-t border-[var(--border-subtle)] text-sm">
                     <span>Total Proposal Value:</span>
-                    <span className="font-mono text-amber-700">₹{grandTotal.toLocaleString("en-IN")}</span>
+                    <span className="tabular-nums text-amber-700">₹{grandTotal.toLocaleString("en-IN")}</span>
                   </div>
                 </div>
 

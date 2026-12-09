@@ -162,7 +162,7 @@ export default function AddStudentPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, rollNo: e.target.value })
                   }
-                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg font-mono focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg tabular-nums focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                 />
               </div>
 
@@ -224,7 +224,7 @@ export default function AddStudentPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, bloodGroup: e.target.value })
                   }
-                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)] font-mono"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)] tabular-nums"
                 >
                   <option value="">-- Select Blood Group --</option>
                   <option value="A+">A+</option>
@@ -253,7 +253,7 @@ export default function AddStudentPage() {
                       emergencyContact: e.target.value,
                     })
                   }
-                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg font-mono focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg tabular-nums focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                 />
               </div>
 

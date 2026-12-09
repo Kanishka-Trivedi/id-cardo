@@ -273,7 +273,7 @@ export default function SchoolStudentsPage() {
                           <div className="font-bold text-[var(--text-primary)] text-xs sm:text-sm group-hover:text-[var(--text-primary)] transition-colors">
                             {stu.name}
                           </div>
-                          <div className="text-[11px] font-mono text-blue-700 font-semibold mt-0.5">
+                          <div className="text-[11px] tabular-nums text-blue-700 font-semibold mt-0.5">
                             {stu.admissionNo}
                           </div>
                         </div>
@@ -354,7 +354,7 @@ export default function SchoolStudentsPage() {
       {/* Student Detail Dossier Drawer */}
       {isDrawerOpen && selectedStudent && (
         <div
-          className="fixed inset-0 z-50 overflow-hidden bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 overflow-hidden bg-black/45 animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
         >
@@ -362,7 +362,7 @@ export default function SchoolStudentsPage() {
             <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] flex flex-col animate-in slide-in-from-right duration-200">
               <div className="px-6 py-5 bg-slate-900 text-white shrink-0 flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="font-mono text-xs font-bold text-blue-300 bg-blue-950/80 px-2 py-0.5 rounded border border-blue-700/80">
+                  <span className="tabular-nums text-xs font-bold text-blue-300 bg-blue-950/80 px-2 py-0.5 rounded border border-blue-700/80">
                     {selectedStudent.admissionNo}
                   </span>
                   <h2 className="text-lg font-bold text-white tracking-tight">{selectedStudent.name}</h2>
@@ -438,11 +438,11 @@ export default function SchoolStudentsPage() {
       {/* Add Student Modal */}
       {isAddModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4">
+          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">Enroll New Student</h3>

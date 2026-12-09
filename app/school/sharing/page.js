@@ -128,7 +128,7 @@ export default function DataSharingPage() {
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div>
-                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                      <span className="tabular-nums text-[11px] text-[var(--text-muted)]">
                         {group.id}
                       </span>
                       <h3 className="text-sm font-semibold text-[var(--text-primary)] mt-0.5">
@@ -220,8 +220,8 @@ export default function DataSharingPage() {
 
         {/* CREATE SHARING GRANT MODAL */}
         {showCreateModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl max-w-lg w-full p-6 animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
+            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] max-w-lg w-full p-6 animate-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between pb-3 mb-4">
                 <h3 className="text-base font-bold text-[var(--text-primary)]">
                   Create Time-Bound Data Sharing Grant
@@ -320,8 +320,8 @@ export default function DataSharingPage() {
 
         {/* TOKEN ACCESS AUDIT DRAWER */}
         {showAuditDrawer && selectedGroup && (
-          <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs">
-            <div className="bg-[var(--bg-card)] w-full max-w-md h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200">
+          <div className="fixed inset-0 z-50 flex justify-end bg-black/45 animate-in fade-in duration-150">
+            <div className="bg-[var(--bg-card)] w-full max-w-md h-full shadow-2xl border-l border-[var(--border-subtle)] p-6 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200">
               <div>
                 <div className="flex items-center justify-between pb-3 mb-4">
                   <div>

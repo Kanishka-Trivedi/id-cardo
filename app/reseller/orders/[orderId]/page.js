@@ -122,7 +122,7 @@ function OrderDetailContent() {
           <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs space-y-1">
             <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">Logistics Courier</div>
             <div className="text-xs font-bold text-[var(--text-primary)]">{order.carrier}</div>
-            <div className="font-mono text-[11px] text-[var(--text-secondary)]">AWB: {order.trackingAwb}</div>
+            <div className="tabular-nums text-[11px] text-[var(--text-secondary)]">AWB: {order.trackingAwb}</div>
           </div>
 
           <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs space-y-1">
@@ -148,7 +148,7 @@ function OrderDetailContent() {
               Validated by Plant RIP Engine
             </span>
           </div>
-          <div className="font-mono text-xs text-amber-300 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 break-all select-all">
+          <div className="tabular-nums text-xs text-amber-300 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 break-all select-all">
             {order.fileIntegrityHash}
           </div>
         </div>

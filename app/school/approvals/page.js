@@ -237,7 +237,7 @@ export default function TeacherApprovalsPage() {
                         <span className="text-base font-bold text-[var(--text-primary)]">
                           {batch.classGrade} - Section {batch.section}
                         </span>
-                        <span className="font-mono text-xs px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
+                        <span className="tabular-nums text-xs px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                           {batch.id}
                         </span>
                         {isApproved ? (
@@ -337,8 +337,8 @@ export default function TeacherApprovalsPage() {
 
         {/* RETURN REVISION MODAL */}
         {showRejectModal && selectedBatch && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl max-w-md w-full p-6 animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
+            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] max-w-md w-full p-6 animate-in zoom-in-95 duration-200">
               <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">
                 Return Cohort to Class Teacher
               </h3>

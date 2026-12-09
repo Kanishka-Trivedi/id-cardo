@@ -115,7 +115,7 @@ export default function IncompleteRecordsPage() {
                     <span className="font-bold text-sm text-[var(--text-primary)]">
                       {student.name}
                     </span>
-                    <span className="font-mono text-[11px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
+                    <span className="tabular-nums text-[11px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                       Roll {student.rollNo} • {student.admissionNo}
                     </span>
                     <span className="text-[11px] text-[var(--text-muted)]">

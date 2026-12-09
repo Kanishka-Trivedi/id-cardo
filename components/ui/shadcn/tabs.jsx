@@ -38,7 +38,7 @@ export function TabsContent({ className, ...props }) {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("mt-3 outline-none", className)}
+      className={cn("mt-3 outline-none animate-in fade-in duration-150", className)}
       {...props}
     />
   );
@@ -61,7 +61,7 @@ export function AccordionTrigger({ className, children, ...props }) {
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "flex flex-1 items-center justify-between py-3 text-xs sm:text-sm font-semibold text-[var(--text-primary)] text-left transition-all hover:text-[var(--text-primary)] cursor-pointer [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 items-center justify-between py-3 text-xs sm:text-sm font-semibold text-[var(--text-primary)] text-left transition-colors hover:text-[var(--text-primary)] cursor-pointer [&[data-state=open]>svg]:rotate-180",
           className
         )}
         {...props}

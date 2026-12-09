@@ -32,6 +32,7 @@ export default function ConfirmDialog({
   useEffect(() => {
     if (isOpen) {
       previousActiveElementRef.current = document.activeElement;
+      const prevOverflow = document.body.style.overflow;
       // Focus cancel button on open
       const timer = setTimeout(() => {
         cancelBtnRef.current?.focus();
@@ -39,7 +40,7 @@ export default function ConfirmDialog({
       document.body.style.overflow = "hidden";
       return () => {
         clearTimeout(timer);
-        document.body.style.overflow = "unset";
+        document.body.style.overflow = prevOverflow;
         if (previousActiveElementRef.current && typeof previousActiveElementRef.current.focus === "function") {
           previousActiveElementRef.current.focus();
         }
@@ -111,7 +112,7 @@ export default function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 animate-in fade-in duration-150"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="dialog-title"

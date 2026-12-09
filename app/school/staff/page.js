@@ -345,7 +345,7 @@ export default function SchoolStaffPage() {
                   Track invitation lifecycle, copy private activation links, resend, or revoke access for {activeSchool.name}.
                 </Card.Description>
               </div>
-              <span className="font-mono text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] px-2.5 py-1 rounded">
+              <span className="tabular-nums text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] px-2.5 py-1 rounded">
                 {invitations.length} Invitation{invitations.length === 1 ? "" : "s"}
               </span>
             </div>
@@ -394,7 +394,7 @@ export default function SchoolStaffPage() {
                         </div>
 
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-muted)]">
-                          <span className="font-mono text-[var(--text-primary)]">{inv.phone}</span>
+                          <span className="tabular-nums text-[var(--text-primary)]">{inv.phone}</span>
                           {inv.email && <span>{inv.email}</span>}
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3" />
@@ -503,7 +503,7 @@ export default function SchoolStaffPage() {
                 <Card.Title>Authorized Faculty Directory</Card.Title>
                 <Card.Description>Staff members permitted to collect student data and capture photos.</Card.Description>
               </div>
-              <span className="font-mono text-xs font-semibold text-[var(--text-muted)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] px-2 py-1 rounded">
+              <span className="tabular-nums text-xs font-semibold text-[var(--text-muted)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] px-2 py-1 rounded">
                 {staff.length} Staff Record{staff.length === 1 ? "" : "s"}
               </span>
             </div>
@@ -527,7 +527,7 @@ export default function SchoolStaffPage() {
                     <tr key={stf.id} className="hover:bg-[var(--bg-hover)] transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="font-bold text-[var(--text-primary)] text-xs sm:text-sm">{stf.name}</div>
-                        <div className="text-[11px] font-mono text-[var(--text-muted)] mt-0.5 flex items-center gap-1.5">
+                        <div className="text-[11px] tabular-nums text-[var(--text-muted)] mt-0.5 flex items-center gap-1.5">
                           <span className="font-semibold text-[var(--text-primary)] bg-[var(--bg-secondary)] px-1.5 py-0.2 rounded border border-[var(--border-subtle)]">
                             {stf.id}
                           </span>
@@ -567,11 +567,11 @@ export default function SchoolStaffPage() {
       {/* Invite Teacher via WhatsApp Modal */}
       {isInviteModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] text-[var(--text-primary)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+          <div className="w-full max-w-lg bg-[var(--bg-card)] text-[var(--text-primary)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 my-auto max-h-[92vh] overflow-y-auto animate-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">Invite Teacher via WhatsApp</h3>
@@ -625,7 +625,7 @@ export default function SchoolStaffPage() {
                     placeholder="+91 98110 22334"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm font-mono text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm tabular-nums text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                   />
                 </div>
               </div>

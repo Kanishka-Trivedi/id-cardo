@@ -389,25 +389,25 @@ function TeacherStudentsContent() {
                     <tbody className="divide-y divide-[var(--border-subtle)]">
                       {students.map((student) => (
                         <tr key={student.id} className="hover:bg-[var(--bg-hover)] transition-colors">
-                          <td className="py-3 px-4 font-mono tabular-nums font-medium text-[var(--text-muted)]">
+                          <td className="py-3 px-4 tabular-nums font-medium text-[var(--text-muted)]">
                             {student.rollNo}
                           </td>
                           <td className="py-3 px-3 font-semibold text-[var(--text-primary)]">
                             {student.name}
                           </td>
-                          <td className="py-3 px-3 font-mono text-[var(--text-muted)]">
+                          <td className="py-3 px-3 tabular-nums text-[var(--text-muted)]">
                             {student.admissionNo}
                           </td>
                           <td className="py-3 px-3">
                             {student.bloodGroup ? (
-                              <span className="font-mono text-[var(--text-primary)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] px-1.5 py-0.5 rounded text-[11px]">
+                              <span className="tabular-nums text-[var(--text-primary)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] px-1.5 py-0.5 rounded text-[11px]">
                                 {student.bloodGroup}
                               </span>
                             ) : (
                               <span className="text-red-700 dark:text-red-400 text-[11px]">Missing</span>
                             )}
                           </td>
-                          <td className="py-3 px-3 font-mono text-[var(--text-secondary)]">
+                          <td className="py-3 px-3 tabular-nums text-[var(--text-secondary)]">
                             {student.emergencyContact}
                           </td>
                           <td className="py-3 px-3">

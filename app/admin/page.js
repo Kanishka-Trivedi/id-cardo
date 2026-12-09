@@ -694,7 +694,7 @@ export default function AdminOverviewDashboardPage() {
                     </div>
                     <div className="h-1.5 w-full bg-[var(--bg-secondary)] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-emerald-600 rounded-full transition-all"
+                        className="h-full bg-emerald-600 rounded-full transition-[width] duration-300 ease-[var(--ease-standard)]"
                         style={{ width: `${activeGov.slaPercent}%` }}
                       />
                     </div>
@@ -866,11 +866,11 @@ export default function AdminOverviewDashboardPage() {
       {/* Unassigned Schools Fallback Modal */}
       {isUnassignedModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-xl bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] overflow-hidden">
+          <div className="w-full max-w-xl bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
               <h3 className="font-semibold text-sm text-[var(--text-primary)]">
                 Unassigned School Fallback Queue

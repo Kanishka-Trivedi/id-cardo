@@ -102,7 +102,7 @@ export default function TeacherDraftsPage() {
                       <td className="px-5 py-3.5 font-medium text-[var(--text-primary)]">
                         {draft.name}
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-[var(--text-secondary)]">
+                      <td className="px-4 py-3.5 tabular-nums text-[var(--text-secondary)]">
                         {draft.admissionNo} · Roll {draft.rollNo}
                       </td>
                       <td className="px-4 py-3.5 text-[var(--text-muted)]">

@@ -72,7 +72,7 @@ export default function ResellerSharedGroupsPage() {
                     <span className="text-base font-bold text-[var(--text-primary)]">
                       {group.name}
                     </span>
-                    <span className="font-mono text-xs px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
+                    <span className="tabular-nums text-xs px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                       {group.id}
                     </span>
                     <StatusChip status="active" label="Grant Token Active" />

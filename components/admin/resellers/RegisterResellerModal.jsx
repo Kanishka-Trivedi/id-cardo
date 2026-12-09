@@ -137,7 +137,7 @@ export default function RegisterResellerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
       role="dialog"
       aria-modal="true"
     >
@@ -153,7 +153,7 @@ export default function RegisterResellerModal({
                 Register New Reseller Partner
               </h3>
               <p className="text-[11px] text-[var(--text-muted)]">
-                Permanent ID will be permanently assigned: <span className="font-mono text-neutral-300 font-bold">{nextId}</span>
+                Permanent ID will be permanently assigned: <span className="tabular-nums text-neutral-300 font-semibold">{nextId}</span>
               </p>
             </div>
           </div>
@@ -324,7 +324,7 @@ export default function RegisterResellerModal({
                   value={formData.gstin}
                   onChange={(e) => handleChange("gstin", e.target.value)}
                   maxLength={15}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 uppercase ${
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] tabular-nums text-xs sm:text-sm focus:outline-none focus:ring-2 uppercase ${
                     errors.gstin ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
@@ -342,7 +342,7 @@ export default function RegisterResellerModal({
                   value={formData.pan}
                   onChange={(e) => handleChange("pan", e.target.value)}
                   maxLength={10}
-                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 uppercase ${
+                  className={`w-full px-3 py-2 rounded-lg border bg-[var(--bg-workspace)] tabular-nums text-xs sm:text-sm focus:outline-none focus:ring-2 uppercase ${
                     errors.pan ? "border-rose-300 focus:ring-rose-500 bg-rose-50/30" : "border-[var(--border-subtle)] focus:ring-[#2563EB]/25"
                   }`}
                 />
@@ -359,7 +359,7 @@ export default function RegisterResellerModal({
                   placeholder="e.g. 122001, 122002, 122003"
                   value={formData.pinsInput}
                   onChange={(e) => handleChange("pinsInput", e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] tabular-nums text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
                 <p className="text-[11px] text-[var(--text-muted)]">
                   Exact PINs assigned to this partner. Deterministic engine maps institutions to this reseller upon school signup.
@@ -371,7 +371,7 @@ export default function RegisterResellerModal({
           {/* Action Footer */}
           <div className="px-6 py-4 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)] flex items-center justify-between">
             <span className="text-xs text-[var(--text-muted)]">
-              Assigned ID: <strong className="font-mono text-[var(--text-primary)]">{nextId}</strong>
+              Assigned ID: <strong className="tabular-nums font-semibold text-[var(--text-primary)]">{nextId}</strong>
             </span>
 
             <div className="flex items-center gap-2">

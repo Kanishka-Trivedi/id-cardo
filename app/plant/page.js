@@ -117,7 +117,7 @@ export default function PlantDashboardPage() {
             </button>
             <Link
               href="/plant/dispatch"
-              className="h-8 px-3 inline-flex items-center text-xs font-medium text-white bg-[#18181B] dark:bg-[#2C303A] hover:bg-[#3d3025] rounded-lg transition-colors"
+              className="h-8 px-3 inline-flex items-center text-xs font-medium text-white bg-[#18181B] dark:bg-[#2C303A] hover:bg-[#27272A] dark:hover:bg-[#343946] rounded-lg transition-colors"
             >
               Dispatch Manifest
             </Link>
@@ -164,7 +164,7 @@ export default function PlantDashboardPage() {
                     onClick={() => setStageTab(tab.key)}
                     className={`pb-0.5 border-b-2 transition-colors cursor-pointer ${
                       stageTab === tab.key
-                        ? "border-emerald-300 dark:border-emerald-500/40 text-[var(--text-primary)] font-semibold"
+                        ? "border-[#18181B] dark:border-[#F4F4F5] text-[var(--text-primary)] font-semibold"
                         : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -180,7 +180,7 @@ export default function PlantDashboardPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search order or school..."
-                  className="w-full lg:w-52 pl-8 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-emerald-300 dark:border-emerald-500/40"
+                  className="w-full lg:w-52 pl-8 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#9CA3AF]"
                 />
               </div>
             </div>

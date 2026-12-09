@@ -113,7 +113,7 @@ export default function SchoolProfilePage() {
                       type="text"
                       disabled
                       defaultValue={profile.udise}
-                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-mono text-xs sm:text-sm text-[var(--text-muted)] cursor-not-allowed"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] tabular-nums text-xs sm:text-sm text-[var(--text-muted)] cursor-not-allowed"
                     />
                     <p className="text-[10px] text-[var(--text-muted)]">Locked to ID Cardo headquarters verification</p>
                   </div>
@@ -123,7 +123,7 @@ export default function SchoolProfilePage() {
                     <input
                       type="text"
                       defaultValue={profile.affiliationNo}
-                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm font-mono"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm tabular-nums"
                     />
                   </div>
 
@@ -133,7 +133,7 @@ export default function SchoolProfilePage() {
                       type="text"
                       disabled
                       defaultValue={profile.pincode}
-                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-mono text-xs sm:text-sm text-[var(--text-muted)] cursor-not-allowed"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] tabular-nums text-xs sm:text-sm text-[var(--text-muted)] cursor-not-allowed"
                     />
                     <p className="text-[10px] text-[var(--text-muted)]">Determines exclusive reseller allocation (110022)</p>
                   </div>
@@ -192,7 +192,7 @@ export default function SchoolProfilePage() {
                     </div>
 
                     <div className="text-right">
-                      <div className="font-mono font-bold text-[var(--text-primary)] text-xs sm:text-sm">
+                      <div className="tabular-nums font-bold text-[var(--text-primary)] text-xs sm:text-sm">
                         {ay.enrolledCount.toLocaleString()} Students Enrolled
                       </div>
                       <div className="text-[10px] text-[var(--text-muted)] capitalize">Status: {ay.status}</div>

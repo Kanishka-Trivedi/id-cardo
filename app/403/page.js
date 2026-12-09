@@ -12,7 +12,7 @@ export default function ForbiddenPage() {
           <div className="w-8 h-8 rounded-lg bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white font-bold flex items-center justify-center text-sm">
             IC
           </div>
-          <span className="font-extrabold text-[var(--text-primary)] text-base">ID Cardo</span>
+          <span className="font-semibold text-[var(--text-primary)] text-base tracking-tight">ID Cardo</span>
         </Link>
         <Link href="/signin" className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center gap-1">
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -20,16 +20,16 @@ export default function ForbiddenPage() {
         </Link>
       </header>
 
-      <main className="max-w-md mx-auto w-full py-12 text-center space-y-6 bg-[var(--bg-card)] p-8 rounded-3xl border border-[var(--border-subtle)] shadow-sm my-8">
-        <div className="w-16 h-16 bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/30 rounded-3xl flex items-center justify-center mx-auto shadow-sm">
-          <Lock className="w-8 h-8" />
+      <main className="max-w-md mx-auto w-full py-12 text-center space-y-6 bg-[var(--bg-card)] p-8 rounded-2xl border border-[var(--border-subtle)] shadow-sm my-8">
+        <div className="w-14 h-14 bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/30 rounded-2xl flex items-center justify-center mx-auto">
+          <Lock className="w-7 h-7" />
         </div>
 
         <div className="space-y-2">
-          <div className="font-mono text-xs font-bold text-red-700 dark:text-red-400 uppercase tracking-widest">
+          <div className="text-xs font-semibold text-red-700 dark:text-red-400 uppercase tracking-wider tabular-nums">
             HTTP 403 • ACCESS RESTRICTED
           </div>
-          <h1 className="text-xl font-bold text-[var(--text-primary)]">Security Perimeter Enforcement</h1>
+          <h1 className="text-xl font-semibold text-[var(--text-primary)] tracking-tight">Security Perimeter Enforcement</h1>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             Your current authenticated session lacks permission to view or manipulate this resource. Under DPDP Act 2023 regulations, raw institutional records, billing manifests, and pre-press streams are segregated by operational role.
           </p>

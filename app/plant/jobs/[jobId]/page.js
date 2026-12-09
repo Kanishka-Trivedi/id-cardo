@@ -123,7 +123,7 @@ function PrintJobDetailContent() {
 
           <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs space-y-1">
             <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">Total Quantity</div>
-            <div className="text-xs font-bold text-[var(--text-primary)] font-mono">{job.totalQuantity} CR80 Cards</div>
+            <div className="text-xs font-bold text-[var(--text-primary)] tabular-nums">{job.totalQuantity} CR80 Cards</div>
             <div className="text-[10px] text-[var(--text-muted)]">100% Pre-press Passed</div>
           </div>
 
@@ -136,7 +136,7 @@ function PrintJobDetailContent() {
           <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs space-y-1">
             <div className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">School Sign-Off</div>
             <div className="text-xs font-bold text-[var(--text-primary)] truncate">{job.schoolApprovalSignOff}</div>
-            <div className="text-[10px] text-emerald-600 font-mono">Digital Signature Valid</div>
+            <div className="text-[10px] text-emerald-600 tabular-nums">Digital Signature Valid</div>
           </div>
         </div>
 
@@ -220,7 +220,7 @@ function PrintJobDetailContent() {
               </div>
             </div>
 
-            <div className="text-[10px] text-[var(--text-muted)] font-mono bg-[var(--bg-workspace)] p-2 rounded border border-[var(--border-subtle)]">
+            <div className="text-[10px] text-[var(--text-muted)] tabular-nums bg-[var(--bg-workspace)] p-2 rounded border border-[var(--border-subtle)]">
               SHA-256: {job.sha256Hash?.slice(0, 24)}...
             </div>
           </div>
@@ -283,7 +283,7 @@ function PrintJobDetailContent() {
                         <td className="py-2.5 px-3 font-semibold text-[var(--text-primary)]">
                           {st.name}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-[var(--text-secondary)]">
+                        <td className="py-2.5 px-3 tabular-nums text-[var(--text-secondary)]">
                           {st.admissionNo}
                         </td>
                         <td className="py-2.5 px-3 text-[var(--text-secondary)]">
@@ -297,7 +297,7 @@ function PrintJobDetailContent() {
                             300 DPI Passed
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[10px] text-emerald-600 font-bold">
+                        <td className="py-2.5 px-3 text-right tabular-nums text-[10px] text-emerald-600 font-bold">
                           READY
                         </td>
                       </tr>

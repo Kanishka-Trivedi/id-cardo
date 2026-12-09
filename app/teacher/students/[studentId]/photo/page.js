@@ -332,7 +332,7 @@ function StudentPhotoCaptureContent() {
           {/* CAMERA VIEWFINDER (3:4 PASSPORT ASPECT RATIO) */}
           <div className="bg-slate-900 rounded-xl overflow-hidden shadow-xl p-4 flex flex-col items-center justify-between text-white border-2 border-slate-800">
             <div className="w-full flex items-center justify-between text-[11px] text-[var(--text-muted)] mb-2 px-1">
-              <span className="font-mono">ID CARDO 3:4 PASSPORT CROP</span>
+              <span className="tabular-nums">ID CARDO 3:4 PASSPORT CROP</span>
               <span className="text-emerald-400 font-bold">300 DPI SAFE</span>
             </div>
 

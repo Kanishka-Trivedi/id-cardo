@@ -25,7 +25,7 @@ export default function RadialBurst({ height, className = '', style }) {
     const build = () => {
       const r = wrap.getBoundingClientRect();
       W = r.width; H = r.height;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(W < 768 ? 1.5 : 2, window.devicePixelRatio || 1);
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ox = W / 2; oy = H + 8;               // origin sits just below the bottom edge

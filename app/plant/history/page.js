@@ -116,11 +116,11 @@ export default function ProductionHistoryPage() {
                       <td className="py-3 px-4">
                         <Link
                           href={`/plant/jobs/${ord.id}`}
-                          className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] font-mono block"
+                          className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] tabular-nums block"
                         >
                           {ord.id}
                         </Link>
-                        <span className="font-mono text-[10px] text-[var(--text-muted)]">Batch: {ord.batchId}</span>
+                        <span className="tabular-nums text-[10px] text-[var(--text-muted)]">Batch: {ord.batchId}</span>
                       </td>
 
                       <td className="py-3 px-4">
@@ -129,7 +129,7 @@ export default function ProductionHistoryPage() {
                       </td>
 
                       <td className="py-3 px-4">
-                        <span className="font-bold text-[var(--text-primary)] font-mono">
+                        <span className="font-bold text-[var(--text-primary)] tabular-nums">
                           {ord.totalQuantity} Cards
                         </span>
                         <div className="text-[10px] text-emerald-700">100% Passed QC</div>
@@ -139,7 +139,7 @@ export default function ProductionHistoryPage() {
                         <div className="font-medium text-[var(--text-secondary)]">
                           {ord.dispatchDetails?.carrier || "BlueDart Express"}
                         </div>
-                        <div className="font-mono text-[10px] text-[var(--text-muted)]">
+                        <div className="tabular-nums text-[10px] text-[var(--text-muted)]">
                           AWB: {ord.dispatchDetails?.trackingAwb}
                         </div>
                       </td>

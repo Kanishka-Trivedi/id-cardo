@@ -218,11 +218,11 @@ function PrepressValidationContent() {
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span className="font-semibold text-slate-200">School Admin Digital Sign-Off & Hash Verification</span>
             </div>
-            <span className="text-[10px] text-emerald-300 font-mono bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+            <span className="text-[10px] text-emerald-300 tabular-nums bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
               HASH MATCH CONFIRMED
             </span>
           </div>
-          <div className="font-mono text-xs text-emerald-300 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 break-all select-all">
+          <div className="tabular-nums text-xs text-emerald-300 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 break-all select-all">
             {order.sha256Hash}
           </div>
           <div className="text-[11px] text-[var(--text-muted)] flex items-center justify-between">
@@ -287,7 +287,7 @@ function PrepressValidationContent() {
                   <div
                     key={item.id}
                     onClick={() => handleToggleCheck(item.id)}
-                    className={`p-3 rounded-xl border cursor-pointer transition-all flex items-start gap-3 ${
+                    className={`p-3 rounded-xl border cursor-pointer transition-colors flex items-start gap-3 ${
                       isPassed
                         ? "bg-emerald-50/60 border-emerald-200 text-emerald-950"
                         : "bg-rose-50/60 border-rose-200 text-rose-950"
@@ -355,7 +355,7 @@ function PrepressValidationContent() {
                   {/* Outer Bleed 3mm Outline */}
                   {showBleedOverlay && (
                     <div className="absolute -inset-3 border-2 border-dashed border-rose-400 rounded-xl pointer-events-none flex items-start justify-end p-1">
-                      <span className="text-[8px] font-mono font-bold text-rose-600 bg-rose-50 px-1 rounded">
+                      <span className="text-[8px] tabular-nums font-bold text-rose-600 bg-rose-50 px-1 rounded">
                         +3mm Bleed Limit
                       </span>
                     </div>
@@ -366,7 +366,7 @@ function PrepressValidationContent() {
                     {/* Safe Zone Boundary */}
                     {showBleedOverlay && (
                       <div className="absolute inset-2 border border-emerald-400/60 rounded-lg pointer-events-none flex items-end justify-start p-1">
-                        <span className="text-[7px] font-mono text-emerald-300 bg-emerald-950/80 px-1 rounded">
+                        <span className="text-[7px] tabular-nums text-emerald-300 bg-emerald-950/80 px-1 rounded">
                           Safe Zone (-3mm)
                         </span>
                       </div>
@@ -411,21 +411,21 @@ function PrepressValidationContent() {
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                     <span>Red Dashed: Outer Bleed Boundary (3.0 mm)</span>
                   </span>
-                  <span className="font-mono text-[var(--text-secondary)]">91.6 × 59.98 mm</span>
+                  <span className="tabular-nums text-[var(--text-secondary)]">91.6 × 59.98 mm</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
                     <span>Card Border: Finished Die-Cut Line</span>
                   </span>
-                  <span className="font-mono text-[var(--text-secondary)]">85.6 × 53.98 mm</span>
+                  <span className="tabular-nums text-[var(--text-secondary)]">85.6 × 53.98 mm</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                     <span>Green Inner: Safe Graphic Zone (-3.0 mm)</span>
                   </span>
-                  <span className="font-mono text-[var(--text-secondary)]">79.6 × 47.98 mm</span>
+                  <span className="tabular-nums text-[var(--text-secondary)]">79.6 × 47.98 mm</span>
                 </div>
               </div>
             </div>
@@ -447,7 +447,7 @@ function PrepressValidationContent() {
 
         {/* Modal: Raise Query with Reseller */}
         {queryModalOpen && (
-          <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
             <div className="bg-[var(--bg-card)] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4">
               <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center gap-2">

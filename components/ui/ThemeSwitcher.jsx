@@ -24,7 +24,7 @@ export default function ThemeSwitcher({ variant = "dropdown", className = "" }) 
               type="button"
               onClick={() => setTheme(opt.key)}
               aria-pressed={isSelected}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 ${
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-xs transition-[background-color,border-color,color,box-shadow] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 ${
                 isSelected
                   ? "bg-[var(--bg-card)] border-[var(--text-primary)] text-[var(--text-primary)] font-semibold shadow-2xs"
                   : "bg-[var(--bg-workspace)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
@@ -63,7 +63,7 @@ export default function ThemeSwitcher({ variant = "dropdown", className = "" }) 
             aria-label={opt.label}
             aria-pressed={isSelected}
             onClick={() => setTheme(opt.key)}
-            className={`w-7 h-6 inline-flex items-center justify-center rounded-md transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 ${
+            className={`w-7 h-6 inline-flex items-center justify-center rounded-md transition-[background-color,color,box-shadow] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 ${
               isSelected
                 ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-2xs"
                 : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

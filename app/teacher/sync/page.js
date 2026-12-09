@@ -166,7 +166,7 @@ export default function OfflineSyncStatusPage() {
                 payload volumes.
               </p>
             </div>
-            <span className="text-[11px] font-mono text-[var(--text-muted)]">
+            <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
               IDCARDO_SW_V2
             </span>
           </div>
@@ -186,7 +186,7 @@ export default function OfflineSyncStatusPage() {
               <tbody className="divide-y divide-[var(--border-subtle)]">
                 {syncData.logs.map((log) => (
                   <tr key={log.id} className="hover:bg-[var(--bg-workspace)]">
-                    <td className="py-2.5 px-3 font-mono font-medium text-[var(--text-primary)]">
+                    <td className="py-2.5 px-3 tabular-nums font-medium text-[var(--text-primary)]">
                       {log.id}
                     </td>
                     <td className="py-2.5 px-3 text-[var(--text-muted)] whitespace-nowrap">
@@ -196,7 +196,7 @@ export default function OfflineSyncStatusPage() {
                       {log.action}
                     </td>
                     <td className="py-2.5 px-3 text-[var(--text-secondary)]">{log.entity}</td>
-                    <td className="py-2.5 px-3 font-mono text-[var(--text-muted)]">
+                    <td className="py-2.5 px-3 tabular-nums text-[var(--text-muted)]">
                       {log.bytes}
                     </td>
                     <td className="py-2.5 px-3">

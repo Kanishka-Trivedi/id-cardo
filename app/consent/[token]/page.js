@@ -120,13 +120,13 @@ function ParentConsentContent() {
               className="w-16 h-20 rounded-xl object-cover border-2 border-[var(--border-subtle)] shadow-sm flex-shrink-0"
             />
             <div className="space-y-1 text-xs">
-              <div className="font-extrabold text-sm text-[var(--text-primary)]">
+              <div className="font-semibold text-sm text-[var(--text-primary)]">
                 {lang === "en" ? student.name : student.nameHi}
               </div>
-              <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">
                 {lang === "en" ? student.classGrade : student.classGradeHi}
               </div>
-              <div className="text-[10px] text-[var(--text-muted)] font-mono">
+              <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
                 {lang === "en" ? "Admission No" : "प्रवेश संख्या"}: {student.admissionNo}
               </div>
               <div className="flex items-center gap-2 text-[10px] text-[var(--text-muted)] pt-0.5">
@@ -159,7 +159,7 @@ function ParentConsentContent() {
             <div className="space-y-2 pt-2">
               <button
                 onClick={handleGrantConsent}
-                className="w-full py-3 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-bold rounded-2xl shadow-md transition-all text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-medium rounded-xl shadow-2xs transition-colors text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>
@@ -184,7 +184,7 @@ function ParentConsentContent() {
               <div className="font-bold text-xs text-[var(--text-primary)]">
                 {lang === "en" ? "Consent Granted & Sealed Digitally" : "सहमति सफलतापूर्वक दर्ज की गई"}
               </div>
-              <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono">
+              <div className="text-[10px] text-emerald-700 dark:text-emerald-400 tabular-nums font-medium">
                 TIMESTAMP: 29 NOV 2026 • SIGNED BY {student.guardianName}
               </div>
             </div>
@@ -193,8 +193,8 @@ function ParentConsentContent() {
 
         {/* Modal: Request Correction */}
         {showCorrectionModal && (
-          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-[var(--bg-card)] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4">
+          <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 animate-in fade-in duration-150">
+            <div className="bg-[var(--bg-card)] rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[var(--border-subtle)] space-y-4 animate-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
                 <h3 className="text-xs font-bold text-[var(--text-primary)]">
                   {lang === "en" ? "Request Data Correction" : "सुधार का अनुरोध"}

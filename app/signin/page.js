@@ -64,8 +64,8 @@ export default function SignInPage() {
             />
           </Link>
 
-          {/* Editorial Serif Heading */}
-          <h1 className="mt-8 sm:mt-10 font-['Boska',Georgia,serif] font-normal text-[34px] sm:text-[42px] xl:text-[44px] leading-[1.08] tracking-[-0.02em] text-[#F8FAFC]">
+          {/* Heading */}
+          <h1 className="mt-8 sm:mt-10 font-sans font-semibold text-[30px] sm:text-[36px] xl:text-[38px] leading-[1.12] tracking-[-0.025em] text-[#F8FAFC]">
             <span className="whitespace-nowrap">Sign in to your</span>
             <br />
             workspace

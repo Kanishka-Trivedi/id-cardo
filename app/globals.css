@@ -1,6 +1,10 @@
-@import url('https://api.fontshare.com/v2/css?f[]=boska@300,301,400,401,500,700&f[]=tanker@400&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
 
 @font-face {
   font-family: 'Tanker';
@@ -27,9 +31,18 @@
 }
 
 :root {
-  --font-boska: 'Boska', Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-atavian: 'Atavian', 'Boska', Georgia, serif;
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-manrope);
+  --font-boska: var(--font-manrope);
+  --font-atavian: 'Atavian', var(--font-manrope), serif;
+  --font-inter: var(--font-manrope);
+
+  /* Motion System Tokens */
+  --motion-fast: 140ms;
+  --motion-base: 200ms;
+  --motion-slow: 280ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
   /* Centralized Semantic Surface, Ink & Border Tokens (Neutral Light Defaults) */
   --bg-app: #ECEEF2;
@@ -116,11 +129,163 @@ html.dark [data-app-shell][data-role="plant"] {
 }
 
 body {
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
   background-color: var(--bg-app);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+ * UNIFIED MOTION SYSTEM (GPU-composited transform & opacity only)
+ * ============================================================================ */
+@keyframes id-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes id-zoom-in-95 {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes id-slide-in-right {
+  from {
+    opacity: 0.6;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes id-slide-in-left {
+  from {
+    opacity: 0.6;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes id-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes id-step-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-in {
+  animation-duration: var(--motion-base);
+  animation-timing-function: var(--ease-standard);
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  animation-name: id-fade-in;
+}
+
+.zoom-in-95 {
+  animation-name: id-zoom-in-95;
+}
+
+.slide-in-from-right {
+  animation-name: id-slide-in-right;
+}
+
+.slide-in-from-left {
+  animation-name: id-slide-in-left;
+}
+
+.duration-150 {
+  animation-duration: 150ms;
+}
+
+.duration-200 {
+  animation-duration: 200ms;
+}
+
+.duration-250 {
+  animation-duration: 240ms;
+}
+
+.id-page-enter {
+  animation: id-page-enter 180ms var(--ease-standard) both;
+}
+
+.id-step-enter {
+  animation: id-step-enter 170ms var(--ease-standard) both;
+}
+
+.id-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--motion-base) var(--ease-standard), opacity var(--motion-fast) ease;
+}
+
+.id-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.id-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.id-interactive-card {
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+
+[data-page-scroll] {
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .id-page-enter,
+  .id-step-enter {
+    animation: none !important;
+  }
+
+  .id-collapse {
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom scrollbar for data tables and sidebars */

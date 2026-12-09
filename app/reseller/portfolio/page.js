@@ -217,7 +217,7 @@ export default function ResellerPortfolioPage() {
           {filteredSamples.map((card) => (
             <div
               key={card.id}
-              className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden shadow-2xs hover:shadow-2xs transition-all flex flex-col justify-between"
+              className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden shadow-2xs hover:shadow-2xs transition-colors flex flex-col justify-between"
             >
               {/* Header Info */}
               <div className="p-4 flex items-center justify-between">
@@ -275,7 +275,7 @@ export default function ResellerPortfolioPage() {
                           {card.demoStudent.grade}
                         </div>
                         <div className="text-[9px] text-white/70">
-                          Adm No: <span className="font-mono text-white">{card.demoStudent.admNo}</span>
+                          Adm No: <span className="tabular-nums text-white">{card.demoStudent.admNo}</span>
                         </div>
                         <div className="text-[8px] text-white/70">
                           Blood: <span className="font-semibold text-rose-300">{card.demoStudent.blood}</span> • DOB: {card.demoStudent.dob}
@@ -328,7 +328,7 @@ export default function ResellerPortfolioPage() {
                         {card.demoStudent.grade}
                       </div>
                       <div className="text-[8px] text-white/70">
-                        ID: <span className="font-mono text-white">{card.demoStudent.admNo}</span>
+                        ID: <span className="tabular-nums text-white">{card.demoStudent.admNo}</span>
                       </div>
                     </div>
 
@@ -379,8 +379,8 @@ export default function ResellerPortfolioPage() {
 
         {/* Modal: Card Inspection Dialog */}
         {previewSample && (
-          <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-[var(--bg-card)] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4">
+          <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 animate-in fade-in duration-150">
+            <div className="bg-[var(--bg-card)] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4 animate-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between pb-3">
                 <div>
                   <h3 className="text-sm font-bold text-[var(--text-primary)]">{previewSample.title}</h3>

@@ -12,7 +12,7 @@ export default function NotFound() {
           <div className="w-8 h-8 rounded-lg bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white font-bold flex items-center justify-center text-sm">
             IC
           </div>
-          <span className="font-extrabold text-[var(--text-primary)] text-base">ID Cardo</span>
+          <span className="font-semibold text-[var(--text-primary)] text-base tracking-tight">ID Cardo</span>
         </Link>
         <Link href="/" className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center gap-1">
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -21,12 +21,12 @@ export default function NotFound() {
       </header>
 
       <main className="max-w-xl mx-auto w-full py-12 text-center space-y-6">
-        <div className="text-7xl font-black text-[var(--text-primary)] tracking-widest font-mono">
+        <div className="text-6xl font-bold text-[var(--text-primary)] tracking-tight tabular-nums">
           404
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-xl font-bold text-[var(--text-primary)]">Route or Resource Not Found</h1>
+          <h1 className="text-xl font-semibold text-[var(--text-primary)] tracking-tight">Route or Resource Not Found</h1>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed max-w-md mx-auto">
             The requested application endpoint does not exist or access has been restricted by platform role perimeters.
           </p>

@@ -48,10 +48,18 @@ export default function EmptyState({
   description = "Connect a live source or upload a CSV to start organizing people, classes, and attributes in one place.",
   primaryAction,
   secondaryAction,
+  actionLabel,
+  actionHref,
+  onAction,
   guides = DEFAULT_GUIDES,
   showGuides = true,
   className = "",
 }) {
+  const resolvedPrimaryAction =
+    primaryAction ||
+    (actionLabel && (actionHref || onAction)
+      ? { label: actionLabel, href: actionHref, onClick: onAction }
+      : null);
   return (
     <div
       className={`flex flex-col items-center justify-center text-center py-12 px-6 sm:py-16 sm:px-8 ${className}`}
@@ -80,9 +88,9 @@ export default function EmptyState({
       </p>
 
       {/* Primary + Secondary CTA Buttons */}
-      {(primaryAction || secondaryAction) && (
+      {(resolvedPrimaryAction || secondaryAction) && (
         <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <EmptyActionButton action={primaryAction} variant="primary" />
+          <EmptyActionButton action={resolvedPrimaryAction} variant="primary" />
           <EmptyActionButton action={secondaryAction} variant="secondary" />
         </div>
       )}

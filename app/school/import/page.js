@@ -282,7 +282,7 @@ export default function BulkImportPage() {
                           [field.key]: e.target.value,
                         })
                       }
-                      className="w-full p-2 border border-[var(--border-subtle)] rounded-md bg-[var(--bg-card)] font-mono text-xs focus:ring-2 focus:ring-[#2563EB]/25"
+                      className="w-full p-2 border border-[var(--border-subtle)] rounded-md bg-[var(--bg-card)] tabular-nums text-xs focus:ring-2 focus:ring-[#2563EB]/25"
                     >
                       <option value={mappings[field.key]}>
                         Column: &quot;{mappings[field.key]}&quot; (100% Match)
@@ -354,7 +354,7 @@ export default function BulkImportPage() {
                 <tbody className="divide-y divide-[var(--border-subtle)]">
                   {SAMPLE_CSV_ROWS.map((row, i) => (
                     <tr key={i} className="hover:bg-[var(--bg-workspace)]">
-                      <td className="py-2.5 px-3 font-mono font-medium text-[var(--text-primary)]">
+                      <td className="py-2.5 px-3 tabular-nums font-medium text-[var(--text-primary)]">
                         {row.admissionNo}
                       </td>
                       <td className="py-2.5 px-3 font-semibold text-[var(--text-primary)]">
@@ -363,10 +363,10 @@ export default function BulkImportPage() {
                       <td className="py-2.5 px-3">
                         {row.classGrade} - {row.section}
                       </td>
-                      <td className="py-2.5 px-3 font-mono">{row.rollNo}</td>
+                      <td className="py-2.5 px-3 tabular-nums">{row.rollNo}</td>
                       <td className="py-2.5 px-3 text-[var(--text-muted)]">{row.dob}</td>
-                      <td className="py-2.5 px-3 font-mono">{row.bloodGroup}</td>
-                      <td className="py-2.5 px-3 font-mono text-[var(--text-secondary)]">
+                      <td className="py-2.5 px-3 tabular-nums">{row.bloodGroup}</td>
+                      <td className="py-2.5 px-3 tabular-nums text-[var(--text-secondary)]">
                         {row.emergencyContact}
                       </td>
                       <td className="py-2.5 px-3">

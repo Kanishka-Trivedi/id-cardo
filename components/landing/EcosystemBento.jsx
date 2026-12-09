@@ -61,9 +61,9 @@ export default function EcosystemBento() {
 const css = `
 .eb{background:#0b1222;color:#e2e8f0;padding:56px 16px 72px;overflow:hidden;border-bottom:1px solid #1e293b}
 .eb-head{text-align:center;max-width:820px;margin:0 auto 36px}
-.eb-head h2{font-family:'Boska',Georgia,serif;font-weight:400;font-size:clamp(28px,4.2vw,44px);letter-spacing:-.015em;color:#ffffff;margin:0 0 14px;line-height:1.2}
-.eb-head h2 .eb-emphasis{font-family:'Atavian','Boska',Georgia,serif;font-style:italic;font-weight:normal;color:#38bdf8}
-.eb-sub{font-family:'Atavian',Georgia,serif;color:#94a3b8;font-size:clamp(14.5px,1.6vw,17.5px);line-height:1.6;margin:0 auto;max-width:680px}
+.eb-head h2{font-family:var(--font-sans);font-weight:600;font-size:clamp(28px,4.2vw,42px);letter-spacing:-.025em;color:#ffffff;margin:0 0 14px;line-height:1.2}
+.eb-head h2 .eb-emphasis{font-family:'Atavian',var(--font-sans),serif;font-style:italic;font-weight:normal;color:#38bdf8}
+.eb-sub{font-family:var(--font-sans);color:#94a3b8;font-size:clamp(14.5px,1.5vw,17px);line-height:1.6;margin:0 auto;max-width:640px}
 
 /* bento: 1-col mobile -> 2-col tablet -> [1][2][4] / [ 3 ][4] desktop */
 .eb-bento{max-width:1400px;margin:0 auto;display:grid;gap:20px;grid-template-columns:1fr;position:relative;z-index:2}
@@ -104,7 +104,7 @@ const css = `
   .eb-over li{gap:10px;font-size:14px;line-height:1.5}
   .eb-over li svg{margin-top:3px}
 }
-.eb-cap{margin:0;font-size:14.5px;line-height:1.5;color:#cbd5e1;max-width:34em;font-family:'Atavian',Georgia,serif}
+.eb-cap{margin:0;font-size:14px;line-height:1.55;color:#cbd5e1;max-width:34em;font-family:var(--font-sans)}
 @media(min-width:640px){.eb-cap{font-size:15px}}
 
 @media(prefers-reduced-motion:reduce){.eb-img img,.eb-over{transition:none}}

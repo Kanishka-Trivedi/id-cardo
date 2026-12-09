@@ -205,7 +205,7 @@ export default function ResellerBatchesPage() {
                         >
                           {batch.batchName}
                         </Link>
-                        <span className="font-mono text-[10px] text-[var(--text-muted)]">{batch.id}</span>
+                        <span className="tabular-nums text-[10px] text-[var(--text-muted)]">{batch.id}</span>
                       </td>
                       <td className="py-3 px-4">
                         <div className="text-[var(--text-primary)] font-medium">{batch.schoolName}</div>
@@ -218,7 +218,7 @@ export default function ResellerBatchesPage() {
                         </div>
                       </td>
                       <td className="py-3 px-4">
-                        <div className="flex items-center gap-1 font-mono text-[10px] text-[var(--text-muted)] bg-[var(--bg-workspace)] px-2 py-1 rounded border border-[var(--border-subtle)] max-w-[190px] truncate">
+                        <div className="flex items-center gap-1 tabular-nums text-[10px] text-[var(--text-muted)] bg-[var(--bg-workspace)] px-2 py-1 rounded border border-[var(--border-subtle)] max-w-[190px] truncate">
                           <Hash className="w-2.5 h-2.5 text-[var(--text-muted)] flex-shrink-0" />
                           <span className="truncate">{batch.hashDigest}</span>
                         </div>

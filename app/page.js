@@ -127,7 +127,7 @@ export default function LandingPage() {
         {/* Mobile & Tablet Menu Card */}
         {mobileMenuOpen && (
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-start justify-center p-4 sm:p-6 pointer-events-auto overflow-y-auto"
+            className="fixed inset-0 bg-black/55 z-50 flex items-start justify-center p-4 sm:p-6 pointer-events-auto overflow-y-auto animate-in fade-in duration-150"
             onClick={() => setMobileMenuOpen(false)}
           >
             <div
@@ -232,14 +232,14 @@ export default function LandingPage() {
         <div className="relative z-20 max-w-[1400px] mx-auto px-5 sm:px-8 lg:pl-4 xl:pl-6 lg:pr-8 w-full flex flex-col lg:flex-row items-start justify-between gap-6 flex-1 pointer-events-none pb-0">
           {/* Left Column: Clean alignment on mobile/tablet, shifted further left on desktop */}
           <div className="w-full max-w-md lg:max-w-[400px] xl:max-w-[460px] space-y-4 sm:space-y-5 text-left pt-2 sm:pt-3 md:pt-4 lg:pt-1.5 pointer-events-auto self-start z-10 ml-0 lg:-ml-4">
-            <h1 className="font-['Boska',Georgia,serif] font-light text-2xl sm:text-3xl md:text-[2rem] lg:text-[2.15rem] text-white tracking-[-0.01em] leading-[1.2] select-none text-left">
+            <h1 className="font-sans font-semibold text-2xl sm:text-3xl md:text-[2rem] lg:text-[2.15rem] text-white tracking-[-0.025em] leading-[1.18] select-none text-left">
               From Student Records to<br />
-              <span className="font-['Atavian','Boska',Georgia,serif] font-normal italic text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-cyan-200 to-amber-200">
+              <span className="font-['Atavian',var(--font-sans),serif] font-normal italic text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-cyan-200 to-amber-200">
                 Delivered ID Cards.
               </span>
             </h1>
 
-            <p className="font-['Boska',Georgia,serif] font-light text-[15px] sm:text-base text-slate-300/90 leading-relaxed max-w-[340px] select-none text-left">
+            <p className="font-sans font-normal text-[15px] sm:text-base text-slate-300/90 leading-relaxed max-w-[360px] select-none text-left">
               Manage student information, approvals, card production and delivery — all through one connected platform.
             </p>
 

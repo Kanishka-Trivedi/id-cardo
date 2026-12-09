@@ -116,7 +116,7 @@ function InvitationAcceptContent() {
   return (
     <div className="min-h-screen bg-[var(--bg-workspace)] text-[var(--text-primary)] flex flex-col justify-between p-4">
       <header className="max-w-lg mx-auto w-full pt-6 flex items-center justify-between">
-        <Link href="/" className="font-extrabold text-[var(--text-primary)] text-base">
+        <Link href="/" className="font-semibold text-[var(--text-primary)] text-base tracking-tight">
           ID Cardo
         </Link>
         <span className="text-xs text-[var(--text-muted)]">Private Faculty Onboarding</span>
@@ -151,7 +151,7 @@ function InvitationAcceptContent() {
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-[var(--text-muted)]">Sign-In Identifier:</span>
-                <span className="font-mono text-[var(--text-primary)] text-right">
+                <span className="font-medium tabular-nums text-[var(--text-primary)] text-right">
                   {activationResult.account.email || activationResult.account.phone}
                 </span>
               </div>
@@ -173,7 +173,7 @@ function InvitationAcceptContent() {
 
             <Link
               href="/#signin"
-              className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-bold rounded-xl shadow-md transition-all text-xs inline-flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-medium rounded-lg shadow-2xs transition-colors text-xs inline-flex items-center justify-center gap-2"
             >
               <span>Continue to Sign In</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -263,12 +263,12 @@ function InvitationAcceptContent() {
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-[var(--text-muted)]">Verified Mobile:</span>
-                <span className="font-mono font-semibold text-[var(--text-primary)]">{inv.phone}</span>
+                <span className="font-semibold tabular-nums text-[var(--text-primary)]">{inv.phone}</span>
               </div>
               {inv.email && (
                 <div className="flex justify-between gap-2">
                   <span className="text-[var(--text-muted)]">Email:</span>
-                  <span className="font-mono text-[var(--text-muted)]">{inv.email}</span>
+                  <span className="text-[var(--text-muted)]">{inv.email}</span>
                 </div>
               )}
               <div className="flex justify-between gap-2">
@@ -303,7 +303,7 @@ function InvitationAcceptContent() {
 
             {/* Step 1: Phone OTP Verification */}
             {step === "otp" && (
-              <form onSubmit={handleVerifyOtp} className="space-y-4 text-xs">
+              <form key="inv-otp" onSubmit={handleVerifyOtp} className="space-y-4 text-xs id-step-enter">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
                     <Smartphone className="w-4 h-4 text-[var(--text-primary)]" />
@@ -323,7 +323,7 @@ function InvitationAcceptContent() {
                     <div className="font-bold">Development Mock OTP Notice (Not real SMS/WhatsApp)</div>
                     <div>
                       Test OTP for <strong>{inv.phone}</strong>:{" "}
-                      <span className="font-mono font-extrabold text-sm text-[var(--text-primary)]" data-testid="mock-otp-code">
+                      <span className="font-semibold tabular-nums text-sm text-[var(--text-primary)]" data-testid="mock-otp-code">
                         {otpSentInfo.devMockOtp}
                       </span>
                     </div>
@@ -342,14 +342,14 @@ function InvitationAcceptContent() {
                     value={otpInput}
                     onChange={(e) => setOtpInput(e.target.value)}
                     placeholder="Enter 6-digit code"
-                    className="w-full p-2.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg font-mono tracking-widest text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                    className="w-full p-2.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg tabular-nums tracking-widest text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                     required
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-bold rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-medium rounded-lg shadow-2xs transition-colors text-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Verify Phone & Continue</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -359,7 +359,7 @@ function InvitationAcceptContent() {
 
             {/* Step 2: Create Password & Accept Policy */}
             {step === "password" && (
-              <form onSubmit={handleActivate} className="space-y-4 text-xs">
+              <form key="inv-password" onSubmit={handleActivate} className="space-y-4 text-xs id-step-enter">
                 <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 dark:text-emerald-400 flex items-center gap-2 font-semibold">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
                   <span>Phone number {inv.phone} verified. Step 2 of 2: Set your password.</span>
@@ -430,7 +430,7 @@ function InvitationAcceptContent() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-bold rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-medium rounded-lg shadow-2xs transition-colors text-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   <span>{submitting ? "Activating Account..." : "Activate Teacher Account"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />

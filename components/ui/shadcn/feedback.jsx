@@ -20,7 +20,7 @@ export function Progress({ className, indicatorClassName, value = 0, ...props })
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className={cn(
-          "h-full w-full flex-1 bg-[#18181B] dark:bg-[#F4F4F5] transition-all duration-300",
+          "h-full w-full flex-1 bg-[#18181B] dark:bg-[#F4F4F5] transition-transform duration-300 ease-[var(--ease-standard)]",
           indicatorClassName
         )}
         style={{ transform: `translateX(-${100 - clamped}%)` }}
@@ -88,7 +88,7 @@ export function AlertTitle({ className, ...props }) {
   return (
     <h5
       data-slot="alert-title"
-      className={cn("font-bold leading-tight tracking-tight mb-0.5", className)}
+      className={cn("font-semibold leading-tight tracking-tight mb-0.5", className)}
       {...props}
     />
   );

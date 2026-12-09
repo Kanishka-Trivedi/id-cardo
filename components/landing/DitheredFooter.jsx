@@ -301,7 +301,7 @@ export default function DitheredFooter({
                 href={status.href}
                 className={`inline-flex items-center gap-2 rounded-sm transition-colors hover:text-slate-200 ${focus} ${coarse}`}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
                 {status.label}
               </Link>
             )}

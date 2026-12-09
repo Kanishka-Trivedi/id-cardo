@@ -20,7 +20,7 @@ export default function MaintenancePage() {
           <div className="w-8 h-8 rounded-lg bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white font-bold flex items-center justify-center text-sm">
             IC
           </div>
-          <span className="font-extrabold text-[var(--text-primary)] text-base">ID Cardo</span>
+          <span className="font-semibold text-[var(--text-primary)] text-base tracking-tight">ID Cardo</span>
         </Link>
         <Link href="/" className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] flex items-center gap-1">
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -33,7 +33,7 @@ export default function MaintenancePage() {
           <div className="w-14 h-14 bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-2xl flex items-center justify-center mx-auto shadow-sm">
             <Wrench className="w-7 h-7" />
           </div>
-          <h1 className="text-2xl font-bold text-[var(--text-primary)]">System Health & Telemetry</h1>
+          <h1 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">System Health & Telemetry</h1>
           <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto">
             Real-time status of ID Cardo core infrastructure, hardware printing clusters, and statutory compliance relays.
           </p>
@@ -42,9 +42,9 @@ export default function MaintenancePage() {
         {/* Subsystems Status Table */}
         <div className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl overflow-hidden shadow-sm">
           <div className="p-4 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] flex items-center justify-between">
-            <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider">Subsystem Health</span>
-            <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+            <span className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider">Subsystem Health</span>
+            <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-600" />
               <span>All Primary Systems Normal</span>
             </div>
           </div>

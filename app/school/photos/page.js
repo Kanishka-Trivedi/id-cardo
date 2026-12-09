@@ -181,7 +181,7 @@ export default function PhotoQCPage() {
                     <span className="text-xs font-bold text-[var(--text-primary)] truncate">
                       {item.studentName}
                     </span>
-                    <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                    <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
                       {item.admissionNo}
                     </span>
                   </div>
@@ -279,8 +279,8 @@ export default function PhotoQCPage() {
 
         {/* S-12 INTERACTIVE CROPPER MODAL */}
         {cropperModalOpen && selectedPhoto && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-            <div className="bg-[var(--bg-card)] rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
+            <div className="bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] max-w-2xl w-full overflow-hidden animate-in zoom-in-95 duration-200">
               <div className="p-4 flex items-center justify-between bg-[var(--bg-workspace)]">
                 <div>
                   <h3 className="text-sm font-bold text-[var(--text-primary)]">
@@ -314,7 +314,7 @@ export default function PhotoQCPage() {
                     />
                     {/* CR80 Aspect 3:4 Safe Area Overlay */}
                     <div className="absolute inset-2 border border-white/50 border-dashed rounded pointer-events-none" />
-                    <div className="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/60 text-[9px] text-white rounded font-mono">
+                    <div className="absolute bottom-2 left-2 px-1.5 py-0.5 bg-black/60 text-[9px] text-white rounded tabular-nums">
                       Safe Print Zone 300 DPI
                     </div>
                   </div>

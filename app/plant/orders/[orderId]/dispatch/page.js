@@ -183,7 +183,7 @@ function DispatchManifestContent() {
                   type="text"
                   value={awbNumber}
                   onChange={(e) => setAwbNumber(e.target.value)}
-                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 font-mono text-[var(--text-primary)] font-bold focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 tabular-nums text-[var(--text-primary)] font-bold focus:ring-2 focus:ring-[#2563EB]/25"
                   required
                 />
               </div>
@@ -196,7 +196,7 @@ function DispatchManifestContent() {
                   type="text"
                   value={estimatedDelivery}
                   onChange={(e) => setEstimatedDelivery(e.target.value)}
-                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 font-mono text-[var(--text-primary)] focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 tabular-nums text-[var(--text-primary)] focus:ring-2 focus:ring-[#2563EB]/25"
                   required
                 />
               </div>
@@ -247,7 +247,7 @@ function DispatchManifestContent() {
                 <div className="bg-[var(--bg-card)] border-2 border-black rounded-lg p-4 text-black space-y-3 font-sans shadow-2xs">
                   <div className="flex items-center justify-between border-b-2 border-black pb-2">
                     <div className="font-black text-sm tracking-wider">ID CARDO DISPATCH</div>
-                    <div className="font-mono text-xs font-bold">{carrier.toUpperCase()}</div>
+                    <div className="tabular-nums text-xs font-bold">{carrier.toUpperCase()}</div>
                   </div>
 
                   <div className="text-xs space-y-1">
@@ -259,18 +259,18 @@ function DispatchManifestContent() {
                   <div className="grid grid-cols-2 gap-2 border-t border-b border-black py-2 text-[10px]">
                     <div>
                       <span className="text-[var(--text-muted)]">ORDER REF:</span>
-                      <div className="font-mono font-bold text-xs">{order.id}</div>
+                      <div className="tabular-nums font-bold text-xs">{order.id}</div>
                     </div>
                     <div>
                       <span className="text-[var(--text-muted)]">TOTAL QUANTITY:</span>
-                      <div className="font-mono font-bold text-xs">{order.totalQuantity} CR80 CARDS</div>
+                      <div className="tabular-nums font-bold text-xs">{order.totalQuantity} CR80 CARDS</div>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
                     <div>
-                      <div className="text-[9px] text-[var(--text-muted)] font-mono">AWB: {awbNumber}</div>
-                      <div className="font-mono font-bold text-xs">PRIORITY AIR SHIPMENT</div>
+                      <div className="text-[9px] text-[var(--text-muted)] tabular-nums">AWB: {awbNumber}</div>
+                      <div className="tabular-nums font-bold text-xs">PRIORITY AIR SHIPMENT</div>
                     </div>
                     <QrCode className="w-10 h-10" />
                   </div>

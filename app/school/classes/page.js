@@ -119,7 +119,7 @@ export default function SchoolClassesPage() {
                     Assigned Teacher: <strong>{cls.classTeacher}</strong>
                   </div>
                 </div>
-                <span className="font-mono text-xs font-bold text-[var(--text-secondary)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] px-2 py-0.5 rounded">
+                <span className="tabular-nums text-xs font-bold text-[var(--text-secondary)] bg-[var(--bg-secondary)] border border-[var(--border-subtle)] px-2 py-0.5 rounded">
                   {cls.totalStudents} Students
                 </span>
               </div>
@@ -152,11 +152,11 @@ export default function SchoolClassesPage() {
       {/* Add Class Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4">
+          <div className="w-full max-w-md bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">Add New Class & Sections</h3>

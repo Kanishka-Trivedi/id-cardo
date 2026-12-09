@@ -139,7 +139,7 @@ export default function ResellerOrdersPage() {
                         >
                           {ord.id}
                         </Link>
-                        <span className="font-mono text-[10px] text-[var(--text-muted)]">Batch: {ord.batchId}</span>
+                        <span className="tabular-nums text-[10px] text-[var(--text-muted)]">Batch: {ord.batchId}</span>
                       </td>
                       <td className="py-3 px-4">
                         <div className="text-[var(--text-primary)] font-medium">{ord.schoolName}</div>
@@ -159,7 +159,7 @@ export default function ResellerOrdersPage() {
                           <Truck className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                           <Link
                             href={`/reseller/tracking?awb=${ord.trackingAwb}`}
-                            className="font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline font-semibold"
+                            className="tabular-nums text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline font-semibold"
                           >
                             {ord.trackingAwb}
                           </Link>

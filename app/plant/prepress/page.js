@@ -109,7 +109,7 @@ export default function PrepressOverviewPage() {
                       <td className="py-3 px-4">
                         <Link
                           href={`/plant/orders/${ord.id}/prepress`}
-                          className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] font-mono"
+                          className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] tabular-nums"
                         >
                           {ord.id}
                         </Link>
@@ -121,7 +121,7 @@ export default function PrepressOverviewPage() {
                       </td>
                       <td className="py-3 px-4">
                         <div className="text-[var(--text-secondary)]">{ord.cardType}</div>
-                        <div className="text-[10px] text-[var(--text-muted)] font-mono">Bleed: 3.0mm • 300 DPI</div>
+                        <div className="text-[10px] text-[var(--text-muted)] tabular-nums">Bleed: 3.0mm • 300 DPI</div>
                       </td>
                       <td className="py-3 px-4">
                         <span className="font-medium text-[var(--text-primary)] tabular-nums">

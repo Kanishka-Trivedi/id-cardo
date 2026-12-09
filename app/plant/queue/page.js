@@ -179,11 +179,11 @@ export default function ProductionQueuePage() {
                         <td className="py-3 px-4">
                           <Link
                             href={`/plant/jobs/${ord.id}`}
-                            className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] font-mono block"
+                            className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] tabular-nums block"
                           >
                             {ord.id}
                           </Link>
-                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                          <span className="tabular-nums text-[10px] text-[var(--text-muted)]">
                             Batch: {ord.batchId}
                           </span>
                         </td>
@@ -207,7 +207,7 @@ export default function ProductionQueuePage() {
                           </div>
                           <div className="w-36 h-1.5 bg-[var(--bg-secondary)] rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-emerald-500 transition-all duration-300"
+                              className="h-full bg-emerald-500 transition-colors duration-300"
                               style={{ width: `${percent}%` }}
                             />
                           </div>

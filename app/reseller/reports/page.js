@@ -160,10 +160,10 @@ export default function ResellerReportsPage() {
                   <tr key={idx} className="hover:bg-[var(--bg-workspace)] transition-colors">
                     <td className="py-3 px-4 font-semibold text-[var(--text-primary)]">{row.month}</td>
                     <td className="py-3 px-4 font-bold text-[var(--text-primary)]">{row.cards.toLocaleString("en-IN")} Cards</td>
-                    <td className="py-3 px-4 text-[var(--text-secondary)] font-mono">
+                    <td className="py-3 px-4 text-[var(--text-secondary)] tabular-nums">
                       ₹{(row.cards * 45).toLocaleString("en-IN")} (@ ₹45/card)
                     </td>
-                    <td className="py-3 px-4 font-medium text-[var(--text-primary)] font-mono">{row.margin}</td>
+                    <td className="py-3 px-4 font-medium text-[var(--text-primary)] tabular-nums">{row.margin}</td>
                     <td className="py-3 px-4 text-right">
                       <StatusChip
                         status={idx < 5 ? "approved" : "pending"}
@@ -223,13 +223,13 @@ export default function ResellerReportsPage() {
               </div>
               <div>
                 <div className="text-[var(--text-muted)] text-[10px]">Account Number:</div>
-                <div className="font-mono text-[var(--text-primary)] font-bold">
+                <div className="tabular-nums text-[var(--text-primary)] font-bold">
                   {profile?.bankDetails?.accountNumber}
                 </div>
               </div>
               <div>
                 <div className="text-[var(--text-muted)] text-[10px]">RTGS / NEFT IFSC Code:</div>
-                <div className="font-mono text-[var(--text-primary)] font-bold">
+                <div className="tabular-nums text-[var(--text-primary)] font-bold">
                   {profile?.bankDetails?.ifsc}
                 </div>
               </div>

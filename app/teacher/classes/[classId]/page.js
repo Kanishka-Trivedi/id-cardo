@@ -163,7 +163,7 @@ function ClassStudentListContent() {
                       key={student.id}
                       className="hover:bg-[var(--bg-workspace)] transition-colors"
                     >
-                      <td className="py-3 px-3 font-mono font-bold text-[var(--text-secondary)]">
+                      <td className="py-3 px-3 tabular-nums font-bold text-[var(--text-secondary)]">
                         {student.rollNo}
                       </td>
 
@@ -191,13 +191,13 @@ function ClassStudentListContent() {
                         </div>
                       </td>
 
-                      <td className="py-3 px-3 font-mono text-[var(--text-secondary)]">
+                      <td className="py-3 px-3 tabular-nums text-[var(--text-secondary)]">
                         {student.admissionNo}
                       </td>
 
                       <td className="py-3 px-3">
                         {student.bloodGroup ? (
-                          <span className="font-mono font-bold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded text-[11px]">
+                          <span className="tabular-nums font-bold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded text-[11px]">
                             {student.bloodGroup}
                           </span>
                         ) : (
@@ -207,7 +207,7 @@ function ClassStudentListContent() {
                         )}
                       </td>
 
-                      <td className="py-3 px-3 font-mono text-[var(--text-secondary)]">
+                      <td className="py-3 px-3 tabular-nums text-[var(--text-secondary)]">
                         {student.emergencyContact}
                       </td>
 

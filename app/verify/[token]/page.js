@@ -45,9 +45,9 @@ function CardVerificationContent() {
           <div className="w-7 h-7 rounded-lg bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white font-bold flex items-center justify-center text-xs">
             ✓
           </div>
-          <span className="font-extrabold text-sm text-[var(--text-primary)]">ID Cardo Public Trust Ledger</span>
+          <span className="font-semibold text-sm text-[var(--text-primary)] tracking-tight">ID Cardo Public Trust Ledger</span>
         </div>
-        <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-[var(--bg-secondary)] px-2 py-0.5 rounded border border-[var(--border-subtle)]">
+        <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 bg-[var(--bg-secondary)] px-2 py-0.5 rounded-md border border-[var(--border-subtle)]">
           SECURE SCAN
         </span>
       </header>
@@ -61,8 +61,8 @@ function CardVerificationContent() {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-black text-[var(--text-primary)] uppercase tracking-wide">
-                AUTHENTIC ENROLLED STUDENT
+              <div className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wide">
+                Authentic Enrolled Student
               </div>
               <div className="text-[10px] text-[var(--text-muted)] font-medium">
                 Cryptographically certified by institution & manufacturing plant
@@ -84,8 +84,8 @@ function CardVerificationContent() {
             </div>
 
             <div>
-              <h1 className="text-lg font-black text-[var(--text-primary)]">{credential.studentName}</h1>
-              <div className="text-xs font-bold text-[var(--text-primary)]">{credential.classGrade}</div>
+              <h1 className="text-lg font-semibold text-[var(--text-primary)] tracking-tight">{credential.studentName}</h1>
+              <div className="text-xs font-medium text-[var(--text-primary)]">{credential.classGrade}</div>
               <div className="text-[11px] text-[var(--text-muted)] font-medium mt-0.5">
                 {credential.schoolName} (UDISE: {credential.udiseNumber})
               </div>
@@ -96,7 +96,7 @@ function CardVerificationContent() {
           <div className="p-4 bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-2xl space-y-2 text-xs">
             <div className="flex justify-between">
               <span className="text-[var(--text-muted)]">Admission No:</span>
-              <span className="font-mono font-bold text-[var(--text-primary)]">{credential.admissionNo}</span>
+              <span className="font-semibold tabular-nums text-[var(--text-primary)]">{credential.admissionNo}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[var(--text-muted)]">Roll Number:</span>
@@ -121,7 +121,7 @@ function CardVerificationContent() {
             <div className="text-[10px] text-[var(--text-muted)] uppercase font-semibold">
               Tamper-Evident SHA-256 Digest
             </div>
-            <div className="font-mono text-[9px] text-neutral-300 break-all select-all">
+            <div className="text-[10px] text-neutral-300 tabular-nums break-all select-all">
               {credential.sha256Digest}
             </div>
           </div>

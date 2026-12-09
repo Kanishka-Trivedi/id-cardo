@@ -152,10 +152,10 @@ export default function ProductionReportsPage() {
               <tbody className="divide-y divide-[var(--border-subtle)]">
                 {reports?.activePressLines?.map((line) => (
                   <tr key={line.lineId} className="hover:bg-[var(--bg-hover)] transition-colors">
-                    <td className="py-3 px-4 font-medium text-[var(--text-primary)] font-mono">{line.lineId}</td>
+                    <td className="py-3 px-4 font-medium text-[var(--text-primary)] tabular-nums">{line.lineId}</td>
                     <td className="py-3 px-4 text-[var(--text-primary)] font-medium">{line.machine}</td>
-                    <td className="py-3 px-4 font-mono text-[var(--text-secondary)]">{line.speed}</td>
-                    <td className="py-3 px-4 font-mono text-[var(--text-primary)] tabular-nums">
+                    <td className="py-3 px-4 tabular-nums text-[var(--text-secondary)]">{line.speed}</td>
+                    <td className="py-3 px-4 text-[var(--text-primary)] tabular-nums">
                       {line.utilization}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -184,7 +184,7 @@ export default function ProductionReportsPage() {
                 <div key={idx} className="space-y-1">
                   <div className="flex items-center justify-between text-[var(--text-secondary)]">
                     <span className="font-medium">{item.reason}</span>
-                    <span className="font-medium text-[var(--text-primary)] font-mono tabular-nums">
+                    <span className="font-medium text-[var(--text-primary)] tabular-nums">
                       {item.count} Cards ({item.percent})
                     </span>
                   </div>
@@ -224,11 +224,11 @@ export default function ProductionReportsPage() {
               <div className="space-y-2 text-xs text-[var(--text-secondary)]">
                 <div className="flex justify-between">
                   <span>Physical Standard</span>
-                  <span className="font-mono font-medium text-[var(--text-primary)]">ISO/IEC 7810 ID-1</span>
+                  <span className="tabular-nums font-medium text-[var(--text-primary)]">ISO/IEC 7810 ID-1</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Contactless RFID</span>
-                  <span className="font-mono font-medium text-[var(--text-primary)]">ISO/IEC 14443 Type A (13.56 MHz)</span>
+                  <span className="tabular-nums font-medium text-[var(--text-primary)]">ISO/IEC 14443 Type A (13.56 MHz)</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Privacy Isolation</span>

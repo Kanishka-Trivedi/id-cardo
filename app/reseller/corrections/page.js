@@ -85,7 +85,7 @@ export default function ResellerCorrectionsPage() {
                       <span className="font-bold text-sm text-[var(--text-primary)]">
                         {item.studentName}
                       </span>
-                      <span className="font-mono text-[10px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
+                      <span className="tabular-nums text-[10px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                         {item.id}
                       </span>
                       <StatusChip
@@ -104,7 +104,7 @@ export default function ResellerCorrectionsPage() {
 
                   <div className="text-[var(--text-secondary)] text-[11px]">
                     School: <strong className="text-[var(--text-primary)]">{item.schoolName}</strong> • Attribute:{" "}
-                    <span className="font-mono font-bold text-[var(--text-primary)] bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded">
+                    <span className="tabular-nums font-bold text-[var(--text-primary)] bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded">
                       {item.field}
                     </span>
                   </div>
@@ -115,7 +115,7 @@ export default function ResellerCorrectionsPage() {
                       <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
                         Original School Record
                       </span>
-                      <span className="font-mono text-[var(--text-secondary)]">
+                      <span className="tabular-nums text-[var(--text-secondary)]">
                         {item.originalValue}
                       </span>
                     </div>
@@ -124,7 +124,7 @@ export default function ResellerCorrectionsPage() {
                       <span className="text-[10px] text-emerald-700 uppercase font-semibold block">
                         Proposed Corrected Value
                       </span>
-                      <span className="font-mono font-bold text-emerald-800">
+                      <span className="tabular-nums font-bold text-emerald-800">
                         {item.proposedValue}
                       </span>
                     </div>

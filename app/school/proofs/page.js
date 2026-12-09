@@ -134,7 +134,7 @@ export default function ProofApprovalsPage() {
                     <div
                       key={proof.id}
                       onClick={() => setSelectedProof(proof)}
-                      className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                      className={`p-3.5 rounded-xl border cursor-pointer transition-colors ${
                         isSelected
                           ? "border-[#18181B] dark:border-[#F4F4F5] bg-[var(--bg-workspace)]"
                           : "border-slate-200 hover:bg-slate-50"
@@ -142,7 +142,7 @@ export default function ProofApprovalsPage() {
                     >
                       <div className="flex items-start justify-between">
                         <div>
-                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                          <span className="tabular-nums text-[10px] text-[var(--text-muted)]">
                             {proof.id}
                           </span>
                           <h4 className="text-xs font-bold text-[var(--text-primary)] mt-0.5">
@@ -178,15 +178,15 @@ export default function ProofApprovalsPage() {
                 <div className="text-[var(--text-secondary)] space-y-1">
                   <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
                     <span>Card Format:</span>
-                    <strong className="font-mono">{selectedProof.dimensions}</strong>
+                    <strong className="tabular-nums">{selectedProof.dimensions}</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
                     <span>Substrate:</span>
-                    <strong className="font-mono">Gloss PVC (Solid Core)</strong>
+                    <strong className="tabular-nums">Gloss PVC (Solid Core)</strong>
                   </div>
                   <div className="flex justify-between py-1 border-b border-[var(--border-subtle)]">
                     <span>Resolution:</span>
-                    <strong className="font-mono">300 DPI CMYK Thermal</strong>
+                    <strong className="tabular-nums">300 DPI CMYK Thermal</strong>
                   </div>
                   <div className="flex justify-between py-1">
                     <span>Security Overlay:</span>
@@ -279,7 +279,7 @@ export default function ProofApprovalsPage() {
                             </div>
                           </div>
                         </div>
-                        <span className="text-[9px] font-mono bg-blue-500/30 px-1.5 py-0.5 rounded border border-white/20">
+                        <span className="text-[9px] tabular-nums bg-blue-500/30 px-1.5 py-0.5 rounded border border-white/20">
                           2026-27
                         </span>
                       </div>
@@ -314,19 +314,19 @@ export default function ProofApprovalsPage() {
                               <span className="text-blue-200 block text-[9px]">
                                 Roll No
                               </span>
-                              <strong className="font-mono">01</strong>
+                              <strong className="tabular-nums">01</strong>
                             </div>
                             <div>
                               <span className="text-blue-200 block text-[9px]">
                                 Admission No
                               </span>
-                              <strong className="font-mono">ICR-2026-9041</strong>
+                              <strong className="tabular-nums">ICR-2026-9041</strong>
                             </div>
                             <div>
                               <span className="text-blue-200 block text-[9px]">
                                 Blood Group
                               </span>
-                              <strong className="font-mono text-red-300">
+                              <strong className="tabular-nums text-red-300">
                                 O+
                               </strong>
                             </div>
@@ -337,7 +337,7 @@ export default function ProofApprovalsPage() {
                       {/* FOOTER */}
                       <div className="flex items-center justify-between pt-2 border-t border-white/20 text-[9px] text-blue-200">
                         <span>Emergency: +91 98110 12345</span>
-                        <span className="font-mono">DPS/RKP/SEC-6A/01</span>
+                        <span className="tabular-nums">DPS/RKP/SEC-6A/01</span>
                       </div>
                     </div>
                   ) : (
@@ -384,14 +384,14 @@ export default function ProofApprovalsPage() {
 
                       <div className="pt-2 flex items-center justify-between text-[9px] text-[var(--text-muted)]">
                         <div className="italic">Authorized Signatory (Principal)</div>
-                        <div className="font-mono">ID CARDO SECURE • VER 2.1</div>
+                        <div className="tabular-nums">ID CARDO SECURE • VER 2.1</div>
                       </div>
                     </div>
                   )}
                 </div>
 
                 <div className="mt-4 text-center">
-                  <span className="text-xs text-[var(--text-muted)] font-mono">
+                  <span className="text-xs text-[var(--text-muted)] tabular-nums">
                     Bleed Margin: 3mm • Trim Size: 85.60 × 53.98 mm • Corner: 3.18mm
                   </span>
                 </div>
@@ -406,8 +406,8 @@ export default function ProofApprovalsPage() {
 
         {/* DIGITAL SIGNOFF & PRODUCTION FREEZE MODAL */}
         {showSignoffModal && selectedProof && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-            <div className="bg-[var(--bg-card)] rounded-2xl shadow-2xl max-w-lg w-full p-6 animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
+            <div className="bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] max-w-lg w-full p-6 animate-in zoom-in-95 duration-200">
               <div className="flex items-center gap-3 pb-3 mb-4">
                 <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
                   <Lock className="w-5 h-5" />

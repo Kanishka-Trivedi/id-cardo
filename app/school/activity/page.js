@@ -114,7 +114,7 @@ export default function SchoolActivityPage() {
             <h3 className="text-sm font-bold text-[var(--text-primary)]">
               Audit Events Stream ({filteredLogs.length})
             </h3>
-            <span className="text-[11px] font-mono text-[var(--text-muted)]">
+            <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
               Ledger Node: IDCARDO-DEL-DPS-01
             </span>
           </div>
@@ -135,7 +135,7 @@ export default function SchoolActivityPage() {
               <tbody className="divide-y divide-[var(--border-subtle)] font-normal">
                 {filteredLogs.map((log) => (
                   <tr key={log.id} className="hover:bg-[var(--bg-workspace)]">
-                    <td className="py-3 px-3 font-mono font-medium text-[var(--text-primary)]">
+                    <td className="py-3 px-3 tabular-nums font-medium text-[var(--text-primary)]">
                       {log.id}
                     </td>
                     <td className="py-3 px-3 text-[var(--text-muted)] whitespace-nowrap">
@@ -157,7 +157,7 @@ export default function SchoolActivityPage() {
                         {log.role}
                       </div>
                     </td>
-                    <td className="py-3 px-3 font-mono text-[var(--text-muted)]">
+                    <td className="py-3 px-3 tabular-nums text-[var(--text-muted)]">
                       {log.ipAddress}
                     </td>
                     <td className="py-3 px-3">

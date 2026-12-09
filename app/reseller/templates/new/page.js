@@ -80,7 +80,7 @@ export default function CreateTemplatePage() {
               <div
                 key={opt.id}
                 onClick={() => setPreset(opt.id)}
-                className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                className={`p-4 rounded-xl border-2 cursor-pointer transition-colors ${
                   preset === opt.id
                     ? "border-[#18181B] dark:border-[#F4F4F5] bg-[var(--bg-workspace)]"
                     : "border-slate-200 bg-white hover:border-slate-300"
@@ -156,7 +156,7 @@ export default function CreateTemplatePage() {
                     type="text"
                     value={primaryColor}
                     onChange={(e) => setPrimaryColor(e.target.value)}
-                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg font-mono"
+                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg tabular-nums"
                   />
                 </div>
               </div>

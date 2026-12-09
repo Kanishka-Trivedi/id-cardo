@@ -88,7 +88,7 @@ export default function ResellerProfilePage() {
                 <h3 className="text-base font-bold text-[var(--text-primary)]">
                   {profile.businessName}
                 </h3>
-                <span className="inline-flex items-center gap-1 font-mono text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-[var(--text-primary)] font-bold border border-amber-200 mt-1">
+                <span className="inline-flex items-center gap-1 tabular-nums text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-[var(--text-primary)] font-bold border border-amber-200 mt-1">
                   <Lock className="w-3 h-3 text-amber-700" />
                   {profile.id}
                 </span>
@@ -115,7 +115,7 @@ export default function ResellerProfilePage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[var(--text-muted)]">Daily Plant Quota:</span>
-                  <span className="font-mono text-[var(--text-secondary)] font-bold">
+                  <span className="tabular-nums text-[var(--text-secondary)] font-bold">
                     {profile.capacityPerDay} Cards/Day
                   </span>
                 </div>
@@ -137,7 +137,7 @@ export default function ResellerProfilePage() {
                   <span className="text-[10px] text-[var(--text-muted)] uppercase block font-semibold">
                     GSTIN Number
                   </span>
-                  <span className="font-mono font-bold text-[var(--text-primary)]">
+                  <span className="tabular-nums font-bold text-[var(--text-primary)]">
                     {profile.gstin}
                   </span>
                 </div>
@@ -146,7 +146,7 @@ export default function ResellerProfilePage() {
                   <span className="text-[10px] text-[var(--text-muted)] uppercase block font-semibold">
                     Permanent Account Number (PAN)
                   </span>
-                  <span className="font-mono font-bold text-[var(--text-primary)]">
+                  <span className="tabular-nums font-bold text-[var(--text-primary)]">
                     {profile.panNumber}
                   </span>
                 </div>
@@ -155,7 +155,7 @@ export default function ResellerProfilePage() {
                   <span className="text-[10px] text-[var(--text-muted)] uppercase block font-semibold">
                     Corporate Identity (CIN)
                   </span>
-                  <span className="font-mono text-[var(--text-secondary)]">
+                  <span className="tabular-nums text-[var(--text-secondary)]">
                     {profile.cinNumber}
                   </span>
                 </div>
@@ -170,8 +170,8 @@ export default function ResellerProfilePage() {
               </div>
               <div className="text-[var(--text-secondary)] space-y-1">
                 <div>Bank: <strong>{profile.bankDetails.bankName}</strong></div>
-                <div className="font-mono">Account: •••• •••• {profile.bankDetails.accountNumber.slice(-4)}</div>
-                <div className="font-mono text-[11px] text-[var(--text-muted)]">IFSC: {profile.bankDetails.ifsc}</div>
+                <div className="tabular-nums">Account: •••• •••• {profile.bankDetails.accountNumber.slice(-4)}</div>
+                <div className="tabular-nums text-[11px] text-[var(--text-muted)]">IFSC: {profile.bankDetails.ifsc}</div>
               </div>
             </div>
           </div>
@@ -235,7 +235,7 @@ export default function ResellerProfilePage() {
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })
                     }
-                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg font-mono focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg tabular-nums focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                   />
                 </div>
 

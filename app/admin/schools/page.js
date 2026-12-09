@@ -264,7 +264,7 @@ export default function AdminSchoolsPage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTab(t.key)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md whitespace-nowrap font-medium transition-all cursor-pointer border ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md whitespace-nowrap font-medium transition-colors cursor-pointer border ${
                         isActive
                           ? "bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-subtle)] shadow-2xs"
                           : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border-transparent"
@@ -441,12 +441,12 @@ export default function AdminSchoolsPage() {
       {/* School Detail Dossier Drawer */}
       {isDossierOpen && selectedSchool && (
         <div
-          className="fixed inset-0 z-50 overflow-hidden bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 overflow-hidden bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
           <div className="absolute inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
-            <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] sm:rounded-l-2xl overflow-hidden flex flex-col">
+            <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] sm:rounded-l-2xl overflow-hidden flex flex-col animate-in slide-in-from-right duration-200">
               <div className="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-4 shrink-0">
                 <div className="space-y-1.5 min-w-0">
                   <h2 className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate">
@@ -601,11 +601,11 @@ export default function AdminSchoolsPage() {
       {/* Reassign School Modal */}
       {reassignModalTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] overflow-hidden">
+          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-[var(--text-primary)]">

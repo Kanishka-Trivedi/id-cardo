@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, ArrowRight, CornerDownLeft, Shield, Building2, GraduationCap, Store, Factory } from "@/components/ui/icons";
 import { useRole } from "@/context/RoleContext";
@@ -22,46 +22,52 @@ export default function CommandPalette() {
     }
   }, [isCommandPaletteOpen]);
 
-  // Build searchable items
-  const allNavItems = [];
-
-  // Add items from current role first
-  const currentRoleConfig = ROLE_DEFINITIONS[currentRole];
-  if (currentRoleConfig) {
-    currentRoleConfig.sections.forEach((section) => {
-      section.items.forEach((item) => {
-        allNavItems.push({
-          type: "navigation",
-          role: currentRole,
-          category: section.title,
-          label: item.label,
-          path: item.path,
-          badge: currentRoleConfig.name,
+  // Build searchable items once per role change
+  const allNavItems = useMemo(() => {
+    const items = [];
+    const currentRoleConfig = ROLE_DEFINITIONS[currentRole];
+    if (currentRoleConfig) {
+      currentRoleConfig.sections.forEach((section) => {
+        section.items.forEach((item) => {
+          items.push({
+            type: "navigation",
+            role: currentRole,
+            category: section.title,
+            label: item.label,
+            path: item.path,
+            badge: currentRoleConfig.name,
+          });
         });
       });
-    });
-  }
+    }
 
-  // Add role switching quick actions
-  Object.keys(ROLE_DEFINITIONS).forEach((roleKey) => {
-    const r = ROLE_DEFINITIONS[roleKey];
-    allNavItems.push({
-      type: "role_switch",
-      role: roleKey,
-      category: "Switch Dashboard Role",
-      label: `Switch to ${r.name} Dashboard`,
-      path: `/${roleKey}`,
-      badge: "Role",
+    Object.keys(ROLE_DEFINITIONS).forEach((roleKey) => {
+      const r = ROLE_DEFINITIONS[roleKey];
+      items.push({
+        type: "role_switch",
+        role: roleKey,
+        category: "Switch Role",
+        label: `Switch to ${r.name} Dashboard`,
+        path: `/${roleKey}`,
+        badge: "Role",
+      });
     });
-  });
+
+    return items;
+  }, [currentRole]);
 
   // Filter items
-  const filteredItems = query.trim() === ""
-    ? allNavItems.slice(0, 8)
-    : allNavItems.filter((item) =>
-        item.label.toLowerCase().includes(query.toLowerCase()) ||
-        item.category.toLowerCase().includes(query.toLowerCase())
-      ).slice(0, 10);
+  const filteredItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return allNavItems.slice(0, 8);
+    return allNavItems
+      .filter(
+        (item) =>
+          item.label.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+      )
+      .slice(0, 10);
+  }, [allNavItems, query]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -99,7 +105,7 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 p-2.5 sm:p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 p-2.5 sm:p-4 bg-black/45 animate-in fade-in duration-150"
       onClick={(e) => {
         if (e.target === e.currentTarget) setIsCommandPaletteOpen(false);
       }}
@@ -158,7 +164,7 @@ export default function CommandPalette() {
                   </div>
 
                   <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <span className="text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)]">
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-muted)]">
                       {item.badge}
                     </span>
                     {isSelected && <CornerDownLeft className="w-3.5 h-3.5 text-[var(--text-primary)]" />}
@@ -172,11 +178,11 @@ export default function CommandPalette() {
         {/* Palette Footer */}
         <div className="px-4 py-2 sm:py-2.5 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-muted)] shrink-0">
           <div className="hidden sm:flex items-center gap-3">
-            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-mono">↑↓</kbd> navigate</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-mono">↵</kbd> select</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-mono">esc</kbd> close</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-medium">↑↓</kbd> navigate</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-medium">↵</kbd> select</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-medium">esc</kbd> close</span>
           </div>
-          <span className="font-mono text-[10px] sm:text-[11px] text-[var(--text-muted)]">ID Cardo Command Palette</span>
+          <span className="text-[11px] font-medium text-[var(--text-muted)]">ID Cardo Quick Search</span>
         </div>
       </div>
     </div>

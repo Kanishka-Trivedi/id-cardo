@@ -90,7 +90,7 @@ export default function PackagingOverviewPage() {
                       <td className="py-3 px-4">
                         <Link
                           href={`/plant/orders/${ord.id}/packing`}
-                          className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] font-mono"
+                          className="font-bold text-[var(--text-primary)] hover:text-[var(--text-primary)] tabular-nums"
                         >
                           {ord.id}
                         </Link>
@@ -101,7 +101,7 @@ export default function PackagingOverviewPage() {
                         <div className="text-[10px] text-[var(--text-muted)]">{ord.batchName}</div>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="font-bold text-[var(--text-primary)] font-mono">
+                        <span className="font-bold text-[var(--text-primary)] tabular-nums">
                           {ord.totalQuantity} Cards
                         </span>
                       </td>

@@ -166,7 +166,7 @@ function PackagingVerificationContent() {
                 return (
                   <div
                     key={cohort.classGrade}
-                    className={`p-3.5 rounded-xl border flex items-center justify-between transition-all ${
+                    className={`p-3.5 rounded-xl border flex items-center justify-between transition-colors ${
                       isScanned
                         ? "bg-emerald-50/70 border-emerald-200 text-emerald-950"
                         : "bg-slate-50 border-slate-200 text-slate-800"
@@ -224,7 +224,7 @@ function PackagingVerificationContent() {
                   type="text"
                   value={boxId}
                   onChange={(e) => setBoxId(e.target.value)}
-                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 font-mono text-[var(--text-primary)] font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 tabular-nums text-[var(--text-primary)] font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                   required
                 />
               </div>
@@ -237,7 +237,7 @@ function PackagingVerificationContent() {
                   type="text"
                   value={sealId}
                   onChange={(e) => setSealId(e.target.value)}
-                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 font-mono text-[var(--text-primary)] font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 tabular-nums text-[var(--text-primary)] font-bold focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                   required
                 />
                 <span className="text-[10px] text-[var(--text-muted)]">
@@ -252,7 +252,7 @@ function PackagingVerificationContent() {
                 </div>
                 <div className="flex justify-between">
                   <span>Total Master Box Cards:</span>
-                  <span className="font-bold text-[var(--text-primary)] font-mono">{order.totalQuantity} Cards</span>
+                  <span className="font-bold text-[var(--text-primary)] tabular-nums">{order.totalQuantity} Cards</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Sorting Status:</span>

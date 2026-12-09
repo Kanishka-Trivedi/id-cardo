@@ -165,7 +165,7 @@ function QualityControlContent() {
                   value={goodCount}
                   onChange={(e) => setGoodCount(Number(e.target.value) || 0)}
                   max={order.totalQuantity}
-                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 font-mono font-bold text-emerald-800 text-sm focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 tabular-nums font-bold text-emerald-800 text-sm focus:ring-2 focus:ring-[#2563EB]/25"
                   required
                 />
                 <span className="text-[10px] text-[var(--text-muted)]">Total batch volume: {order.totalQuantity} cards</span>
@@ -179,7 +179,7 @@ function QualityControlContent() {
                   type="number"
                   value={rejectedCount}
                   onChange={(e) => setRejectedCount(Number(e.target.value) || 0)}
-                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 font-mono font-bold text-rose-700 text-sm focus:ring-2 focus:ring-rose-500"
+                  className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 tabular-nums font-bold text-rose-700 text-sm focus:ring-2 focus:ring-rose-500"
                   required
                 />
                 <span className="text-[10px] text-[var(--text-muted)]">Triggers free instant remake</span>
@@ -228,7 +228,7 @@ function QualityControlContent() {
               </div>
               <div className="flex justify-between">
                 <span>Pass Rate:</span>
-                <span className="font-bold text-emerald-700 font-mono">
+                <span className="font-bold text-emerald-700 tabular-nums">
                   {order.totalQuantity > 0
                     ? Math.round((goodCount / order.totalQuantity) * 100)
                     : 100}%

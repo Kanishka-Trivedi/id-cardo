@@ -297,6 +297,8 @@ export default function CreateOrderWizard() {
             </Alert>
           )}
 
+          <div key={stepIdx} className="id-step-enter space-y-4">
+
           {stepIdx === 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5 sm:col-span-2">
@@ -635,6 +637,7 @@ export default function CreateOrderWizard() {
               </Button>
             </div>
           )}
+          </div>
         </CardContent>
 
         <CardFooter>

@@ -273,7 +273,7 @@ export default function ResellerBatchGeneratorWizard() {
               <div className="p-4 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl space-y-3 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-[var(--text-muted)]">Grant Token ID:</span>
-                  <span className="font-mono font-semibold text-[var(--text-primary)]">TKN-DPS-2026-X9921</span>
+                  <span className="tabular-nums font-semibold text-[var(--text-primary)]">TKN-DPS-2026-X9921</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-[var(--text-muted)]">Authorized Purpose:</span>
@@ -321,7 +321,7 @@ export default function ResellerBatchGeneratorWizard() {
                       setSelectedCohort(c.id);
                       setStudentsCount(c.count);
                     }}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                    className={`p-4 rounded-xl border cursor-pointer transition-colors ${
                       selectedCohort === c.id
                         ? "border-[#18181B] dark:border-[#F4F4F5] bg-[var(--bg-workspace)]"
                         : "border-slate-200 hover:border-slate-300"
@@ -381,7 +381,7 @@ export default function ResellerBatchGeneratorWizard() {
                   <div
                     key={tpl.id}
                     onClick={() => setSelectedTemplateId(tpl.id)}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                    className={`p-4 rounded-xl border cursor-pointer transition-colors ${
                       selectedTemplateId === tpl.id
                         ? "border-[#18181B] dark:border-[#F4F4F5] bg-[var(--bg-workspace)]"
                         : "border-slate-200 hover:border-slate-300"
@@ -415,7 +415,7 @@ export default function ResellerBatchGeneratorWizard() {
                 {Object.entries(mappings).map(([key, val]) => (
                   <div key={key} className="p-2.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg flex items-center justify-between">
                     <span className="text-[var(--text-secondary)] font-medium capitalize">{key.replace(/([A-Z])/g, " $1")}:</span>
-                    <span className="font-mono font-bold text-[var(--text-primary)] bg-[var(--bg-card)] px-2 py-0.5 rounded border border-[var(--border-subtle)]">
+                    <span className="tabular-nums font-bold text-[var(--text-primary)] bg-[var(--bg-card)] px-2 py-0.5 rounded border border-[var(--border-subtle)]">
                       {val}
                     </span>
                   </div>
@@ -513,7 +513,7 @@ export default function ResellerBatchGeneratorWizard() {
           {/* STEP 9: Proof Generation */}
           {currentStep === 9 && (
             <div className="space-y-4 text-center py-6">
-              <Sparkles className="w-10 h-10 text-amber-600 mx-auto animate-bounce" />
+              <Sparkles className="w-10 h-10 text-amber-600 mx-auto" />
               <div className="text-base font-bold text-[var(--text-primary)]">
                 Ready to Compile & Cryptographically Sign Batch
               </div>
@@ -568,7 +568,7 @@ export default function ResellerBatchGeneratorWizard() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-[var(--text-muted)]">Batch SHA-256 Hash:</span>
-                  <span className="font-mono text-[10px] text-[var(--text-secondary)] truncate max-w-[220px]">
+                  <span className="tabular-nums text-[10px] text-[var(--text-secondary)] truncate max-w-[220px]">
                     {createdBatch.hashDigest}
                   </span>
                 </div>

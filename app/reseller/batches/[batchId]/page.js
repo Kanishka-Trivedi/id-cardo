@@ -190,7 +190,7 @@ function BatchDetailContent() {
             </div>
             <span className="text-[10px] text-[var(--text-muted)] uppercase">Tamper Evident Seal</span>
           </div>
-          <div className="font-mono text-xs text-amber-300 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 break-all select-all">
+          <div className="tabular-nums text-xs text-amber-300 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700 break-all select-all">
             {batch.hashDigest}
           </div>
           <p className="text-[10px] text-[var(--text-muted)]">

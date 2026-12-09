@@ -207,8 +207,8 @@ export default function SchoolRegistrationPage() {
                 </div>
               </div>
 
-              {/* Single-Line Editorial Serif Heading */}
-              <h1 className="mt-5 font-['Boska',Georgia,serif] font-normal text-[27px] sm:text-[34px] xl:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#F8FAFC] whitespace-nowrap">
+              {/* Heading */}
+              <h1 className="mt-5 font-sans font-semibold text-[25px] sm:text-[31px] xl:text-[33px] leading-[1.15] tracking-[-0.025em] text-[#F8FAFC] whitespace-nowrap">
                 {currentStepMeta.heading}
               </h1>
 
@@ -236,7 +236,7 @@ export default function SchoolRegistrationPage() {
 
                 {/* STEP 1: Institution Identity */}
                 {step === 1 && (
-                  <div className="space-y-3.5">
+                  <div key="step-1" className="space-y-3.5 id-step-enter">
                     <div>
                       <label htmlFor="schoolName" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
                         Full school name
@@ -268,7 +268,7 @@ export default function SchoolRegistrationPage() {
                           value={formData.udiseNumber}
                           onChange={handleChange}
                           placeholder="07070108201"
-                          className={`${darkInputClass} font-mono`}
+                          className={`${darkInputClass} tabular-nums`}
                           style={darkInputStyle}
                           onFocus={handleFocus}
                           onBlur={handleBlur}
@@ -332,7 +332,7 @@ export default function SchoolRegistrationPage() {
                           value={formData.pinCode}
                           onChange={handleChange}
                           placeholder="110022"
-                          className={`${darkInputClass} font-mono`}
+                          className={`${darkInputClass} tabular-nums`}
                           style={darkInputStyle}
                           onFocus={handleFocus}
                           onBlur={handleBlur}
@@ -345,7 +345,7 @@ export default function SchoolRegistrationPage() {
 
                 {/* STEP 2: Principal & Official Contacts */}
                 {step === 2 && (
-                  <div className="space-y-3.5">
+                  <div key="step-2" className="space-y-3.5 id-step-enter">
                     <div>
                       <label htmlFor="principalName" className="block text-[13px] font-medium text-[#E2E8F0] mb-1.5">
                         Head of institution / Principal name
@@ -448,7 +448,7 @@ export default function SchoolRegistrationPage() {
 
                 {/* STEP 3: Affiliation & Identity Documents */}
                 {step === 3 && (
-                  <div className="space-y-3">
+                  <div key="step-3" className="space-y-3 id-step-enter">
                     <label
                       className="block rounded-2xl border border-dashed p-3.5 transition-colors cursor-pointer"
                       style={{ backgroundColor: "#121B2F", borderColor: "#2C3B5B" }}
@@ -564,12 +564,12 @@ export default function SchoolRegistrationPage() {
               </div>
 
               <div>
-                <h1 className="font-['Boska',Georgia,serif] font-normal text-[27px] sm:text-[34px] xl:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#F8FAFC] whitespace-nowrap">
+                <h1 className="font-sans font-semibold text-[25px] sm:text-[31px] xl:text-[33px] leading-[1.15] tracking-[-0.025em] text-[#F8FAFC] whitespace-nowrap">
                   Registration submitted
                 </h1>
                 <p className="mt-2.5 text-[14px] text-[#94A3B8]">
                   Application Ref:{" "}
-                  <span className="font-mono font-medium text-[#F8FAFC]">APP-2026-BBPS08</span>
+                  <span className="font-medium tabular-nums text-[#F8FAFC]">APP-2026-BBPS08</span>
                 </p>
               </div>
 
@@ -583,7 +583,7 @@ export default function SchoolRegistrationPage() {
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[#94A3B8]">UDISE Code</span>
-                  <span className="font-mono text-[#F8FAFC]">{formData.udiseNumber}</span>
+                  <span className="tabular-nums text-[#F8FAFC]">{formData.udiseNumber}</span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[#94A3B8]">Allocated Territory</span>

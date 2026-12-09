@@ -16,6 +16,7 @@ export default function PageContainer({
 }) {
   return (
     <div
+      data-page-scroll
       className={`flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-6 space-y-5 max-w-7xl w-full mx-auto bg-[var(--bg-workspace)] ${className}`}
     >
       {(title || subtitle || actions) && (
@@ -27,12 +28,12 @@ export default function PageContainer({
               </div>
             )}
             {title && (
-              <h1 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)] tracking-tight">
+              <h1 className="text-lg sm:text-[21px] font-semibold text-[var(--text-primary)] tracking-[-0.02em] leading-snug">
                 {title}
               </h1>
             )}
             {subtitle && (
-              <p className="text-xs text-[var(--text-muted)] mt-0.5 max-w-2xl">
+              <p className="text-[13px] text-[var(--text-muted)] mt-0.5 max-w-2xl leading-relaxed">
                 {subtitle}
               </p>
             )}

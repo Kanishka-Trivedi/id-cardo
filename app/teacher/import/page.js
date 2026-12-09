@@ -231,7 +231,7 @@ export default function TeacherBulkImportPage() {
                   <span className="font-semibold text-[var(--text-secondary)]">{m.label} *</span>
                   <div className="flex items-center gap-2">
                     <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                    <span className="font-mono bg-[var(--bg-secondary)] px-2 py-1 rounded text-[var(--text-primary)] border border-[var(--border-subtle)]">
+                    <span className="tabular-nums bg-[var(--bg-secondary)] px-2 py-1 rounded text-[var(--text-primary)] border border-[var(--border-subtle)]">
                       CSV Column: &quot;{m.key}&quot;
                     </span>
                   </div>
@@ -290,17 +290,17 @@ export default function TeacherBulkImportPage() {
                 <tbody className="divide-y divide-[var(--border-subtle)]">
                   {SAMPLE_TEACHER_CSV.map((row, i) => (
                     <tr key={i} className="hover:bg-[var(--bg-workspace)]">
-                      <td className="py-2.5 px-3 font-mono font-bold text-[var(--text-secondary)]">
+                      <td className="py-2.5 px-3 tabular-nums font-bold text-[var(--text-secondary)]">
                         {row.rollNo}
                       </td>
                       <td className="py-2.5 px-3 font-bold text-[var(--text-primary)]">
                         {row.name}
                       </td>
                       <td className="py-2.5 px-3 text-[var(--text-muted)]">{row.dob}</td>
-                      <td className="py-2.5 px-3 font-mono text-red-700 font-bold">
+                      <td className="py-2.5 px-3 tabular-nums text-red-700 font-bold">
                         {row.bloodGroup}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[var(--text-secondary)]">
+                      <td className="py-2.5 px-3 tabular-nums text-[var(--text-secondary)]">
                         {row.emergencyContact}
                       </td>
                       <td className="py-2.5 px-3">

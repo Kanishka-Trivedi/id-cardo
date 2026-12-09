@@ -79,7 +79,7 @@ export default function TeacherCorrectionsPage() {
                         <span className="font-bold text-sm text-[var(--text-primary)]">
                           {corr.studentName}
                         </span>
-                        <span className="font-mono text-[11px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
+                        <span className="tabular-nums text-[11px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                           {corr.admissionNo} • {corr.classGrade}-{corr.section}
                         </span>
                         <StatusChip

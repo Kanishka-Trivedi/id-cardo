@@ -114,7 +114,7 @@ export default function ResellerTemplatesPage() {
                           DEMO INSTITUTION
                         </span>
                       </div>
-                      <span className="text-[7px] font-mono bg-[var(--bg-card)]/20 px-1 rounded">
+                      <span className="text-[7px] tabular-nums bg-[var(--bg-card)]/20 px-1 rounded">
                         CR80
                       </span>
                     </div>
@@ -133,13 +133,13 @@ export default function ResellerTemplatesPage() {
 
                     <div className="flex justify-between items-center pt-1 border-t border-white/20 text-[7px] text-white/80">
                       <span>Dynamic Security QR</span>
-                      <span className="font-mono">ID CARDO SMART</span>
+                      <span className="tabular-nums">ID CARDO SMART</span>
                     </div>
                   </div>
 
                   <div className="mt-4">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                      <span className="tabular-nums text-[10px] text-[var(--text-muted)]">
                         {tpl.id}
                       </span>
                       <StatusChip

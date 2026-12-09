@@ -163,7 +163,7 @@ function SchoolDetailContent() {
                     <span className="font-bold text-sm text-[var(--text-primary)]">
                       {group.name}
                     </span>
-                    <span className="font-mono text-[10px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
+                    <span className="tabular-nums text-[10px] px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded">
                       {group.id}
                     </span>
                     <StatusChip status="active" label="Grant Active" />
@@ -240,7 +240,7 @@ function SchoolDetailContent() {
                   <div className="mt-1 text-[var(--text-muted)]">
                     {b.templateName} • {b.cardCount} Cards
                   </div>
-                  <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
+                  <div className="mt-1 tabular-nums text-[10px] text-[var(--text-muted)]">
                     Hash: {b.hashDigest}
                   </div>
                 </div>
@@ -272,7 +272,7 @@ function SchoolDetailContent() {
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="font-mono text-[var(--text-muted)] text-[10px]">
+                    <span className="tabular-nums text-[var(--text-muted)] text-[10px]">
                       {q.id}
                     </span>
                     <h4 className="font-bold text-[var(--text-primary)]">{q.title}</h4>
@@ -281,7 +281,7 @@ function SchoolDetailContent() {
                     </span>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-sm font-bold text-[var(--text-primary)]">
+                    <div className="tabular-nums text-sm font-bold text-[var(--text-primary)]">
                       {q.grandTotal}
                     </div>
                     <span className="text-[10px] text-[var(--text-muted)]">

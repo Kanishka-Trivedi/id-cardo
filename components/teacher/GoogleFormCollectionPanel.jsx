@@ -586,7 +586,7 @@ export default function GoogleFormCollectionPanel({
                 value={googleFormUrl}
                 onChange={(e) => setGoogleFormUrl(e.target.value)}
                 placeholder="https://docs.google.com/forms/d/e/.../viewform"
-                className={`${inputClass} font-mono`}
+                className={`${inputClass} tabular-nums`}
               />
             </div>
 
@@ -614,7 +614,7 @@ export default function GoogleFormCollectionPanel({
                 value={expectedTargetCount}
                 onChange={(e) => setExpectedTargetCount(e.target.value)}
                 placeholder="e.g. 40"
-                className={`${inputClass} font-mono`}
+                className={`${inputClass} tabular-nums`}
               />
             </div>
 
@@ -766,7 +766,7 @@ export default function GoogleFormCollectionPanel({
                   <div className="text-[14px] font-semibold text-[var(--text-primary)]">
                     {activeConfig.formTitle}
                   </div>
-                  <div className="font-mono text-xs text-[var(--text-primary)] break-all">
+                  <div className="tabular-nums text-xs text-[var(--text-primary)] break-all">
                     {activeConfig.googleFormUrl}
                   </div>
                   {activeConfig.submissionDeadline && (
@@ -930,7 +930,7 @@ export default function GoogleFormCollectionPanel({
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
                 placeholder={`"Student Full Name","Admission Number / Student ID","Class Roll Number","Date of Birth","Gender","Blood Group","Parent / Guardian Name","Parent Emergency Phone","Residential Address"\n"Ananya Gupta","ICR-2026-9120","14","18 Sep 2014","Female","O+","Suresh Gupta","+91 98111 45678","New Delhi"`}
-                className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] font-mono text-[11px] text-[var(--text-primary)]"
+                className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] tabular-nums text-[11px] text-[var(--text-primary)]"
               />
               <div className="flex justify-end gap-2">
                 <button
@@ -1047,17 +1047,17 @@ export default function GoogleFormCollectionPanel({
                         </td>
 
                         <td className="py-3 px-3">
-                          <div className="font-mono text-[var(--text-primary)]">
+                          <div className="tabular-nums text-[var(--text-primary)]">
                             {resp.mapped.admissionNo || "Auto on import"}
                           </div>
-                          <div className="text-[11px] font-mono text-red-700 dark:text-red-400">
+                          <div className="text-[11px] tabular-nums text-red-700 dark:text-red-400">
                             Blood: {resp.mapped.bloodGroup || "Missing"}
                           </div>
                         </td>
 
                         <td className="py-3 px-3">
                           <div className="font-medium text-[var(--text-primary)]">{resp.mapped.fatherName || "—"}</div>
-                          <div className="font-mono text-[11px] text-[var(--text-muted)]">
+                          <div className="tabular-nums text-[11px] text-[var(--text-muted)]">
                             {resp.mapped.emergencyContact || "Missing"}
                           </div>
                         </td>
@@ -1185,11 +1185,11 @@ export default function GoogleFormCollectionPanel({
       {/* View Modal */}
       {inspectingResp && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-md w-full p-5 space-y-4 shadow-2xl text-xs">
+          <div className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-md w-full p-5 space-y-4 shadow-2xl text-xs animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-semibold text-[var(--text-primary)]">Submission Details</h4>
               <button
@@ -1231,13 +1231,13 @@ export default function GoogleFormCollectionPanel({
       {/* Edit / Correct Modal */}
       {editingResp && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSaveEdit}
-            className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-lg w-full p-5 space-y-4 shadow-2xl text-xs max-h-[90vh] overflow-y-auto"
+            className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-lg w-full p-5 space-y-4 shadow-2xl text-xs max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-200"
           >
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-semibold text-[var(--text-primary)]">Edit & Correct Submission</h4>
@@ -1301,13 +1301,13 @@ export default function GoogleFormCollectionPanel({
       {/* Reject Reason Modal */}
       {rejectingResp && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleConfirmReject}
-            className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-md w-full p-5 space-y-4 shadow-2xl text-xs"
+            className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-md w-full p-5 space-y-4 shadow-2xl text-xs animate-in zoom-in-95 duration-200"
           >
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-semibold text-[var(--text-primary)]">

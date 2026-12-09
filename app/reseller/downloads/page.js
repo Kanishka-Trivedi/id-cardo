@@ -106,13 +106,13 @@ export default function ResellerDownloadsPage() {
                       <td className="py-3 px-4">
                         <Link
                           href={`/reseller/batches/${dl.batchId}`}
-                          className="font-mono text-amber-600 hover:underline font-semibold"
+                          className="tabular-nums text-amber-600 hover:underline font-semibold"
                         >
                           {dl.batchId}
                         </Link>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="text-[var(--text-secondary)] font-mono">{dl.size}</span>
+                        <span className="text-[var(--text-secondary)] tabular-nums">{dl.size}</span>
                       </td>
                       <td className="py-3 px-4">
                         <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-secondary)] bg-[var(--bg-secondary)] px-2 py-0.5 rounded-md border border-[var(--border-subtle)]">

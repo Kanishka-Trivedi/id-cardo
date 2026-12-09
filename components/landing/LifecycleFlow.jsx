@@ -847,27 +847,27 @@ const css = `
   .lfj-head { padding: 36px 24px 12px; }
 }
 .lfj-head h2 {
-  font-family: 'Boska', Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(28px, 4.2vw, 46px);
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(28px, 4.2vw, 44px);
+  letter-spacing: -0.025em;
   color: #003399;
   margin: 0 0 10px;
   line-height: 1.15;
 }
 .lfj-head h2 .lfj-lifecycle {
-  font-family: 'Atavian', 'Boska', Georgia, serif;
+  font-family: 'Atavian', var(--font-sans), serif;
   font-style: italic;
   font-weight: normal;
   color: #0099cc;
 }
 .lfj-sub {
-  font-family: 'Atavian', Georgia, serif;
+  font-family: var(--font-sans);
   color: #475569;
-  font-size: clamp(14.5px, 1.6vw, 17.5px);
+  font-size: clamp(14.5px, 1.5vw, 17px);
   line-height: 1.55;
   margin: 0 auto;
-  max-width: 680px;
+  max-width: 640px;
 }
 
 /* Pinned Stage */
@@ -1114,9 +1114,10 @@ const css = `
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 9px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: rgba(186, 230, 253, 0.65);
 }
 .lfj-reg-chip {
@@ -1204,7 +1205,8 @@ const css = `
   .lfj-school-meta { font-size: 8.5px; }
 }
 .lfj-year-chip {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 8px;
   font-weight: 700;
   padding: 2px 6px;
@@ -1315,7 +1317,7 @@ const css = `
   .lfj-field-name { font-size: 15px; }
   .lfj-field-val { font-size: 11px; }
 }
-.lfj-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.lfj-mono { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 .lfj-blood { color: #fecaca; font-weight: 800; }
 
 /* Card Footer (Principal + Holo + QR) */
@@ -1388,7 +1390,8 @@ const css = `
   background: #143ca8;
   padding: 0 7px;
   white-space: nowrap;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 7px;
   color: rgba(248, 250, 252, 0.88);
   letter-spacing: 0.06em;
@@ -1470,7 +1473,8 @@ const css = `
 }
 .lfj-pkg-inner-flap {
   padding: 10px 16px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 8px;
   letter-spacing: 0.08em;
   color: rgba(148, 163, 184, 0.85);
@@ -1532,7 +1536,8 @@ const css = `
   .lfj-pkg-brand img { height: 17px; }
 }
 .lfj-pkg-qty {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 7.5px;
   font-weight: 700;
   color: #38bdf8;
@@ -1607,9 +1612,10 @@ const css = `
   .lfj-stage-eyebrow { font-size: 11px; margin-bottom: 6px; }
 }
 .lfj-stage-title {
-  font-family: 'Boska', Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(20px, 2.8vw, 34px);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-size: clamp(20px, 2.8vw, 32px);
   color: #003399;
   line-height: 1.15;
   margin: 0 0 5px;
@@ -1618,9 +1624,9 @@ const css = `
   .lfj-stage-title { margin-bottom: 8px; }
 }
 .lfj-stage-desc {
-  font-family: 'Atavian', Georgia, serif;
-  font-size: clamp(12.5px, 1.4vw, 16px);
-  line-height: 1.45;
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1.35vw, 15.5px);
+  line-height: 1.5;
   color: #475569;
   margin: 0 0 8px;
 }
@@ -1664,14 +1670,14 @@ const css = `
   gap: 6px;
   padding: 6px 8px;
   border-radius: 9px;
-  border: 1px solid #D9CDB8;
-  background: #FBF8F3;
-  color: #7A6A58;
+  border: 1px solid #E2E5EC;
+  background: #FFFFFF;
+  color: #6B7280;
   font-size: 10.5px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 @media (min-width: 1024px) {
   .lfj-rail-item { gap: 8px; padding: 9px 13px; border-radius: 10px; font-size: 12.5px; }
@@ -1693,7 +1699,8 @@ const css = `
   box-shadow: 0 6px 18px -6px rgba(0, 51, 153, 0.35);
 }
 .lfj-rail-num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   opacity: 0.75;
   flex: none;

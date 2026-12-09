@@ -84,7 +84,7 @@ export function RoleProvider({ children, initialRole = "school" }) {
     }
   }, []);
 
-  // Hydrate & subscribe to authenticated session changes
+  // Subscribe to authenticated session changes once on mount, and sync on pathname change
   useEffect(() => {
     const syncAuth = () => setAuthSession(getAuthSession());
     syncAuth();
@@ -94,6 +94,10 @@ export function RoleProvider({ children, initialRole = "school" }) {
       window.removeEventListener(AUTH_CHANGED_EVENT, syncAuth);
       window.removeEventListener("storage", syncAuth);
     };
+  }, []);
+
+  useEffect(() => {
+    setAuthSession(getAuthSession());
   }, [pathname]);
 
   // Sync role when pathname changes
@@ -104,15 +108,13 @@ export function RoleProvider({ children, initialRole = "school" }) {
     }
   }, [pathname]);
 
-  // Lock body scroll when mobile drawer is open
+  // Lock body scroll only while mobile drawer is open
   useEffect(() => {
-    if (isMobileNavOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!isMobileNavOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = prevOverflow;
     };
   }, [isMobileNavOpen]);
 

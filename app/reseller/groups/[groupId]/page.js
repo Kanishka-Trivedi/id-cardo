@@ -190,7 +190,7 @@ function GroupDetailContent() {
               <tbody className="divide-y divide-[var(--border-subtle)]">
                 {students.map((stu) => (
                   <tr key={stu.id} className="hover:bg-[var(--bg-workspace)]">
-                    <td className="py-3 px-3 font-mono font-bold text-[var(--text-secondary)]">
+                    <td className="py-3 px-3 tabular-nums font-bold text-[var(--text-secondary)]">
                       {stu.rollNo}
                     </td>
 
@@ -214,7 +214,7 @@ function GroupDetailContent() {
                       {stu.name}
                     </td>
 
-                    <td className="py-3 px-3 font-mono text-[var(--text-secondary)]">
+                    <td className="py-3 px-3 tabular-nums text-[var(--text-secondary)]">
                       {stu.admissionNo}
                     </td>
 
@@ -223,12 +223,12 @@ function GroupDetailContent() {
                     </td>
 
                     <td className="py-3 px-3">
-                      <span className="font-mono font-bold text-red-700 bg-red-50 border border-red-200 px-1.5 py-0.5 rounded text-[10px]">
+                      <span className="tabular-nums font-bold text-red-700 bg-red-50 border border-red-200 px-1.5 py-0.5 rounded text-[10px]">
                         {stu.bloodGroup}
                       </span>
                     </td>
 
-                    <td className="py-3 px-3 font-mono text-[var(--text-secondary)]">
+                    <td className="py-3 px-3 tabular-nums text-[var(--text-secondary)]">
                       {stu.emergencyContact}
                     </td>
 

@@ -239,7 +239,7 @@ function WatermarkedProofContent() {
             >
               <ZoomOut className="w-4 h-4" />
             </button>
-            <span className="text-xs font-mono text-[var(--text-secondary)] w-12 text-center">{zoomLevel}%</span>
+            <span className="text-xs tabular-nums text-[var(--text-secondary)] w-12 text-center">{zoomLevel}%</span>
             <button
               onClick={() => setZoomLevel((prev) => Math.min(prev + 25, 150))}
               className="p-1.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]"
@@ -306,7 +306,7 @@ function WatermarkedProofContent() {
                       {currentStudent.classGrade} - Section {currentStudent.section} (Roll: {currentStudent.rollNo})
                     </div>
                     <div className="text-[10px] text-white/70">
-                      Admission No: <span className="font-mono text-white font-semibold">{currentStudent.admNo}</span>
+                      Admission No: <span className="tabular-nums text-white font-semibold">{currentStudent.admNo}</span>
                     </div>
                     <div className="text-[10px] text-white/70">
                       Blood Group: <span className="text-rose-300 font-bold">{currentStudent.bloodGroup}</span> • DOB: {currentStudent.dob}
@@ -322,7 +322,7 @@ function WatermarkedProofContent() {
                   </div>
                   <div className="flex items-center gap-1 bg-[var(--bg-card)]/10 px-2 py-0.5 rounded">
                     <QrCode className="w-3 h-3" />
-                    <span className="font-mono text-[8px]">VALID 2026-27</span>
+                    <span className="tabular-nums text-[8px]">VALID 2026-27</span>
                   </div>
                 </div>
               </div>
@@ -357,7 +357,7 @@ function WatermarkedProofContent() {
                 <div className="flex items-center justify-between pt-2 border-t border-slate-700 z-10">
                   <div className="text-[9px] text-[var(--text-muted)]">
                     <div>Authorized Signatory</div>
-                    <div className="text-[8px] text-[var(--text-muted)] font-mono">DIGITALLY SIGNED</div>
+                    <div className="text-[8px] text-[var(--text-muted)] tabular-nums">DIGITALLY SIGNED</div>
                   </div>
                   <div className="w-12 h-12 bg-[var(--bg-card)]/10 rounded flex items-center justify-center p-1">
                     <QrCode className="w-10 h-10 text-slate-300" />
@@ -373,7 +373,7 @@ function WatermarkedProofContent() {
           <div className="flex items-center gap-2">
             <Lock className="w-4 h-4 text-[var(--text-muted)]" />
             <span>Pre-Press Cryptographic Hash:</span>
-            <span className="font-mono text-[var(--text-primary)] font-semibold">{batch.hashDigest.slice(0, 32)}...</span>
+            <span className="tabular-nums text-[var(--text-primary)] font-semibold">{batch.hashDigest.slice(0, 32)}...</span>
           </div>
 
           <div className="flex items-center gap-3">

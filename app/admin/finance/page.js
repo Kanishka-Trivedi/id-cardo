@@ -107,7 +107,7 @@ export default function AdminFinancePage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTab(t.key)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full whitespace-nowrap font-medium transition-all cursor-pointer border ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full whitespace-nowrap font-medium transition-colors cursor-pointer border ${
                         isActive
                           ? "bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-subtle)] shadow-xs"
                           : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border-transparent"
@@ -159,7 +159,7 @@ export default function AdminFinancePage() {
                             <div className="font-medium text-[var(--text-primary)]">{inv.totalWithTax}</div>
                             <div className="text-[11px] text-[var(--text-muted)] mt-0.5">Base: {inv.amount}</div>
                           </td>
-                          <td className="py-3 px-4 font-mono text-[var(--text-muted)]">{inv.gstAmount}</td>
+                          <td className="py-3 px-4 tabular-nums text-[var(--text-muted)]">{inv.gstAmount}</td>
                           <td className="py-3 px-4 whitespace-nowrap">
                             <span className={`inline-flex items-center gap-1.5 font-medium capitalize ${isPaid ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}>
                               <span className={`w-1.5 h-1.5 rounded-full ${isPaid ? "bg-emerald-600" : "bg-amber-500"}`} />
@@ -196,7 +196,7 @@ export default function AdminFinancePage() {
 
                       return (
                         <tr key={set.id} className="hover:bg-[var(--bg-hover)] transition-colors">
-                          <td className="py-3 px-4 font-mono font-medium text-[var(--text-primary)]">{set.id}</td>
+                          <td className="py-3 px-4 tabular-nums font-medium text-[var(--text-primary)]">{set.id}</td>
                           <td className="py-3 px-4">
                             <div className="font-medium text-[var(--text-primary)]">{set.resellerName}</div>
                             <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{set.resellerId}</div>
@@ -222,7 +222,7 @@ export default function AdminFinancePage() {
                               </Button>
                             )}
                             {set.settlementStatus === "settled" && (
-                              <span className="font-mono text-[11px] text-[var(--text-muted)]">{set.bankReference}</span>
+                              <span className="tabular-nums text-[11px] text-[var(--text-muted)]">{set.bankReference}</span>
                             )}
                           </td>
                         </tr>

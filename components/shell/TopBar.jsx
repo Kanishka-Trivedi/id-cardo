@@ -10,7 +10,7 @@ export default function TopBar({ onOpenMobileNav }) {
   const { setIsCommandPaletteOpen } = useRole();
 
   return (
-    <header className="h-14 px-4 sm:px-6 bg-[var(--bg-workspace)]/95 backdrop-blur-xs border-b border-[var(--border-subtle)]/75 flex items-center justify-between gap-3 shrink-0 z-20 sticky top-0">
+    <header className="h-14 px-4 sm:px-6 bg-[var(--bg-workspace)] border-b border-[var(--border-subtle)]/80 flex items-center justify-between gap-3 shrink-0 z-20 sticky top-0">
       {/* Left: Mobile Drawer Trigger + Breadcrumbs */}
       <div className="flex items-center gap-2.5 min-w-0 shrink-0">
         <button
@@ -41,7 +41,7 @@ export default function TopBar({ onOpenMobileNav }) {
             <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} />
             <span className="truncate">Search schools, students, orders...</span>
           </span>
-          <kbd className="hidden lg:inline text-[10px] font-mono text-[var(--text-muted)]/80 whitespace-nowrap shrink-0">
+          <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[10px] font-medium text-[var(--text-muted)] whitespace-nowrap shrink-0">
             Ctrl K
           </kbd>
         </button>

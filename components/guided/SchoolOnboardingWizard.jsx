@@ -305,7 +305,7 @@ export default function SchoolOnboardingWizard() {
                 <div className="px-3.5 py-3 rounded-lg bg-[var(--bg-workspace)] border border-[var(--border-subtle)] space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono font-medium text-[var(--text-primary)]">
+                      <span className="tabular-nums font-medium text-[var(--text-primary)]">
                         {activeOrder.id}
                       </span>
                       <span className="text-[var(--text-muted)]">·</span>
@@ -974,7 +974,9 @@ export default function SchoolOnboardingWizard() {
               <AlertDescription>{errorMsg}</AlertDescription>
             </Alert>
           )}
-          {renderStepContent()}
+          <div key={stepIdx} className="id-step-enter space-y-4">
+            {renderStepContent()}
+          </div>
         </CardContent>
 
         <CardFooter>

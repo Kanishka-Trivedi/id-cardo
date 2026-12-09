@@ -142,7 +142,7 @@ export default function AdminUsersPage() {
                 Active accounts with platform administration, verification, and settlement permissions.
               </p>
             </div>
-            <span className="font-mono text-[11px] font-medium text-[var(--text-muted)] shrink-0">
+            <span className="tabular-nums text-[11px] font-medium text-[var(--text-muted)] shrink-0">
               {users.length} Active Accounts
             </span>
           </div>
@@ -168,7 +168,7 @@ export default function AdminUsersPage() {
                     <tr key={u.id} className="hover:bg-[var(--bg-hover)] transition-colors">
                       <td className="py-3 px-4">
                         <div className="font-medium text-[var(--text-primary)]">{u.name}</div>
-                        <div className="text-[11px] font-mono text-[var(--text-muted)] mt-0.5 flex items-center gap-1.5">
+                        <div className="text-[11px] tabular-nums text-[var(--text-muted)] mt-0.5 flex items-center gap-1.5">
                           <span className="font-semibold text-[var(--text-primary)]">{u.id}</span>
                           <span>· {u.email}</span>
                         </div>
@@ -210,11 +210,11 @@ export default function AdminUsersPage() {
       {/* Invite Modal */}
       {isInviteModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4">
+          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-base font-semibold text-[var(--text-primary)]">

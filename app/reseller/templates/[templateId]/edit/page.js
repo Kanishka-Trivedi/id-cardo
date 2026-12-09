@@ -174,7 +174,7 @@ function TemplateEditorContent() {
             {/* THE INTERACTIVE CR80 CANVAS */}
             <div className="w-full overflow-x-auto flex items-center justify-center py-2">
               <div
-                className={`relative rounded-2xl shadow-2xl p-4 sm:p-6 text-white overflow-hidden border-2 border-slate-800 transition-all ${
+                className={`relative rounded-2xl shadow-2xl p-4 sm:p-6 text-white overflow-hidden border-2 border-slate-800 transition-colors ${
                   isHorizontal
                     ? "w-full max-w-lg aspect-[1.586/1]"
                     : "w-[260px] sm:w-72 aspect-[1/1.586]"
@@ -190,7 +190,7 @@ function TemplateEditorContent() {
               {/* 3MM BLEED GUIDE OVERLAY */}
               {showBleed && (
                 <div className="absolute inset-2 border border-dashed border-red-400/40 rounded-xl pointer-events-none z-20">
-                  <span className="absolute top-1 left-2 text-[8px] text-red-400 font-mono">
+                  <span className="absolute top-1 left-2 text-[8px] text-red-400 tabular-nums">
                     3mm Bleed Safety Line
                   </span>
                 </div>
@@ -218,7 +218,7 @@ function TemplateEditorContent() {
                         </div>
                       )}
                     </div>
-                    <span className="text-[9px] font-mono bg-[var(--bg-card)]/20 px-1.5 py-0.5 rounded">
+                    <span className="text-[9px] tabular-nums bg-[var(--bg-card)]/20 px-1.5 py-0.5 rounded">
                       2026-27
                     </span>
                   </div>
@@ -261,21 +261,21 @@ function TemplateEditorContent() {
                             <span className="text-white/70 text-[9px] block">
                               Roll No
                             </span>
-                            <strong className="font-mono">01</strong>
+                            <strong className="tabular-nums">01</strong>
                           </div>
                         )}
                         <div>
                           <span className="text-white/70 text-[9px] block">
                             Admission No
                           </span>
-                          <strong className="font-mono">ICR-2026-9041</strong>
+                          <strong className="tabular-nums">ICR-2026-9041</strong>
                         </div>
                         {enabledLayers.bloodGroup && (
                           <div>
                             <span className="text-white/70 text-[9px] block">
                               Blood Group
                             </span>
-                            <strong className="font-mono text-red-200">
+                            <strong className="tabular-nums text-red-200">
                               O+
                             </strong>
                           </div>
@@ -287,7 +287,7 @@ function TemplateEditorContent() {
                   {/* FOOTER LAYER */}
                   <div className="flex items-center justify-between pt-2 border-t border-white/20 text-[9px] text-white/80">
                     <span>Emergency: +91 98110 12345</span>
-                    <span className="font-mono">ID CARDO SMART PVC</span>
+                    <span className="tabular-nums">ID CARDO SMART PVC</span>
                   </div>
                 </div>
               ) : (
@@ -319,14 +319,14 @@ function TemplateEditorContent() {
 
                   <div className="pt-2 flex items-center justify-between text-[9px] text-[var(--text-muted)]">
                     <div className="italic">Principal Signatory</div>
-                    <div className="font-mono">CR80 SECURE</div>
+                    <div className="tabular-nums">CR80 SECURE</div>
                   </div>
                 </div>
               )}
             </div>
             </div>
 
-            <div className="mt-6 text-[var(--text-muted)] text-xs font-mono text-center">
+            <div className="mt-6 text-[var(--text-muted)] text-xs tabular-nums text-center">
               Trim Size: 85.60 × 53.98 mm • Corner Radius: 3.18 mm • 300 DPI
             </div>
           </div>
@@ -356,7 +356,7 @@ function TemplateEditorContent() {
                       type="text"
                       value={primaryColor}
                       onChange={(e) => setPrimaryColor(e.target.value)}
-                      className="w-full p-1.5 border border-[var(--border-subtle)] rounded font-mono text-[11px]"
+                      className="w-full p-1.5 border border-[var(--border-subtle)] rounded tabular-nums text-[11px]"
                     />
                   </div>
                 </div>
@@ -376,7 +376,7 @@ function TemplateEditorContent() {
                       type="text"
                       value={accentColor}
                       onChange={(e) => setAccentColor(e.target.value)}
-                      className="w-full p-1.5 border border-[var(--border-subtle)] rounded font-mono text-[11px]"
+                      className="w-full p-1.5 border border-[var(--border-subtle)] rounded tabular-nums text-[11px]"
                     />
                   </div>
                 </div>

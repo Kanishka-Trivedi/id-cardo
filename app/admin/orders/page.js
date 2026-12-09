@@ -89,7 +89,7 @@ export default function AdminOrdersPage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setStatusFilter(st)}
-                      className={`px-3.5 py-1 capitalize rounded-full whitespace-nowrap font-medium transition-all cursor-pointer border ${
+                      className={`px-3.5 py-1 capitalize rounded-full whitespace-nowrap font-medium transition-colors cursor-pointer border ${
                         isActive
                           ? "bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-subtle)] shadow-xs"
                           : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border-transparent"
@@ -211,12 +211,12 @@ export default function AdminOrdersPage() {
       {/* Order Detail Drawer */}
       {isDrawerOpen && selectedOrder && (
         <div
-          className="fixed inset-0 z-50 overflow-hidden bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 overflow-hidden bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
         >
           <div className="absolute inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
-            <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] sm:rounded-l-2xl overflow-hidden flex flex-col">
+            <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] sm:rounded-l-2xl overflow-hidden flex flex-col animate-in slide-in-from-right duration-200">
               <div className="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] shrink-0 flex items-start justify-between gap-4">
                 <div className="space-y-1.5 min-w-0">
                   <h2 className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate">

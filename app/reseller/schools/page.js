@@ -79,7 +79,7 @@ export default function ResellerAssignedSchoolsPage() {
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                      <span className="tabular-nums text-[10px] text-[var(--text-muted)]">
                         UDISE: {school.udiseNumber} • PIN: {school.pinCode}
                       </span>
                       <h3 className="text-base font-bold text-[var(--text-primary)] mt-0.5">

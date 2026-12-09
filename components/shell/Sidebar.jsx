@@ -119,8 +119,17 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
         setAccountOpen(false);
       }
     }
+    function handleEscape(e) {
+      if (e.key === "Escape") {
+        setAccountOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const sections = roleMeta?.sections || [];
@@ -221,7 +230,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
           </button>
 
           {accountOpen && (
-            <div className="absolute left-full top-0 ml-2.5 w-60 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl shadow-xl overflow-hidden z-50">
+            <div className="absolute left-full top-0 ml-2.5 w-60 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl shadow-xl overflow-hidden z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150">
               <div className="px-3.5 py-3 border-b border-[var(--border-subtle)]">
                 <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
                   {currentUser?.name}
@@ -377,7 +386,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
         <div
           data-sidebar-surface
           data-sidebar-panel
-          className="flex-1 min-w-0 h-full rounded-2xl bg-[var(--bg-sidebar)] border border-[var(--border-subtle)] flex flex-col overflow-hidden"
+          className="flex-1 min-w-0 h-full rounded-2xl bg-[var(--bg-sidebar)] border border-[var(--border-subtle)] flex flex-col overflow-hidden animate-in fade-in duration-150"
         >
           {/* Role Header + Collapse Toggle */}
           <div className="p-2.5 pb-1.5 shrink-0">
@@ -455,18 +464,20 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                 <button
                   type="button"
                   onClick={() => toggleGroup(primarySection.title, primaryGroupOpen)}
+                  aria-expanded={primaryGroupOpen}
                   className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                 >
-                  {primaryGroupOpen ? (
-                    <ChevronDown className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                  ) : (
-                    <ChevronRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                  )}
+                  <ChevronRight
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
+                      primaryGroupOpen ? "rotate-90" : "rotate-0"
+                    }`}
+                    strokeWidth={1.75}
+                  />
                   <span className="truncate">{primarySection.title}</span>
                 </button>
 
-                {primaryGroupOpen && (
-                  <div className="space-y-0.5">
+                <div className="id-collapse" data-open={primaryGroupOpen}>
+                  <div className="id-collapse-inner space-y-0.5">
                     {primarySubItems.map((item) => {
                       const Icon = ICON_MAP[item.icon] || LayoutGrid;
                       const active = item.path === bestActivePath;
@@ -494,7 +505,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                       );
                     })}
                   </div>
-                )}
+                </div>
               </div>
             )}
 
@@ -504,18 +515,20 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                 <button
                   type="button"
                   onClick={() => toggleGroup(secondarySection.title, secondaryGroupOpen)}
+                  aria-expanded={secondaryGroupOpen}
                   className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                 >
-                  {secondaryGroupOpen ? (
-                    <ChevronDown className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                  ) : (
-                    <ChevronRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                  )}
+                  <ChevronRight
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
+                      secondaryGroupOpen ? "rotate-90" : "rotate-0"
+                    }`}
+                    strokeWidth={1.75}
+                  />
                   <span className="truncate">{secondarySection.title}</span>
                 </button>
 
-                {secondaryGroupOpen && (
-                  <div className="space-y-0.5">
+                <div className="id-collapse" data-open={secondaryGroupOpen}>
+                  <div className="id-collapse-inner space-y-0.5">
                     {secondarySection.items.map((item) => {
                       const Icon = ICON_MAP[item.icon] || LayoutGrid;
                       const active = item.path === bestActivePath;
@@ -543,7 +556,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                       );
                     })}
                   </div>
-                )}
+                </div>
               </div>
             )}
           </nav>
@@ -564,7 +577,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
     <aside
       data-desktop-sidebar
       className={`hidden lg:flex flex-col h-full shrink-0 z-30 ${
-        allowWidthTransition ? "transition-[width] duration-200" : ""
+        allowWidthTransition ? "transition-[width] duration-200 ease-[var(--ease-standard)]" : ""
       } ${isPanelCollapsed ? "w-[46px]" : "w-[272px]"}`}
     >
       {sidebarContent}

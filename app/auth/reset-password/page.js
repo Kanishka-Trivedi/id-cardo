@@ -58,17 +58,17 @@ export default function ResetPasswordPage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Sign In</span>
         </Link>
-        <span className="font-extrabold text-[var(--text-primary)] text-sm">ID Cardo Recovery</span>
+        <span className="font-semibold text-[var(--text-primary)] text-sm">ID Cardo Recovery</span>
       </header>
 
       <main className="max-w-md mx-auto w-full py-8">
-        <div className="bg-[var(--bg-card)] text-[var(--text-primary)] rounded-3xl p-6 sm:p-8 shadow-xl border border-[var(--border-subtle)] text-center space-y-6">
+        <div className="bg-[var(--bg-card)] text-[var(--text-primary)] rounded-2xl p-6 sm:p-8 shadow-lg border border-[var(--border-subtle)] text-center space-y-6">
           <div className="w-12 h-12 bg-[var(--bg-secondary)] text-[var(--text-primary)] rounded-full flex items-center justify-center mx-auto border border-[var(--border-subtle)]">
             <Lock className="w-6 h-6" />
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-lg font-bold text-[var(--text-primary)]">
+            <h1 className="text-lg font-semibold text-[var(--text-primary)] tracking-tight">
               {step === 1 ? "Reset Account Password" : "Create New Password"}
             </h1>
             <p className="text-xs text-[var(--text-muted)]">
@@ -80,9 +80,9 @@ export default function ResetPasswordPage() {
 
           {!completed ? (
             step === 1 ? (
-              <form onSubmit={handleSendLink} noValidate className="space-y-4 text-xs text-left">
+              <form key="reset-step-1" onSubmit={handleSendLink} noValidate className="space-y-4 text-xs text-left id-step-enter">
                 <div>
-                  <label className="block font-semibold text-[var(--text-primary)] mb-1">Registered Institutional Email</label>
+                  <label className="block font-medium text-[var(--text-primary)] mb-1">Registered Institutional Email</label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-2.5" />
                     <input
@@ -93,7 +93,7 @@ export default function ResetPasswordPage() {
                         if (errorMsg) setErrorMsg("");
                       }}
                       placeholder="principal@school.edu.in"
-                      className="w-full pl-9 pr-3 py-2 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:bg-[var(--bg-card)]"
+                      className="w-full pl-9 pr-3 py-2 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:bg-[var(--bg-card)] transition-colors"
                       required
                     />
                   </div>
@@ -108,14 +108,14 @@ export default function ResetPasswordPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-bold rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-medium rounded-lg shadow-2xs transition-colors text-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   <span>{submitting ? "Sending Reset Token..." : "Send Password Reset Link"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </form>
             ) : (
-              <form onSubmit={handleResetPassword} noValidate className="space-y-4 text-xs text-left">
+              <form key="reset-step-2" onSubmit={handleResetPassword} noValidate className="space-y-4 text-xs text-left id-step-enter">
                 <div>
                   <label className="block font-semibold text-[var(--text-primary)] mb-1">New Security Password</label>
                   <div className="relative">
@@ -175,7 +175,7 @@ export default function ResetPasswordPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-bold rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-2.5 px-4 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-medium rounded-lg shadow-2xs transition-colors text-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   <span>{submitting ? "Updating Password..." : "Set New Password & Sign In"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />

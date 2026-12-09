@@ -130,7 +130,7 @@ function ShipmentTrackingContent() {
                 placeholder="Enter BlueDart Air Waybill (e.g. BLD-90281921)..."
                 value={awbInput}
                 onChange={(e) => setAwbInput(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 font-mono"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 tabular-nums"
               />
             </div>
             <button
@@ -149,7 +149,7 @@ function ShipmentTrackingContent() {
                 setAwbInput("BLD-90281921");
                 setActiveAwb("BLD-90281921");
               }}
-              className="font-mono text-amber-700 hover:underline font-semibold"
+              className="tabular-nums text-amber-700 hover:underline font-semibold"
             >
               BLD-90281921 (DPS)
             </button>
@@ -159,7 +159,7 @@ function ShipmentTrackingContent() {
                 setAwbInput("BLD-89110294");
                 setActiveAwb("BLD-89110294");
               }}
-              className="font-mono text-[var(--text-secondary)] hover:underline"
+              className="tabular-nums text-[var(--text-secondary)] hover:underline"
             >
               BLD-89110294 (Springdales)
             </button>
@@ -171,7 +171,7 @@ function ShipmentTrackingContent() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold text-[var(--text-primary)]">{shipment.awb}</span>
+                <span className="tabular-nums text-sm font-bold text-[var(--text-primary)]">{shipment.awb}</span>
                 <span className="text-xs text-[var(--text-muted)]">({shipment.carrier})</span>
               </div>
               <div className="text-xs text-[var(--text-secondary)] mt-1 flex items-center gap-1.5">

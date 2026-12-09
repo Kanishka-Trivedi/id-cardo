@@ -104,7 +104,7 @@ export default function AdminSettingsPage() {
                   onChange={(e) =>
                     setSettings({ ...settings, resellerIdPrefix: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] tabular-nums text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
                 <p className="text-[11px] text-[var(--text-muted)]">Current standard prefix: ICR-RS-</p>
               </div>
@@ -122,7 +122,7 @@ export default function AdminSettingsPage() {
                       resellerIdDigits: parseInt(e.target.value, 10) || 6,
                     })
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] font-mono text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] tabular-nums text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
                 <p className="text-[11px] text-[var(--text-muted)]">
                   6 digits yields 1,000,000 unique permanent IDs
@@ -130,7 +130,7 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="px-3.5 py-2.5 bg-[var(--bg-workspace)] rounded-lg text-xs font-mono text-[var(--text-primary)] flex items-center justify-between border border-[var(--border-subtle)]">
+            <div className="px-3.5 py-2.5 bg-[var(--bg-workspace)] rounded-lg text-xs tabular-nums text-[var(--text-primary)] flex items-center justify-between border border-[var(--border-subtle)]">
               <span className="text-[var(--text-muted)]">Example Generated Identifier</span>
               <span className="font-semibold text-[var(--text-primary)] bg-[var(--bg-card)] px-2.5 py-0.5 rounded border border-[var(--border-subtle)]">
                 {settings.resellerIdPrefix}000019

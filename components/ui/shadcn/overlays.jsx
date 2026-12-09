@@ -18,7 +18,7 @@ export function TooltipContent({ className, sideOffset = 6, ...props }) {
       <TooltipPrimitive.Content
         sideOffset={sideOffset}
         className={cn(
-          "z-50 overflow-hidden rounded-lg bg-[#18181B] dark:bg-[#2C303A] px-3 py-1.5 text-[11px] font-medium text-white shadow-md",
+          "z-50 overflow-hidden rounded-lg bg-[#18181B] dark:bg-[#2C303A] px-3 py-1.5 text-[11px] font-medium text-white shadow-md animate-in fade-in zoom-in-95 duration-150",
           className
         )}
         {...props}
@@ -37,7 +37,7 @@ export function PopoverContent({ className, align = "center", sideOffset = 6, ..
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-72 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 text-[var(--text-primary)] shadow-xl outline-none",
+          "z-50 w-72 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 text-[var(--text-primary)] shadow-xl outline-none animate-in fade-in zoom-in-95 duration-150",
           className
         )}
         {...props}
@@ -59,7 +59,7 @@ export function AvatarFallback({ className, ...props }) {
   return (
     <AvatarPrimitive.Fallback
       className={cn(
-        "flex h-full w-full items-center justify-center rounded-full bg-[#18181B] dark:bg-[#2C303A] text-xs font-bold text-white",
+        "flex h-full w-full items-center justify-center rounded-full bg-[#18181B] dark:bg-[#2C303A] text-xs font-semibold text-white",
         className
       )}
       {...props}

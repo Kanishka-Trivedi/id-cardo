@@ -46,7 +46,7 @@ export default function ResellerDossierDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-hidden bg-black/50 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 overflow-hidden bg-black/45 animate-in fade-in duration-150"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dossier-title"

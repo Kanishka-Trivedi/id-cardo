@@ -174,7 +174,7 @@ export default function AdminAuditLogPage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setCategoryFilter(cat.key)}
-                      className={`px-3.5 py-1 rounded-full whitespace-nowrap font-medium transition-all cursor-pointer border ${
+                      className={`px-3.5 py-1 rounded-full whitespace-nowrap font-medium transition-colors cursor-pointer border ${
                         isActive
                           ? "bg-[var(--bg-card)] text-[var(--text-primary)] border-[var(--border-subtle)] shadow-xs"
                           : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border-transparent"
@@ -265,12 +265,12 @@ export default function AdminAuditLogPage() {
       {/* Audit Event Detail Modal */}
       {selectedLog && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
           aria-labelledby="audit-detail-title"
         >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden">
+          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="px-5 pt-4 pb-3.5 border-b border-[var(--border-subtle)] flex items-start justify-between gap-3">
               <div className="space-y-1 min-w-0">
                 <h3 id="audit-detail-title" className="text-[15px] font-semibold text-[var(--text-primary)]">

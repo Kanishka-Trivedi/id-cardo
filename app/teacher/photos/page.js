@@ -115,10 +115,10 @@ export default function TeacherPhotoStudioPage() {
               >
                 <div className="p-2.5">
                   <div className="flex justify-between items-start mb-1 text-[11px]">
-                    <span className="font-mono font-bold text-[var(--text-secondary)]">
+                    <span className="tabular-nums font-bold text-[var(--text-secondary)]">
                       #{student.rollNo}
                     </span>
-                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                    <span className="tabular-nums text-[10px] text-[var(--text-muted)]">
                       {student.admissionNo}
                     </span>
                   </div>
