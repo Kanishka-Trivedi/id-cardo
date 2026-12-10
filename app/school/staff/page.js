@@ -7,6 +7,7 @@ import RoleBadge from "@/components/ui/RoleBadge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import StatusChip from "@/components/ui/StatusChip";
+import Modal from "@/components/ui/Modal";
 import { useWorkflow } from "@/context/WorkflowContext";
 import { schoolService } from "@/services/schoolService";
 import {
@@ -565,205 +566,227 @@ export default function SchoolStaffPage() {
       </PageContainer>
 
       {/* Invite Teacher via WhatsApp Modal */}
-      {isInviteModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150 overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] text-[var(--text-primary)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 my-auto max-h-[92vh] overflow-y-auto animate-in zoom-in-95 duration-200">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-base font-bold text-[var(--text-primary)]">Invite Teacher via WhatsApp</h3>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  Generate a private, OTP-verified onboarding link scoped strictly to {activeSchool.name} and assigned classes.
-                </p>
+      <Modal
+        isOpen={isInviteModalOpen}
+        onClose={() => {
+          setIsInviteModalOpen(false);
+          setFormError("");
+          setFormData({
+            fullName: "",
+            phone: "",
+            email: "",
+            designation: "Class Teacher",
+          });
+        }}
+        size="lg"
+        isDirty={Boolean(formData.fullName.trim() || formData.phone.trim() || formData.email.trim())}
+        titleId="invite-teacher-modal-title"
+      >
+        <Modal.Header
+          titleId="invite-teacher-modal-title"
+          title="Invite Teacher via WhatsApp"
+          subtitle={`Generate a private, OTP-verified onboarding link scoped strictly to ${activeSchool.name} and assigned classes.`}
+          onClose={() => {
+            setIsInviteModalOpen(false);
+            setFormError("");
+            setFormData({
+              fullName: "",
+              phone: "",
+              email: "",
+              designation: "Class Teacher",
+            });
+          }}
+        />
+
+        <Modal.Body className="space-y-4">
+          {formError && (
+            <div
+              role="alert"
+              className="p-3 rounded-xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 text-xs font-medium text-red-700 dark:text-red-400 flex items-center gap-2"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{formError}</span>
+            </div>
+          )}
+
+          <div className="space-y-3.5 text-xs sm:text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label htmlFor="inv-fullname" className="font-semibold text-[var(--text-primary)] text-xs">
+                  Teacher Full Name *
+                </label>
+                <input
+                  id="inv-fullname"
+                  type="text"
+                  placeholder="e.g. Mrs. Ritu Sen"
+                  value={formData.fullName}
+                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                />
               </div>
-              <button
-                type="button"
-                onClick={() => setIsInviteModalOpen(false)}
-                aria-label="Close invitation modal"
-                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+
+              <div className="space-y-1">
+                <label htmlFor="inv-phone" className="font-semibold text-[var(--text-primary)] text-xs">
+                  WhatsApp / Mobile Number *
+                </label>
+                <input
+                  id="inv-phone"
+                  type="tel"
+                  placeholder="+91 98110 22334"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm tabular-nums text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                />
+              </div>
             </div>
 
-            {formError && (
-              <div
-                role="alert"
-                className="p-3 rounded-xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 text-xs font-medium text-red-700 dark:text-red-400 flex items-center gap-2"
-              >
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{formError}</span>
-              </div>
-            )}
-
-            <div className="space-y-3.5 text-xs sm:text-sm">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label htmlFor="inv-fullname" className="font-semibold text-[var(--text-primary)] text-xs">
-                    Teacher Full Name *
-                  </label>
-                  <input
-                    id="inv-fullname"
-                    type="text"
-                    placeholder="e.g. Mrs. Ritu Sen"
-                    value={formData.fullName}
-                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label htmlFor="inv-phone" className="font-semibold text-[var(--text-primary)] text-xs">
-                    WhatsApp / Mobile Number *
-                  </label>
-                  <input
-                    id="inv-phone"
-                    type="tel"
-                    placeholder="+91 98110 22334"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm tabular-nums text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label htmlFor="inv-email" className="font-semibold text-[var(--text-primary)] text-xs">
-                    Email Address (Optional)
-                  </label>
-                  <input
-                    id="inv-email"
-                    type="email"
-                    placeholder="r.sen@school.edu.in"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label htmlFor="inv-designation" className="font-semibold text-[var(--text-primary)] text-xs">
-                    Designation (Optional)
-                  </label>
-                  <input
-                    id="inv-designation"
-                    type="text"
-                    placeholder="Class Teacher"
-                    value={formData.designation}
-                    onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                  />
-                </div>
-              </div>
-
-              {/* Assigned Classes & Sections */}
-              <div className="space-y-1.5">
-                <label className="font-semibold text-[var(--text-primary)] text-xs">
-                  Assigned Classes & Sections *
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label htmlFor="inv-email" className="font-semibold text-[var(--text-primary)] text-xs">
+                  Email Address (Optional)
                 </label>
-                <div className="p-2.5 rounded-xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] flex flex-wrap gap-1.5">
-                  {Array.from(new Set([...schoolClasses.map((c) => c.label), ...selectedClasses])).map(
-                    (label) => {
-                      const active = selectedClasses.includes(label);
-                      return (
-                        <button
-                          key={label}
-                          type="button"
-                          onClick={() => toggleClassSelection(label)}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-                            active
-                              ? "bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white border-[#18181B] dark:border-[#F4F4F5]"
-                              : "bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
-                          }`}
-                        >
-                          {label}
-                        </button>
-                      );
-                    }
-                  )}
-                </div>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    placeholder="Add custom class/section (e.g. Class 8 - C)"
-                    value={customClassInput}
-                    onChange={(e) => setCustomClassInput(e.target.value)}
-                    className="flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs text-[var(--text-primary)]"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleAddCustomClass}
-                    className="px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
-                  >
-                    Add
-                  </button>
-                </div>
+                <input
+                  id="inv-email"
+                  type="email"
+                  placeholder="r.sen@school.edu.in"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                />
               </div>
 
-              {/* Applicable Permissions */}
-              <div className="space-y-1.5">
-                <label className="font-semibold text-[var(--text-primary)] text-xs">
-                  Applicable Permissions
+              <div className="space-y-1">
+                <label htmlFor="inv-designation" className="font-semibold text-[var(--text-primary)] text-xs">
+                  Designation (Optional)
                 </label>
-                <div className="p-3 rounded-xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] space-y-2">
-                  {TEACHER_PERMISSION_OPTIONS.map((perm) => {
-                    const checked = selectedPermissions.includes(perm.key);
+                <input
+                  id="inv-designation"
+                  type="text"
+                  placeholder="Class Teacher"
+                  value={formData.designation}
+                  onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                />
+              </div>
+            </div>
+
+            {/* Assigned Classes & Sections */}
+            <div className="space-y-1.5">
+              <label className="font-semibold text-[var(--text-primary)] text-xs">
+                Assigned Classes & Sections *
+              </label>
+              <div className="p-2.5 rounded-xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] flex flex-wrap gap-1.5">
+                {Array.from(new Set([...schoolClasses.map((c) => c.label), ...selectedClasses])).map(
+                  (label) => {
+                    const active = selectedClasses.includes(label);
                     return (
-                      <label
-                        key={perm.key}
-                        className="flex items-start gap-2 cursor-pointer text-xs"
+                      <button
+                        key={label}
+                        type="button"
+                        onClick={() => toggleClassSelection(label)}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                          active
+                            ? "bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white border-[#18181B] dark:border-[#F4F4F5]"
+                            : "bg-[var(--bg-card)] text-[var(--text-muted)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
+                        }`}
                       >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => togglePermission(perm.key)}
-                          className="mt-0.5 accent-[#18181B] dark:accent-[#F4F4F5]"
-                        />
-                        <span>
-                          <strong className="text-[var(--text-primary)]">{perm.label}</strong>
-                          <span className="block text-[11px] text-[var(--text-muted)]">{perm.description}</span>
-                        </span>
-                      </label>
+                        {label}
+                      </button>
                     );
-                  })}
-                </div>
+                  }
+                )}
               </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Add custom class/section (e.g. Class 8 - C)"
+                  value={customClassInput}
+                  onChange={(e) => setCustomClassInput(e.target.value)}
+                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs text-[var(--text-primary)]"
+                />
+                <button
+                  type="button"
+                  onClick={handleAddCustomClass}
+                  className="px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
+                >
+                  Add
+                </button>
+              </div>
+            </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-end gap-2 border-t border-[var(--border-subtle)]">
-                <Button variant="ghost" size="sm" type="button" onClick={() => setIsInviteModalOpen(false)}>
-                  Cancel
-                </Button>
-                <button
-                  type="button"
-                  onClick={() => handleCreateInvitation("draft")}
-                  className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-workspace)] hover:bg-[var(--bg-hover)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
-                >
-                  Save Draft
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleCreateInvitation("pending")}
-                  className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
-                >
-                  Create Link
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleCreateInvitation("whatsapp")}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] text-xs font-bold text-white shadow-2xs cursor-pointer"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Create & Send via WhatsApp</span>
-                </button>
+            {/* Applicable Permissions */}
+            <div className="space-y-1.5">
+              <label className="font-semibold text-[var(--text-primary)] text-xs">
+                Applicable Permissions
+              </label>
+              <div className="p-3 rounded-xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] space-y-2">
+                {TEACHER_PERMISSION_OPTIONS.map((perm) => {
+                  const checked = selectedPermissions.includes(perm.key);
+                  return (
+                    <label
+                      key={perm.key}
+                      className="flex items-start gap-2 cursor-pointer text-xs"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => togglePermission(perm.key)}
+                        className="mt-0.5 accent-[#18181B] dark:accent-[#F4F4F5]"
+                      />
+                      <span>
+                        <strong className="text-[var(--text-primary)]">{perm.label}</strong>
+                        <span className="block text-[11px] text-[var(--text-muted)]">{perm.description}</span>
+                      </span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </Modal.Body>
+
+        <Modal.Footer className="flex-wrap">
+          <Button
+            variant="ghost"
+            size="sm"
+            type="button"
+            onClick={() => {
+              setIsInviteModalOpen(false);
+              setFormError("");
+              setFormData({
+                fullName: "",
+                phone: "",
+                email: "",
+                designation: "Class Teacher",
+              });
+            }}
+          >
+            Cancel
+          </Button>
+          <button
+            type="button"
+            onClick={() => handleCreateInvitation("draft")}
+            className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-workspace)] hover:bg-[var(--bg-hover)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
+          >
+            Save Draft
+          </button>
+          <button
+            type="button"
+            onClick={() => handleCreateInvitation("pending")}
+            className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
+          >
+            Create Link
+          </button>
+          <button
+            type="button"
+            onClick={() => handleCreateInvitation("whatsapp")}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] text-xs font-bold text-white shadow-2xs cursor-pointer"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>Create & Send via WhatsApp</span>
+          </button>
+        </Modal.Footer>
+      </Modal>
     </AppShell>
   );
 }

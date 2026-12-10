@@ -186,9 +186,13 @@ body {
     opacity: 0;
     transform: translate3d(0, 4px, 0);
   }
-  to {
+  99% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -197,9 +201,13 @@ body {
     opacity: 0;
     transform: translate3d(0, 5px, 0);
   }
-  to {
+  99% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -268,6 +276,10 @@ body {
 
 [data-page-scroll] {
   scrollbar-gutter: stable;
+}
+
+html[data-overlay-scroll-lock="true"] [data-page-scroll] {
+  overflow-y: hidden !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

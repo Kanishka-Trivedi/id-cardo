@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Button from "@/components/ui/Button";
-import { X, AlertTriangle, Check, Clock, ShieldAlert } from "@/components/ui/icons";
+import Drawer from "@/components/ui/Drawer";
+import { AlertTriangle, Check, Clock, ShieldAlert } from "@/components/ui/icons";
 
 const STATUS_META = {
   active: { label: "Active", dot: "bg-emerald-600" },
@@ -19,7 +20,7 @@ export default function ResellerDossierDrawer({
 }) {
   const [activeTab, setActiveTab] = useState("profile"); // 'profile' | 'territory' | 'schools' | 'commercial' | 'audit'
 
-  if (!isOpen || !reseller) return null;
+  if (!reseller) return null;
 
   const statusMeta = STATUS_META[reseller.status] || STATUS_META.active;
   const kyc = reseller.kyc || {};
@@ -45,107 +46,92 @@ export default function ResellerDossierDrawer({
       : "Matched";
 
   return (
-    <div
-      className="fixed inset-0 z-50 overflow-hidden bg-black/45 animate-in fade-in duration-150"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="dossier-title"
+    <Drawer
+      isOpen={Boolean(isOpen && reseller)}
+      onClose={onClose}
+      size="xl"
+      titleId="dossier-title"
     >
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
-        <div className="w-screen max-w-2xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] sm:rounded-l-2xl overflow-hidden flex flex-col animate-in slide-in-from-right duration-200">
-          {/* Refined Neutral Identity Header */}
-          <div className="px-6 pt-5 pb-4 bg-[var(--bg-card)] border-b border-[var(--border-subtle)] shrink-0">
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1.5 min-w-0">
-                <h2
-                  id="dossier-title"
-                  className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate"
-                >
-                  {reseller.name}
-                </h2>
+      {/* Refined Neutral Identity Header */}
+      <Drawer.Header onClose={onClose}>
+        <h2
+          id="dossier-title"
+          className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate"
+        >
+          {reseller.name}
+        </h2>
 
-                <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-[var(--text-muted)]">
-                  <span className="tabular-nums">{reseller.id}</span>
-                  <span className="text-[var(--text-muted)]">·</span>
-                  <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
-                    <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`} />
-                    {statusMeta.label}
-                  </span>
-                  <span className="text-[var(--text-muted)]">·</span>
-                  <span>{reseller.primaryZone}</span>
-                </div>
+        <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-[var(--text-muted)]">
+          <span className="tabular-nums">{reseller.id}</span>
+          <span className="text-[var(--text-muted)]">·</span>
+          <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
+            <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`} />
+            {statusMeta.label}
+          </span>
+          <span className="text-[var(--text-muted)]">·</span>
+          <span>{reseller.primaryZone}</span>
+        </div>
 
-                <div className="text-xs text-[var(--text-muted)] pt-0.5">
-                  {reseller.tradeName} · Signatory:{" "}
-                  <span className="text-[var(--text-primary)] font-medium">{reseller.owner}</span>
-                </div>
-              </div>
+        <div className="text-xs text-[var(--text-muted)] pt-0.5">
+          {reseller.tradeName} · Signatory:{" "}
+          <span className="text-[var(--text-primary)] font-medium">{reseller.owner}</span>
+        </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer shrink-0"
-                aria-label="Close dossier"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Compact Horizontal Metrics Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 sm:divide-x sm:divide-[var(--border-subtle)] gap-y-3 mt-4 pt-3.5 border-t border-[var(--border-subtle)]">
-              <div className="sm:pr-4">
-                <div className="text-[11px] text-[var(--text-muted)]">Schools</div>
-                <div className="text-base font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                  {reseller.assignedSchoolsCount}
-                </div>
-              </div>
-              <div className="sm:px-4">
-                <div className="text-[11px] text-[var(--text-muted)]">Active Orders</div>
-                <div className="text-base font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                  {reseller.activeOrdersCount}
-                </div>
-              </div>
-              <div className="sm:px-4">
-                <div className="text-[11px] text-[var(--text-muted)]">Load Capacity</div>
-                <div className="text-base font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                  {reseller.capacity}%
-                </div>
-              </div>
-              <div className="sm:pl-4">
-                <div className="text-[11px] text-[var(--text-muted)]">Total Delivered</div>
-                <div className="text-base font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                  {reseller.cardsDelivered}
-                </div>
-              </div>
+        {/* Compact Horizontal Metrics Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 sm:divide-x sm:divide-[var(--border-subtle)] gap-y-3 mt-4 pt-3.5 border-t border-[var(--border-subtle)]">
+          <div className="sm:pr-4">
+            <div className="text-[11px] text-[var(--text-muted)]">Schools</div>
+            <div className="text-base font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+              {reseller.assignedSchoolsCount}
             </div>
           </div>
-
-          {/* Horizontal Tab Navigation */}
-          <div className="px-6 bg-[var(--bg-card)] border-b border-[var(--border-subtle)] flex items-center gap-5 overflow-x-auto text-xs shrink-0">
-            {[
-              { id: "profile", label: "Legal & KYC" },
-              { id: "territory", label: "Assigned Territory" },
-              { id: "schools", label: `Assigned Schools (${reseller.sampleSchools?.length || 0})` },
-              { id: "commercial", label: "Pricing & Margin" },
-              { id: "audit", label: "Dual-Custody Log" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`py-2.5 border-b-2 font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                  activeTab === tab.id
-                    ? "border-[#18181B] dark:border-[#F4F4F5] text-[var(--text-primary)] font-semibold"
-                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="sm:px-4">
+            <div className="text-[11px] text-[var(--text-muted)]">Active Orders</div>
+            <div className="text-base font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+              {reseller.activeOrdersCount}
+            </div>
           </div>
+          <div className="sm:px-4">
+            <div className="text-[11px] text-[var(--text-muted)]">Load Capacity</div>
+            <div className="text-base font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+              {reseller.capacity}%
+            </div>
+          </div>
+          <div className="sm:pl-4">
+            <div className="text-[11px] text-[var(--text-muted)]">Total Delivered</div>
+            <div className="text-base font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+              {reseller.cardsDelivered}
+            </div>
+          </div>
+        </div>
+      </Drawer.Header>
 
-          {/* Tab Content Body */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs">
+      {/* Horizontal Tab Navigation */}
+      <div className="px-6 bg-[var(--bg-card)] border-b border-[var(--border-subtle)] flex items-center gap-5 overflow-x-auto text-xs shrink-0">
+        {[
+          { id: "profile", label: "Legal & KYC" },
+          { id: "territory", label: "Assigned Territory" },
+          { id: "schools", label: `Assigned Schools (${reseller.sampleSchools?.length || 0})` },
+          { id: "commercial", label: "Pricing & Margin" },
+          { id: "audit", label: "Dual-Custody Log" },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`py-2.5 border-b-2 font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              activeTab === tab.id
+                ? "border-[#18181B] dark:border-[#F4F4F5] text-[var(--text-primary)] font-semibold"
+                : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Tab Content Body */}
+      <Drawer.Body className="space-y-6 text-xs">
             {/* Pending Suspension Notice */}
             {reseller.status === "suspension_pending" && kyc.suspensionRequest && (
               <div className="p-4 rounded-2xl bg-[var(--bg-workspace)] border border-amber-300 dark:border-amber-500/40 space-y-1">
@@ -576,11 +562,11 @@ export default function ResellerDossierDrawer({
                 )}
               </div>
             )}
-          </div>
+          </Drawer.Body>
 
           {/* Restrained Drawer Footer */}
-          <div className="px-6 py-3.5 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0">
-            <div className="flex items-center gap-2">
+          <Drawer.Footer className="justify-between">
+            <div className="flex flex-wrap items-center gap-2">
               {reseller.status === "active" && (
                 <Button
                   variant="ghost"
@@ -629,9 +615,7 @@ export default function ResellerDossierDrawer({
             <Button variant="secondary" size="sm" onClick={onClose} className="rounded-lg">
               Close
             </Button>
-          </div>
-        </div>
-      </div>
-    </div>
+          </Drawer.Footer>
+    </Drawer>
   );
 }

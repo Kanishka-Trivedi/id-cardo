@@ -228,11 +228,11 @@ export default function TerritoryAllocationSimulatorPage() {
                 />
               </div>
 
-              <div className="md:col-span-3">
+              <div className="md:col-span-3 flex md:justify-end">
                 <Button
                   type="submit"
                   variant="primary"
-                  className="w-full h-9 rounded-lg"
+                  className="w-full md:w-auto h-9 rounded-lg"
                   isLoading={isSimulating}
                   leftIcon={<Sparkles className="w-3.5 h-3.5" />}
                 >

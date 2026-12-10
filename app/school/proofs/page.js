@@ -5,6 +5,8 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import schoolService from "@/services/schoolService";
 import { useWorkflow } from "@/context/WorkflowContext";
 import {
@@ -405,24 +407,41 @@ export default function ProofApprovalsPage() {
         </div>
 
         {/* DIGITAL SIGNOFF & PRODUCTION FREEZE MODAL */}
-        {showSignoffModal && selectedProof && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] max-w-lg w-full p-6 animate-in zoom-in-95 duration-200">
-              <div className="flex items-center gap-3 pb-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                  <Lock className="w-5 h-5" />
+        <Modal
+          isOpen={Boolean(showSignoffModal && selectedProof)}
+          onClose={() => {
+            setShowSignoffModal(false);
+            setSignoffAcknowledged(false);
+          }}
+          size="md"
+          isDirty={signoffAcknowledged}
+          titleId="proof-signoff-modal-title"
+        >
+          {selectedProof && (
+            <>
+              <Modal.Header
+                titleId="proof-signoff-modal-title"
+                onClose={() => {
+                  setShowSignoffModal(false);
+                  setSignoffAcknowledged(false);
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 flex items-center justify-center shrink-0">
+                    <Lock className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 id="proof-signoff-modal-title" className="text-base font-bold text-[var(--text-primary)]">
+                      Authorize Digital Proof & Freeze Batch
+                    </h3>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      Proof ID: <span className="tabular-nums">{selectedProof.id}</span> · {selectedProof.cohort}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-[var(--text-primary)]">
-                    Authorize Digital Proof & Freeze Batch
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    Proof ID: {selectedProof.id} • {selectedProof.cohort}
-                  </p>
-                </div>
-              </div>
+              </Modal.Header>
 
-              <div className="space-y-3 text-xs text-[var(--text-secondary)]">
+              <Modal.Body className="space-y-3 text-xs text-[var(--text-secondary)]">
                 <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] leading-relaxed flex items-start gap-2">
                   <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
@@ -435,15 +454,15 @@ export default function ProofApprovalsPage() {
                 <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg space-y-1">
                   <div className="flex justify-between">
                     <span>Target Production Plant:</span>
-                    <strong>Apex Secure Print Hub, Okhla</strong>
+                    <strong className="text-[var(--text-primary)]">Apex Secure Print Hub, Okhla</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Estimated Turnaround:</span>
-                    <strong>48 Business Hours</strong>
+                    <strong className="text-[var(--text-primary)]">48 Business Hours</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Direct Invoicing:</span>
-                    <strong>₹45 / card (Central Billing)</strong>
+                    <strong className="text-[var(--text-primary)] tabular-nums">₹45 / card (Central Billing)</strong>
                   </div>
                 </div>
 
@@ -459,28 +478,33 @@ export default function ProofApprovalsPage() {
                     authorize this batch for immediate thermal printing.
                   </span>
                 </label>
-              </div>
+              </Modal.Body>
 
-              <div className="flex justify-end gap-2 mt-6 pt-2">
-                <button
+              <Modal.Footer>
+                <Button
+                  variant="secondary"
+                  size="sm"
                   type="button"
-                  onClick={() => setShowSignoffModal(false)}
-                  className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-primary)] rounded-lg text-xs hover:bg-[var(--bg-hover)] cursor-pointer"
+                  onClick={() => {
+                    setShowSignoffModal(false);
+                    setSignoffAcknowledged(false);
+                  }}
                 >
                   Cancel
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="primary"
+                  size="sm"
                   type="button"
                   disabled={!signoffAcknowledged}
                   onClick={handleApproveProof}
-                  className="px-5 py-2 bg-[#18181B] hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:hover:bg-[var(--bg-card)] dark:text-[#18181B] text-white rounded-lg text-xs font-semibold disabled:opacity-50 transition-colors shadow-2xs cursor-pointer"
                 >
                   Confirm Sign-Off & Dispatch to Plant
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+                </Button>
+              </Modal.Footer>
+            </>
+          )}
+        </Modal>
       </PageContainer>
     </AppShell>
   );

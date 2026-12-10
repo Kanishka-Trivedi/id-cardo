@@ -8,6 +8,8 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
+import Drawer from "@/components/ui/Drawer";
+import Modal from "@/components/ui/Modal";
 import { useWorkflow } from "@/context/WorkflowContext";
 import { schoolService } from "@/services/schoolService";
 import {
@@ -352,195 +354,226 @@ export default function SchoolStudentsPage() {
       </PageContainer>
 
       {/* Student Detail Dossier Drawer */}
-      {isDrawerOpen && selectedStudent && (
-        <div
-          className="fixed inset-0 z-50 overflow-hidden bg-black/45 animate-in fade-in duration-200"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-            <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] flex flex-col animate-in slide-in-from-right duration-200">
-              <div className="px-6 py-5 bg-slate-900 text-white shrink-0 flex items-start justify-between gap-4">
-                <div className="space-y-1">
-                  <span className="tabular-nums text-xs font-bold text-blue-300 bg-blue-950/80 px-2 py-0.5 rounded border border-blue-700/80">
-                    {selectedStudent.admissionNo}
-                  </span>
-                  <h2 className="text-lg font-bold text-white tracking-tight">{selectedStudent.name}</h2>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {selectedStudent.classGrade} Section {selectedStudent.section} · Roll No: {selectedStudent.rollNo}
+      <Drawer
+        isOpen={Boolean(isDrawerOpen && selectedStudent)}
+        onClose={() => setIsDrawerOpen(false)}
+        size="lg"
+        titleId="school-student-drawer-title"
+      >
+        {selectedStudent && (
+          <>
+            <Drawer.Header onClose={() => setIsDrawerOpen(false)}>
+              <div className="space-y-1">
+                <span className="tabular-nums inline-block text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800/70">
+                  {selectedStudent.admissionNo}
+                </span>
+                <h2 id="school-student-drawer-title" className="text-lg font-bold text-[var(--text-primary)] tracking-tight">
+                  {selectedStudent.name}
+                </h2>
+                <div className="text-xs text-[var(--text-muted)]">
+                  {selectedStudent.classGrade} Section {selectedStudent.section} · Roll No: {selectedStudent.rollNo}
+                </div>
+              </div>
+            </Drawer.Header>
+
+            <Drawer.Body className="space-y-4 text-xs sm:text-sm">
+              <div className="p-3.5 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)] space-y-2">
+                <div className="font-bold text-[var(--text-primary)] text-xs">Vital & Medical Identity Fields</div>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <span className="text-[var(--text-muted)]">Date of Birth:</span>
+                    <div className="font-semibold text-[var(--text-primary)]">{selectedStudent.dob}</div>
+                  </div>
+                  <div>
+                    <span className="text-[var(--text-muted)]">Blood Group:</span>
+                    <div className="font-bold text-rose-700">{selectedStudent.bloodGroup}</div>
+                  </div>
+                  <div>
+                    <span className="text-[var(--text-muted)]">Emergency Phone:</span>
+                    <div className="font-semibold text-[var(--text-primary)] tabular-nums">{selectedStudent.emergencyContact}</div>
+                  </div>
+                  <div>
+                    <span className="text-[var(--text-muted)]">Father / Guardian:</span>
+                    <div className="font-semibold text-[var(--text-primary)]">{selectedStudent.fatherName}</div>
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => setIsDrawerOpen(false)}
-                  className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-6 space-y-4 text-xs sm:text-sm">
-                <div className="p-3.5 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)] space-y-2">
-                  <div className="font-bold text-[var(--text-primary)] text-xs">Vital & Medical Identity Fields</div>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div>
-                      <span className="text-[var(--text-muted)]">Date of Birth:</span>
-                      <div className="font-semibold text-[var(--text-primary)]">{selectedStudent.dob}</div>
-                    </div>
-                    <div>
-                      <span className="text-[var(--text-muted)]">Blood Group:</span>
-                      <div className="font-bold text-rose-700">{selectedStudent.bloodGroup}</div>
-                    </div>
-                    <div>
-                      <span className="text-[var(--text-muted)]">Emergency Phone:</span>
-                      <div className="font-semibold text-[var(--text-primary)]">{selectedStudent.emergencyContact}</div>
-                    </div>
-                    <div>
-                      <span className="text-[var(--text-muted)]">Father / Guardian:</span>
-                      <div className="font-semibold text-[var(--text-primary)]">{selectedStudent.fatherName}</div>
-                    </div>
-                  </div>
+              <div className="p-3.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl space-y-1.5">
+                <div className="font-bold text-[var(--text-primary)] text-xs flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  Parent Consent Audit Trail (DPDP Act)
                 </div>
+                <div className="text-xs text-[var(--text-secondary)]">Verification Mechanism: <strong>{selectedStudent.consentType}</strong></div>
+                <div className="text-[11px] text-[var(--text-muted)]">Record Version: v{selectedStudent.version} · Last validated {selectedStudent.lastUpdated}</div>
+              </div>
 
-                <div className="p-3.5 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl space-y-1.5">
-                  <div className="font-bold text-[var(--text-primary)] text-xs flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    Parent Consent Audit Trail (DPDP Act)
+              {selectedStudent.isLockedForPrinting && (
+                <div className="p-3.5 bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-subtle)] space-y-1 text-xs text-[var(--text-secondary)]">
+                  <div className="font-bold flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
+                    Production Snapshot Frozen:
                   </div>
-                  <div className="text-xs text-[var(--text-secondary)]">Verification Mechanism: <strong>{selectedStudent.consentType}</strong></div>
-                  <div className="text-[11px] text-[var(--text-muted)]">Record Version: v{selectedStudent.version} · Last validated {selectedStudent.lastUpdated}</div>
+                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                    This student profile is included in an approved production batch. Any source edits will create a new draft version and will not modify the frozen print file.
+                  </p>
                 </div>
+              )}
+            </Drawer.Body>
 
-                {selectedStudent.isLockedForPrinting && (
-                  <div className="p-3.5 bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-subtle)] space-y-1 text-xs text-[var(--text-secondary)]">
-                    <div className="font-bold flex items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-                      Production Snapshot Frozen:
-                    </div>
-                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                      This student profile is included in an approved production batch. Any source edits will create a new draft version and will not modify the frozen print file.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <div className="p-4 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] text-right shrink-0">
-                <Button variant="secondary" size="sm" onClick={() => setIsDrawerOpen(false)}>
-                  Close
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+            <Drawer.Footer>
+              <Button variant="secondary" size="sm" onClick={() => setIsDrawerOpen(false)}>
+                Close
+              </Button>
+            </Drawer.Footer>
+          </>
+        )}
+      </Drawer>
 
       {/* Add Student Modal */}
-      {isAddModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 animate-in zoom-in-95 duration-200">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-base font-bold text-[var(--text-primary)]">Enroll New Student</h3>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">Enter core identification fields for the student profile.</p>
-              </div>
-              <button type="button" onClick={() => setIsAddModalOpen(false)} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)]">
-                <X className="w-5 h-5" />
-              </button>
+      <Modal
+        isOpen={isAddModalOpen}
+        onClose={() => {
+          setIsAddModalOpen(false);
+          setFormData({
+            name: "",
+            classGrade: "Class 6",
+            section: "A",
+            rollNo: "",
+            dob: "",
+            bloodGroup: "B+",
+            emergencyContact: "",
+            fatherName: "",
+          });
+        }}
+        size="md"
+        isDirty={Boolean(formData.name.trim() || formData.rollNo.trim() || formData.emergencyContact.trim())}
+        titleId="add-student-modal-title"
+      >
+        <form onSubmit={handleCreateStudent} className="flex flex-col flex-1 min-h-0">
+          <Modal.Header
+            titleId="add-student-modal-title"
+            title="Enroll New Student"
+            subtitle="Enter core identification fields for the student profile."
+            onClose={() => {
+              setIsAddModalOpen(false);
+              setFormData({
+                name: "",
+                classGrade: "Class 6",
+                section: "A",
+                rollNo: "",
+                dob: "",
+                bloodGroup: "B+",
+                emergencyContact: "",
+                fatherName: "",
+              });
+            }}
+          />
+
+          <Modal.Body className="space-y-3 text-xs sm:text-sm">
+            <div className="space-y-1">
+              <label className="font-semibold text-[var(--text-secondary)] text-xs">Student Full Name *</label>
+              <input
+                type="text"
+                required
+                placeholder="e.g. Ishaan Verma"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+              />
             </div>
 
-            <form onSubmit={handleCreateStudent} className="space-y-3 text-xs sm:text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label className="font-semibold text-[var(--text-secondary)] text-xs">Student Full Name *</label>
+                <label className="font-semibold text-[var(--text-secondary)] text-xs">Grade</label>
+                <select
+                  value={formData.classGrade}
+                  onChange={(e) => setFormData({ ...formData, classGrade: e.target.value })}
+                  className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] text-xs bg-[var(--bg-workspace)] text-[var(--text-primary)]"
+                >
+                  {classes.map((c) => (
+                    <option key={c.id} value={c.grade}>{c.grade}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label className="font-semibold text-[var(--text-secondary)] text-xs">Section</label>
                 <input
                   type="text"
-                  required
-                  placeholder="e.g. Ishaan Verma"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  placeholder="A"
+                  value={formData.section}
+                  onChange={(e) => setFormData({ ...formData, section: e.target.value })}
+                  className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs"
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <div className="space-y-1">
-                  <label className="font-semibold text-[var(--text-secondary)] text-xs">Grade</label>
-                  <select
-                    value={formData.classGrade}
-                    onChange={(e) => setFormData({ ...formData, classGrade: e.target.value })}
-                    className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] text-xs bg-[var(--bg-card)]"
-                  >
-                    {classes.map((c) => (
-                      <option key={c.id} value={c.grade}>{c.grade}</option>
-                    ))}
-                  </select>
-                </div>
+              <div className="space-y-1">
+                <label className="font-semibold text-[var(--text-secondary)] text-xs">Roll No</label>
+                <input
+                  type="text"
+                  placeholder="15"
+                  value={formData.rollNo}
+                  onChange={(e) => setFormData({ ...formData, rollNo: e.target.value })}
+                  className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs tabular-nums"
+                />
+              </div>
+            </div>
 
-                <div className="space-y-1">
-                  <label className="font-semibold text-[var(--text-secondary)] text-xs">Section</label>
-                  <input
-                    type="text"
-                    placeholder="A"
-                    value={formData.section}
-                    onChange={(e) => setFormData({ ...formData, section: e.target.value })}
-                    className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] text-xs"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="font-semibold text-[var(--text-secondary)] text-xs">Roll No</label>
-                  <input
-                    type="text"
-                    placeholder="15"
-                    value={formData.rollNo}
-                    onChange={(e) => setFormData({ ...formData, rollNo: e.target.value })}
-                    className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] text-xs"
-                  />
-                </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="font-semibold text-[var(--text-secondary)] text-xs">Blood Group</label>
+                <select
+                  value={formData.bloodGroup}
+                  onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
+                  className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] text-xs bg-[var(--bg-workspace)] text-[var(--text-primary)]"
+                >
+                  {["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"].map((bg) => (
+                    <option key={bg} value={bg}>{bg}</option>
+                  ))}
+                </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="font-semibold text-[var(--text-secondary)] text-xs">Blood Group</label>
-                  <select
-                    value={formData.bloodGroup}
-                    onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
-                    className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] text-xs bg-[var(--bg-card)]"
-                  >
-                    {["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"].map((bg) => (
-                      <option key={bg} value={bg}>{bg}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <label className="font-semibold text-[var(--text-secondary)] text-xs">Emergency Phone</label>
-                  <input
-                    type="text"
-                    placeholder="+91 98110 00000"
-                    value={formData.emergencyContact}
-                    onChange={(e) => setFormData({ ...formData, emergencyContact: e.target.value })}
-                    className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] text-xs"
-                  />
-                </div>
+              <div className="space-y-1">
+                <label className="font-semibold text-[var(--text-secondary)] text-xs">Emergency Phone</label>
+                <input
+                  type="text"
+                  placeholder="+91 98110 00000"
+                  value={formData.emergencyContact}
+                  onChange={(e) => setFormData({ ...formData, emergencyContact: e.target.value })}
+                  className="w-full px-2 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs tabular-nums"
+                />
               </div>
+            </div>
+          </Modal.Body>
 
-              <div className="pt-2 flex items-center justify-end gap-2">
-                <Button variant="ghost" size="sm" type="button" onClick={() => setIsAddModalOpen(false)}>
-                  Cancel
-                </Button>
-                <Button variant="primary" size="sm" type="submit" className="">
-                  Save Student Profile
-                </Button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+          <Modal.Footer>
+            <Button
+              variant="ghost"
+              size="sm"
+              type="button"
+              onClick={() => {
+                setIsAddModalOpen(false);
+                setFormData({
+                  name: "",
+                  classGrade: "Class 6",
+                  section: "A",
+                  rollNo: "",
+                  dob: "",
+                  bloodGroup: "B+",
+                  emergencyContact: "",
+                  fatherName: "",
+                });
+              }}
+            >
+              Cancel
+            </Button>
+            <Button variant="primary" size="sm" type="submit">
+              Save Student Profile
+            </Button>
+          </Modal.Footer>
+        </form>
+      </Modal>
     </AppShell>
   );
 }

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import Button from "@/components/ui/Button";
+import Modal from "@/components/ui/Modal";
 import { platformService } from "@/services/platformService";
 import {
   ShieldCheck,
@@ -11,7 +12,6 @@ import {
   Key,
   CheckCircle2,
   RefreshCw,
-  X,
 } from "@/components/ui/icons";
 
 const STATUS_DOT_CLASS = {
@@ -208,102 +208,114 @@ export default function AdminUsersPage() {
       </PageContainer>
 
       {/* Invite Modal */}
-      {isInviteModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 animate-in zoom-in-95 duration-200">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-base font-semibold text-[var(--text-primary)]">
-                  Invite Platform Administrator
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  Issue an invitation token with role-based scoping.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsInviteModalOpen(false)}
-                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
+      <Modal
+        isOpen={isInviteModalOpen}
+        onClose={() => {
+          setIsInviteModalOpen(false);
+          setFormData({
+            name: "",
+            email: "",
+            role: "Operations Officer",
+            department: "Operations & Support",
+          });
+        }}
+        size="md"
+        isDirty={Boolean(formData.name.trim() || formData.email.trim())}
+        titleId="invite-admin-title"
+      >
+        <form onSubmit={handleInviteSubmit} className="flex flex-col flex-1 min-h-0">
+          <Modal.Header
+            titleId="invite-admin-title"
+            title="Invite Platform Administrator"
+            subtitle="Issue an invitation token with role-based scoping."
+            onClose={() => {
+              setIsInviteModalOpen(false);
+              setFormData({
+                name: "",
+                email: "",
+                role: "Operations Officer",
+                department: "Operations & Support",
+              });
+            }}
+          />
+
+          <Modal.Body className="space-y-3.5 text-xs sm:text-sm">
+            <div className="space-y-1">
+              <label className="font-medium text-[var(--text-primary)] text-xs">Full Name *</label>
+              <input
+                type="text"
+                required
+                placeholder="e.g. Alok Mathur"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+              />
             </div>
 
-            <form onSubmit={handleInviteSubmit} className="space-y-3.5 text-xs sm:text-sm">
+            <div className="space-y-1">
+              <label className="font-medium text-[var(--text-primary)] text-xs">
+                Headquarters Email *
+              </label>
+              <input
+                type="email"
+                required
+                placeholder="e.g. a.mathur@idcardo.internal"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="font-medium text-[var(--text-primary)] text-xs">Full Name *</label>
+                <label className="font-medium text-[var(--text-primary)] text-xs">Platform Role</label>
+                <select
+                  value={formData.role}
+                  onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs bg-[var(--bg-workspace)] text-[var(--text-primary)] focus:outline-none"
+                >
+                  <option value="Super Admin">Super Admin</option>
+                  <option value="Operations Officer">Operations Officer</option>
+                  <option value="Finance Officer">Finance Officer</option>
+                  <option value="Compliance Auditor">Compliance Auditor</option>
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label className="font-medium text-[var(--text-primary)] text-xs">Department</label>
                 <input
                   type="text"
-                  required
-                  placeholder="e.g. Alok Mathur"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  value={formData.department}
+                  onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs text-[var(--text-primary)] focus:outline-none"
                 />
               </div>
+            </div>
+          </Modal.Body>
 
-              <div className="space-y-1">
-                <label className="font-medium text-[var(--text-primary)] text-xs">
-                  Headquarters Email *
-                </label>
-                <input
-                  type="email"
-                  required
-                  placeholder="e.g. a.mathur@idcardo.internal"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="font-medium text-[var(--text-primary)] text-xs">Platform Role</label>
-                  <select
-                    value={formData.role}
-                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs bg-[var(--bg-workspace)] text-[var(--text-primary)] focus:outline-none"
-                  >
-                    <option value="Super Admin">Super Admin</option>
-                    <option value="Operations Officer">Operations Officer</option>
-                    <option value="Finance Officer">Finance Officer</option>
-                    <option value="Compliance Auditor">Compliance Auditor</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <label className="font-medium text-[var(--text-primary)] text-xs">Department</label>
-                  <input
-                    type="text"
-                    value={formData.department}
-                    onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-xs text-[var(--text-primary)] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-[var(--border-subtle)]">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  type="button"
-                  onClick={() => setIsInviteModalOpen(false)}
-                >
-                  Cancel
-                </Button>
-                <Button variant="primary" size="sm" type="submit">
-                  Send Invitation
-                </Button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+          <Modal.Footer>
+            <Button
+              variant="ghost"
+              size="sm"
+              type="button"
+              onClick={() => {
+                setIsInviteModalOpen(false);
+                setFormData({
+                  name: "",
+                  email: "",
+                  role: "Operations Officer",
+                  department: "Operations & Support",
+                });
+              }}
+            >
+              Cancel
+            </Button>
+            <Button variant="primary" size="sm" type="submit">
+              Send Invitation
+            </Button>
+          </Modal.Footer>
+        </form>
+      </Modal>
     </AppShell>
   );
 }

@@ -7,11 +7,14 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import manufacturerService from "@/services/manufacturerService";
 import { useWorkflow } from "@/context/WorkflowContext";
 import {
   CheckSquare,
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   AlertCircle,
   ShieldCheck,
@@ -446,64 +449,74 @@ function PrepressValidationContent() {
         </div>
 
         {/* Modal: Raise Query with Reseller */}
-        {queryModalOpen && (
-          <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
-            <div className="bg-[var(--bg-card)] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4">
-              <div className="flex items-center justify-between pb-3">
-                <div className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-rose-600" />
-                  <h3 className="text-sm font-bold text-[var(--text-primary)]">Raise Pre-press Query</h3>
-                </div>
-                <button
-                  onClick={() => setQueryModalOpen(false)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] font-bold"
-                >
-                  ✕
-                </button>
+        <Modal
+          isOpen={queryModalOpen}
+          onClose={() => {
+            setQueryModalOpen(false);
+            setQueryText("");
+          }}
+          size="sm"
+          isDirty={Boolean(queryText.trim())}
+          titleId="plant-prepress-query-title"
+        >
+          <form onSubmit={handleRaiseQuery} className="flex flex-col flex-1 min-h-0 text-xs">
+            <Modal.Header
+              titleId="plant-prepress-query-title"
+              onClose={() => {
+                setQueryModalOpen(false);
+                setQueryText("");
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-rose-600 shrink-0" />
+                <h3 id="plant-prepress-query-title" className="text-sm font-bold text-[var(--text-primary)]">
+                  Raise Pre-press Query
+                </h3>
+              </div>
+            </Modal.Header>
+
+            <Modal.Body className="space-y-4">
+              <p className="text-[var(--text-muted)]">
+                This puts order <strong>{order.id}</strong> on Clarification Hold and posts directly into the reseller&apos;s support inbox.
+              </p>
+
+              <div>
+                <label className="block font-semibold text-[var(--text-secondary)] mb-1">
+                  Defect / Specification Issue:
+                </label>
+                <textarea
+                  rows={4}
+                  value={queryText}
+                  onChange={(e) => setQueryText(e.target.value)}
+                  placeholder="Describe specific issue (e.g. Bleed margin clipping crest, low resolution photo in Class 9B, CMYK out of gamut)..."
+                  className="w-full bg-[var(--bg-workspace)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs"
+                  required
+                />
               </div>
 
-              <form onSubmit={handleRaiseQuery} className="space-y-4 text-xs">
-                <p className="text-[var(--text-muted)]">
-                  This puts order <strong>{order.id}</strong> on Clarification Hold and posts directly into the reseller&apos;s support inbox.
-                </p>
+              <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl text-[var(--text-primary)] text-[11px]">
+                <span className="font-semibold">Reapproval Policy:</span> If the reseller modifies visible artwork or crest placement, the school principal must re-approve the proof before production can resume.
+              </div>
+            </Modal.Body>
 
-                <div>
-                  <label className="block font-semibold text-[var(--text-secondary)] mb-1">
-                    Defect / Specification Issue:
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={queryText}
-                    onChange={(e) => setQueryText(e.target.value)}
-                    placeholder="Describe specific issue (e.g. Bleed margin clipping crest, low resolution photo in Class 9B, CMYK out of gamut)..."
-                    className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-rose-500 text-xs"
-                    required
-                  />
-                </div>
-
-                <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl text-[var(--text-primary)] text-[11px]">
-                  <span className="font-semibold">Reapproval Policy:</span> If the reseller modifies visible artwork or crest placement, the school principal must re-approve the proof before production can resume.
-                </div>
-
-                <div className="flex items-center justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setQueryModalOpen(false)}
-                    className="px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] rounded-lg"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-2xs"
-                  >
-                    Send Clarification Query
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+            <Modal.Footer>
+              <Button
+                variant="secondary"
+                size="sm"
+                type="button"
+                onClick={() => {
+                  setQueryModalOpen(false);
+                  setQueryText("");
+                }}
+              >
+                Cancel
+              </Button>
+              <Button variant="danger" size="sm" type="submit">
+                Send Clarification Query
+              </Button>
+            </Modal.Footer>
+          </form>
+        </Modal>
       </PageContainer>
     </AppShell>
   );

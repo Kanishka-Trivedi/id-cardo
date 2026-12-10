@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import StatusChip from "@/components/ui/StatusChip";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 import { useWorkflow } from "@/context/WorkflowContext";
 import { schoolService } from "@/services/schoolService";
 import {
@@ -16,7 +17,6 @@ import {
   Users,
   Search,
   CheckCircle2,
-  X,
   Info,
 } from "@/components/ui/icons";
 
@@ -150,70 +150,81 @@ export default function SchoolClassesPage() {
       </PageContainer>
 
       {/* Add Class Modal */}
-      {isModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-md bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden p-6 space-y-4 animate-in zoom-in-95 duration-200">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-base font-bold text-[var(--text-primary)]">Add New Class & Sections</h3>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">Define a grade level and split into cohorts.</p>
-              </div>
-              <button type="button" onClick={() => setIsModalOpen(false)} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)]">
-                <X className="w-5 h-5" />
-              </button>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setFormData({ grade: "", sectionsInput: "A, B", classTeacher: "" });
+        }}
+        size="sm"
+        isDirty={Boolean(formData.grade.trim() || formData.classTeacher.trim())}
+        titleId="add-class-modal-title"
+      >
+        <form onSubmit={handleCreateClass} className="flex flex-col flex-1 min-h-0">
+          <Modal.Header
+            titleId="add-class-modal-title"
+            title="Add New Class & Sections"
+            subtitle="Define a grade level and split into cohorts."
+            onClose={() => {
+              setIsModalOpen(false);
+              setFormData({ grade: "", sectionsInput: "A, B", classTeacher: "" });
+            }}
+          />
+
+          <Modal.Body className="space-y-3.5 text-xs sm:text-sm">
+            <div className="space-y-1">
+              <label className="font-semibold text-[var(--text-secondary)] text-xs">Grade Level / Class Name *</label>
+              <input
+                type="text"
+                required
+                placeholder="e.g. Class 5"
+                value={formData.grade}
+                onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+              />
             </div>
 
-            <form onSubmit={handleCreateClass} className="space-y-3.5 text-xs sm:text-sm">
-              <div className="space-y-1">
-                <label className="font-semibold text-[var(--text-secondary)] text-xs">Grade Level / Class Name *</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Class 5"
-                  value={formData.grade}
-                  onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                />
-              </div>
+            <div className="space-y-1">
+              <label className="font-semibold text-[var(--text-secondary)] text-xs">Sections (Comma-separated)</label>
+              <input
+                type="text"
+                placeholder="e.g. A, B, C"
+                value={formData.sectionsInput}
+                onChange={(e) => setFormData({ ...formData, sectionsInput: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+              />
+            </div>
 
-              <div className="space-y-1">
-                <label className="font-semibold text-[var(--text-secondary)] text-xs">Sections (Comma-separated)</label>
-                <input
-                  type="text"
-                  placeholder="e.g. A, B, C"
-                  value={formData.sectionsInput}
-                  onChange={(e) => setFormData({ ...formData, sectionsInput: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                />
-              </div>
+            <div className="space-y-1">
+              <label className="font-semibold text-[var(--text-secondary)] text-xs">Class Teacher / Assigned Staff</label>
+              <input
+                type="text"
+                placeholder="e.g. Mrs. Priya Mehra"
+                value={formData.classTeacher}
+                onChange={(e) => setFormData({ ...formData, classTeacher: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+              />
+            </div>
+          </Modal.Body>
 
-              <div className="space-y-1">
-                <label className="font-semibold text-[var(--text-secondary)] text-xs">Class Teacher / Assigned Staff</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Mrs. Priya Mehra"
-                  value={formData.classTeacher}
-                  onChange={(e) => setFormData({ ...formData, classTeacher: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                />
-              </div>
-
-              <div className="pt-2 flex items-center justify-end gap-2">
-                <Button variant="ghost" size="sm" type="button" onClick={() => setIsModalOpen(false)}>
-                  Cancel
-                </Button>
-                <Button variant="primary" size="sm" type="submit" className="">
-                  Create Class
-                </Button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+          <Modal.Footer>
+            <Button
+              variant="ghost"
+              size="sm"
+              type="button"
+              onClick={() => {
+                setIsModalOpen(false);
+                setFormData({ grade: "", sectionsInput: "A, B", classTeacher: "" });
+              }}
+            >
+              Cancel
+            </Button>
+            <Button variant="primary" size="sm" type="submit">
+              Create Class
+            </Button>
+          </Modal.Footer>
+        </form>
+      </Modal>
     </AppShell>
   );
 }

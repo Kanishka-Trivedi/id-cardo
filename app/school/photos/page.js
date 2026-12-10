@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import schoolService from "@/services/schoolService";
 import {
   Camera,
@@ -278,28 +280,23 @@ export default function PhotoQCPage() {
         </div>
 
         {/* S-12 INTERACTIVE CROPPER MODAL */}
-        {cropperModalOpen && selectedPhoto && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] max-w-2xl w-full overflow-hidden animate-in zoom-in-95 duration-200">
-              <div className="p-4 flex items-center justify-between bg-[var(--bg-workspace)]">
-                <div>
-                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                    Photo Pre-Press Adjustment Studio
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    {selectedPhoto.studentName} ({selectedPhoto.admissionNo}) •{" "}
-                    {selectedPhoto.classGrade}
-                  </p>
-                </div>
-                <button
-                  onClick={() => setCropperModalOpen(false)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] text-lg leading-none p-1"
-                >
-                  ✕
-                </button>
-              </div>
+        <Modal
+          isOpen={Boolean(cropperModalOpen && selectedPhoto)}
+          onClose={() => setCropperModalOpen(false)}
+          size="xl"
+          isDirty={zoomLevel !== 100 || rotation !== 0 || autoRemoveBg}
+          titleId="photo-cropper-modal-title"
+        >
+          {selectedPhoto && (
+            <>
+              <Modal.Header
+                titleId="photo-cropper-modal-title"
+                title="Photo Pre-Press Adjustment Studio"
+                subtitle={`${selectedPhoto.studentName} (${selectedPhoto.admissionNo}) · ${selectedPhoto.classGrade}`}
+                onClose={() => setCropperModalOpen(false)}
+              />
 
-              <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <Modal.Body className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                 {/* PREVIEW CROP FRAME (3:4 standard ID aspect ratio) */}
                 <div className="flex flex-col items-center">
                   <div className="relative w-52 h-[277px] bg-slate-900 rounded-xl overflow-hidden shadow-inner flex items-center justify-center border-2 border-blue-500">
@@ -328,7 +325,7 @@ export default function PhotoQCPage() {
                   <div>
                     <div className="flex justify-between font-medium text-[var(--text-secondary)] mb-1">
                       <span>Zoom / Scaling</span>
-                      <span>{zoomLevel}%</span>
+                      <span className="tabular-nums">{zoomLevel}%</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <ZoomOut className="w-4 h-4 text-[var(--text-muted)]" />
@@ -347,12 +344,12 @@ export default function PhotoQCPage() {
                   <div>
                     <div className="flex justify-between font-medium text-[var(--text-secondary)] mb-1">
                       <span>Rotation</span>
-                      <span>{rotation}°</span>
+                      <span className="tabular-nums">{rotation}°</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setRotation((prev) => (prev + 90) % 360)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-secondary)] hover:bg-[var(--bg-secondary)] rounded-md text-[var(--text-secondary)]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] rounded-md text-[var(--text-secondary)] cursor-pointer"
                     >
                       <RotateCw className="w-3.5 h-3.5" />
                       Rotate 90° Clockwise
@@ -361,7 +358,7 @@ export default function PhotoQCPage() {
 
                   <div className="p-3 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)] space-y-2">
                     <label className="flex items-center justify-between cursor-pointer">
-                      <span className="font-semibold text-blue-900 flex items-center gap-1.5">
+                      <span className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-blue-600" />
                         AI Clean White Background
                       </span>
@@ -372,7 +369,7 @@ export default function PhotoQCPage() {
                         className="rounded border-[var(--border-subtle)] text-blue-600 focus:ring-[#2563EB]/25"
                       />
                     </label>
-                    <p className="text-[10px] text-blue-700">
+                    <p className="text-[10px] text-[var(--text-muted)]">
                       Standardizes off-color background to pure studio white
                       as mandated by CBSE identity guidelines.
                     </p>
@@ -384,34 +381,36 @@ export default function PhotoQCPage() {
                       Quality Check Verification
                     </div>
                     <div className="text-[10px]">
-                      Effective Resolution: <strong>480 x 640 px (300 DPI)</strong>
+                      Effective Resolution: <strong className="tabular-nums">480 x 640 px (300 DPI)</strong>
                     </div>
                     <div className="text-[10px]">
                       Color Space: <strong>sRGB calibrated</strong>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Modal.Body>
 
-              <div className="p-4 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex justify-end gap-2">
-                <button
+              <Modal.Footer>
+                <Button
+                  variant="secondary"
+                  size="sm"
                   type="button"
                   onClick={() => setCropperModalOpen(false)}
-                  className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg text-xs hover:bg-[var(--bg-secondary)]"
                 >
                   Cancel
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="primary"
+                  size="sm"
                   type="button"
                   onClick={() => handleApprovePhoto(selectedPhoto.id)}
-                  className="px-4 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] shadow-2xs"
                 >
                   Apply Crop & Approve for Print
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+                </Button>
+              </Modal.Footer>
+            </>
+          )}
+        </Modal>
       </PageContainer>
     </AppShell>
   );

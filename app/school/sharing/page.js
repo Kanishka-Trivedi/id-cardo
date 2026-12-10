@@ -5,6 +5,9 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import Modal from "@/components/ui/Modal";
+import Drawer from "@/components/ui/Drawer";
+import Button from "@/components/ui/Button";
 import schoolService from "@/services/schoolService";
 import { useWorkflow } from "@/context/WorkflowContext";
 import {
@@ -219,195 +222,189 @@ export default function DataSharingPage() {
         </div>
 
         {/* CREATE SHARING GRANT MODAL */}
-        {showCreateModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] max-w-lg w-full p-6 animate-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between pb-3 mb-4">
-                <h3 className="text-base font-bold text-[var(--text-primary)]">
-                  Create Time-Bound Data Sharing Grant
-                </h3>
-                <button
-                  onClick={() => setShowCreateModal(false)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
-                >
-                  ✕
-                </button>
+        <Modal
+          isOpen={showCreateModal}
+          onClose={() => {
+            setShowCreateModal(false);
+            setNewGroup((prev) => ({ ...prev, name: "", expiresInDays: 14 }));
+          }}
+          size="md"
+          isDirty={Boolean(newGroup.name.trim())}
+          titleId="create-sharing-grant-title"
+        >
+          <form onSubmit={handleCreateGroup} className="flex flex-col flex-1 min-h-0">
+            <Modal.Header
+              titleId="create-sharing-grant-title"
+              title="Create Time-Bound Data Sharing Grant"
+              onClose={() => {
+                setShowCreateModal(false);
+                setNewGroup((prev) => ({ ...prev, name: "", expiresInDays: 14 }));
+              }}
+            />
+
+            <Modal.Body className="space-y-4 text-xs">
+              <div>
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                  Grant Name / Purpose *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newGroup.name}
+                  onChange={(e) =>
+                    setNewGroup({ ...newGroup, name: e.target.value })
+                  }
+                  placeholder="e.g. Class 6-8 ID Card Pre-Press Dispatch"
+                  className="w-full p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
+                />
               </div>
 
-              <form onSubmit={handleCreateGroup} className="space-y-4 text-xs">
-                <div>
-                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                    Grant Name / Purpose *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={newGroup.name}
-                    onChange={(e) =>
-                      setNewGroup({ ...newGroup, name: e.target.value })
-                    }
-                    placeholder="e.g. Class 6-8 ID Card Pre-Press Dispatch"
-                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                  Authorized Reseller Partner
+                </label>
+                <input
+                  type="text"
+                  disabled
+                  value={newGroup.recipientPartner}
+                  className="w-full p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-muted)] rounded-lg"
+                />
+              </div>
 
-                <div>
-                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                    Authorized Reseller Partner
-                  </label>
-                  <input
-                    type="text"
-                    disabled
-                    value={newGroup.recipientPartner}
-                    className="w-full p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-secondary)] rounded-lg"
-                  />
-                </div>
+              <div>
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                  Token Expiration Duration
+                </label>
+                <select
+                  value={newGroup.expiresInDays}
+                  onChange={(e) =>
+                    setNewGroup({
+                      ...newGroup,
+                      expiresInDays: Number(e.target.value),
+                    })
+                  }
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
+                >
+                  <option value={7}>7 Days (Strict Pre-Press Batch)</option>
+                  <option value={14}>14 Days (Standard Production Cycle)</option>
+                  <option value={30}>30 Days (Full Term Cycle)</option>
+                </select>
+              </div>
 
-                <div>
-                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                    Token Expiration Duration
-                  </label>
-                  <select
-                    value={newGroup.expiresInDays}
-                    onChange={(e) =>
-                      setNewGroup({
-                        ...newGroup,
-                        expiresInDays: Number(e.target.value),
-                      })
-                    }
-                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)]"
-                  >
-                    <option value={7}>7 Days (Strict Pre-Press Batch)</option>
-                    <option value={14}>14 Days (Standard Production Cycle)</option>
-                    <option value={30}>30 Days (Full Term Cycle)</option>
-                  </select>
-                </div>
-
-                <div className="p-3 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)]">
-                  <span className="font-semibold text-blue-900 block mb-1">
-                    Included Fields (DPDP Minimized):
-                  </span>
-                  <div className="text-[11px] text-blue-800 space-y-1">
-                    <div>✓ Student Full Name & Admission No</div>
-                    <div>✓ Class, Section & Roll No</div>
-                    <div>✓ Student Photo (300 DPI crop)</div>
-                    <div>✓ Blood Group & Emergency Contact</div>
-                    <div className="text-[var(--text-muted)] italic mt-1">
-                      ✗ Parent Aadhaar & Income explicitly excluded
-                    </div>
+              <div className="p-3 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)]">
+                <span className="font-semibold text-[var(--text-primary)] block mb-1">
+                  Included Fields (DPDP Minimized):
+                </span>
+                <div className="text-[11px] text-[var(--text-secondary)] space-y-1">
+                  <div>✓ Student Full Name & Admission No</div>
+                  <div>✓ Class, Section & Roll No</div>
+                  <div>✓ Student Photo (300 DPI crop)</div>
+                  <div>✓ Blood Group & Emergency Contact</div>
+                  <div className="text-[var(--text-muted)] italic mt-1">
+                    ✗ Parent Aadhaar & Income explicitly excluded
                   </div>
                 </div>
+              </div>
+            </Modal.Body>
 
-                <div className="flex justify-end gap-2 pt-3">
-                  <button
-                    type="button"
-                    onClick={() => setShowCreateModal(false)}
-                    className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg hover:bg-[var(--bg-workspace)]"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg font-semibold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)]"
-                  >
-                    Issue Scoped Token
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+            <Modal.Footer>
+              <Button
+                variant="secondary"
+                size="sm"
+                type="button"
+                onClick={() => {
+                  setShowCreateModal(false);
+                  setNewGroup((prev) => ({ ...prev, name: "", expiresInDays: 14 }));
+                }}
+              >
+                Cancel
+              </Button>
+              <Button variant="primary" size="sm" type="submit">
+                Issue Scoped Token
+              </Button>
+            </Modal.Footer>
+          </form>
+        </Modal>
 
         {/* TOKEN ACCESS AUDIT DRAWER */}
-        {showAuditDrawer && selectedGroup && (
-          <div className="fixed inset-0 z-50 flex justify-end bg-black/45 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] w-full max-w-md h-full shadow-2xl border-l border-[var(--border-subtle)] p-6 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200">
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-4">
-                  <div>
-                    <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                      Token Access Audit Trail
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      Grant: {selectedGroup.name}
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => setShowAuditDrawer(false)}
-                    className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] text-base"
+        <Drawer
+          isOpen={Boolean(showAuditDrawer && selectedGroup)}
+          onClose={() => setShowAuditDrawer(false)}
+          size="sm"
+          titleId="token-audit-drawer-title"
+        >
+          {selectedGroup && (
+            <>
+              <Drawer.Header
+                titleId="token-audit-drawer-title"
+                title="Token Access Audit Trail"
+                subtitle={`Grant: ${selectedGroup.name}`}
+                onClose={() => setShowAuditDrawer(false)}
+              />
+
+              <Drawer.Body className="space-y-3">
+                {[
+                  {
+                    timestamp: "28 Nov 2026, 11:20 AM",
+                    action: "Reseller Automated Sync",
+                    ip: "103.24.120.45",
+                    records: "42 students",
+                    status: "success",
+                  },
+                  {
+                    timestamp: "27 Nov 2026, 05:14 PM",
+                    action: "Pre-Press File Render",
+                    ip: "103.24.120.45",
+                    records: "42 students",
+                    status: "success",
+                  },
+                  {
+                    timestamp: "26 Nov 2026, 02:40 PM",
+                    action: "Token Validation Handshake",
+                    ip: "103.24.120.45",
+                    records: "0 students",
+                    status: "handshake_ok",
+                  },
+                ].map((log, i) => (
+                  <div
+                    key={i}
+                    className="p-3 bg-[var(--bg-workspace)] rounded-lg border border-[var(--border-subtle)] text-xs"
                   >
-                    ✕
-                  </button>
-                </div>
-
-                <div className="space-y-3">
-                  {[
-                    {
-                      timestamp: "28 Nov 2026, 11:20 AM",
-                      action: "Reseller Automated Sync",
-                      ip: "103.24.120.45",
-                      records: "42 students",
-                      status: "success",
-                    },
-                    {
-                      timestamp: "27 Nov 2026, 05:14 PM",
-                      action: "Pre-Press File Render",
-                      ip: "103.24.120.45",
-                      records: "42 students",
-                      status: "success",
-                    },
-                    {
-                      timestamp: "26 Nov 2026, 02:40 PM",
-                      action: "Token Validation Handshake",
-                      ip: "103.24.120.45",
-                      records: "0 students",
-                      status: "handshake_ok",
-                    },
-                  ].map((log, i) => (
-                    <div
-                      key={i}
-                      className="p-3 bg-[var(--bg-workspace)] rounded-lg border border-[var(--border-subtle)] text-xs"
-                    >
-                      <div className="flex items-center justify-between font-semibold text-[var(--text-primary)]">
-                        <span>{log.action}</span>
-                        <span className="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                          {log.status}
-                        </span>
-                      </div>
-                      <div className="mt-1 text-[var(--text-muted)] text-[11px] flex justify-between">
-                        <span>IP: {log.ip}</span>
-                        <span>{log.records}</span>
-                      </div>
-                      <div className="mt-1 text-[10px] text-[var(--text-muted)]">
-                        {log.timestamp}
-                      </div>
+                    <div className="flex items-center justify-between font-semibold text-[var(--text-primary)]">
+                      <span>{log.action}</span>
+                      <span className="text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
+                        {log.status}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </div>
+                    <div className="mt-1 text-[var(--text-muted)] text-[11px] flex justify-between tabular-nums">
+                      <span>IP: {log.ip}</span>
+                      <span>{log.records}</span>
+                    </div>
+                    <div className="mt-1 text-[10px] text-[var(--text-muted)]">
+                      {log.timestamp}
+                    </div>
+                  </div>
+                ))}
+              </Drawer.Body>
 
-              <div className="pt-4">
-                <button
-                  type="button"
-                  onClick={() => setShowAuditDrawer(false)}
-                  className="w-full py-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-secondary)] text-[var(--text-secondary)] rounded-lg text-xs font-semibold"
-                >
+              <Drawer.Footer>
+                <Button variant="secondary" size="sm" onClick={() => setShowAuditDrawer(false)}>
                   Close Audit Drawer
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+                </Button>
+              </Drawer.Footer>
+            </>
+          )}
+        </Drawer>
 
         {/* REVOKE CONFIRMATION DIALOG */}
         <ConfirmDialog
           isOpen={!!revokeGroupId}
           title="Revoke Data Sharing Grant?"
-          message="Are you sure you want to revoke this sharing grant? Reseller partner Apex ID Solutions will immediately lose access to student records and photos for this cohort."
-          confirmText="Yes, Revoke Grant"
-          type="danger"
+          description="Are you sure you want to revoke this sharing grant? Reseller partner Apex ID Solutions will immediately lose access to student records and photos for this cohort."
+          confirmLabel="Yes, Revoke Grant"
+          severity="danger"
           onConfirm={handleConfirmRevoke}
-          onCancel={() => setRevokeGroupId(null)}
+          onClose={() => setRevokeGroupId(null)}
         />
       </PageContainer>
     </AppShell>

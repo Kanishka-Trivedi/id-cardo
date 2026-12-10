@@ -5,6 +5,8 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import schoolService from "@/services/schoolService";
 import {
   FileCode,
@@ -350,156 +352,188 @@ export default function FormBuilderPage() {
         )}
 
         {/* ADD CUSTOM FIELD MODAL */}
-        {showAddModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] max-w-md w-full p-6 animate-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between pb-3 mb-4">
-                <h3 className="text-base font-bold text-[var(--text-primary)]">
-                  Add Custom School Attribute
-                </h3>
-                <button
-                  onClick={() => setShowAddModal(false)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
-                >
-                  ✕
-                </button>
+        <Modal
+          isOpen={showAddModal}
+          onClose={() => {
+            setShowAddModal(false);
+            setNewField({
+              label: "",
+              name: "",
+              type: "text",
+              category: "custom",
+              required: false,
+              visibleToTeacher: true,
+              printOnCard: false,
+              options: "",
+            });
+          }}
+          size="sm"
+          isDirty={Boolean(newField.label.trim() || newField.options.trim())}
+          titleId="add-attribute-modal-title"
+        >
+          <form onSubmit={handleAddField} className="flex flex-col flex-1 min-h-0">
+            <Modal.Header
+              titleId="add-attribute-modal-title"
+              title="Add Custom School Attribute"
+              onClose={() => {
+                setShowAddModal(false);
+                setNewField({
+                  label: "",
+                  name: "",
+                  type: "text",
+                  category: "custom",
+                  required: false,
+                  visibleToTeacher: true,
+                  printOnCard: false,
+                  options: "",
+                });
+              }}
+            />
+
+            <Modal.Body className="space-y-4 text-xs">
+              <div>
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                  Attribute Label *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newField.label}
+                  onChange={(e) =>
+                    setNewField({ ...newField, label: e.target.value })
+                  }
+                  placeholder="e.g. Bus Stop / Route No."
+                  className="w-full p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                />
               </div>
 
-              <form onSubmit={handleAddField} className="space-y-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                    Attribute Label *
+                    Data Type
+                  </label>
+                  <select
+                    value={newField.type}
+                    onChange={(e) =>
+                      setNewField({ ...newField, type: e.target.value })
+                    }
+                    className="w-full p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  >
+                    <option value="text">Text String</option>
+                    <option value="number">Numeric</option>
+                    <option value="dropdown">Dropdown Select</option>
+                    <option value="date">Date</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                    Category
                   </label>
                   <input
                     type="text"
-                    required
-                    value={newField.label}
-                    onChange={(e) =>
-                      setNewField({ ...newField, label: e.target.value })
-                    }
-                    placeholder="e.g. Bus Stop / Route No."
-                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                    disabled
+                    value="Custom School"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-muted)] rounded-lg"
                   />
                 </div>
+              </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                      Data Type
-                    </label>
-                    <select
-                      value={newField.type}
-                      onChange={(e) =>
-                        setNewField({ ...newField, type: e.target.value })
-                      }
-                      className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                    >
-                      <option value="text">Text String</option>
-                      <option value="number">Numeric</option>
-                      <option value="dropdown">Dropdown Select</option>
-                      <option value="date">Date</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                      Category
-                    </label>
-                    <input
-                      type="text"
-                      disabled
-                      value="Custom School"
-                      className="w-full p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-muted)] rounded-lg"
-                    />
-                  </div>
-                </div>
-
-                {newField.type === "dropdown" && (
-                  <div>
-                    <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                      Dropdown Options (comma-separated)
-                    </label>
-                    <input
-                      type="text"
-                      value={newField.options}
-                      onChange={(e) =>
-                        setNewField({ ...newField, options: e.target.value })
-                      }
-                      placeholder="Red, Blue, Green, Yellow"
-                      className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                    />
-                  </div>
-                )}
-
-                <div className="space-y-2 pt-2">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={newField.required}
-                      onChange={(e) =>
-                        setNewField({ ...newField, required: e.target.checked })
-                      }
-                      className="rounded border-[var(--border-subtle)] text-blue-600 focus:ring-[#2563EB]/25"
-                    />
-                    <span className="text-[var(--text-secondary)] font-medium">
-                      Mandatory field (Required)
-                    </span>
+              {newField.type === "dropdown" && (
+                <div>
+                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                    Dropdown Options (comma-separated)
                   </label>
-
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={newField.visibleToTeacher}
-                      onChange={(e) =>
-                        setNewField({
-                          ...newField,
-                          visibleToTeacher: e.target.checked,
-                        })
-                      }
-                      className="rounded border-[var(--border-subtle)] text-blue-600 focus:ring-[#2563EB]/25"
-                    />
-                    <span className="text-[var(--text-secondary)] font-medium">
-                      Visible & editable by assigned Class Teacher
-                    </span>
-                  </label>
-
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={newField.printOnCard}
-                      onChange={(e) =>
-                        setNewField({
-                          ...newField,
-                          printOnCard: e.target.checked,
-                        })
-                      }
-                      className="rounded border-[var(--border-subtle)] text-blue-600 focus:ring-[#2563EB]/25"
-                    />
-                    <span className="text-blue-800 font-semibold">
-                      Print on physical ID Card surface
-                    </span>
-                  </label>
+                  <input
+                    type="text"
+                    value={newField.options}
+                    onChange={(e) =>
+                      setNewField({ ...newField, options: e.target.value })
+                    }
+                    placeholder="Red, Blue, Green, Yellow"
+                    className="w-full p-2.5 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  />
                 </div>
+              )}
 
-                <div className="flex justify-end gap-2 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddModal(false)}
-                    className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg hover:bg-[var(--bg-workspace)]"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)]"
-                  >
-                    Add Attribute
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+              <div className="space-y-2 pt-2">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={newField.required}
+                    onChange={(e) =>
+                      setNewField({ ...newField, required: e.target.checked })
+                    }
+                    className="rounded border-[var(--border-subtle)] text-blue-600 focus:ring-[#2563EB]/25"
+                  />
+                  <span className="text-[var(--text-secondary)] font-medium">
+                    Mandatory field (Required)
+                  </span>
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={newField.visibleToTeacher}
+                    onChange={(e) =>
+                      setNewField({
+                        ...newField,
+                        visibleToTeacher: e.target.checked,
+                      })
+                    }
+                    className="rounded border-[var(--border-subtle)] text-blue-600 focus:ring-[#2563EB]/25"
+                  />
+                  <span className="text-[var(--text-secondary)] font-medium">
+                    Visible & editable by assigned Class Teacher
+                  </span>
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={newField.printOnCard}
+                    onChange={(e) =>
+                      setNewField({
+                        ...newField,
+                        printOnCard: e.target.checked,
+                      })
+                    }
+                    className="rounded border-[var(--border-subtle)] text-blue-600 focus:ring-[#2563EB]/25"
+                  />
+                  <span className="text-blue-700 dark:text-blue-400 font-semibold">
+                    Print on physical ID Card surface
+                  </span>
+                </label>
+              </div>
+            </Modal.Body>
+
+            <Modal.Footer>
+              <Button
+                variant="secondary"
+                size="sm"
+                type="button"
+                onClick={() => {
+                  setShowAddModal(false);
+                  setNewField({
+                    label: "",
+                    name: "",
+                    type: "text",
+                    category: "custom",
+                    required: false,
+                    visibleToTeacher: true,
+                    printOnCard: false,
+                    options: "",
+                  });
+                }}
+              >
+                Cancel
+              </Button>
+              <Button variant="primary" size="sm" type="submit">
+                Add Attribute
+              </Button>
+            </Modal.Footer>
+          </form>
+        </Modal>
       </PageContainer>
     </AppShell>
   );

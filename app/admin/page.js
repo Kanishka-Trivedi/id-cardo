@@ -6,6 +6,7 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 import {
   RefreshCw,
   Download,
@@ -15,7 +16,6 @@ import {
   CheckCircle2,
   Search,
   ChevronRight,
-  X,
 } from "@/components/ui/icons";
 import { UNASSIGNED_SCHOOLS_QUEUE, ZONE_DATA } from "@/data/mockAdminData";
 
@@ -864,64 +864,59 @@ export default function AdminOverviewDashboardPage() {
       </PageContainer>
 
       {/* Unassigned Schools Fallback Modal */}
-      {isUnassignedModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-xl bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
-              <h3 className="font-semibold text-sm text-[var(--text-primary)]">
-                Unassigned School Fallback Queue
-              </h3>
-              <button
-                type="button"
-                onClick={() => setIsUnassignedModalOpen(false)}
-                className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
+      <Modal
+        isOpen={isUnassignedModalOpen}
+        onClose={() => setIsUnassignedModalOpen(false)}
+        size="lg"
+        titleId="unassigned-fallback-title"
+      >
+        <Modal.Header
+          titleId="unassigned-fallback-title"
+          title="Unassigned School Fallback Queue"
+          onClose={() => setIsUnassignedModalOpen(false)}
+        />
+
+        <Modal.Body className="space-y-3">
+          <p className="text-xs text-[var(--text-muted)]">
+            Schools without an active matching PIN or district rule require manual allocation.
+          </p>
+
+          {unassignedList.length === 0 ? (
+            <div className="py-6 text-center text-xs text-[var(--text-muted)]">
+              No schools in fallback queue.
             </div>
-
-            <div className="p-5 space-y-3 max-h-[70vh] overflow-y-auto">
-              <p className="text-xs text-[var(--text-muted)]">
-                Schools without an active matching PIN or district rule require manual allocation.
-              </p>
-
-              {unassignedList.length === 0 ? (
-                <div className="py-6 text-center text-xs text-[var(--text-muted)]">
-                  No schools in fallback queue.
-                </div>
-              ) : (
-                <div className="divide-y divide-[var(--border-subtle)]">
-                  {unassignedList.map((sch) => (
-                    <div key={sch.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="space-y-0.5">
-                        <div className="font-medium text-sm text-[var(--text-primary)]">
-                          {sch.name}
-                        </div>
-                        <div className="text-xs text-[var(--text-muted)]">
-                          {sch.district}, {sch.state} · PIN {sch.pincode} · {sch.studentCount} students
-                        </div>
-                        <div className="text-xs text-red-700 dark:text-red-400">{sch.reason}</div>
-                      </div>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => handleManualAllocate(sch.id)}
-                      >
-                        Allocate
-                      </Button>
+          ) : (
+            <div className="divide-y divide-[var(--border-subtle)]">
+              {unassignedList.map((sch) => (
+                <div key={sch.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <div className="font-medium text-sm text-[var(--text-primary)]">
+                      {sch.name}
                     </div>
-                  ))}
+                    <div className="text-xs text-[var(--text-muted)]">
+                      {sch.district}, {sch.state} · PIN {sch.pincode} · {sch.studentCount} students
+                    </div>
+                    <div className="text-xs text-red-700 dark:text-red-400">{sch.reason}</div>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => handleManualAllocate(sch.id)}
+                  >
+                    Allocate
+                  </Button>
                 </div>
-              )}
+              ))}
             </div>
-          </div>
-        </div>
-      )}
+          )}
+        </Modal.Body>
+
+        <Modal.Footer>
+          <Button variant="secondary" size="sm" onClick={() => setIsUnassignedModalOpen(false)}>
+            Close
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </AppShell>
   );
 }

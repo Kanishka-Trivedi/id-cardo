@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Boxes } from "@/components/ui/background-boxes";
 import LifecycleFlow from "@/components/landing/LifecycleFlow";
@@ -9,9 +10,18 @@ import RadialBurst from "@/components/landing/RadialBurst";
 import DitheredFooter from "@/components/landing/DitheredFooter";
 import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import { Menu, X } from "@/components/ui/icons";
+import { useOverlay, useClientMounted } from "@/lib/useOverlay";
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef(null);
+  const mounted = useClientMounted();
+
+  useOverlay({
+    isOpen: mobileMenuOpen,
+    onClose: () => setMobileMenuOpen(false),
+    panelRef: mobileMenuRef,
+  });
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between overflow-x-hidden selection:bg-blue-600 selection:text-white">
@@ -125,14 +135,19 @@ export default function LandingPage() {
         </div>
 
         {/* Mobile & Tablet Menu Card */}
-        {mobileMenuOpen && (
+        {mounted && mobileMenuOpen && createPortal(
           <div
-            className="fixed inset-0 bg-black/55 z-50 flex items-start justify-center p-4 sm:p-6 pointer-events-auto overflow-y-auto animate-in fade-in duration-150"
+            className="fixed inset-0 bg-black/55 z-[60] flex items-start justify-center p-4 sm:p-6 pointer-events-auto overflow-y-auto animate-in fade-in duration-150"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             onClick={() => setMobileMenuOpen(false)}
           >
             <div
+              ref={mobileMenuRef}
+              tabIndex={-1}
               data-navbar-mobile-card
-              className="bg-[#F6F1E9] text-[#2B2118] rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-[#D9CDB8] animate-in fade-in zoom-in-95 duration-200 mt-2 space-y-4 max-h-[calc(100dvh-2rem)] overflow-y-auto"
+              className="bg-[#F6F1E9] text-[#2B2118] rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-[#D9CDB8] animate-in fade-in zoom-in-95 duration-200 mt-2 space-y-4 max-h-[calc(100dvh-2rem)] overflow-y-auto focus:outline-none"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Card Top: Logo and Close Button */}
@@ -219,7 +234,8 @@ export default function LandingPage() {
                 />
               </div>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
       </header>
 

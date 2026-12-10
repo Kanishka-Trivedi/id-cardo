@@ -1,22 +1,33 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { Search, X, ArrowRight, CornerDownLeft, Shield, Building2, GraduationCap, Store, Factory } from "@/components/ui/icons";
+import { Search, X, CornerDownLeft } from "@/components/ui/icons";
 import { useRole } from "@/context/RoleContext";
 import { ROLE_DEFINITIONS } from "@/config/navigation";
+import { useClientMounted, useOverlay } from "@/lib/useOverlay";
 
 export default function CommandPalette() {
   const { isCommandPaletteOpen, setIsCommandPaletteOpen, currentRole, switchRole } = useRole();
+  const mounted = useClientMounted();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
+  const panelRef = useRef(null);
   const router = useRouter();
 
-  // Focus input when opened
+  useOverlay({
+    isOpen: isCommandPaletteOpen,
+    onClose: () => setIsCommandPaletteOpen(false),
+    panelRef,
+    initialFocusRef: inputRef,
+    closeOnEscape: true,
+  });
+
+  // Reset search when opened
   useEffect(() => {
     if (isCommandPaletteOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
       setQuery("");
       setSelectedIndex(0);
     }
@@ -69,14 +80,12 @@ export default function CommandPalette() {
       .slice(0, 10);
   }, [allNavItems, query]);
 
-  // Keyboard navigation
+  // Keyboard navigation (Escape handled by useOverlay)
   useEffect(() => {
     if (!isCommandPaletteOpen) return;
 
     function handleKeyDown(e) {
-      if (e.key === "Escape") {
-        setIsCommandPaletteOpen(false);
-      } else if (e.key === "ArrowDown") {
+      if (e.key === "ArrowDown") {
         e.preventDefault();
         setSelectedIndex((prev) => (prev + 1) % (filteredItems.length || 1));
       } else if (e.key === "ArrowUp") {
@@ -101,19 +110,25 @@ export default function CommandPalette() {
     }
   };
 
-  if (!isCommandPaletteOpen) return null;
+  if (!mounted || !isCommandPaletteOpen) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 p-2.5 sm:p-4 bg-black/45 animate-in fade-in duration-150"
-      onClick={(e) => {
+      className="fixed inset-0 z-[60] flex items-start justify-center pt-8 sm:pt-20 p-2.5 sm:p-4 bg-black/45 animate-in fade-in duration-150"
+      onMouseDown={(e) => {
         if (e.target === e.currentTarget) setIsCommandPaletteOpen(false);
       }}
       role="dialog"
       aria-modal="true"
       aria-label="Global Search and Command Palette"
     >
-      <div className="w-full max-w-xl max-h-[85vh] flex flex-col bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-150">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        onMouseDown={(e) => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-xl max-h-[85dvh] flex flex-col bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden outline-none animate-in zoom-in-95 duration-150"
+      >
         {/* Search Input Bar */}
         <div className="flex items-center px-4 py-3 sm:py-3.5 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] shrink-0">
           <Search className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[var(--text-muted)] shrink-0 mr-2.5 sm:mr-3" />
@@ -185,6 +200,7 @@ export default function CommandPalette() {
           <span className="text-[11px] font-medium text-[var(--text-muted)]">ID Cardo Quick Search</span>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -128,7 +128,7 @@ export default function OrderLifecycleDrawer({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="py-4 space-y-5 flex-1">
+        <div className="py-4 space-y-5 flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-1">
           {/* Progress */}
           <div className="p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] space-y-2">
             <div className="flex items-center justify-between text-xs">
@@ -323,12 +323,12 @@ export default function OrderLifecycleDrawer({
               </h4>
               <div className="space-y-1.5">
                 {order.history.map((h, i) => (
-                  <div key={i} className="p-2.5 rounded-xl bg-white border border-[#EDE3D6] text-xs">
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
-                      <span className="font-semibold text-slate-800">{h.actor}</span>
+                  <div key={i} className="p-2.5 rounded-xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] text-xs">
+                    <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                      <span className="font-semibold text-[var(--text-primary)]">{h.actor}</span>
                       <span>{h.timestamp}</span>
                     </div>
-                    <div className="text-slate-700 mt-0.5">{h.note}</div>
+                    <div className="text-[var(--text-secondary)] mt-0.5">{h.note}</div>
                   </div>
                 ))}
               </div>

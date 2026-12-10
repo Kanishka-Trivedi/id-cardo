@@ -5,6 +5,8 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import schoolService from "@/services/schoolService";
 import { useWorkflow } from "@/context/WorkflowContext";
 import {
@@ -336,21 +338,29 @@ export default function TeacherApprovalsPage() {
         </div>
 
         {/* RETURN REVISION MODAL */}
-        {showRejectModal && selectedBatch && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] max-w-md w-full p-6 animate-in zoom-in-95 duration-200">
-              <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">
-                Return Cohort to Class Teacher
-              </h3>
-              <p className="text-xs text-[var(--text-muted)] mb-4">
-                Returning{" "}
-                <strong>
-                  {selectedBatch.classGrade} - Section {selectedBatch.section}
-                </strong>{" "}
-                to {selectedBatch.teacherName} for data correction.
-              </p>
+        <Modal
+          isOpen={Boolean(showRejectModal && selectedBatch)}
+          onClose={() => {
+            setShowRejectModal(false);
+            setRejectReason("");
+          }}
+          size="sm"
+          isDirty={Boolean(rejectReason.trim())}
+          titleId="return-cohort-modal-title"
+        >
+          {selectedBatch && (
+            <>
+              <Modal.Header
+                titleId="return-cohort-modal-title"
+                title="Return Cohort to Class Teacher"
+                subtitle={`Returning ${selectedBatch.classGrade} - Section ${selectedBatch.section} to ${selectedBatch.teacherName} for data correction.`}
+                onClose={() => {
+                  setShowRejectModal(false);
+                  setRejectReason("");
+                }}
+              />
 
-              <div className="space-y-3">
+              <Modal.Body className="space-y-3">
                 <label className="block text-xs font-medium text-[var(--text-secondary)]">
                   Revision Reason & Specific Instructions *
                 </label>
@@ -360,30 +370,35 @@ export default function TeacherApprovalsPage() {
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder="e.g. 3 photos are blur/low resolution; verify parent contact number for roll no 14."
-                  className="w-full text-xs p-3 border border-[var(--border-subtle)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  className="w-full text-xs p-3 border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                 />
-              </div>
+              </Modal.Body>
 
-              <div className="flex justify-end gap-2 mt-5">
-                <button
+              <Modal.Footer>
+                <Button
+                  variant="secondary"
+                  size="sm"
                   type="button"
-                  onClick={() => setShowRejectModal(false)}
-                  className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg text-xs hover:bg-[var(--bg-workspace)]"
+                  onClick={() => {
+                    setShowRejectModal(false);
+                    setRejectReason("");
+                  }}
                 >
                   Cancel
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="danger"
+                  size="sm"
                   type="button"
                   disabled={!rejectReason.trim()}
                   onClick={handleRejectBatch}
-                  className="px-4 py-2 bg-red-600 text-white rounded-lg text-xs hover:bg-red-700 disabled:opacity-50"
                 >
                   Send Revision Note
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+                </Button>
+              </Modal.Footer>
+            </>
+          )}
+        </Modal>
       </PageContainer>
     </AppShell>
   );

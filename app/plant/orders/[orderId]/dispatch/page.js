@@ -214,10 +214,10 @@ function DispatchManifestContent() {
                 />
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-xl shadow-2xs transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-xl shadow-2xs transition-colors cursor-pointer"
                 >
                   <Truck className="w-4 h-4" />
                   <span>Confirm Hand-off to Carrier & Dispatch</span>

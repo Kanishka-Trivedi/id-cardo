@@ -5,6 +5,8 @@ import Link from "next/link";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import schoolService from "@/services/schoolService";
 import GuidedOrdersOverview from "@/components/guided/GuidedOrdersOverview";
 import {
@@ -325,92 +327,87 @@ export default function SchoolOrdersPage() {
         )}
 
         {/* PLACE MANUFACTURING ORDER MODAL */}
-        {showPlaceOrderModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] max-w-lg w-full p-6 animate-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between pb-3 mb-4">
-                <h3 className="text-base font-bold text-[var(--text-primary)]">
-                  Place ID Card Manufacturing Order
-                </h3>
-                <button
-                  onClick={() => setShowPlaceOrderModal(false)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
+        <Modal
+          isOpen={showPlaceOrderModal}
+          onClose={() => setShowPlaceOrderModal(false)}
+          size="md"
+          titleId="place-order-modal-title"
+        >
+          <form onSubmit={handlePlaceOrder} className="flex flex-col flex-1 min-h-0">
+            <Modal.Header
+              titleId="place-order-modal-title"
+              title="Place ID Card Manufacturing Order"
+              onClose={() => setShowPlaceOrderModal(false)}
+            />
+
+            <Modal.Body className="space-y-4 text-xs">
+              <div>
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                  Select Approved Cohort Batch *
+                </label>
+                <select
+                  value={selectedCohort}
+                  onChange={(e) => setSelectedCohort(e.target.value)}
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
                 >
-                  ✕
-                </button>
+                  <option value="Class 6 (All Sections)">
+                    Class 6 (All Sections) - 125 Cards (Proof Approved)
+                  </option>
+                  <option value="Class 10 (CBSE Cohort)">
+                    Class 10 (CBSE Cohort) - 135 Cards (Proof Approved)
+                  </option>
+                  <option value="Class 11 (Science & Commerce)">
+                    Class 11 (Science & Commerce) - 110 Cards (Proof Approved)
+                  </option>
+                </select>
               </div>
 
-              <form onSubmit={handlePlaceOrder} className="space-y-4 text-xs">
-                <div>
-                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                    Select Approved Cohort Batch *
-                  </label>
-                  <select
-                    value={selectedCohort}
-                    onChange={(e) => setSelectedCohort(e.target.value)}
-                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)]"
-                  >
-                    <option value="Class 6 (All Sections)">
-                      Class 6 (All Sections) - 125 Cards (Proof Approved)
-                    </option>
-                    <option value="Class 10 (CBSE Cohort)">
-                      Class 10 (CBSE Cohort) - 135 Cards (Proof Approved)
-                    </option>
-                    <option value="Class 11 (Science & Commerce)">
-                      Class 11 (Science & Commerce) - 110 Cards (Proof Approved)
-                    </option>
-                  </select>
-                </div>
+              <div>
+                <label className="block font-medium text-[var(--text-secondary)] mb-1">
+                  Delivery Campus Address *
+                </label>
+                <textarea
+                  rows={2}
+                  value={deliveryCampus}
+                  onChange={(e) => setDeliveryCampus(e.target.value)}
+                  className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)] text-xs"
+                />
+              </div>
 
-                <div>
-                  <label className="block font-medium text-[var(--text-secondary)] mb-1">
-                    Delivery Campus Address *
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={deliveryCampus}
-                    onChange={(e) => setDeliveryCampus(e.target.value)}
-                    className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg text-xs"
-                  />
+              <div className="p-3.5 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)] space-y-2">
+                <div className="font-semibold text-[var(--text-primary)]">
+                  Direct Institutional Invoicing Summary:
                 </div>
+                <div className="flex justify-between text-[var(--text-secondary)]">
+                  <span>125 Premium Solid-Core CR80 Cards:</span>
+                  <strong className="tabular-nums text-[var(--text-primary)]">₹5,625</strong>
+                </div>
+                <div className="flex justify-between text-[var(--text-secondary)]">
+                  <span>GST (18% Educational Identity ID):</span>
+                  <strong className="tabular-nums text-[var(--text-primary)]">₹1,012</strong>
+                </div>
+                <div className="flex justify-between text-[var(--text-primary)] font-bold border-t border-[var(--border-subtle)] pt-1.5">
+                  <span>Total Direct Bill:</span>
+                  <strong className="tabular-nums text-sm">₹6,637</strong>
+                </div>
+              </div>
+            </Modal.Body>
 
-                <div className="p-3.5 bg-[var(--bg-workspace)] rounded-xl border border-[var(--border-subtle)] space-y-2">
-                  <div className="font-semibold text-blue-900">
-                    Direct Institutional Invoicing Summary:
-                  </div>
-                  <div className="flex justify-between text-blue-800">
-                    <span>125 Premium Solid-Core CR80 Cards:</span>
-                    <strong className="tabular-nums">₹5,625</strong>
-                  </div>
-                  <div className="flex justify-between text-blue-800">
-                    <span>GST (18% Educational Identity ID):</span>
-                    <strong className="tabular-nums">₹1,012</strong>
-                  </div>
-                  <div className="flex justify-between text-blue-900 font-bold border-t border-blue-200 pt-1">
-                    <span>Total Direct Bill:</span>
-                    <strong className="tabular-nums text-sm">₹6,637</strong>
-                  </div>
-                </div>
-
-                <div className="flex justify-end gap-2 pt-3">
-                  <button
-                    type="button"
-                    onClick={() => setShowPlaceOrderModal(false)}
-                    className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg hover:bg-[var(--bg-workspace)]"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-5 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white rounded-lg font-bold hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)]"
-                  >
-                    Dispatch Order to Plant
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+            <Modal.Footer>
+              <Button
+                variant="secondary"
+                size="sm"
+                type="button"
+                onClick={() => setShowPlaceOrderModal(false)}
+              >
+                Cancel
+              </Button>
+              <Button variant="primary" size="sm" type="submit">
+                Dispatch Order to Plant
+              </Button>
+            </Modal.Footer>
+          </form>
+        </Modal>
       </PageContainer>
     </AppShell>
   );

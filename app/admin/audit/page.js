@@ -5,6 +5,7 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
+import Modal from "@/components/ui/Modal";
 import { platformService } from "@/services/platformService";
 import {
   ShieldCheck,
@@ -13,7 +14,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   ChevronRight,
-  X,
 } from "@/components/ui/icons";
 
 const AUDIT_CATEGORIES = [
@@ -263,38 +263,28 @@ export default function AdminAuditLogPage() {
       </PageContainer>
 
       {/* Audit Event Detail Modal */}
-      {selectedLog && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="audit-detail-title"
-        >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="px-5 pt-4 pb-3.5 border-b border-[var(--border-subtle)] flex items-start justify-between gap-3">
-              <div className="space-y-1 min-w-0">
-                <h3 id="audit-detail-title" className="text-[15px] font-semibold text-[var(--text-primary)]">
-                  {selectedLog.event}
-                </h3>
-                <div className="text-xs text-[var(--text-muted)] flex items-center gap-2 flex-wrap">
-                  <span className="tabular-nums">{selectedLog.id}</span>
-                  <span className="text-[var(--text-muted)]">·</span>
-                  <span className="capitalize">{selectedLog.type}</span>
-                  <span className="text-[var(--text-muted)]">·</span>
-                  <span>{selectedLog.time}</span>
-                </div>
+      <Modal
+        isOpen={Boolean(selectedLog)}
+        onClose={() => setSelectedLog(null)}
+        size="md"
+        titleId="audit-detail-title"
+      >
+        {selectedLog && (
+          <>
+            <Modal.Header titleId="audit-detail-title" onClose={() => setSelectedLog(null)}>
+              <h3 id="audit-detail-title" className="text-[15px] font-semibold text-[var(--text-primary)]">
+                {selectedLog.event}
+              </h3>
+              <div className="text-xs text-[var(--text-muted)] flex items-center gap-2 flex-wrap mt-1">
+                <span className="tabular-nums">{selectedLog.id}</span>
+                <span className="text-[var(--text-muted)]">·</span>
+                <span className="capitalize">{selectedLog.type}</span>
+                <span className="text-[var(--text-muted)]">·</span>
+                <span>{selectedLog.time}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedLog(null)}
-                aria-label="Close audit detail"
-                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+            </Modal.Header>
 
-            <div className="p-5 space-y-4 text-xs">
+            <Modal.Body className="space-y-4 text-xs">
               <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
                 <div className="px-4 py-3 flex items-center justify-between gap-3">
                   <span className="text-[var(--text-muted)]">Actor & Authority</span>
@@ -342,9 +332,9 @@ export default function AdminAuditLogPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Modal.Body>
 
-            <div className="px-5 py-3 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] text-right">
+            <Modal.Footer>
               <Button
                 variant="secondary"
                 size="sm"
@@ -353,10 +343,10 @@ export default function AdminAuditLogPage() {
               >
                 Close
               </Button>
-            </div>
-          </div>
-        </div>
-      )}
+            </Modal.Footer>
+          </>
+        )}
+      </Modal>
     </AppShell>
   );
 }

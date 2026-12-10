@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import {
   STUDENT_SCHEMA_FIELDS,
   DEFAULT_FIELD_SETTINGS,
@@ -1183,145 +1185,131 @@ export default function GoogleFormCollectionPanel({
       )}
 
       {/* View Modal */}
-      {inspectingResp && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-md w-full p-5 space-y-4 shadow-2xl text-xs animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between">
-              <h4 className="text-sm font-semibold text-[var(--text-primary)]">Submission Details</h4>
-              <button
-                type="button"
-                onClick={() => setInspectingResp(null)}
-                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="space-y-2 bg-[var(--bg-workspace)] p-3.5 rounded-xl border border-[var(--border-subtle)]">
-              {STUDENT_SCHEMA_FIELDS.map((f) => (
-                <div key={f.key} className="flex justify-between gap-2">
-                  <span className="text-[var(--text-muted)]">{f.label}:</span>
-                  <span className="font-medium text-[var(--text-primary)] text-right">
-                    {inspectingResp.mapped?.[f.key] || "—"}
-                  </span>
-                </div>
-              ))}
-              {inspectingResp.photoNote && (
-                <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-amber-700 dark:text-amber-400">
-                  {inspectingResp.photoNote}
-                </div>
-              )}
-            </div>
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => setInspectingResp(null)}
-                className="px-4 py-1.5 rounded-lg bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-semibold cursor-pointer"
-              >
+      <Modal
+        isOpen={Boolean(inspectingResp)}
+        onClose={() => setInspectingResp(null)}
+        size="sm"
+        titleId="gf-inspect-modal-title"
+      >
+        {inspectingResp && (
+          <>
+            <Modal.Header
+              titleId="gf-inspect-modal-title"
+              title="Submission Details"
+              onClose={() => setInspectingResp(null)}
+            />
+            <Modal.Body>
+              <div className="space-y-2 bg-[var(--bg-workspace)] p-3.5 rounded-xl border border-[var(--border-subtle)] text-xs">
+                {STUDENT_SCHEMA_FIELDS.map((f) => (
+                  <div key={f.key} className="flex justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">{f.label}:</span>
+                    <span className="font-medium text-[var(--text-primary)] text-right">
+                      {inspectingResp.mapped?.[f.key] || "—"}
+                    </span>
+                  </div>
+                ))}
+                {inspectingResp.photoNote && (
+                  <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] text-amber-700 dark:text-amber-400">
+                    {inspectingResp.photoNote}
+                  </div>
+                )}
+              </div>
+            </Modal.Body>
+            <Modal.Footer>
+              <Button variant="primary" size="sm" onClick={() => setInspectingResp(null)}>
                 Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              </Button>
+            </Modal.Footer>
+          </>
+        )}
+      </Modal>
 
       {/* Edit / Correct Modal */}
-      {editingResp && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <form
-            onSubmit={handleSaveEdit}
-            className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-lg w-full p-5 space-y-4 shadow-2xl text-xs max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-200"
-          >
-            <div className="flex items-center justify-between">
-              <h4 className="text-sm font-semibold text-[var(--text-primary)]">Edit & Correct Submission</h4>
-              <button
-                type="button"
-                onClick={() => setEditingResp(null)}
-                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+      <Modal
+        isOpen={Boolean(editingResp)}
+        onClose={() => setEditingResp(null)}
+        size="md"
+        isDirty={Boolean(
+          editingResp &&
+            STUDENT_SCHEMA_FIELDS.some(
+              (f) => (editDraft[f.key] || "") !== (editingResp.mapped?.[f.key] || "")
+            )
+        )}
+        titleId="gf-edit-modal-title"
+      >
+        {editingResp && (
+          <form onSubmit={handleSaveEdit} className="flex flex-col flex-1 min-h-0 text-xs">
+            <Modal.Header
+              titleId="gf-edit-modal-title"
+              title="Edit & Correct Submission"
+              onClose={() => setEditingResp(null)}
+            />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {STUDENT_SCHEMA_FIELDS.map((f) => (
-                <div key={f.key} className={f.key === "address" ? "sm:col-span-2" : ""}>
-                  <label className="block font-medium text-[var(--text-primary)] mb-1">{f.label}</label>
-                  {f.key === "bloodGroup" ? (
-                    <select
-                      value={editDraft[f.key] || ""}
-                      onChange={(e) => setEditDraft({ ...editDraft, [f.key]: e.target.value })}
-                      className="w-full h-9 px-3 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
-                    >
-                      <option value="">-- Select --</option>
-                      {VALID_BLOOD_GROUPS.map((bg) => (
-                        <option key={bg} value={bg}>
-                          {bg}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input
-                      type="text"
-                      value={editDraft[f.key] || ""}
-                      onChange={(e) => setEditDraft({ ...editDraft, [f.key]: e.target.value })}
-                      className="w-full h-9 px-3 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
+            <Modal.Body>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {STUDENT_SCHEMA_FIELDS.map((f) => (
+                  <div key={f.key} className={f.key === "address" ? "sm:col-span-2" : ""}>
+                    <label className="block font-medium text-[var(--text-primary)] mb-1">{f.label}</label>
+                    {f.key === "bloodGroup" ? (
+                      <select
+                        value={editDraft[f.key] || ""}
+                        onChange={(e) => setEditDraft({ ...editDraft, [f.key]: e.target.value })}
+                        className="w-full h-9 px-3 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
+                      >
+                        <option value="">-- Select --</option>
+                        {VALID_BLOOD_GROUPS.map((bg) => (
+                          <option key={bg} value={bg}>
+                            {bg}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input
+                        type="text"
+                        value={editDraft[f.key] || ""}
+                        onChange={(e) => setEditDraft({ ...editDraft, [f.key]: e.target.value })}
+                        className="w-full h-9 px-3 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </Modal.Body>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-[var(--border-subtle)]">
-              <button
-                type="button"
-                onClick={() => setEditingResp(null)}
-                className="px-3.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] font-medium cursor-pointer"
-              >
+            <Modal.Footer>
+              <Button variant="secondary" size="sm" type="button" onClick={() => setEditingResp(null)}>
                 Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-1.5 rounded-lg bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-semibold cursor-pointer"
-              >
+              </Button>
+              <Button variant="primary" size="sm" type="submit">
                 Save Corrections
-              </button>
-            </div>
+              </Button>
+            </Modal.Footer>
           </form>
-        </div>
-      )}
+        )}
+      </Modal>
 
       {/* Reject Reason Modal */}
-      {rejectingResp && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <form
-            onSubmit={handleConfirmReject}
-            className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-subtle)] max-w-md w-full p-5 space-y-4 shadow-2xl text-xs animate-in zoom-in-95 duration-200"
-          >
-            <div className="flex items-center justify-between">
-              <h4 className="text-sm font-semibold text-[var(--text-primary)]">
-                Reject Submission — {rejectingResp.mapped.name}
-              </h4>
-              <button
-                type="button"
-                onClick={() => setRejectingResp(null)}
-                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div>
+      <Modal
+        isOpen={Boolean(rejectingResp)}
+        onClose={() => {
+          setRejectingResp(null);
+          setRejectReason("");
+        }}
+        size="sm"
+        isDirty={Boolean(rejectReason.trim())}
+        titleId="gf-reject-modal-title"
+      >
+        {rejectingResp && (
+          <form onSubmit={handleConfirmReject} className="flex flex-col flex-1 min-h-0 text-xs">
+            <Modal.Header
+              titleId="gf-reject-modal-title"
+              title={`Reject Submission — ${rejectingResp.mapped.name}`}
+              onClose={() => {
+                setRejectingResp(null);
+                setRejectReason("");
+              }}
+            />
+            <Modal.Body>
               <label htmlFor="gf-reject-reason" className="block font-medium text-[var(--text-primary)] mb-1">
                 Rejection Reason
               </label>
@@ -1334,25 +1322,26 @@ export default function GoogleFormCollectionPanel({
                 className="w-full p-2.5 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
                 required
               />
-            </div>
-            <div className="flex justify-end gap-2">
-              <button
+            </Modal.Body>
+            <Modal.Footer>
+              <Button
+                variant="secondary"
+                size="sm"
                 type="button"
-                onClick={() => setRejectingResp(null)}
-                className="px-3.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-workspace)] text-[var(--text-primary)] font-medium cursor-pointer"
+                onClick={() => {
+                  setRejectingResp(null);
+                  setRejectReason("");
+                }}
               >
                 Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold cursor-pointer"
-              >
+              </Button>
+              <Button variant="danger" size="sm" type="submit">
                 Confirm Rejection
-              </button>
-            </div>
+              </Button>
+            </Modal.Footer>
           </form>
-        </div>
-      )}
+        )}
+      </Modal>
     </div>
   );
 }

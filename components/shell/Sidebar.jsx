@@ -114,6 +114,10 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
   const accountRef = useRef(null);
 
   useEffect(() => {
+    setAccountOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     function handleOutside(e) {
       if (accountRef.current && !accountRef.current.contains(e.target)) {
         setAccountOpen(false);
@@ -230,7 +234,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
           </button>
 
           {accountOpen && (
-            <div className="absolute left-full top-0 ml-2.5 w-60 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl shadow-xl overflow-hidden z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute left-full top-0 ml-2.5 w-60 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl shadow-xl overflow-hidden z-40 origin-top-left animate-in fade-in zoom-in-95 duration-150">
               <div className="px-3.5 py-3 border-b border-[var(--border-subtle)]">
                 <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
                   {currentUser?.name}

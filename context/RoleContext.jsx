@@ -108,16 +108,6 @@ export function RoleProvider({ children, initialRole = "school" }) {
     }
   }, [pathname]);
 
-  // Lock body scroll only while mobile drawer is open
-  useEffect(() => {
-    if (!isMobileNavOpen) return undefined;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [isMobileNavOpen]);
-
   // Close mobile nav on route change
   useEffect(() => {
     setIsMobileNavOpen(false);
@@ -130,13 +120,10 @@ export function RoleProvider({ children, initialRole = "school" }) {
         e.preventDefault();
         setIsCommandPaletteOpen((prev) => !prev);
       }
-      if (e.key === "Escape" && isMobileNavOpen) {
-        setIsMobileNavOpen(false);
-      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isMobileNavOpen]);
+  }, []);
 
   const switchRole = (newRole) => {
     if (ROLE_DEFINITIONS[newRole]) {

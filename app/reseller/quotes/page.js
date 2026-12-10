@@ -6,6 +6,8 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import resellerService from "@/services/resellerService";
 import {
   Receipt,
@@ -202,146 +204,144 @@ export default function ResellerQuotesPage() {
         </div>
 
         {/* Modal: Create New Quote */}
-        {isModalOpen && (
-          <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4 max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between pb-3">
-                <div className="flex items-center gap-2">
-                  <Receipt className="w-4 h-4 text-amber-600" />
-                  <h3 className="text-sm font-bold text-[var(--text-primary)]">Create Supplementary Quotation</h3>
-                </div>
-                <button
-                  onClick={() => setIsModalOpen(false)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] font-bold"
+        <Modal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          size="lg"
+          isDirty={
+            newQuoteQuantity !== 500 ||
+            newQuoteTitle !== "Annual Lanyard & Smart Card Accessories Pack" ||
+            lineItems.length !== 3
+          }
+          titleId="reseller-create-quote-title"
+        >
+          <form onSubmit={handleCreateQuote} className="flex flex-col flex-1 min-h-0">
+            <Modal.Header titleId="reseller-create-quote-title" onClose={() => setIsModalOpen(false)}>
+              <div className="flex items-center gap-2">
+                <Receipt className="w-4 h-4 text-amber-600 shrink-0" />
+                <h3 id="reseller-create-quote-title" className="text-sm font-bold text-[var(--text-primary)]">
+                  Create Supplementary Quotation
+                </h3>
+              </div>
+            </Modal.Header>
+
+            <Modal.Body className="space-y-4 text-xs">
+              <div>
+                <label className="block font-semibold text-[var(--text-secondary)] mb-1">Target Client School</label>
+                <select
+                  value={newQuoteSchoolId}
+                  onChange={(e) => setNewQuoteSchoolId(e.target.value)}
+                  className="w-full bg-[var(--bg-workspace)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-lg p-2 focus:ring-2 focus:ring-[#2563EB]/25"
                 >
-                  ✕
-                </button>
+                  {schools.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              <form onSubmit={handleCreateQuote} className="space-y-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[var(--text-secondary)] mb-1">Target Client School</label>
-                  <select
-                    value={newQuoteSchoolId}
-                    onChange={(e) => setNewQuoteSchoolId(e.target.value)}
-                    className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2 focus:ring-2 focus:ring-[#2563EB]/25"
-                  >
-                    {schools.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </select>
+                  <label className="block font-semibold text-[var(--text-secondary)] mb-1">Quotation Title</label>
+                  <input
+                    type="text"
+                    value={newQuoteTitle}
+                    onChange={(e) => setNewQuoteTitle(e.target.value)}
+                    className="w-full bg-[var(--bg-workspace)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-lg p-2 focus:ring-2 focus:ring-[#2563EB]/25"
+                    required
+                  />
                 </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">Quotation Title</label>
-                    <input
-                      type="text"
-                      value={newQuoteTitle}
-                      onChange={(e) => setNewQuoteTitle(e.target.value)}
-                      className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2 focus:ring-2 focus:ring-[#2563EB]/25"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-[var(--text-secondary)] mb-1">Quantity (Units / Cards)</label>
-                    <input
-                      type="number"
-                      value={newQuoteQuantity}
-                      onChange={(e) => setNewQuoteQuantity(Number(e.target.value) || 0)}
-                      className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg p-2 focus:ring-2 focus:ring-[#2563EB]/25"
-                      required
-                    />
-                  </div>
+                <div>
+                  <label className="block font-semibold text-[var(--text-secondary)] mb-1">Quantity (Units / Cards)</label>
+                  <input
+                    type="number"
+                    value={newQuoteQuantity}
+                    onChange={(e) => setNewQuoteQuantity(Number(e.target.value) || 0)}
+                    className="w-full bg-[var(--bg-workspace)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-lg p-2 tabular-nums focus:ring-2 focus:ring-[#2563EB]/25"
+                    required
+                  />
                 </div>
+              </div>
 
-                {/* Line Items Builder */}
-                <div className="space-y-2 pt-2">
-                  <div className="flex items-center justify-between font-semibold text-[var(--text-primary)]">
-                    <span>Supplementary Line Items</span>
-                    <button
-                      type="button"
-                      onClick={handleAddLineItem}
-                      className="text-[11px] text-amber-600 hover:underline flex items-center gap-1 font-bold"
-                    >
-                      <Plus className="w-3 h-3" />
-                      Add Item
-                    </button>
-                  </div>
-
-                  <div className="space-y-2">
-                    {lineItems.map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-2 bg-[var(--bg-workspace)] p-2 rounded-lg border border-[var(--border-subtle)]">
-                        <input
-                          type="text"
-                          value={item.name}
-                          onChange={(e) => handleUpdateLineItem(idx, "name", e.target.value)}
-                          className="flex-1 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded p-1.5 text-xs"
-                          placeholder="Service or accessory description"
-                          required
-                        />
-                        <div className="flex items-center gap-1 w-28">
-                          <span className="text-[var(--text-muted)]">₹</span>
-                          <input
-                            type="number"
-                            value={item.unitPrice}
-                            onChange={(e) => handleUpdateLineItem(idx, "unitPrice", e.target.value)}
-                            className="w-full bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded p-1.5 text-xs text-right tabular-nums"
-                            placeholder="Unit ₹"
-                            required
-                          />
-                        </div>
-                        {lineItems.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveLineItem(idx)}
-                            className="p-1 text-[var(--text-muted)] hover:text-rose-600 rounded"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Financial Summary */}
-                <div className="p-3 bg-[var(--bg-workspace)] rounded-xl space-y-1.5 border border-[var(--border-subtle)] text-xs">
-                  <div className="flex justify-between text-[var(--text-secondary)]">
-                    <span>Subtotal ({newQuoteQuantity} sets):</span>
-                    <span className="tabular-nums font-semibold text-[var(--text-primary)]">₹{subtotal.toLocaleString("en-IN")}</span>
-                  </div>
-                  <div className="flex justify-between text-[var(--text-secondary)]">
-                    <span>Goods & Services Tax (GST 18%):</span>
-                    <span className="tabular-nums text-[var(--text-secondary)]">₹{gstAmount.toLocaleString("en-IN")}</span>
-                  </div>
-                  <div className="flex justify-between text-[var(--text-primary)] font-bold pt-1 border-t border-[var(--border-subtle)] text-sm">
-                    <span>Total Proposal Value:</span>
-                    <span className="tabular-nums text-amber-700">₹{grandTotal.toLocaleString("en-IN")}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-end gap-2 pt-3">
+              {/* Line Items Builder */}
+              <div className="space-y-2 pt-2">
+                <div className="flex items-center justify-between font-semibold text-[var(--text-primary)]">
+                  <span>Supplementary Line Items</span>
                   <button
                     type="button"
-                    onClick={() => setIsModalOpen(false)}
-                    className="px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] rounded-lg"
+                    onClick={handleAddLineItem}
+                    className="text-[11px] text-amber-600 hover:underline flex items-center gap-1 font-bold cursor-pointer"
                   >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 text-xs font-semibold text-white bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] rounded-lg shadow-2xs"
-                  >
-                    Submit Proposal to Principal
+                    <Plus className="w-3 h-3" />
+                    Add Item
                   </button>
                 </div>
-              </form>
-            </div>
-          </div>
-        )}
+
+                <div className="space-y-2">
+                  {lineItems.map((item, idx) => (
+                    <div key={idx} className="flex items-center gap-2 bg-[var(--bg-workspace)] p-2 rounded-lg border border-[var(--border-subtle)]">
+                      <input
+                        type="text"
+                        value={item.name}
+                        onChange={(e) => handleUpdateLineItem(idx, "name", e.target.value)}
+                        className="flex-1 bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded p-1.5 text-xs"
+                        placeholder="Service or accessory description"
+                        required
+                      />
+                      <div className="flex items-center gap-1 w-28">
+                        <span className="text-[var(--text-muted)]">₹</span>
+                        <input
+                          type="number"
+                          value={item.unitPrice}
+                          onChange={(e) => handleUpdateLineItem(idx, "unitPrice", e.target.value)}
+                          className="w-full bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded p-1.5 text-xs text-right tabular-nums"
+                          placeholder="Unit ₹"
+                          required
+                        />
+                      </div>
+                      {lineItems.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveLineItem(idx)}
+                          className="p-1 text-[var(--text-muted)] hover:text-rose-600 rounded cursor-pointer"
+                          aria-label="Remove item"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Financial Summary */}
+              <div className="p-3 bg-[var(--bg-workspace)] rounded-xl space-y-1.5 border border-[var(--border-subtle)] text-xs">
+                <div className="flex justify-between text-[var(--text-secondary)]">
+                  <span>Subtotal ({newQuoteQuantity} sets):</span>
+                  <span className="tabular-nums font-semibold text-[var(--text-primary)]">₹{subtotal.toLocaleString("en-IN")}</span>
+                </div>
+                <div className="flex justify-between text-[var(--text-secondary)]">
+                  <span>Goods & Services Tax (GST 18%):</span>
+                  <span className="tabular-nums text-[var(--text-secondary)]">₹{gstAmount.toLocaleString("en-IN")}</span>
+                </div>
+                <div className="flex justify-between text-[var(--text-primary)] font-bold pt-1 border-t border-[var(--border-subtle)] text-sm">
+                  <span>Total Proposal Value:</span>
+                  <span className="tabular-nums text-amber-700 dark:text-amber-400">₹{grandTotal.toLocaleString("en-IN")}</span>
+                </div>
+              </div>
+            </Modal.Body>
+
+            <Modal.Footer>
+              <Button variant="secondary" size="sm" type="button" onClick={() => setIsModalOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" size="sm" type="submit">
+                Submit Proposal to Principal
+              </Button>
+            </Modal.Footer>
+          </form>
+        </Modal>
       </PageContainer>
     </AppShell>
   );

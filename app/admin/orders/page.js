@@ -5,8 +5,9 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
+import Drawer from "@/components/ui/Drawer";
 import { platformService } from "@/services/platformService";
-import { Package, Search, Truck, ChevronRight, X } from "@/components/ui/icons";
+import { Package, Search, Truck, ChevronRight } from "@/components/ui/icons";
 
 export default function AdminOrdersPage() {
   const [orders, setOrders] = useState([]);
@@ -209,127 +210,118 @@ export default function AdminOrdersPage() {
       </PageContainer>
 
       {/* Order Detail Drawer */}
-      {isDrawerOpen && selectedOrder && (
-        <div
-          className="fixed inset-0 z-50 overflow-hidden bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="absolute inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
-            <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] sm:rounded-l-2xl overflow-hidden flex flex-col animate-in slide-in-from-right duration-200">
-              <div className="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] shrink-0 flex items-start justify-between gap-4">
-                <div className="space-y-1.5 min-w-0">
-                  <h2 className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate">
-                    {selectedOrder.batchName}
-                  </h2>
-                  <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-[var(--text-muted)]">
-                    <span className="tabular-nums">{selectedOrder.orderNumber}</span>
-                    <span className="text-[var(--text-muted)]">·</span>
-                    <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)] capitalize">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          selectedOrder.status === "completed"
-                            ? "bg-emerald-600"
-                            : selectedOrder.status === "dispatched"
-                            ? "bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B]"
-                            : "bg-amber-500"
-                        }`}
-                      />
-                      {selectedOrder.status}
-                    </span>
-                    <span className="text-[var(--text-muted)]">·</span>
-                    <span className="tabular-nums">{selectedOrder.totalCards} cards</span>
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {selectedOrder.schoolName}
-                    {selectedOrder.resellerName ? ` · ${selectedOrder.resellerName}` : ""}
-                  </div>
-                </div>
+      <Drawer
+        isOpen={Boolean(isDrawerOpen && selectedOrder)}
+        onClose={() => setIsDrawerOpen(false)}
+        size="lg"
+        titleId="admin-order-drawer-title"
+      >
+        {selectedOrder && (
+          <>
+            <Drawer.Header onClose={() => setIsDrawerOpen(false)}>
+              <h2
+                id="admin-order-drawer-title"
+                className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate"
+              >
+                {selectedOrder.batchName}
+              </h2>
+              <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-[var(--text-muted)]">
+                <span className="tabular-nums">{selectedOrder.orderNumber}</span>
+                <span className="text-[var(--text-muted)]">·</span>
+                <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)] capitalize">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      selectedOrder.status === "completed"
+                        ? "bg-emerald-600"
+                        : selectedOrder.status === "dispatched"
+                        ? "bg-[#18181B] dark:bg-[#F4F4F5]"
+                        : "bg-amber-500"
+                    }`}
+                  />
+                  {selectedOrder.status}
+                </span>
+                <span className="text-[var(--text-muted)]">·</span>
+                <span className="tabular-nums">{selectedOrder.totalCards} cards</span>
+              </div>
+              <div className="text-xs text-[var(--text-muted)]">
+                {selectedOrder.schoolName}
+                {selectedOrder.resellerName ? ` · ${selectedOrder.resellerName}` : ""}
+              </div>
+            </Drawer.Header>
 
-                <button
-                  type="button"
-                  onClick={() => setIsDrawerOpen(false)}
-                  className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer shrink-0"
-                  aria-label="Close order details"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+            <Drawer.Body className="space-y-5 text-xs">
+              <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Manufacturing Plant</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    ID Cardo Central Press (Noida)
+                  </span>
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Commercial Amount</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right tabular-nums">
+                    {selectedOrder.totalAmount} ({selectedOrder.paymentStatus})
+                  </span>
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Invoice Reference</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right tabular-nums">
+                    {selectedOrder.invoiceId}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
+              <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                <div className="px-4 py-3 font-semibold text-[var(--text-primary)]">
+                  Physical Specifications
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Card</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedOrder.cardType}
+                  </span>
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Lanyard</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedOrder.lanyardType}
+                  </span>
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Holder</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedOrder.holderType}
+                  </span>
+                </div>
+              </div>
+
+              {selectedOrder.trackingNumber && (
                 <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                  <div className="px-4 py-3 font-semibold text-[var(--text-primary)]">Carrier Tracking</div>
                   <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Manufacturing Plant</span>
+                    <span className="text-[var(--text-muted)]">Carrier</span>
                     <span className="font-medium text-[var(--text-primary)] text-right">
-                      ID Cardo Central Press (Noida)
+                      {selectedOrder.carrier}
                     </span>
                   </div>
                   <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Commercial Amount</span>
+                    <span className="text-[var(--text-muted)]">AWB Reference</span>
                     <span className="font-medium text-[var(--text-primary)] text-right tabular-nums">
-                      {selectedOrder.totalAmount} ({selectedOrder.paymentStatus})
-                    </span>
-                  </div>
-                  <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Invoice Reference</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right tabular-nums">
-                      {selectedOrder.invoiceId}
+                      {selectedOrder.trackingNumber}
                     </span>
                   </div>
                 </div>
+              )}
+            </Drawer.Body>
 
-                <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
-                  <div className="px-4 py-3 font-semibold text-[var(--text-primary)]">
-                    Physical Specifications
-                  </div>
-                  <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Card</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right">
-                      {selectedOrder.cardType}
-                    </span>
-                  </div>
-                  <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Lanyard</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right">
-                      {selectedOrder.lanyardType}
-                    </span>
-                  </div>
-                  <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Holder</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right">
-                      {selectedOrder.holderType}
-                    </span>
-                  </div>
-                </div>
-
-                {selectedOrder.trackingNumber && (
-                  <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
-                    <div className="px-4 py-3 font-semibold text-[var(--text-primary)]">Carrier Tracking</div>
-                    <div className="px-4 py-3 flex items-center justify-between gap-2">
-                      <span className="text-[var(--text-muted)]">Carrier</span>
-                      <span className="font-medium text-[var(--text-primary)] text-right">
-                        {selectedOrder.carrier}
-                      </span>
-                    </div>
-                    <div className="px-4 py-3 flex items-center justify-between gap-2">
-                      <span className="text-[var(--text-muted)]">AWB Reference</span>
-                      <span className="font-medium text-[var(--text-primary)] text-right tabular-nums">
-                        {selectedOrder.trackingNumber}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="px-6 py-3.5 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] text-right shrink-0">
-                <Button variant="secondary" size="sm" className="rounded-lg" onClick={() => setIsDrawerOpen(false)}>
-                  Close
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+            <Drawer.Footer>
+              <Button variant="secondary" size="sm" className="rounded-lg" onClick={() => setIsDrawerOpen(false)}>
+                Close
+              </Button>
+            </Drawer.Footer>
+          </>
+        )}
+      </Drawer>
     </AppShell>
   );
 }

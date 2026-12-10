@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { AlertTriangle, CheckCircle2, X, Loader2 } from "@/components/ui/icons";
+import Modal from "@/components/ui/Modal";
+import { AlertTriangle, CheckCircle2, Loader2 } from "@/components/ui/icons";
 import { useRole } from "@/context/RoleContext";
 
 const ADMIN_OFFICERS = [
@@ -76,7 +77,9 @@ export default function ResellerStatusDialog({
     setReviewingAdmin(eligibleSecond);
   }, [isOpen, reseller?.id, targetStatus]);
 
-  if (!isOpen || !reseller) return null;
+  if (!reseller) return null;
+
+  const isDirty = Boolean(selectedReason || reasonDetails.trim() || notes.trim());
 
   const isSameAdminBlocked = (() => {
     const initiator = isReviewingSuspension
@@ -164,49 +167,37 @@ export default function ResellerStatusDialog({
   const statusText = STATUS_LABEL_MAP[reseller.status] || "Active";
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 animate-in fade-in duration-150"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="status-dialog-title"
+    <Modal
+      isOpen={Boolean(isOpen && reseller)}
+      onClose={onClose}
+      size="sm"
+      zIndexClass="z-[70]"
+      closeOnBackdropClick={!isSubmitting}
+      closeOnEscape={!isSubmitting}
+      isDirty={isDirty && !isSubmitting}
+      titleId="status-dialog-title"
     >
-      <form
-        onSubmit={handleFormSubmit}
-        noValidate
-        className="w-full max-w-[480px] max-h-[90vh] bg-[var(--bg-card)] rounded-2xl shadow-lg border border-[var(--border-subtle)] overflow-hidden flex flex-col animate-in zoom-in-95 duration-150"
-      >
+      <form onSubmit={handleFormSubmit} noValidate className="flex flex-col flex-1 min-h-0">
         {/* 1. Compact Header & Reseller Identity */}
-        <div className="px-5 pt-4 pb-3.5 border-b border-[var(--border-subtle)] flex items-start justify-between gap-3 shrink-0">
-          <div className="space-y-1 min-w-0">
-            <div className="flex items-center gap-2">
-              {isReinstating ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
-              ) : (
-                <AlertTriangle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0" />
-              )}
-              <h3 id="status-dialog-title" className="text-[15px] font-semibold text-[var(--text-primary)]">
-                {dialogTitle}
-              </h3>
-            </div>
-            <p className="text-xs text-[var(--text-muted)] truncate">
-              <span className="text-[var(--text-primary)] font-medium">{reseller.name}</span> · {reseller.id} ·{" "}
-              {reseller.primaryZone} · {statusText}
-            </p>
+        <Modal.Header titleId="status-dialog-title" onClose={!isSubmitting ? onClose : undefined}>
+          <div className="flex items-center gap-2">
+            {isReinstating ? (
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+            ) : (
+              <AlertTriangle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0" />
+            )}
+            <h3 id="status-dialog-title" className="text-[15px] font-semibold text-[var(--text-primary)]">
+              {dialogTitle}
+            </h3>
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={isSubmitting}
-            className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer shrink-0 disabled:opacity-50"
-            aria-label="Close dialog"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+          <p className="text-xs text-[var(--text-muted)] truncate mt-1">
+            <span className="text-[var(--text-primary)] font-medium">{reseller.name}</span> · {reseller.id} ·{" "}
+            {reseller.primaryZone} · {statusText}
+          </p>
+        </Modal.Header>
 
         {/* Body */}
-        <div className="px-5 py-4 space-y-4 overflow-y-auto text-xs">
+        <Modal.Body className="space-y-4 text-xs">
           {submitError && (
             <div
               role="alert"
@@ -468,10 +459,10 @@ export default function ResellerStatusDialog({
               </div>
             </div>
           )}
-        </div>
+        </Modal.Body>
 
         {/* 4. Compact Footer */}
-        <div className="px-5 py-3 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex items-center justify-end gap-2 shrink-0">
+        <Modal.Footer>
           <button
             type="button"
             onClick={onClose}
@@ -559,8 +550,8 @@ export default function ResellerStatusDialog({
               <span>{isSubmitting ? "Processing..." : "Confirm Reinstatement"}</span>
             </button>
           )}
-        </div>
+        </Modal.Footer>
       </form>
-    </div>
+    </Modal>
   );
 }

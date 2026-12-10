@@ -6,6 +6,8 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import RoleBadge from "@/components/ui/RoleBadge";
 import StatusChip from "@/components/ui/StatusChip";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import {
   Sparkles,
   ShieldCheck,
@@ -378,30 +380,29 @@ export default function ResellerPortfolioPage() {
         </div>
 
         {/* Modal: Card Inspection Dialog */}
-        {previewSample && (
-          <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[var(--border-subtle)] space-y-4 animate-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between pb-3">
-                <div>
-                  <h3 className="text-sm font-bold text-[var(--text-primary)]">{previewSample.title}</h3>
-                  <p className="text-xs text-[var(--text-muted)]">{previewSample.cardType}</p>
-                </div>
-                <button
-                  onClick={() => setPreviewSample(null)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] text-sm font-bold"
-                >
-                  ✕
-                </button>
-              </div>
+        <Modal
+          isOpen={Boolean(previewSample)}
+          onClose={() => setPreviewSample(null)}
+          size="md"
+          titleId="portfolio-preview-modal-title"
+        >
+          {previewSample && (
+            <>
+              <Modal.Header
+                titleId="portfolio-preview-modal-title"
+                title={previewSample.title}
+                subtitle={previewSample.cardType}
+                onClose={() => setPreviewSample(null)}
+              />
 
-              <div className="space-y-3 text-xs text-[var(--text-secondary)]">
-                <div className="p-3 bg-[var(--bg-workspace)] rounded-xl space-y-2">
+              <Modal.Body className="space-y-3 text-xs text-[var(--text-secondary)]">
+                <div className="p-3 bg-[var(--bg-workspace)] rounded-xl space-y-2 border border-[var(--border-subtle)]">
                   <div className="font-semibold text-[var(--text-primary)]">Pre-Press Specifications:</div>
-                  <div className="grid grid-cols-2 gap-2 text-[var(--text-secondary)]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[var(--text-secondary)]">
                     <div>Card Stock: <span className="font-semibold text-[var(--text-primary)]">Solid Core CR80</span></div>
-                    <div>Dimensions: <span className="font-semibold text-[var(--text-primary)]">85.6 × 53.98 mm</span></div>
+                    <div>Dimensions: <span className="font-semibold text-[var(--text-primary)] tabular-nums">85.6 × 53.98 mm</span></div>
                     <div>Print Resolution: <span className="font-semibold text-[var(--text-primary)]">300 DPI Dye-Sub</span></div>
-                    <div>Bleed Margin: <span className="font-semibold text-[var(--text-primary)]">3.0 mm Outer</span></div>
+                    <div>Bleed Margin: <span className="font-semibold text-[var(--text-primary)] tabular-nums">3.0 mm Outer</span></div>
                   </div>
                 </div>
 
@@ -411,25 +412,22 @@ export default function ResellerPortfolioPage() {
                     Card manufacturing is billed directly to the school by ID Cardo at ₹45/card base. You invoice the school directly for customized lanyards, holders, and RFID programming.
                   </p>
                 </div>
-              </div>
+              </Modal.Body>
 
-              <div className="flex items-center justify-end gap-2 pt-2">
-                <button
-                  onClick={() => setPreviewSample(null)}
-                  className="px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] rounded-lg cursor-pointer"
-                >
+              <Modal.Footer>
+                <Button variant="ghost" size="sm" onClick={() => setPreviewSample(null)}>
                   Close
-                </button>
+                </Button>
                 <Link
                   href="/reseller/templates/new"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:hover:bg-[var(--bg-card)] dark:text-[#18181B] rounded-lg shadow-2xs"
+                  className="inline-flex items-center justify-center px-3.5 h-8 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:hover:bg-[var(--bg-card)] dark:text-[#18181B] rounded-xl shadow-2xs transition-colors"
                 >
                   Open in Studio
                 </Link>
-              </div>
-            </div>
-          </div>
-        )}
+              </Modal.Footer>
+            </>
+          )}
+        </Modal>
       </PageContainer>
     </AppShell>
   );

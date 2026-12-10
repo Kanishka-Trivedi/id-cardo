@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -192,62 +194,67 @@ function ParentConsentContent() {
         </div>
 
         {/* Modal: Request Correction */}
-        {showCorrectionModal && (
-          <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 animate-in fade-in duration-150">
-            <div className="bg-[var(--bg-card)] rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[var(--border-subtle)] space-y-4 animate-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
-                <h3 className="text-xs font-bold text-[var(--text-primary)]">
-                  {lang === "en" ? "Request Data Correction" : "सुधार का अनुरोध"}
-                </h3>
-                <button
-                  onClick={() => setShowCorrectionModal(false)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-primary)] font-bold cursor-pointer"
-                >
-                  ✕
-                </button>
-              </div>
+        <Modal
+          isOpen={showCorrectionModal}
+          onClose={() => setShowCorrectionModal(false)}
+          size="sm"
+          isDirty={!correctionSubmitted && Boolean(correctionNote.trim())}
+          titleId="consent-correction-modal-title"
+        >
+          <Modal.Header
+            titleId="consent-correction-modal-title"
+            title={lang === "en" ? "Request Data Correction" : "सुधार का अनुरोध"}
+            onClose={() => setShowCorrectionModal(false)}
+          />
 
-              {correctionSubmitted ? (
+          {correctionSubmitted ? (
+            <>
+              <Modal.Body>
                 <div className="p-4 bg-[var(--bg-secondary)] text-emerald-700 dark:text-emerald-400 rounded-2xl text-xs text-center font-bold border border-[var(--border-subtle)]">
                   {lang === "en"
                     ? "Correction sent to class teacher Meera Krishnan."
                     : "सुधार अनुरोध कक्षा अध्यापिका को भेज दिया गया है।"}
                 </div>
-              ) : (
-                <form onSubmit={handleCorrectionSubmit} className="space-y-3 text-xs">
-                  <p className="text-[var(--text-muted)] text-[11px]">
-                    {lang === "en"
-                      ? "Tell the class teacher which detail is incorrect (e.g. updated emergency phone, blood group, spelling):"
-                      : "कक्षा अध्यापिका को बताएं कि कौन सा विवरण गलत है:"}
-                  </p>
-                  <textarea
-                    rows={3}
-                    value={correctionNote}
-                    onChange={(e) => setCorrectionNote(e.target.value)}
-                    placeholder={lang === "en" ? "Enter correction details..." : "सुधार का विवरण लिखें..."}
-                    className="w-full bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-xl p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
-                    required
-                  />
-                  <div className="flex items-center justify-end gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setShowCorrectionModal(false)}
-                      className="px-3 py-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] rounded-lg text-xs cursor-pointer"
-                    >
-                      {lang === "en" ? "Cancel" : "रद्द करें"}
-                    </button>
-                    <button
-                      type="submit"
-                      className="px-4 py-1.5 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-white text-white font-bold rounded-lg text-xs cursor-pointer"
-                    >
-                      {lang === "en" ? "Submit to School" : "स्कूल को भेजें"}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        )}
+              </Modal.Body>
+              <Modal.Footer>
+                <Button variant="primary" size="sm" onClick={() => setShowCorrectionModal(false)}>
+                  {lang === "en" ? "Done" : "बंद करें"}
+                </Button>
+              </Modal.Footer>
+            </>
+          ) : (
+            <form onSubmit={handleCorrectionSubmit} className="flex flex-col flex-1 min-h-0 text-xs">
+              <Modal.Body className="space-y-3">
+                <p className="text-[var(--text-muted)] text-[11px]">
+                  {lang === "en"
+                    ? "Tell the class teacher which detail is incorrect (e.g. updated emergency phone, blood group, spelling):"
+                    : "कक्षा अध्यापिका को बताएं कि कौन सा विवरण गलत है:"}
+                </p>
+                <textarea
+                  rows={3}
+                  value={correctionNote}
+                  onChange={(e) => setCorrectionNote(e.target.value)}
+                  placeholder={lang === "en" ? "Enter correction details..." : "सुधार का विवरण लिखें..."}
+                  className="w-full bg-[var(--bg-workspace)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-xl p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                  required
+                />
+              </Modal.Body>
+              <Modal.Footer>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  type="button"
+                  onClick={() => setShowCorrectionModal(false)}
+                >
+                  {lang === "en" ? "Cancel" : "रद्द करें"}
+                </Button>
+                <Button variant="primary" size="sm" type="submit">
+                  {lang === "en" ? "Submit to School" : "स्कूल को भेजें"}
+                </Button>
+              </Modal.Footer>
+            </form>
+          )}
+        </Modal>
       </main>
 
       {/* Mobile Footer */}

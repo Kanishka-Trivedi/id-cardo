@@ -5,6 +5,8 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
+import Drawer from "@/components/ui/Drawer";
+import Modal from "@/components/ui/Modal";
 import { platformService } from "@/services/platformService";
 import { MOCK_RESELLERS } from "@/data/mockResellersData";
 import { useWorkflow } from "@/context/WorkflowContext";
@@ -439,192 +441,186 @@ export default function AdminSchoolsPage() {
       </PageContainer>
 
       {/* School Detail Dossier Drawer */}
-      {isDossierOpen && selectedSchool && (
-        <div
-          className="fixed inset-0 z-50 overflow-hidden bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="absolute inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
-            <div className="w-screen max-w-xl bg-[var(--bg-card)] shadow-2xl border-l border-[var(--border-subtle)] sm:rounded-l-2xl overflow-hidden flex flex-col animate-in slide-in-from-right duration-200">
-              <div className="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-start justify-between gap-4 shrink-0">
-                <div className="space-y-1.5 min-w-0">
-                  <h2 className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate">
-                    {selectedSchool.name}
-                  </h2>
-                  <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-[var(--text-muted)]">
-                    <span className="tabular-nums">UDISE {selectedSchool.udise}</span>
-                    <span className="text-[var(--text-muted)]">·</span>
-                    <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          selectedSchool.verificationStatus === "verified"
-                            ? "bg-emerald-600"
-                            : selectedSchool.verificationStatus === "pending_verification"
-                            ? "bg-amber-500"
-                            : "bg-red-600"
-                        }`}
-                      />
-                      {selectedSchool.verificationStatus === "verified"
-                        ? "Verified"
+      <Drawer
+        isOpen={Boolean(isDossierOpen && selectedSchool)}
+        onClose={() => setIsDossierOpen(false)}
+        size="lg"
+        titleId="school-dossier-title"
+      >
+        {selectedSchool && (
+          <>
+            <Drawer.Header onClose={() => setIsDossierOpen(false)}>
+              <h2
+                id="school-dossier-title"
+                className="text-lg font-semibold text-[var(--text-primary)] tracking-tight leading-snug truncate"
+              >
+                {selectedSchool.name}
+              </h2>
+              <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-[var(--text-muted)]">
+                <span className="tabular-nums">UDISE {selectedSchool.udise}</span>
+                <span className="text-[var(--text-muted)]">·</span>
+                <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      selectedSchool.verificationStatus === "verified"
+                        ? "bg-emerald-600"
                         : selectedSchool.verificationStatus === "pending_verification"
-                        ? "Pending Review"
-                        : selectedSchool.verificationStatus === "unassigned"
-                        ? "Unassigned Hold"
-                        : selectedSchool.verificationStatus}
-                    </span>
-                    {selectedSchool.zone && (
-                      <>
-                        <span className="text-[var(--text-muted)]">·</span>
-                        <span>{selectedSchool.zone}</span>
-                      </>
-                    )}
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    {selectedSchool.city}, {selectedSchool.state} · PIN {selectedSchool.pincode}
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setIsDossierOpen(false)}
-                  className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer shrink-0"
-                  aria-label="Close dossier"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
-                <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
-                  <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Board Affiliation</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right">
-                      {selectedSchool.board} ({selectedSchool.affiliationNo})
-                    </span>
-                  </div>
-                  <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Principal / Head</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right">
-                      {selectedSchool.principalName}
-                    </span>
-                  </div>
-                  <div className="px-4 py-3 flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Contact Email</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right">
-                      {selectedSchool.email}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] p-4 space-y-2">
-                  <div className="font-semibold text-[var(--text-primary)]">Territory Allocation</div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Assigned Partner</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right">
-                      {selectedSchool.assignedResellerName}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-muted)]">Allocation Rule</span>
-                    <span className="font-medium text-[var(--text-primary)] text-right">
-                      {selectedSchool.allocationType}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] p-4 space-y-2">
-                  <div className="font-semibold text-[var(--text-primary)]">
-                    Government Recognition Document
-                  </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-[var(--text-primary)] font-medium truncate">
-                      {selectedSchool.certificateDoc}
-                    </span>
-                    <span className="text-emerald-700 dark:text-emerald-400 font-medium shrink-0">
-                      Verified Attachment
-                    </span>
-                  </div>
-                </div>
-
-                {selectedSchool.verificationStatus === "pending_verification" && (
-                  <div className="p-4 bg-[var(--bg-workspace)] rounded-2xl border border-[var(--border-subtle)] space-y-3">
-                    <div className="font-semibold text-[var(--text-primary)]">
-                      Pending Administrative Sign-Off
-                    </div>
-                    <p className="text-[var(--text-muted)] leading-relaxed">
-                      Confirming verification activates the school account and authorizes deterministic territory allocation.
-                    </p>
-                    <div className="flex items-center gap-2 pt-1">
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        className="flex-1 text-xs rounded-lg"
-                        onClick={() => handleVerify(selectedSchool.id, true)}
-                      >
-                        Approve & Allocate Reseller
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        className="text-xs text-red-700 dark:text-red-400 rounded-lg"
-                        onClick={() => handleVerify(selectedSchool.id, false)}
-                      >
-                        Reject
-                      </Button>
-                    </div>
-                  </div>
+                        ? "bg-amber-500"
+                        : "bg-red-600"
+                    }`}
+                  />
+                  {selectedSchool.verificationStatus === "verified"
+                    ? "Verified"
+                    : selectedSchool.verificationStatus === "pending_verification"
+                    ? "Pending Review"
+                    : selectedSchool.verificationStatus === "unassigned"
+                    ? "Unassigned Hold"
+                    : selectedSchool.verificationStatus}
+                </span>
+                {selectedSchool.zone && (
+                  <>
+                    <span className="text-[var(--text-muted)]">·</span>
+                    <span>{selectedSchool.zone}</span>
+                  </>
                 )}
               </div>
-
-              <div className="px-6 py-3.5 bg-[var(--bg-workspace)] border-t border-[var(--border-subtle)] flex items-center justify-between shrink-0">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="rounded-lg"
-                  onClick={() => {
-                    setIsDossierOpen(false);
-                    setReassignModalTarget(selectedSchool);
-                  }}
-                >
-                  Reassign Partner
-                </Button>
-                <Button variant="ghost" size="sm" className="rounded-lg" onClick={() => setIsDossierOpen(false)}>
-                  Close
-                </Button>
+              <div className="text-xs text-[var(--text-muted)]">
+                {selectedSchool.city}, {selectedSchool.state} · PIN {selectedSchool.pincode}
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </Drawer.Header>
+
+            <Drawer.Body className="space-y-5 text-xs">
+              <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Board Affiliation</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedSchool.board} ({selectedSchool.affiliationNo})
+                  </span>
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Principal / Head</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedSchool.principalName}
+                  </span>
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Contact Email</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedSchool.email}
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] p-4 space-y-2">
+                <div className="font-semibold text-[var(--text-primary)]">Territory Allocation</div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Assigned Partner</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedSchool.assignedResellerName}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-muted)]">Allocation Rule</span>
+                  <span className="font-medium text-[var(--text-primary)] text-right">
+                    {selectedSchool.allocationType}
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-[var(--bg-workspace)] border border-[var(--border-subtle)] p-4 space-y-2">
+                <div className="font-semibold text-[var(--text-primary)]">
+                  Government Recognition Document
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[var(--text-primary)] font-medium truncate">
+                    {selectedSchool.certificateDoc}
+                  </span>
+                  <span className="text-emerald-700 dark:text-emerald-400 font-medium shrink-0">
+                    Verified Attachment
+                  </span>
+                </div>
+              </div>
+
+              {selectedSchool.verificationStatus === "pending_verification" && (
+                <div className="p-4 bg-[var(--bg-workspace)] rounded-2xl border border-[var(--border-subtle)] space-y-3">
+                  <div className="font-semibold text-[var(--text-primary)]">
+                    Pending Administrative Sign-Off
+                  </div>
+                  <p className="text-[var(--text-muted)] leading-relaxed">
+                    Confirming verification activates the school account and authorizes deterministic territory allocation.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      className="text-xs text-red-700 dark:text-red-400 rounded-lg"
+                      onClick={() => handleVerify(selectedSchool.id, false)}
+                    >
+                      Reject
+                    </Button>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      className="text-xs rounded-lg"
+                      onClick={() => handleVerify(selectedSchool.id, true)}
+                    >
+                      Approve & Allocate Reseller
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </Drawer.Body>
+
+            <Drawer.Footer className="justify-between">
+              <Button
+                variant="secondary"
+                size="sm"
+                className="rounded-lg"
+                onClick={() => {
+                  setIsDossierOpen(false);
+                  setReassignModalTarget(selectedSchool);
+                }}
+              >
+                Reassign Partner
+              </Button>
+              <Button variant="ghost" size="sm" className="rounded-lg" onClick={() => setIsDossierOpen(false)}>
+                Close
+              </Button>
+            </Drawer.Footer>
+          </>
+        )}
+      </Drawer>
 
       {/* Reassign School Modal */}
-      {reassignModalTarget && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-lg bg-[var(--bg-card)] rounded-xl shadow-xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-                  {reassignModalTarget.verificationStatus === "unassigned" ? "Allocate Reseller Partner" : "Reassign School Partner"}
-                </h3>
-                <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-                  {reassignModalTarget.name} ({reassignModalTarget.city}, {reassignModalTarget.state})
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setReassignModalTarget(null)}
-                className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+      <Modal
+        isOpen={Boolean(reassignModalTarget)}
+        onClose={() => {
+          setReassignModalTarget(null);
+          setReassignResellerId("");
+          setReassignReason("");
+        }}
+        size="md"
+        isDirty={Boolean(reassignResellerId || reassignReason.trim())}
+        titleId="reassign-school-title"
+      >
+        {reassignModalTarget && (
+          <form onSubmit={handleReassignSubmit} className="flex flex-col flex-1 min-h-0">
+            <Modal.Header
+              titleId="reassign-school-title"
+              title={
+                reassignModalTarget.verificationStatus === "unassigned"
+                  ? "Allocate Reseller Partner"
+                  : "Reassign School Partner"
+              }
+              subtitle={`${reassignModalTarget.name} (${reassignModalTarget.city}, ${reassignModalTarget.state})`}
+              onClose={() => {
+                setReassignModalTarget(null);
+                setReassignResellerId("");
+                setReassignReason("");
+              }}
+            />
 
-            <form onSubmit={handleReassignSubmit} className="p-5 space-y-3.5 text-xs">
+            <Modal.Body className="space-y-3.5 text-xs">
               <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 Administrative reassignments record previous partner, new partner, and mandatory operational reason in the audit ledger.
               </p>
@@ -661,24 +657,33 @@ export default function AdminSchoolsPage() {
                   required
                 />
               </div>
+            </Modal.Body>
 
-              <div className="pt-2 flex items-center justify-end gap-2 border-t border-[var(--border-subtle)]">
-                <Button variant="ghost" size="sm" type="button" onClick={() => setReassignModalTarget(null)}>
-                  Cancel
-                </Button>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  type="submit"
-                  disabled={!reassignResellerId || !reassignReason.trim()}
-                >
-                  Confirm Allocation
-                </Button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+            <Modal.Footer>
+              <Button
+                variant="ghost"
+                size="sm"
+                type="button"
+                onClick={() => {
+                  setReassignModalTarget(null);
+                  setReassignResellerId("");
+                  setReassignReason("");
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                type="submit"
+                disabled={!reassignResellerId || !reassignReason.trim()}
+              >
+                Confirm Allocation
+              </Button>
+            </Modal.Footer>
+          </form>
+        )}
+      </Modal>
     </AppShell>
   );
 }

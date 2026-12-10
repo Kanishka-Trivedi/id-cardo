@@ -6,6 +6,8 @@ import { useParams } from "next/navigation";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import StatusChip from "@/components/ui/StatusChip";
+import Modal from "@/components/ui/Modal";
+import Button from "@/components/ui/Button";
 import resellerService from "@/services/resellerService";
 import {
   Share2,
@@ -259,33 +261,41 @@ function GroupDetailContent() {
         </div>
 
         {/* PROPOSE CORRECTION MODAL */}
-        {showPropModal && selectedStudent && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-            <div className="bg-[var(--bg-card)] rounded-xl shadow-xl max-w-md w-full p-6 text-xs space-y-4">
-              <div className="flex items-center justify-between pb-3">
-                <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                  Propose Student Data Correction
-                </h3>
-                <button
-                  onClick={() => setShowPropModal(false)}
-                  className="text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
-                >
-                  ✕
-                </button>
-              </div>
+        <Modal
+          isOpen={Boolean(showPropModal && selectedStudent)}
+          onClose={() => {
+            setShowPropModal(false);
+            setProposedValue("");
+            setPropReason("");
+          }}
+          size="sm"
+          isDirty={Boolean(proposedValue.trim() || propReason.trim())}
+          titleId="reseller-propose-correction-title"
+        >
+          {selectedStudent && (
+            <form onSubmit={handleProposeCorrection} className="flex flex-col flex-1 min-h-0 text-xs">
+              <Modal.Header
+                titleId="reseller-propose-correction-title"
+                title="Propose Student Data Correction"
+                onClose={() => {
+                  setShowPropModal(false);
+                  setProposedValue("");
+                  setPropReason("");
+                }}
+              />
 
-              <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] text-[11px] leading-relaxed">
-                <strong>Non-Overwriting Policy:</strong> As an external reseller
-                partner, you cannot alter student records directly. Proposing a
-                correction routes this ticket to School Admin Dr. Sunita Rao for
-                statutory sign-off.
-              </div>
+              <Modal.Body className="space-y-3">
+                <div className="p-3 bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] text-[11px] leading-relaxed">
+                  <strong>Non-Overwriting Policy:</strong> As an external reseller
+                  partner, you cannot alter student records directly. Proposing a
+                  correction routes this ticket to School Admin Dr. Sunita Rao for
+                  statutory sign-off.
+                </div>
 
-              <form onSubmit={handleProposeCorrection} className="space-y-3">
                 <div>
                   <span className="text-[var(--text-muted)] block mb-1">Student:</span>
                   <div className="font-bold text-[var(--text-primary)]">
-                    {selectedStudent.name} ({selectedStudent.admissionNo} • Roll {selectedStudent.rollNo})
+                    {selectedStudent.name} ({selectedStudent.admissionNo} · Roll {selectedStudent.rollNo})
                   </div>
                 </div>
 
@@ -296,7 +306,7 @@ function GroupDetailContent() {
                   <select
                     value={propField}
                     onChange={(e) => setPropField(e.target.value)}
-                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-card)]"
+                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
                   >
                     <option value="emergencyContact">Emergency Contact Phone</option>
                     <option value="bloodGroup">Blood Group</option>
@@ -315,7 +325,7 @@ function GroupDetailContent() {
                     placeholder={`Enter corrected ${propField}...`}
                     value={proposedValue}
                     onChange={(e) => setProposedValue(e.target.value)}
-                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
+                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)] focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
                   />
                 </div>
 
@@ -329,29 +339,31 @@ function GroupDetailContent() {
                     placeholder="e.g. Parent provided hospital card at ID verification camp..."
                     value={propReason}
                     onChange={(e) => setPropReason(e.target.value)}
-                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg"
+                    className="w-full p-2 border border-[var(--border-subtle)] rounded-lg bg-[var(--bg-workspace)] text-[var(--text-primary)]"
                   />
                 </div>
+              </Modal.Body>
 
-                <div className="pt-3 flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowPropModal(false)}
-                    className="px-4 py-2 border border-[var(--border-subtle)] text-[var(--text-secondary)] rounded-lg hover:bg-[var(--bg-workspace)]"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] hover:bg-[#27272A] dark:hover:bg-[var(--bg-card)] text-white rounded-lg font-bold shadow-2xs"
-                  >
-                    Submit Proposal to School
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+              <Modal.Footer>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  type="button"
+                  onClick={() => {
+                    setShowPropModal(false);
+                    setProposedValue("");
+                    setPropReason("");
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button variant="primary" size="sm" type="submit">
+                  Submit Proposal to School
+                </Button>
+              </Modal.Footer>
+            </form>
+          )}
+        </Modal>
       </PageContainer>
     </AppShell>
   );

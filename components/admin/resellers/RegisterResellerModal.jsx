@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import Button from "@/components/ui/Button";
+import Modal from "@/components/ui/Modal";
 import {
-  X,
   Store,
   ShieldCheck,
   UserCheck,
@@ -14,6 +14,22 @@ import {
 } from "@/components/ui/icons";
 import { generateNextResellerId } from "@/data/mockResellersData";
 
+const INITIAL_FORM_DATA = {
+  name: "",
+  tradeName: "",
+  owner: "",
+  email: "",
+  phone: "",
+  city: "",
+  state: "Delhi",
+  primaryZone: "North Zone",
+  gstin: "",
+  pan: "",
+  pinsInput: "",
+  districtsInput: "",
+  pricingTier: "Tier 2 - Standard (₹18.50 / card)",
+};
+
 export default function RegisterResellerModal({
   isOpen,
   onClose,
@@ -22,26 +38,29 @@ export default function RegisterResellerModal({
 }) {
   const nextId = generateNextResellerId(currentResellers);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    tradeName: "",
-    owner: "",
-    email: "",
-    phone: "",
-    city: "",
-    state: "Delhi",
-    primaryZone: "North Zone",
-    gstin: "",
-    pan: "",
-    pinsInput: "",
-    districtsInput: "",
-    pricingTier: "Tier 2 - Standard (₹18.50 / card)",
-  });
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  if (!isOpen) return null;
+  const isDirty = Boolean(
+    formData.name.trim() ||
+      formData.tradeName.trim() ||
+      formData.owner.trim() ||
+      formData.email.trim() ||
+      formData.phone.trim() ||
+      formData.city.trim() ||
+      formData.gstin.trim() ||
+      formData.pan.trim() ||
+      formData.pinsInput.trim() ||
+      formData.districtsInput.trim()
+  );
+
+  const handleCloseAndReset = () => {
+    setFormData(INITIAL_FORM_DATA);
+    setErrors({});
+    onClose?.();
+  };
 
   const handleChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -131,46 +150,31 @@ export default function RegisterResellerModal({
 
       onSubmit?.(newPartner);
       setIsSubmitting(false);
-      onClose();
+      handleCloseAndReset();
     }, 500);
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-in fade-in duration-150"
-      role="dialog"
-      aria-modal="true"
+    <Modal
+      isOpen={isOpen}
+      onClose={handleCloseAndReset}
+      size="xl"
+      isDirty={isDirty && !isSubmitting}
+      closeOnBackdropClick={!isSubmitting}
+      closeOnEscape={!isSubmitting}
+      titleId="register-reseller-title"
     >
-      <div className="w-full max-w-2xl bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden animate-in zoom-in-95 duration-150">
-        {/* Header */}
-        <div className="px-6 py-4 bg-[#18181B] dark:bg-[#2C303A] text-white flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#18181B] dark:bg-[#F4F4F5] dark:text-[#18181B] text-white flex items-center justify-center font-bold text-xs">
-              ICR
-            </div>
-            <div>
-              <h3 className="font-bold text-sm sm:text-base">
-                Register New Reseller Partner
-              </h3>
-              <p className="text-[11px] text-[var(--text-muted)]">
-                Permanent ID will be permanently assigned: <span className="tabular-nums text-neutral-300 font-semibold">{nextId}</span>
-              </p>
-            </div>
-          </div>
+      <Modal.Header
+        titleId="register-reseller-title"
+        title="Register New Reseller Partner"
+        subtitle={`Permanent ID will be assigned: ${nextId}`}
+        onClose={handleCloseAndReset}
+      />
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="text-[var(--text-muted)] hover:text-white cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Form Body */}
-        <form onSubmit={handleSubmit}>
-          <div className="p-6 space-y-4 max-h-[72vh] overflow-y-auto text-xs sm:text-sm">
-            {/* Dual-Custody Notice */}
+      {/* Form Body */}
+      <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
+        <Modal.Body className="space-y-4 text-xs sm:text-sm">
+          {/* Dual-Custody Notice */}
             <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-lg flex items-start gap-2.5 text-xs text-[var(--text-primary)]">
               <ShieldCheck className="w-4 h-4 text-[var(--text-primary)] shrink-0 mt-0.5" />
               <div>
@@ -365,31 +369,30 @@ export default function RegisterResellerModal({
                   Exact PINs assigned to this partner. Deterministic engine maps institutions to this reseller upon school signup.
                 </p>
               </div>
-            </div>
           </div>
+        </Modal.Body>
 
-          {/* Action Footer */}
-          <div className="px-6 py-4 bg-[var(--bg-secondary)] border-t border-[var(--border-subtle)] flex items-center justify-between">
-            <span className="text-xs text-[var(--text-muted)]">
-              Assigned ID: <strong className="tabular-nums font-semibold text-[var(--text-primary)]">{nextId}</strong>
-            </span>
+        {/* Action Footer */}
+        <Modal.Footer className="justify-between">
+          <span className="text-xs text-[var(--text-muted)]">
+            Assigned ID: <strong className="tabular-nums font-semibold text-[var(--text-primary)]">{nextId}</strong>
+          </span>
 
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="sm" type="button" onClick={onClose} disabled={isSubmitting}>
-                Cancel
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                type="submit"
-                isLoading={isSubmitting}
-              >
-                Register Reseller Partner
-              </Button>
-            </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" type="button" onClick={handleCloseAndReset} disabled={isSubmitting}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              type="submit"
+              isLoading={isSubmitting}
+            >
+              Register Reseller Partner
+            </Button>
           </div>
-        </form>
-      </div>
-    </div>
+        </Modal.Footer>
+      </form>
+    </Modal>
   );
 }

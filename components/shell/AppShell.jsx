@@ -1,8 +1,10 @@
 "use client";
 
-import React, { createContext, useContext } from "react";
+import React, { createContext, useContext, useRef } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { RoleProvider, useRole } from "@/context/RoleContext";
+import { useClientMounted, useOverlay } from "@/lib/useOverlay";
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 import CommandPalette from "./CommandPalette";
@@ -21,6 +23,43 @@ function PageTransition({ children }) {
   );
 }
 
+function MobileSidebarOverlay({ isOpen, onClose }) {
+  const mounted = useClientMounted();
+  const drawerRef = useRef(null);
+
+  useOverlay({
+    isOpen,
+    onClose,
+    panelRef: drawerRef,
+    closeOnEscape: true,
+  });
+
+  if (!mounted || !isOpen) return null;
+
+  return createPortal(
+    <div
+      className="lg:hidden fixed inset-0 z-[60] flex bg-black/45 animate-in fade-in duration-150"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation Menu"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={drawerRef}
+        tabIndex={-1}
+        onMouseDown={(e) => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
+        className="relative z-10 h-dvh outline-none animate-in slide-in-from-left duration-200"
+      >
+        <Sidebar isMobile={true} onCloseMobile={onClose} />
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 function AppShellInner({ children }) {
   const { isMobileNavOpen, setIsMobileNavOpen, currentRole } = useRole();
 
@@ -28,32 +67,16 @@ function AppShellInner({ children }) {
     <div
       data-app-shell
       data-role={currentRole}
-      className="flex h-screen overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)] lg:p-2.5 lg:gap-2.5"
+      className="flex h-dvh overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)] lg:p-2.5 lg:gap-2.5"
     >
       {/* Desktop Fixed/Collapsible Sidebar (lg:flex) */}
       <Sidebar isMobile={false} />
 
-      {/* Mobile Slide-Out Drawer with Backdrop Overlay (<lg) */}
-      {isMobileNavOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-50 flex"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation Menu"
-        >
-          {/* Lightweight scrim overlay */}
-          <div
-            className="fixed inset-0 bg-black/45 animate-in fade-in duration-150"
-            onClick={() => setIsMobileNavOpen(false)}
-            aria-hidden="true"
-          />
-
-          {/* Drawer content sliding in from left */}
-          <div className="relative z-10 animate-in slide-in-from-left duration-200">
-            <Sidebar isMobile={true} onCloseMobile={() => setIsMobileNavOpen(false)} />
-          </div>
-        </div>
-      )}
+      {/* Mobile & Tablet Overlay Sidebar (<lg) */}
+      <MobileSidebarOverlay
+        isOpen={isMobileNavOpen}
+        onClose={() => setIsMobileNavOpen(false)}
+      />
 
       {/* Main Inset Page Sheet */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-[var(--bg-workspace)] lg:rounded-2xl lg:border lg:border-[var(--border-subtle)] lg:shadow-xs">
