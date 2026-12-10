@@ -15,7 +15,7 @@ export function SelectTrigger({ className, children, ...props }) {
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "flex h-9 w-full items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:ring-2 focus:ring-[#2563EB]/25 cursor-pointer",
+        "flex h-9 w-full items-center justify-between rounded-[var(--radius-item)] border border-[var(--shell-line)] bg-[var(--shell-tint)] px-3.5 py-1.5 text-xs sm:text-sm text-[var(--foreground)] outline-none focus:ring-2 focus:ring-[var(--shell-ink)]/25 cursor-pointer",
         className
       )}
       {...props}
@@ -33,8 +33,9 @@ export function SelectContent({ className, children, position = "popper", ...pro
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
         position={position}
+        style={{ backgroundColor: "var(--shell-sheet)" }}
         className={cn(
-          "relative z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-lg p-1 animate-in fade-in zoom-in-95 duration-150",
+          "relative z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-[var(--radius-inset)] border border-[var(--shell-line)] text-[var(--foreground)] shadow-lg p-1 animate-in fade-in zoom-in-95 duration-150",
           className
         )}
         {...props}
@@ -68,7 +69,7 @@ export function Checkbox({ className, ...props }) {
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        "peer h-4 w-4 shrink-0 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 data-[state=checked]:bg-[#18181B] data-[state=checked]:border-[#18181B] data-[state=checked]:text-white dark:data-[state=checked]:bg-[#F4F4F5] dark:data-[state=checked]:border-[#F4F4F5] dark:data-[state=checked]:text-[#18181B] cursor-pointer",
+        "peer h-4 w-4 shrink-0 rounded-sm border border-[var(--shell-line)] bg-[var(--shell-sheet)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--shell-ink)]/30 data-[state=checked]:bg-[var(--primary)] data-[state=checked]:border-[var(--primary)] data-[state=checked]:text-[var(--primary-foreground)] cursor-pointer",
         className
       )}
       {...props}

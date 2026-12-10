@@ -36,8 +36,9 @@ export function PopoverContent({ className, align = "center", sideOffset = 6, ..
       <PopoverPrimitive.Content
         align={align}
         sideOffset={sideOffset}
+        style={{ backgroundColor: "var(--shell-sheet)" }}
         className={cn(
-          "z-50 w-72 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 text-[var(--text-primary)] shadow-xl outline-none animate-in fade-in zoom-in-95 duration-150",
+          "z-50 w-72 rounded-[var(--radius-inset)] border border-[var(--shell-line)] p-4 text-[var(--foreground)] shadow-xl outline-none animate-in fade-in zoom-in-95 duration-150",
           className
         )}
         {...props}

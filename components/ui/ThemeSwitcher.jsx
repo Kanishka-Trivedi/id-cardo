@@ -50,7 +50,7 @@ export default function ThemeSwitcher({ variant = "dropdown", className = "" }) 
     <div
       role="group"
       aria-label="Theme selection"
-      className={`inline-flex items-center p-0.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] gap-0.5 ${className}`}
+      className={`inline-flex items-center p-0.5 rounded-full bg-[var(--shell-tint)] border border-[var(--shell-line)] gap-0.5 ${className}`}
     >
       {THEME_OPTIONS.map((opt) => {
         const Icon = opt.icon;
@@ -63,10 +63,10 @@ export default function ThemeSwitcher({ variant = "dropdown", className = "" }) 
             aria-label={opt.label}
             aria-pressed={isSelected}
             onClick={() => setTheme(opt.key)}
-            className={`w-7 h-6 inline-flex items-center justify-center rounded-md transition-[background-color,color,box-shadow] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/30 ${
+            className={`w-7 h-6 inline-flex items-center justify-center rounded-full transition-[background-color,color,box-shadow] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--shell-ink)]/30 ${
               isSelected
-                ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-2xs"
-                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                ? "bg-[var(--shell-sheet)] text-[var(--foreground)] shadow-2xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             }`}
           >
             <Icon className="w-3.5 h-3.5" strokeWidth={1.75} />

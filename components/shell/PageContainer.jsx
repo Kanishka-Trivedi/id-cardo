@@ -17,7 +17,7 @@ export default function PageContainer({
   return (
     <div
       data-page-scroll
-      className={`flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-6 space-y-5 max-w-7xl w-full mx-auto bg-[var(--bg-workspace)] ${className}`}
+      className={`flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-7 lg:py-6 space-y-5 max-w-7xl w-full mx-auto bg-[var(--shell-sheet)] ${className}`}
     >
       {(title || subtitle || actions) && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">
@@ -28,12 +28,12 @@ export default function PageContainer({
               </div>
             )}
             {title && (
-              <h1 className="text-lg sm:text-[21px] font-semibold text-[var(--text-primary)] tracking-[-0.02em] leading-snug">
+              <h1 className="text-[20px] font-medium text-[var(--foreground)] tracking-[-0.02em] leading-snug">
                 {title}
               </h1>
             )}
             {subtitle && (
-              <p className="text-[13px] text-[var(--text-muted)] mt-0.5 max-w-2xl leading-relaxed">
+              <p className="text-[13px] text-[var(--muted-foreground)] mt-0.5 max-w-2xl leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -47,7 +47,7 @@ export default function PageContainer({
         </div>
       )}
 
-      <div className="space-y-5">{children}</div>
+      <div className="space-y-4">{children}</div>
     </div>
   );
 }

@@ -75,7 +75,7 @@ export default function ConfirmDialog({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-black/50 animate-in fade-in duration-150"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-[var(--backdrop)] animate-in fade-in duration-150"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
@@ -91,13 +91,14 @@ export default function ConfirmDialog({
         tabIndex={-1}
         onMouseDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md max-h-[90dvh] flex flex-col bg-[var(--bg-card)] rounded-2xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden outline-none animate-in zoom-in-95 duration-150"
+        style={{ backgroundColor: "var(--shell-sheet)" }}
+        className="relative w-full max-w-md max-h-[90dvh] flex flex-col rounded-[var(--radius-panel)] shadow-2xl border border-[var(--shell-line)] overflow-hidden outline-none animate-in zoom-in-95 duration-150"
       >
         <button
           type="button"
           onClick={() => handleClose?.()}
           disabled={isLoading}
-          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/25 z-10 cursor-pointer"
+          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1.5 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--shell-tint)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--shell-ink)]/25 z-10 cursor-pointer"
           aria-label="Close dialog"
         >
           <X className="w-4 h-4" />

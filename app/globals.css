@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @font-face {
@@ -30,12 +30,13 @@
   font-display: swap;
 }
 
-:root {
-  --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sans: var(--font-manrope);
-  --font-boska: var(--font-manrope);
-  --font-atavian: 'Atavian', var(--font-manrope), serif;
-  --font-inter: var(--font-manrope);
+:root,
+html.light {
+  color-scheme: light;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-manrope: var(--font-sans);
+  --font-boska: var(--font-sans);
+  --font-atavian: 'Atavian', var(--font-sans), serif;
 
   /* Motion System Tokens */
   --motion-fast: 140ms;
@@ -44,29 +45,66 @@
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
-  /* Centralized Semantic Surface, Ink & Border Tokens (Neutral Light Defaults) */
-  --bg-app: #ECEEF2;
-  --bg-sidebar: #FAFAFB;
-  --bg-workspace: #F5F6F8;
-  --bg-card: #FFFFFF;
-  --bg-secondary: #EAECEF;
-  --bg-input: #F8F9FB;
-  --bg-topbar-search: #FFFFFF;
-  --bg-hover: #EBEEF2;
-  --text-primary: #111827;
-  --text-secondary: #4B5563;
-  --text-muted: #6B7280;
-  --border-subtle: #E2E5EC;
+  /* Plenora Shell Radii */
+  --radius: 0.625rem;
+  --radius-panel: calc(var(--radius) + 12px); /* 22px */
+  --radius-inset: 18px;
+  --radius-item: 14px;
 
-  --color-ink: #111827;
-  --color-surface: #F5F6F8;
-  --color-cardo-blue: #2563EB;
-  --color-sand: #ECEEF2;
-  --color-card: #FFFFFF;
-  --color-sand-border: #E2E5EC;
-  --color-muted-ink: #6B7280;
-  --color-espresso: #18181B;
-  --color-caramel: #2563EB;
+  /* Plenora Light Palette */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --primary: #594c5b;
+  --primary-foreground: #f3f1f3;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f3f1f3;
+  --accent-foreground: #171717;
+  --destructive: #e40014;
+  --border: #e7e4e7;
+
+  /* Plenora Shell Surfaces */
+  --shell-sheet: #ffffff;
+  --shell-panel: #fcfcfc;
+  --shell-tint: rgb(243 241 243 / 0.5);
+  --shell-line: #e7e4e7;
+  --shell-ink: #594c5b;
+  --shell-ink-icon: #79697b;
+  --shell-ink-soft: rgb(102 88 104 / 0.88);
+  --backdrop: rgb(10 10 10 / 0.28);
+
+  --brand: #ffc565;
+  --brand-text: #8f5c0c;
+  --success: #14b8a6;
+  --warning: #f5a524;
+
+  /* Mapped ID Cardo Semantic Surface, Ink & Border Tokens */
+  --bg-app: var(--background);
+  --bg-sidebar: var(--shell-panel);
+  --bg-workspace: var(--shell-sheet);
+  --bg-card: var(--card);
+  --bg-secondary: var(--secondary);
+  --bg-input: var(--shell-tint);
+  --bg-topbar-search: var(--shell-tint);
+  --bg-hover: var(--accent);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--secondary-foreground);
+  --text-muted: var(--muted-foreground);
+  --border-subtle: var(--shell-line);
+
+  --color-ink: var(--foreground);
+  --color-surface: var(--shell-panel);
+  --color-cardo-blue: var(--shell-ink);
+  --color-sand: var(--secondary);
+  --color-card: var(--card);
+  --color-sand-border: var(--shell-line);
+  --color-muted-ink: var(--muted-foreground);
+  --color-espresso: var(--primary);
+  --color-caramel: var(--shell-ink);
 
   /* Aceternity UI Background Boxes Color Tokens */
   --sky-300: #7dd3fc;
@@ -81,30 +119,59 @@
 }
 
 html.dark {
-  /* Coordinated Dark Theme Palette */
-  --bg-app: #191B20;
-  --bg-sidebar: #1C1E24;
-  --bg-workspace: #202229;
-  --bg-card: #262932;
-  --bg-secondary: #2C303A;
-  --bg-input: #242730;
-  --bg-topbar-search: #242730;
-  --bg-hover: #30343E;
-  --text-primary: #F0F0ED;
-  --text-secondary: #B4B6BF;
-  --text-muted: #9296A1;
-  --border-subtle: #383C46;
+  color-scheme: dark;
+  /* Plenora Dark Palette */
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --primary: rgb(255 255 255 / 0.15);
+  --primary-foreground: #fafafa;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6568;
+  --border: rgb(255 255 255 / 0.1);
 
-  --color-ink: #F0F0ED;
-  --color-surface: #191B20;
-  --color-sidebar: #1C1E24;
-  --color-workspace: #202229;
-  --color-card: #262932;
-  --color-sand: #2C303A;
-  --color-sand-border: #383C46;
-  --color-muted-ink: #9296A1;
-  --color-espresso: #F4F4F5;
-  --color-caramel: #60A5FA;
+  /* Plenora Dark Shell Surfaces */
+  --shell-sheet: var(--card);
+  --shell-panel: var(--card);
+  --shell-tint: var(--muted);
+  --shell-line: var(--border);
+  --shell-ink: var(--foreground);
+  --shell-ink-icon: var(--muted-foreground);
+  --shell-ink-soft: var(--muted-foreground);
+  --backdrop: rgb(0 0 0 / 0.6);
+
+  --brand-text: #ffd486;
+
+  /* Mapped ID Cardo Dark Tokens */
+  --bg-app: var(--background);
+  --bg-sidebar: var(--shell-panel);
+  --bg-workspace: var(--shell-sheet);
+  --bg-card: var(--card);
+  --bg-secondary: var(--secondary);
+  --bg-input: var(--muted);
+  --bg-topbar-search: var(--muted);
+  --bg-hover: var(--accent);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--secondary-foreground);
+  --text-muted: var(--muted-foreground);
+  --border-subtle: var(--shell-line);
+
+  --color-ink: var(--foreground);
+  --color-surface: var(--background);
+  --color-sidebar: var(--shell-panel);
+  --color-workspace: var(--shell-sheet);
+  --color-card: var(--card);
+  --color-sand: var(--secondary);
+  --color-sand-border: var(--shell-line);
+  --color-muted-ink: var(--muted-foreground);
+  --color-espresso: #fafafa;
+  --color-caramel: var(--foreground);
 }
 
 html.dark [data-app-shell][data-role="admin"] {
@@ -332,79 +399,81 @@ html.dark ::-webkit-scrollbar-thumb:hover {
  * Excludes [data-landing-navbar] and [data-signin-animation-panel].
  * ============================================================================ */
 html:not(.dark) :is(.bg-\[\#E9DFCF\], .bg-\[\#EFE8DC\], .bg-\[\#F5EFE6\], .bg-\[\#F4E9CD\], .bg-\[\#F5F0E6\]):not([data-navbar-surface]):not([data-navbar-mobile-card]) {
-  background-color: #EAECEF;
+  background-color: var(--secondary);
 }
 
 html:not(.dark) :is(.bg-\[\#E9DFCF\]\/70, .bg-\[\#E9DFCF\]\/65, .bg-\[\#E9DFCF\]\/60, .bg-\[\#E9DFCF\]\/55, .bg-\[\#E9DFCF\]\/50, .bg-\[\#E9DFCF\]\/45, .bg-\[\#E9DFCF\]\/35, .bg-\[\#E9DFCF\]\/25, .bg-\[\#EFE8DC\]\/70, .bg-\[\#EFE8DC\]\/60) {
-  background-color: rgba(234, 236, 239, 0.72);
+  background-color: var(--shell-tint);
 }
 
 html:not(.dark) :is(.bg-\[\#F6F1E9\], .bg-\[\#F6F1E9\]\/95, .bg-\[\#F6F1E9\]\/90, .bg-\[\#F6F1E9\]\/85, .bg-\[\#F6F1E9\]\/80, .bg-\[\#FAF6F0\]):not([data-navbar-surface]):not([data-navbar-mobile-card]):not([data-landing-navbar] *) {
-  background-color: #F5F6F8;
+  background-color: var(--shell-panel);
 }
 
 html:not(.dark) :is(.bg-\[\#F6F1E9\]\/70, .bg-\[\#F6F1E9\]\/65, .bg-\[\#F6F1E9\]\/60, .bg-\[\#F6F1E9\]\/55, .bg-\[\#F6F1E9\]\/50, .bg-\[\#F6F1E9\]\/45, .bg-\[\#F6F1E9\]\/40, .bg-\[\#F6F1E9\]\/35):not([data-landing-navbar] *) {
-  background-color: #F8F9FB;
+  background-color: var(--shell-tint);
 }
 
 html:not(.dark) :is(.bg-\[\#FBF8F3\], .bg-\[\#FFFDF8\]):not([data-signin-animation-panel]) {
-  background-color: #FFFFFF;
+  background-color: var(--shell-sheet);
 }
 
 html:not(.dark) [data-sidebar-surface].bg-\[\#FBF8F3\] {
-  background-color: #FAFAFB;
+  background-color: var(--shell-panel);
 }
 
 html:not(.dark) .app-warm-surface :is(div, section, article, aside, form, table, input, select, textarea).bg-slate-50 {
-  background-color: #F8F9FB;
+  background-color: var(--shell-panel);
 }
 
 html:not(.dark) .app-warm-surface :is(div, span, button).bg-slate-100 {
-  background-color: #EAECEF;
+  background-color: var(--secondary);
 }
 
 html:not(.dark) :is(.hover\:bg-\[\#E9DFCF\], .hover\:bg-\[\#E9DFCF\]\/70, .hover\:bg-\[\#E9DFCF\]\/60, .hover\:bg-\[\#E9DFCF\]\/50, .hover\:bg-\[\#E9DFCF\]\/45, .hover\:bg-\[\#EFE8DC\], .hover\:bg-\[\#EFE8DC\]\/60, .hover\:bg-\[\#E5DBCA\], .hover\:bg-\[\#DFD2BD\], .hover\:bg-\[\#F6F1E9\], .hover\:bg-\[\#F6F1E9\]\/70, .hover\:bg-\[\#F6F1E9\]\/65, .hover\:bg-\[\#F6F1E9\]\/60, .hover\:bg-\[\#F6F1E9\]\/55):hover:not([data-landing-navbar] *) {
-  background-color: #EBEEF2;
+  background-color: var(--accent);
 }
 
 html:not(.dark) :is(.border-\[\#D9CDB8\], .border-\[\#D9CDB8\]\/90, .border-\[\#D9CDB8\]\/85, .border-\[\#D9CDB8\]\/80, .border-\[\#D9CDB8\]\/75, .border-\[\#D9CDB8\]\/70, .border-\[\#D9CDB8\]\/65, .border-\[\#D9CDB8\]\/60, .border-\[\#D9CDB8\]\/50, .border-\[\#DFD2C1\], .border-\[\#E6DACB\], .border-\[\#EDE0D1\], .border-\[\#EADCCF\]):not([data-navbar-mobile-card]):not([data-signin-animation-panel]) {
-  border-color: #E2E5EC;
+  border-color: var(--shell-line);
 }
 
 html:not(.dark) :is(.divide-\[\#D9CDB8\], .divide-\[\#D9CDB8\]\/70, .divide-\[\#D9CDB8\]\/65, .divide-\[\#D9CDB8\]\/60, .divide-\[\#D9CDB8\]\/50) > :not(:last-child) {
-  border-color: #E2E5EC;
+  border-color: var(--shell-line);
 }
 
 html:not(.dark) :is(.text-\[\#2B2118\], .text-\[\#2B2118\]\/80, .text-\[\#2B2118\]\/75, .text-slate-900, .text-slate-950):not([data-navbar-surface]):not([data-navbar-link]):not([data-navbar-mobile-card]) {
-  color: #111827;
+  color: var(--foreground);
 }
 
 html:not(.dark) :is(.text-\[\#5E5143\], .text-slate-700):not([data-navbar-link]) {
-  color: #4B5563;
+  color: var(--secondary-foreground);
 }
 
 html:not(.dark) :is(.text-\[\#7A6A58\], .text-\[\#7A6A58\]\/80, .text-\[\#7A6A58\]\/70, .text-slate-500, .text-slate-600) {
-  color: #6B7280;
+  color: var(--muted-foreground);
 }
 
-html:not(.dark) .bg-\[\#2B2118\] {
-  background-color: #111827;
-  color: #FFFFFF;
+html:not(.dark) .bg-\[\#2B2118\],
+html:not(.dark) .app-warm-surface :is(button, a).bg-\[\#18181B\] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
 }
 
-/* Restrained Neutral / Blue Primary Action Mapping inside Legacy App Pages */
+/* Restrained Plenora Primary Action Mapping inside Legacy App Pages */
 html:not(.dark) .app-warm-surface :is(button, a).bg-violet-600,
 html:not(.dark) .app-warm-surface :is(button, a).bg-blue-600,
 html:not(.dark) .app-warm-surface :is(button, a).bg-cyan-600,
 html:not(.dark) .app-warm-surface :is(button, a).bg-indigo-600 {
-  background-color: #18181B;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
 }
 
 html:not(.dark) .app-warm-surface :is(button, a).bg-violet-600:hover,
 html:not(.dark) .app-warm-surface :is(button, a).bg-blue-600:hover,
 html:not(.dark) .app-warm-surface :is(button, a).bg-cyan-600:hover,
 html:not(.dark) .app-warm-surface :is(button, a).bg-indigo-600:hover {
-  background-color: #27272A;
+  background-color: #4b3f4d;
 }
 
 /* Neutralize non-CTA decorative purple/cyan/violet tints inside legacy pages in Light Mode */
@@ -412,59 +481,59 @@ html:not(.dark) .app-warm-surface :is(div, span).bg-violet-50,
 html:not(.dark) .app-warm-surface :is(div, span).bg-purple-50,
 html:not(.dark) .app-warm-surface :is(div, span).bg-indigo-50,
 html:not(.dark) .app-warm-surface :is(div, span).bg-cyan-50 {
-  background-color: #F3F4F6;
-  border-color: #E2E5EC;
-  color: #4B5563;
+  background-color: var(--shell-tint);
+  border-color: var(--shell-line);
+  color: var(--secondary-foreground);
 }
 
 /* ============================================================================
- * UNLAYERED DARK MODE SYSTEM (guaranteed cascade priority over @layer utilities)
- * Scoped strictly to html.dark so Light Mode remains 100% untouched.
+ * UNLAYERED PLENORA DARK MODE SYSTEM (guaranteed cascade priority)
+ * Scoped strictly to html.dark so Light Mode remains untouched.
  * ============================================================================ */
 
 html.dark body,
 html.dark body > .bg-slate-50 {
-  background-color: #191B20;
-  color: #F0F0ED;
+  background-color: #0a0a0a;
+  color: #fafafa;
 }
 
-/* 1. Outer Application Background (#191B20) */
+/* 1. Outer Application Background (#0a0a0a) */
 html.dark [data-app-shell],
 html.dark [data-app-shell].bg-\[\#E9DFCF\] {
-  background-color: #191B20;
-  color: #F0F0ED;
+  background-color: #0a0a0a;
+  color: #fafafa;
 }
 
-/* 2. Sidebar & Icon Rail Surface (#1C1E24) */
+/* 2. Sidebar & Icon Rail Surface (#171717) */
 html.dark [data-sidebar-surface],
 html.dark [data-sidebar-surface].bg-\[\#FBF8F3\] {
-  background-color: #1C1E24;
-  border-color: #383C46;
+  background-color: #171717;
+  border-color: rgb(255 255 255 / 0.1);
 }
 
 html.dark [data-sidebar-surface] :is(a, button).bg-\[\#F6F1E9\] {
-  background-color: #2C303A;
+  background-color: #262626;
 }
 
 html.dark [data-sidebar-surface] :is(div).bg-\[\#F6F1E9\] {
-  background-color: #242730;
+  background-color: #262626;
 }
 
-/* 3. Main Workspace Surface (#202229) */
+/* 3. Main Workspace Sheet (#171717) */
 html.dark .bg-\[\#F6F1E9\],
 html.dark .bg-\[\#F6F1E9\]\/90,
 html.dark .bg-\[\#F6F1E9\]\/85,
 html.dark .bg-\[\#F6F1E9\]\/80,
 html.dark main.app-warm-surface,
 html.dark .bg-slate-50 {
-  background-color: #202229;
+  background-color: #171717;
 }
 
 html.dark .bg-\[\#F6F1E9\]\/95 {
-  background-color: rgba(32, 34, 41, 0.94);
+  background-color: rgba(23, 23, 23, 0.94);
 }
 
-/* 4. Elevated Card, Drawer, Modal, Dropdown & Popover Surfaces (#262932) */
+/* 4. Elevated Card, Drawer, Modal, Dropdown & Popover Surfaces (Solid #171717) */
 html.dark .bg-\[\#FBF8F3\],
 html.dark .bg-white,
 html.dark .bg-white\/95,
@@ -472,10 +541,10 @@ html.dark .bg-white\/90,
 html.dark .bg-white\/85,
 html.dark .bg-white\/80,
 html.dark .bg-\[\#FAF6F0\] {
-  background-color: #262932;
+  background-color: #171717;
 }
 
-/* 5. Secondary Surfaces, Pill Tracks & Table Headers (#2C303A) */
+/* 5. Secondary Surfaces, Pill Tracks & Inset Cards (#262626) */
 html.dark .bg-\[\#E9DFCF\],
 html.dark .bg-\[\#EFE8DC\],
 html.dark .bg-\[\#DFD2C1\],
@@ -484,7 +553,7 @@ html.dark .bg-slate-200,
 html.dark .bg-slate-200\/80,
 html.dark .bg-\[\#F5EFE6\],
 html.dark .bg-\[\#F4E9CD\] {
-  background-color: #2C303A;
+  background-color: #262626;
 }
 
 html.dark .bg-\[\#E9DFCF\]\/70,
@@ -497,10 +566,10 @@ html.dark .bg-\[\#E9DFCF\]\/35,
 html.dark .bg-\[\#E9DFCF\]\/25,
 html.dark .bg-\[\#EFE8DC\]\/70,
 html.dark .bg-\[\#EFE8DC\]\/60 {
-  background-color: rgba(44, 48, 58, 0.72);
+  background-color: rgba(38, 38, 38, 0.85);
 }
 
-/* 6. Inputs & Recessed Inset Rows inside Cards (#242730) */
+/* 6. Inputs & Recessed Inset Rows inside Cards (#262626) */
 html.dark :is(input, select, textarea, button).bg-\[\#F6F1E9\],
 html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/70,
 html.dark :is(div, section, thead, tr, th).bg-\[\#F6F1E9\]\/65,
@@ -514,48 +583,25 @@ html.dark .bg-slate-50\/80,
 html.dark .bg-slate-50\/70,
 html.dark .bg-slate-50\/60,
 html.dark .bg-slate-50\/50 {
-  background-color: #242730;
+  background-color: #262626;
 }
 
-/* Active Pill Tabs inside #2C303A pill tracks lift subtly (#343946) */
+/* Active Pill Tabs inside #262626 pill tracks */
 html.dark [role="tablist"] button[aria-selected="true"],
 html.dark [role="group"] button[aria-pressed="true"] {
-  background-color: #343946;
-  border-color: #484D5B;
-  color: #F0F0ED;
+  background-color: rgb(255 255 255 / 0.14);
+  border-color: rgb(255 255 255 / 0.18);
+  color: #fafafa;
 }
 
-/* High-contrast small badges, tooltips & compact period toggles (#30343E) */
+/* High-contrast small badges, tooltips & compact period toggles */
 html.dark .bg-\[\#2B2118\],
 html.dark .bg-slate-900 {
-  background-color: #30343E;
-  color: #F0F0ED;
+  background-color: rgb(255 255 255 / 0.15);
+  color: #fafafa;
 }
 
-/* Breadcrumbs cleanly integrated without pill backgrounds in dark mode */
-html.dark nav[aria-label="Breadcrumb"] a {
-  background-color: transparent;
-  border-color: transparent;
-  color: #B4B6BF;
-  padding: 0.125rem 0.25rem;
-  border-radius: 0;
-}
-
-html.dark nav[aria-label="Breadcrumb"] a:hover {
-  background-color: transparent;
-  color: #F0F0ED;
-}
-
-html.dark nav[aria-label="Breadcrumb"] span {
-  background-color: transparent;
-  border-color: transparent;
-  color: #F0F0ED;
-  font-weight: 600;
-  padding: 0.125rem 0.25rem;
-  border-radius: 0;
-}
-
-/* 7. Hover Surfaces (#30343E) */
+/* 7. Hover Surfaces (#262626) */
 html.dark .hover\:bg-\[\#E9DFCF\]:hover,
 html.dark .hover\:bg-\[\#E9DFCF\]\/70:hover,
 html.dark .hover\:bg-\[\#E9DFCF\]\/60:hover,
@@ -576,10 +622,10 @@ html.dark .hover\:bg-slate-50:hover,
 html.dark .hover\:bg-slate-50\/70:hover,
 html.dark .hover\:bg-slate-50\/60:hover,
 html.dark .hover\:bg-slate-100:hover {
-  background-color: #30343E;
+  background-color: #262626;
 }
 
-/* 8. Borders & Dividers (#383C46) */
+/* 8. Borders & Dividers (rgba(255,255,255,0.1)) */
 html.dark .border-\[\#D9CDB8\],
 html.dark .border-\[\#D9CDB8\]\/90,
 html.dark .border-\[\#D9CDB8\]\/85,
@@ -594,33 +640,34 @@ html.dark .border-\[\#E6DACB\],
 html.dark .border-slate-100,
 html.dark .border-slate-200,
 html.dark .border-slate-300,
+html.dark .border-\[\#E2E5EC\],
 html.dark .divide-\[\#D9CDB8\] > :not(:last-child),
 html.dark .divide-\[\#D9CDB8\]\/70 > :not(:last-child),
 html.dark .divide-\[\#D9CDB8\]\/60 > :not(:last-child),
 html.dark .divide-\[\#D9CDB8\]\/50 > :not(:last-child),
 html.dark .divide-slate-100 > :not(:last-child),
 html.dark .divide-slate-200 > :not(:last-child) {
-  border-color: #383C46;
+  border-color: rgb(255 255 255 / 0.1);
 }
 
 html.dark .ring-\[\#F6F1E9\],
 html.dark .ring-\[\#FBF8F3\] {
-  --tw-ring-color: #262932;
+  --tw-ring-color: #171717;
 }
 
-/* 9. Typography Hierarchy (#F0F0ED Primary, #B4B6BF Secondary, #9296A1 Muted) */
+/* 9. Typography Hierarchy (#fafafa Primary, #d4d4d4 Secondary, #a1a1a1 Muted) */
 html.dark .text-\[\#2B2118\],
 html.dark .text-\[\#2B2118\]\/90,
 html.dark .text-\[\#2B2118\]\/75,
 html.dark .text-slate-950,
 html.dark .text-slate-900,
 html.dark .text-slate-800 {
-  color: #F0F0ED;
+  color: #fafafa;
 }
 
 html.dark .text-slate-700,
 html.dark .text-slate-600 {
-  color: #B4B6BF;
+  color: #d4d4d4;
 }
 
 html.dark .text-\[\#7A6A58\],
@@ -630,19 +677,19 @@ html.dark .text-\[\#7A6A58\]\/75,
 html.dark .text-\[\#7A6A58\]\/70,
 html.dark .text-\[\#D9CDB8\],
 html.dark .placeholder\:text-\[\#7A6A58\]\/70::placeholder {
-  color: #9296A1;
+  color: #a1a1a1;
 }
 
 html.dark .hover\:text-\[\#2B2118\]:hover,
 html.dark .hover\:text-slate-950:hover,
 html.dark .hover\:text-slate-900:hover {
-  color: #F0F0ED;
+  color: #fafafa;
 }
 
 /* Bright Text Preservation on Solid Buttons & Badges (respects explicit dark:text-*) */
 html.dark .text-\[\#FBF8F3\],
 html.dark .text-white:not([class*="dark:text-"]) {
-  color: #F0F0ED;
+  color: #fafafa;
 }
 
 /* 10. Primary Brand & Role Accents adapted cleanly */
@@ -665,40 +712,40 @@ html.dark [data-app-shell] .border-l-\[\#8A5A2B\] {
 }
 
 html.dark .bg-\[\#8A5A2B\] {
-  background-color: #F4F4F5;
-  color: #18181B;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
 }
 html.dark .hover\:bg-\[\#B5651D\]:hover,
 html.dark .hover\:bg-\[\#8A5A2B\]:hover,
 html.dark .hover\:bg-\[\#734A22\]:hover {
-  background-color: #E4E4E7;
+  background-color: rgb(255 255 255 / 0.22);
 }
 
-/* 11. Semantic Status Accents adapted for Dark Surfaces */
+/* 11. Semantic Status Accents adapted for Plenora Light & Dark */
 html.dark .text-\[\#4E6E58\],
 html.dark .text-emerald-700,
 html.dark .text-emerald-600,
 html.dark .text-emerald-800 {
-  color: #68B084;
+  color: var(--success, #14b8a6);
 }
 html.dark .bg-\[\#4E6E58\] {
-  background-color: #4E8A65;
+  background-color: var(--success, #14b8a6);
 }
 
 html.dark .text-\[\#B5651D\],
 html.dark .text-amber-700,
 html.dark .text-amber-600,
 html.dark .text-amber-800 {
-  color: #E09A52;
+  color: var(--brand-text, #ffd486);
 }
 html.dark .bg-\[\#B5651D\] {
-  background-color: #C97B2E;
+  background-color: var(--warning, #f5a524);
 }
 
 html.dark .text-\[\#A84A3A\],
 html.dark .text-rose-600,
 html.dark .text-rose-700 {
-  color: #E58476;
+  color: var(--destructive, #ff6568);
 }
 html.dark .bg-\[\#A84A3A\],
 html.dark .bg-\[\#9C4436\] {
@@ -790,27 +837,27 @@ html.dark .text-blue-700 {
 
 html.dark .bg-\[\#F3F4F6\],
 html.dark .bg-\[\#EAEDF1\] {
-  background-color: #2C303A;
+  background-color: #262626;
 }
 html.dark .text-\[\#4B5563\],
 html.dark .text-\[\#374151\],
 html.dark .text-\[\#6B7280\] {
-  color: #B4B6BF;
+  color: #a1a1a1;
 }
 html.dark .border-\[\#E2E5EC\] {
-  border-color: #383C46;
+  border-color: rgb(255 255 255 / 0.1);
 }
 
 html.dark .bg-blue-50,
 html.dark .bg-violet-50,
 html.dark .bg-cyan-50 {
-  background-color: var(--role-accent-soft, rgba(96, 165, 250, 0.14));
+  background-color: var(--role-accent-soft, rgba(255, 255, 255, 0.08));
 }
 
 /* Native form controls & Landing SVG adaptation in Dark Mode */
 html.dark select option {
-  background-color: #262932;
-  color: #F0F0ED;
+  background-color: #171717;
+  color: #fafafa;
 }
 
 /* Preserve the approved Warm Sand Landing Navbar & Logo unchanged across all themes */
@@ -835,7 +882,7 @@ html.dark select option {
 
 /* Pre-hydration lock for collapsed desktop sidebar so page loads/navigations never flash open */
 html.sidebar-collapsed [data-desktop-sidebar] {
-  width: 46px !important;
+  width: 52px !important;
   transition: none !important;
 }
 html.sidebar-collapsed [data-sidebar-panel] {

@@ -26,21 +26,21 @@ export default function Button({
 
   const variantStyles = {
     primary:
-      "bg-[#18181B] hover:bg-[#27272A] text-white dark:bg-[#F4F4F5] dark:hover:bg-white dark:text-[#18181B] shadow-2xs focus-visible:ring-[#2563EB]/40 border border-transparent",
+      "bg-[var(--primary)] hover:opacity-90 text-[var(--primary-foreground)] shadow-2xs focus-visible:ring-[var(--shell-ink)]/35 border border-transparent",
     secondary:
-      "bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] border border-[var(--border-subtle)] focus-visible:ring-[#2563EB]/30",
+      "bg-[var(--shell-sheet)] hover:bg-[var(--shell-tint)] text-[var(--foreground)] border border-[var(--shell-line)] focus-visible:ring-[var(--shell-ink)]/30",
     ghost:
-      "text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:ring-[#2563EB]/30 border border-transparent",
+      "text-[var(--muted-foreground)] hover:bg-[var(--shell-tint)] hover:text-[var(--foreground)] focus-visible:ring-[var(--shell-ink)]/30 border border-transparent",
     danger:
-      "bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-2xs focus-visible:ring-red-500/50 border border-transparent",
+      "bg-[var(--destructive)] hover:opacity-90 text-white shadow-2xs focus-visible:ring-red-500/50 border border-transparent",
     warning:
-      "bg-[#D97706] hover:bg-[#B45309] text-white shadow-2xs focus-visible:ring-amber-500/50 border border-transparent",
+      "bg-[var(--warning)] hover:opacity-90 text-white shadow-2xs focus-visible:ring-amber-500/50 border border-transparent",
   };
 
   const sizeStyles = {
-    sm: "text-xs px-3 py-1.5 rounded-lg gap-1.5",
-    md: "text-sm px-3.5 py-2 rounded-lg gap-2",
-    lg: "text-base px-4.5 py-2.5 rounded-xl gap-2.5",
+    sm: "text-xs px-3.5 py-1.5 rounded-full gap-1.5",
+    md: "text-[13px] px-4 py-2 rounded-full gap-2",
+    lg: "text-sm px-5 py-2.5 rounded-full gap-2",
   };
 
   const currentVariant = variantStyles[variant] || variantStyles.primary;

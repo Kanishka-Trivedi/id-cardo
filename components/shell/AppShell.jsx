@@ -67,7 +67,7 @@ function AppShellInner({ children }) {
     <div
       data-app-shell
       data-role={currentRole}
-      className="flex h-dvh overflow-hidden bg-[var(--bg-app)] text-[var(--text-primary)] lg:p-2.5 lg:gap-2.5"
+      className="flex h-dvh overflow-hidden bg-[var(--background)] text-[var(--foreground)] p-2 lg:p-3 gap-2.5 lg:gap-3"
     >
       {/* Desktop Fixed/Collapsible Sidebar (lg:flex) */}
       <Sidebar isMobile={false} />
@@ -78,13 +78,11 @@ function AppShellInner({ children }) {
         onClose={() => setIsMobileNavOpen(false)}
       />
 
-      {/* Main Inset Page Sheet */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-[var(--bg-workspace)] lg:rounded-2xl lg:border lg:border-[var(--border-subtle)] lg:shadow-xs">
-        {/* Top Navigation Bar */}
+      {/* Right Main Column: Floating Rounded TopBar + Main Content Panel */}
+      <div className="flex-1 flex flex-col gap-2.5 lg:gap-3 min-w-0 overflow-hidden">
         <TopBar onOpenMobileNav={() => setIsMobileNavOpen(true)} />
 
-        {/* Page Content Viewport with subtle GPU-composited route transition */}
-        <main className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[var(--bg-workspace)] app-warm-surface">
+        <main className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[var(--shell-sheet)] rounded-[var(--radius-panel)] border border-[var(--shell-line)] app-warm-surface">
           <PageTransition>{children}</PageTransition>
         </main>
       </div>

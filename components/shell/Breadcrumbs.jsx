@@ -56,23 +56,23 @@ function BreadcrumbTrack({ items, className = "" }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`flex items-center gap-1.5 text-xs min-w-0 overflow-hidden ${className}`}
+      className={`flex items-center gap-2 text-[13px] min-w-0 overflow-hidden ${className}`}
     >
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
         return (
           <React.Fragment key={`${item.path || item.label}-${idx}`}>
             {idx > 0 && (
-              <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" strokeWidth={1.75} />
+              <ChevronRight className="w-3.5 h-3.5 text-[var(--muted-foreground)] shrink-0" strokeWidth={1.75} />
             )}
             {isLast || !item.path ? (
-              <span className="px-2.5 py-1 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-muted)] font-medium whitespace-nowrap truncate max-w-[160px] sm:max-w-xs dark:px-1 dark:py-0.5 dark:rounded-none dark:bg-transparent dark:border-transparent dark:text-[#F0F0ED] dark:font-semibold">
+              <span className="px-3 py-1 rounded-full border border-[var(--shell-line)] bg-[var(--shell-tint)] text-[var(--foreground)] font-medium text-xs whitespace-nowrap truncate max-w-[160px] sm:max-w-xs">
                 {item.label}
               </span>
             ) : (
               <Link
                 href={item.path}
-                className="px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)] font-medium hover:bg-[var(--bg-hover)] transition-colors whitespace-nowrap truncate max-w-[120px] sm:max-w-[160px] dark:px-1 dark:py-0.5 dark:rounded-none dark:bg-transparent dark:text-[#B4B6BF] dark:hover:bg-transparent dark:hover:text-[#F0F0ED]"
+                className="text-[var(--muted-foreground)] font-medium text-[13px] hover:text-[var(--foreground)] transition-colors whitespace-nowrap truncate max-w-[120px] sm:max-w-[160px]"
               >
                 {item.label}
               </Link>

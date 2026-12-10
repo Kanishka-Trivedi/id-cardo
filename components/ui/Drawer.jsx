@@ -71,7 +71,7 @@ export default function Drawer({
       {createPortal(
         <div
           className={cn(
-            "fixed inset-0 flex justify-end overflow-hidden bg-black/45 animate-in fade-in duration-150",
+            "fixed inset-0 flex justify-end overflow-hidden bg-[var(--backdrop)] p-2 sm:p-3 animate-in fade-in duration-150",
             zIndexClass
           )}
           role="dialog"
@@ -93,8 +93,9 @@ export default function Drawer({
             tabIndex={-1}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
+            style={{ backgroundColor: "var(--shell-sheet)" }}
             className={cn(
-              "relative h-dvh max-h-dvh w-full bg-[var(--bg-card)] text-[var(--text-primary)] border-l border-[var(--border-subtle)] sm:rounded-l-2xl shadow-2xl flex flex-col overflow-hidden outline-none animate-in slide-in-from-right duration-200",
+              "relative h-full max-h-full w-full text-[var(--foreground)] border border-[var(--shell-line)] rounded-[var(--radius-panel)] shadow-2xl flex flex-col overflow-hidden outline-none animate-in slide-in-from-right duration-200",
               sizeClass,
               className
             )}

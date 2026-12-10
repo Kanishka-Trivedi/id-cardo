@@ -198,8 +198,8 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
 
   const sidebarContent = (
     <div
-      className={`relative flex h-full gap-2.5 select-none overflow-visible ${
-        isMobile ? "bg-[var(--bg-app)] p-2.5" : ""
+      className={`relative flex h-full gap-3 select-none overflow-visible ${
+        isMobile ? "bg-[var(--background)] p-3" : ""
       }`}
     >
       {/* Centered Circular Expand Button on Vertical Dividing Seam when Collapsed */}
@@ -212,29 +212,31 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
           }}
           title="Expand navigation"
           aria-label="Expand navigation"
-          className="absolute -right-2.5 translate-x-1/2 top-1/2 -translate-y-1/2 z-40 w-6 h-6 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-sm flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
+          className="absolute -right-2.5 translate-x-1/2 top-1/2 -translate-y-1/2 z-40 w-6 h-6 rounded-full bg-[var(--shell-sheet)] border border-[var(--shell-line)] shadow-sm flex items-center justify-center text-[var(--shell-ink-icon)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors cursor-pointer"
         >
           <ChevronRight className="w-3.5 h-3.5" strokeWidth={2} />
         </button>
       )}
 
-      {/* Compact Active Navigation Rail */}
-      <div className="w-[46px] shrink-0 flex flex-col items-center justify-between py-0.5 h-full">
-        {/* Top User Circle Avatar (moved from TopBar right) */}
+      {/* Compact Floating Icon Rail (52px Plenora Rail) */}
+      <div className="w-[52px] shrink-0 flex flex-col items-center justify-between py-2.5 h-full">
+        {/* Top User Circle Avatar inside Pill Capsule */}
         <div className="relative" ref={accountRef}>
-          <button
-            type="button"
-            onClick={() => setAccountOpen((prev) => !prev)}
-            title={`${currentUser?.name || "Account"} (${roleMeta?.shortName || ""})`}
-            aria-label="Open account menu"
-            aria-expanded={accountOpen}
-            className="w-10 h-10 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-2xs flex items-center justify-center text-[var(--text-primary)] hover:border-[var(--text-muted)] transition-colors cursor-pointer"
-          >
-            <UserCircle2 className="w-6 h-6 text-[var(--text-primary)]" strokeWidth={1.5} />
-          </button>
+          <div className="p-1.5 rounded-full bg-[var(--shell-sheet)] border border-[var(--shell-line)] flex flex-col items-center">
+            <button
+              type="button"
+              onClick={() => setAccountOpen((prev) => !prev)}
+              title={`${currentUser?.name || "Account"} (${roleMeta?.shortName || ""})`}
+              aria-label="Open account menu"
+              aria-expanded={accountOpen}
+              className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-[var(--shell-ink-icon)] hover:bg-[var(--accent)] hover:text-[var(--shell-ink)] transition-colors cursor-pointer"
+            >
+              <UserCircle2 className="w-5 h-5" strokeWidth={1.65} />
+            </button>
+          </div>
 
           {accountOpen && (
-            <div className="absolute left-full top-0 ml-2.5 w-60 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-2xl shadow-xl overflow-hidden z-40 origin-top-left animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute left-full top-0 ml-2.5 w-60 bg-[var(--shell-sheet)] border border-[var(--shell-line)] rounded-[var(--radius-panel)] shadow-xl overflow-hidden z-40 origin-top-left animate-in fade-in zoom-in-95 duration-150">
               <div className="px-3.5 py-3 border-b border-[var(--border-subtle)]">
                 <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
                   {currentUser?.name}
@@ -310,7 +312,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
         {/* Middle Route Icons Pill Capsule */}
         <div
           data-sidebar-surface
-          className="py-1.5 px-1 rounded-2xl bg-[var(--bg-sidebar)] border border-[var(--border-subtle)] flex flex-col items-center gap-1 my-auto"
+          className="p-1.5 rounded-full bg-[var(--shell-sheet)] border border-[var(--shell-line)] flex flex-col items-center gap-1.5 my-auto"
         >
           {railRouteItems.map((item) => {
             const Icon = ICON_MAP[item.icon] || LayoutGrid;
@@ -323,16 +325,16 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                   if (isMobile) onCloseMobile?.();
                 }}
                 aria-label={item.label}
-                className={`relative group w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                className={`relative group w-[34px] h-[34px] rounded-full flex items-center justify-center transition-colors ${
                   active
-                    ? "bg-[var(--bg-secondary)] text-[var(--text-primary)]"
-                    : "text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                    ? "bg-[var(--accent)] text-[var(--shell-ink)] font-semibold"
+                    : "text-[var(--shell-ink-icon)] hover:bg-[var(--shell-tint)] hover:text-[var(--shell-ink)]"
                 }`}
               >
                 <Icon className="w-4 h-4" strokeWidth={1.75} />
                 <span
                   role="tooltip"
-                  className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-100 absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#18181B] text-white text-[11px] font-medium whitespace-nowrap shadow-md z-50"
+                  className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-100 absolute left-full ml-2.5 px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-medium whitespace-nowrap shadow-md z-50"
                 >
                   {item.label}
                 </span>
@@ -345,7 +347,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
         <div className="flex flex-col items-center">
           <div
             data-sidebar-surface
-            className="py-1.5 px-1 rounded-2xl bg-[var(--bg-sidebar)] border border-[var(--border-subtle)] flex flex-col items-center gap-1"
+            className="p-1.5 rounded-full bg-[var(--shell-sheet)] border border-[var(--shell-line)] flex flex-col items-center gap-1.5"
           >
             <Link
               href="/"
@@ -353,12 +355,12 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                 if (isMobile) onCloseMobile?.();
               }}
               aria-label="Home"
-              className="relative group w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+              className="relative group w-[34px] h-[34px] rounded-full flex items-center justify-center text-[var(--shell-ink-icon)] hover:bg-[var(--shell-tint)] hover:text-[var(--shell-ink)] transition-colors"
             >
               <Home className="w-4 h-4" strokeWidth={1.75} />
               <span
                 role="tooltip"
-                className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-100 absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#18181B] text-white text-[11px] font-medium whitespace-nowrap shadow-md z-50"
+                className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-100 absolute left-full ml-2.5 px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-medium whitespace-nowrap shadow-md z-50"
               >
                 Landing Home
               </span>
@@ -368,15 +370,15 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
               type="button"
               onClick={() => setIsCommandPaletteOpen(true)}
               aria-label="Search (Ctrl+K)"
-              className="relative group w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="relative group w-[34px] h-[34px] rounded-full flex items-center justify-center text-[var(--shell-ink-icon)] hover:bg-[var(--shell-tint)] hover:text-[var(--shell-ink)] transition-colors cursor-pointer"
             >
-              <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-[var(--bg-secondary)] text-[var(--text-primary)]">
+              <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent)] text-[var(--shell-ink)]">
                 <Search className="w-3.5 h-3.5" strokeWidth={1.75} />
-                <span className="w-2 h-2 rounded-full bg-emerald-600 ring-1 ring-[var(--bg-sidebar)] absolute -bottom-0.5 -right-0.5" />
+                <span className="w-2 h-2 rounded-full bg-[var(--success)] ring-1 ring-[var(--shell-sheet)] absolute -bottom-0.5 -right-0.5" />
               </span>
               <span
                 role="tooltip"
-                className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-100 absolute left-full ml-2.5 px-2.5 py-1 rounded-md bg-[#18181B] text-white text-[11px] font-medium whitespace-nowrap shadow-md z-50"
+                className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-100 absolute left-full ml-2.5 px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-medium whitespace-nowrap shadow-md z-50"
               >
                 Quick Search (Ctrl+K)
               </span>
@@ -385,17 +387,17 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
         </div>
       </div>
 
-      {/* RIGHT COLUMN: Clean Rounded Navigation Panel (No logo, role name pill + collapse arrow) */}
+      {/* RIGHT COLUMN: Clean Rounded Navigation Panel (220px Plenora Sidebar) */}
       {!isPanelCollapsed && (
         <div
           data-sidebar-surface
           data-sidebar-panel
-          className="flex-1 min-w-0 h-full rounded-2xl bg-[var(--bg-sidebar)] border border-[var(--border-subtle)] flex flex-col overflow-hidden animate-in fade-in duration-150"
+          className="flex-1 min-w-0 h-full rounded-[var(--radius-panel)] bg-[var(--shell-panel)] border border-[var(--shell-line)] flex flex-col overflow-hidden animate-in fade-in duration-150"
         >
           {/* Role Header + Collapse Toggle */}
-          <div className="p-2.5 pb-1.5 shrink-0">
-            <div className="px-3 h-9 rounded-lg bg-[var(--bg-secondary)]/65 flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-[var(--text-primary)] truncate">
+          <div className="px-3 pt-4 pb-2 shrink-0">
+            <div className="px-2.5 py-1.5 flex items-center justify-between">
+              <span className="text-[14px] font-medium text-[var(--foreground)] truncate">
                 {roleMeta?.shortName || roleMeta?.name || "Admin"}
               </span>
 
@@ -404,7 +406,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                   type="button"
                   onClick={onCloseMobile}
                   aria-label="Close menu"
-                  className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                  className="p-1 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--shell-tint)] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -417,7 +419,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                   }}
                   aria-label="Collapse navigation"
                   title="Collapse navigation"
-                  className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  className="p-1 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--shell-tint)] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </button>
@@ -428,11 +430,11 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
           {/* Scrollable Navigation Body */}
           <nav
             aria-label="Primary navigation"
-            className="flex-1 min-h-0 overflow-y-auto px-2.5 pb-4 pt-1 space-y-2.5"
+            className="flex-1 min-h-0 overflow-y-auto px-3 pb-4 pt-1 space-y-2"
           >
             {/* Top Pinned Items (Overview + Pinned shortcuts such as Guided Setup) */}
             {topPinnedItems.length > 0 && (
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {topPinnedItems.map((pinnedItem) => {
                   const PinnedIcon = ICON_MAP[pinnedItem.icon] || LayoutGrid;
                   const isPinnedActive = pinnedItem.path === bestActivePath;
@@ -443,15 +445,15 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                       onClick={() => {
                         if (isMobile) onCloseMobile?.();
                       }}
-                      className={`flex items-center gap-2.5 px-3 h-9 rounded-lg text-[13px] transition-colors ${
+                      className={`flex items-center gap-2.5 px-3 py-2 rounded-full text-[13px] font-medium transition-colors ${
                         isPinnedActive
-                          ? "bg-[var(--bg-secondary)] text-[var(--text-primary)] font-medium"
-                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                          ? "bg-[var(--accent)] text-[var(--foreground)]"
+                          : "text-[var(--muted-foreground)] hover:bg-[var(--shell-tint)] hover:text-[var(--foreground)]"
                       }`}
                     >
                       <PinnedIcon
                         className={`w-4 h-4 shrink-0 ${
-                          isPinnedActive ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"
+                          isPinnedActive ? "text-[var(--shell-ink)]" : "text-[var(--shell-ink-icon)]"
                         }`}
                         strokeWidth={1.75}
                       />
@@ -464,12 +466,12 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
 
             {/* Group 1: Primary (e.g. Workspace) */}
             {primarySubItems.length > 0 && (
-              <div className="space-y-0.5 pt-0.5">
+              <div className="space-y-1 pt-1">
                 <button
                   type="button"
                   onClick={() => toggleGroup(primarySection.title, primaryGroupOpen)}
                   aria-expanded={primaryGroupOpen}
-                  className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-2 px-3 pt-2 pb-1 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
                 >
                   <ChevronRight
                     className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
@@ -481,7 +483,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                 </button>
 
                 <div className="id-collapse" data-open={primaryGroupOpen}>
-                  <div className="id-collapse-inner space-y-0.5">
+                  <div className="id-collapse-inner space-y-1">
                     {primarySubItems.map((item) => {
                       const Icon = ICON_MAP[item.icon] || LayoutGrid;
                       const active = item.path === bestActivePath;
@@ -492,15 +494,15 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                           onClick={() => {
                             if (isMobile) onCloseMobile?.();
                           }}
-                          className={`flex items-center gap-2.5 px-3 h-9 rounded-lg text-[13px] transition-colors ${
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-full text-[13px] font-medium transition-colors ${
                             active
-                              ? "bg-[var(--bg-secondary)] text-[var(--text-primary)] font-medium"
-                              : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                              ? "bg-[var(--accent)] text-[var(--foreground)]"
+                              : "text-[var(--muted-foreground)] hover:bg-[var(--shell-tint)] hover:text-[var(--foreground)]"
                           }`}
                         >
                           <Icon
                             className={`w-4 h-4 shrink-0 ${
-                              active ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"
+                              active ? "text-[var(--shell-ink)]" : "text-[var(--shell-ink-icon)]"
                             }`}
                             strokeWidth={1.75}
                           />
@@ -515,12 +517,12 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
 
             {/* Group 2: Secondary (e.g. Governance) */}
             {secondarySection && (
-              <div className="space-y-0.5 pt-1">
+              <div className="space-y-1 pt-1">
                 <button
                   type="button"
                   onClick={() => toggleGroup(secondarySection.title, secondaryGroupOpen)}
                   aria-expanded={secondaryGroupOpen}
-                  className="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-2 px-3 pt-2 pb-1 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
                 >
                   <ChevronRight
                     className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
@@ -532,7 +534,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                 </button>
 
                 <div className="id-collapse" data-open={secondaryGroupOpen}>
-                  <div className="id-collapse-inner space-y-0.5">
+                  <div className="id-collapse-inner space-y-1">
                     {secondarySection.items.map((item) => {
                       const Icon = ICON_MAP[item.icon] || LayoutGrid;
                       const active = item.path === bestActivePath;
@@ -543,15 +545,15 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                           onClick={() => {
                             if (isMobile) onCloseMobile?.();
                           }}
-                          className={`flex items-center gap-2.5 px-3 h-9 rounded-lg text-[13px] transition-colors ${
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-full text-[13px] font-medium transition-colors ${
                             active
-                              ? "bg-[var(--bg-secondary)] text-[var(--text-primary)] font-medium"
-                              : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                              ? "bg-[var(--accent)] text-[var(--foreground)]"
+                              : "text-[var(--muted-foreground)] hover:bg-[var(--shell-tint)] hover:text-[var(--foreground)]"
                           }`}
                         >
                           <Icon
                             className={`w-4 h-4 shrink-0 ${
-                              active ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"
+                              active ? "text-[var(--shell-ink)]" : "text-[var(--shell-ink-icon)]"
                             }`}
                             strokeWidth={1.75}
                           />
@@ -571,7 +573,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
 
   if (isMobile) {
     return (
-      <aside className="w-[280px] max-w-[85vw] h-full shadow-2xl">
+      <aside className="w-[292px] max-w-[85vw] h-full shadow-2xl">
         {sidebarContent}
       </aside>
     );
@@ -582,7 +584,7 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
       data-desktop-sidebar
       className={`hidden lg:flex flex-col h-full shrink-0 z-30 ${
         allowWidthTransition ? "transition-[width] duration-200 ease-[var(--ease-standard)]" : ""
-      } ${isPanelCollapsed ? "w-[46px]" : "w-[272px]"}`}
+      } ${isPanelCollapsed ? "w-[52px]" : "w-[284px]"}`}
     >
       {sidebarContent}
     </aside>

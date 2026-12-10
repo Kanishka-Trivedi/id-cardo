@@ -6,18 +6,18 @@ import React from "react";
  * Restrained dot + semantic label StatusChip aligned with Platform Admin & School Admin tables.
  */
 const STATUS_CONFIGS = {
-  active: { label: "Active", dotClass: "bg-emerald-600", textClass: "text-emerald-700 dark:text-emerald-400" },
-  approved: { label: "Approved", dotClass: "bg-emerald-600", textClass: "text-emerald-700 dark:text-emerald-400" },
-  accepted: { label: "Accepted", dotClass: "bg-emerald-600", textClass: "text-emerald-700 dark:text-emerald-400" },
-  completed: { label: "Completed", dotClass: "bg-emerald-600", textClass: "text-emerald-700 dark:text-emerald-400" },
-  pending: { label: "Pending", dotClass: "bg-amber-500", textClass: "text-amber-700 dark:text-amber-400" },
-  in_review: { label: "In Review", dotClass: "bg-blue-600", textClass: "text-blue-700 dark:text-blue-400" },
-  sent: { label: "Sent", dotClass: "bg-blue-600", textClass: "text-blue-700 dark:text-blue-400" },
-  dispatched: { label: "Dispatched", dotClass: "bg-blue-600", textClass: "text-blue-700 dark:text-blue-400" },
-  suspended: { label: "Suspended", dotClass: "bg-red-600", textClass: "text-red-700 dark:text-red-400" },
-  rejected: { label: "Rejected", dotClass: "bg-red-600", textClass: "text-red-700 dark:text-red-400" },
-  draft: { label: "Draft", dotClass: "bg-[#6B7280]", textClass: "text-[var(--text-muted)]" },
-  locked: { label: "Locked", dotClass: "bg-[#6B7280]", textClass: "text-[var(--text-secondary)]" },
+  active: { label: "Active", dotClass: "bg-[var(--success)]", textClass: "text-[var(--success)]" },
+  approved: { label: "Approved", dotClass: "bg-[var(--success)]", textClass: "text-[var(--success)]" },
+  accepted: { label: "Accepted", dotClass: "bg-[var(--success)]", textClass: "text-[var(--success)]" },
+  completed: { label: "Completed", dotClass: "bg-[var(--success)]", textClass: "text-[var(--success)]" },
+  pending: { label: "Pending", dotClass: "bg-[var(--warning)]", textClass: "text-[var(--brand-text)]" },
+  in_review: { label: "In Review", dotClass: "bg-[var(--shell-ink)]", textClass: "text-[var(--shell-ink)]" },
+  sent: { label: "Sent", dotClass: "bg-[var(--shell-ink)]", textClass: "text-[var(--shell-ink)]" },
+  dispatched: { label: "Dispatched", dotClass: "bg-[var(--shell-ink)]", textClass: "text-[var(--shell-ink)]" },
+  suspended: { label: "Suspended", dotClass: "bg-[var(--destructive)]", textClass: "text-[var(--destructive)]" },
+  rejected: { label: "Rejected", dotClass: "bg-[var(--destructive)]", textClass: "text-[var(--destructive)]" },
+  draft: { label: "Draft", dotClass: "bg-[var(--muted-foreground)]", textClass: "text-[var(--muted-foreground)]" },
+  locked: { label: "Locked", dotClass: "bg-[var(--muted-foreground)]", textClass: "text-[var(--secondary-foreground)]" },
 };
 
 export default function StatusChip({

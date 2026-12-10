@@ -20,6 +20,7 @@ function applyThemeToDocument(pref) {
   if (typeof document === "undefined") return resolved;
   const root = document.documentElement;
   root.classList.toggle("dark", resolved === "dark");
+  root.classList.toggle("light", resolved !== "dark");
   root.dataset.theme = resolved;
   root.dataset.themePreference = resolved;
   root.style.colorScheme = resolved;

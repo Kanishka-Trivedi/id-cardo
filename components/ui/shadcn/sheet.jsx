@@ -12,16 +12,17 @@ export const SheetClose = DialogPrimitive.Close;
 export function SheetContent({ className, side = "right", children, ...props }) {
   const sideClasses =
     side === "left"
-      ? "inset-y-0 left-0 border-r slide-in-from-left sm:rounded-r-2xl"
-      : "inset-y-0 right-0 border-l slide-in-from-right sm:rounded-l-2xl";
+      ? "inset-y-3 left-3 rounded-[var(--radius-panel)] border slide-in-from-left"
+      : "inset-y-3 right-3 rounded-[var(--radius-panel)] border slide-in-from-right";
 
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-black/45 animate-in fade-in duration-150" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-[var(--backdrop)] animate-in fade-in duration-150" />
       <DialogPrimitive.Content
         data-slot="sheet-content"
+        style={{ backgroundColor: "var(--shell-sheet)" }}
         className={cn(
-          "fixed z-[60] h-dvh max-h-dvh w-full sm:max-w-[540px] border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] p-6 shadow-2xl flex flex-col overflow-hidden outline-none animate-in duration-200",
+          "fixed z-[60] max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] sm:max-w-[540px] border-[var(--shell-line)] text-[var(--foreground)] p-5 shadow-2xl flex flex-col overflow-hidden outline-none animate-in duration-200",
           sideClasses,
           className
         )}

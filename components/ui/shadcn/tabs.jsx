@@ -13,7 +13,7 @@ export function TabsList({ className, ...props }) {
     <TabsPrimitive.List
       data-slot="tabs-list"
       className={cn(
-        "inline-flex items-center gap-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] p-1 text-[var(--text-muted)]",
+        "inline-flex items-center gap-1 rounded-full bg-[var(--shell-tint)] border border-[var(--shell-line)] p-1 text-[var(--muted-foreground)]",
         className
       )}
       {...props}
@@ -26,7 +26,7 @@ export function TabsTrigger({ className, ...props }) {
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer data-[state=active]:bg-[var(--bg-card)] data-[state=active]:text-[var(--text-primary)] data-[state=active]:shadow-2xs",
+        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer data-[state=active]:bg-[var(--shell-sheet)] data-[state=active]:text-[var(--foreground)] data-[state=active]:shadow-2xs",
         className
       )}
       {...props}

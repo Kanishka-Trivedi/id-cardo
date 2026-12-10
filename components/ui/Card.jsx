@@ -3,7 +3,7 @@ import React from "react";
 export default function Card({ children, className = "", ...props }) {
   return (
     <div
-      className={`bg-[var(--bg-card)] rounded-xl border border-[var(--border-subtle)] transition-colors ${className}`}
+      className={`bg-[var(--shell-panel)] rounded-[var(--radius-inset)] border border-[var(--shell-line)] transition-colors ${className}`}
       {...props}
     >
       {children}
