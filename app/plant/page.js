@@ -5,6 +5,17 @@ import Link from "next/link";
 import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import EmptyState from "@/components/ui/EmptyState";
+import {
+  KpiMetricGrid,
+  DonutStatusChart,
+  VerticalBarChart,
+  HorizontalBarChart,
+} from "@/components/overview/OverviewCharts";
+import {
+  AlertsNotificationsPanel,
+  PendingTasksPanel,
+  ActivityFeedPanel,
+} from "@/components/overview/OverviewFeeds";
 import manufacturerService from "@/services/manufacturerService";
 import { RefreshCw, Search, ChevronRight } from "@/components/ui/icons";
 
@@ -20,6 +31,7 @@ const STAGE_TABS = [
 export default function PlantDashboardPage() {
   const [orders, setOrders] = useState([]);
   const [stats, setStats] = useState(null);
+  const [reports, setReports] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [stageTab, setStageTab] = useState("all");
@@ -31,12 +43,14 @@ export default function PlantDashboardPage() {
 
   const loadData = async () => {
     try {
-      const [orderList, prodStats] = await Promise.all([
+      const [orderList, prodStats, plantReports] = await Promise.all([
         manufacturerService.getOrders(),
         manufacturerService.getProductionStats(),
+        manufacturerService.getReports(),
       ]);
       setOrders(orderList);
       setStats(prodStats);
+      setReports(plantReports);
     } catch (err) {
       console.error("Failed to load plant telemetry:", err);
     } finally {
@@ -86,19 +100,164 @@ export default function PlantDashboardPage() {
     return (
       <AppShell role="plant">
         <PageContainer title="Manufacturing Floor">
-          <div className="py-10 text-center text-xs text-[var(--text-muted)]">
-            Loading production queue...
+          <div className="space-y-4 animate-pulse">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="h-24 rounded-[var(--radius-inset)] bg-[var(--secondary)]" />
+              ))}
+            </div>
+            <div className="h-64 rounded-[var(--radius-inset)] bg-[var(--secondary)]" />
           </div>
         </PageContainer>
       </AppShell>
     );
   }
 
+  const totalCardsVolume = orders.reduce(
+    (sum, o) => sum + (Number(o.totalQuantity) || 0),
+    0
+  );
+  const pressLines = reports?.activePressLines || [];
+  const defectRows = reports?.defectBreakdown || [];
+
+  const kpiItems = [
+    {
+      label: "Pre-Press Intake",
+      value: String(stats?.incomingCount ?? 0),
+      meta: "SHA-256 & 300 DPI verification",
+      tone: "muted",
+      href: "/plant/prepress",
+    },
+    {
+      label: "Active Print Queue",
+      value: String(stats?.queuedCount ?? 0),
+      meta: `${stats?.utilizationPercent ?? 78}% press line load · ${totalCardsVolume.toLocaleString("en-IN")} batch cards`,
+      tone: "warning",
+      href: "/plant/queue",
+    },
+    {
+      label: "QC & Packing Pending",
+      value: String(stats?.qcPendingCount ?? 0),
+      meta: `${reports?.defectCountMonth ?? 172} defects logged this month`,
+      tone: (stats?.qcPendingCount || 0) > 0 ? "warning" : "success",
+      href: "/plant/qc",
+    },
+    {
+      label: "First-Pass Yield (FPY)",
+      value: stats?.firstPassYield || "99.4%",
+      meta: `On-time dispatch ${stats?.onTimeRate || "98.8%"}`,
+      tone: "success",
+      href: "/plant/reports",
+    },
+  ];
+
+  const pressBarData = pressLines.map((line) => {
+    const pct = parseInt(line.utilization, 10) || 0;
+    return {
+      label: `${line.lineId} — ${line.machine}`,
+      shortLabel: line.lineId,
+      value: pct,
+      tooltip: `${pct}% (${line.speed}) · ${line.status}`,
+      color: line.status === "maintenance" ? "#f5a524" : "#14b8a6",
+    };
+  });
+
+  const defectPalette = ["#e40014", "#f5a524", "#594c5b", "#14b8a6"];
+  const defectDonutSegments = defectRows.map((d, idx) => ({
+    label: d.reason,
+    shortLabel: d.reason.split(" ")[0],
+    value: d.count,
+    displayValue: `${d.count} (${d.percent})`,
+    color: defectPalette[idx % defectPalette.length],
+  }));
+
+  const stagePipelineRows = [
+    {
+      label: "Pre-Press Validation",
+      value: stats?.incomingCount ?? 0,
+      displayValue: `${stats?.incomingCount ?? 0} orders`,
+      color: "#594c5b",
+    },
+    {
+      label: "Printing & Lamination",
+      value: stats?.queuedCount ?? 0,
+      displayValue: `${stats?.queuedCount ?? 0} orders`,
+      color: "#14b8a6",
+    },
+    {
+      label: "QC & Packing",
+      value: stats?.qcPendingCount ?? 0,
+      displayValue: `${stats?.qcPendingCount ?? 0} orders`,
+      color: "#f5a524",
+    },
+    {
+      label: "Dispatched & Delivered",
+      value: stats?.dispatchedCount ?? 0,
+      displayValue: `${stats?.dispatchedCount ?? 0} orders`,
+      color: "#14b8a6",
+    },
+  ];
+
+  const plantAlerts = [
+    ...orders
+      .filter((o) => o.stage === "clarification")
+      .map((o) => ({
+        id: `clar-${o.id}`,
+        level: "danger",
+        title: `Clarification hold: ${o.id} (${o.schoolName})`,
+        description: o.clarificationSummary || "Pre-press bleed/margin check returned to reseller",
+        time: o.receivedAt,
+        href: `/plant/orders/${o.id}/clarification`,
+      })),
+    ...pressLines
+      .filter((l) => l.status === "maintenance")
+      .map((l) => ({
+        id: `maint-${l.lineId}`,
+        level: "warning",
+        title: `${l.lineId} offline for maintenance`,
+        description: `${l.machine} · ${l.utilization}`,
+        time: "Machine Status",
+        href: "/plant/reports",
+      })),
+  ];
+
+  const plantTasks = orders
+    .filter((o) => !["dispatched", "delivered"].includes(o.stage))
+    .slice(0, 4)
+    .map((o) => {
+      const station = getStationRoute(o);
+      return {
+        id: o.id,
+        title: `${o.id} · ${o.schoolName}`,
+        meta: `${o.totalQuantity} cards · ${o.stage.replace(/_/g, " ")} · ${o.assignedLine || "Unassigned line"}`,
+        href: station.href,
+        actionLabel: station.label,
+      };
+    });
+
+  const plantActivity = orders.slice(0, 5).map((o) => ({
+    id: `act-${o.id}`,
+    actor: o.id,
+    details: `${o.schoolName} (${o.totalQuantity} cards) — ${o.stage.replace(/_/g, " ")}`,
+    time:
+      o.dispatchDetails?.dispatchedAt ||
+      o.qcResult?.passedAt ||
+      o.receivedAt ||
+      "Active",
+    category: o.assignedLine || "Floor",
+    level:
+      o.stage === "clarification"
+        ? "danger"
+        : o.stage === "dispatched" || o.stage === "delivered"
+        ? "success"
+        : "warning",
+  }));
+
   return (
     <AppShell role="plant">
       <PageContainer
         title="Manufacturing Floor"
-        subtitle="NCR-NOIDA-01"
+        subtitle={`${stats?.facilityName || "ID Cardo Central Print Hub"} (${stats?.facilityId || "NCR-NOIDA-01"})`}
         actions={
           <div className="flex items-center gap-2">
             <button
@@ -106,18 +265,18 @@ export default function PlantDashboardPage() {
               onClick={handleRefresh}
               title="Refresh floor queue"
               aria-label="Refresh floor queue"
-              className="w-8 h-8 inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg transition-colors cursor-pointer"
+              className="w-8 h-8 inline-flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--shell-sheet)] border border-[var(--shell-line)] rounded-full transition-colors cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${
-                  refreshing ? "animate-spin text-emerald-700 dark:text-emerald-400" : ""
+                  refreshing ? "animate-spin text-[var(--success)]" : ""
                 }`}
                 strokeWidth={1.75}
               />
             </button>
             <Link
               href="/plant/dispatch"
-              className="h-8 px-3 inline-flex items-center text-xs font-medium text-white bg-[#18181B] dark:bg-[#2C303A] hover:bg-[#27272A] dark:hover:bg-[#343946] rounded-lg transition-colors"
+              className="h-8 px-3.5 inline-flex items-center text-xs font-medium text-[var(--primary-foreground)] bg-[var(--primary)] hover:opacity-90 rounded-full transition-opacity"
             >
               Dispatch Manifest
             </Link>
@@ -125,37 +284,51 @@ export default function PlantDashboardPage() {
         }
       >
         <div className="space-y-5">
-          {/* Compact Production Summary */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 px-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl">
-            <div>
-              <div className="text-[11px] text-[var(--text-muted)]">Pre-Press</div>
-              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                {stats?.incomingCount ?? 2}
-              </div>
+          {/* KPI Summary Cards */}
+          <KpiMetricGrid items={kpiItems} ariaLabel="Plant floor metrics" />
+
+          {/* Analytics & Charts Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div className="lg:col-span-4">
+              <VerticalBarChart
+                title="Press Line Utilization"
+                subtitle="Throughput load across NCR print lines"
+                data={pressBarData}
+                barColor="#14b8a6"
+                valueFormatter={(v) => `${v}%`}
+              />
             </div>
-            <div>
-              <div className="text-[11px] text-[var(--text-muted)]">Printing Queue</div>
-              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                {stats?.queuedCount ?? 2}
-              </div>
+            <div className="lg:col-span-5">
+              <DonutStatusChart
+                title="Defect Root-Cause Breakdown"
+                subtitle="Monthly QC rejection Pareto"
+                centerLabel="Defects"
+                centerValue={String(reports?.defectCountMonth ?? 172)}
+                segments={defectDonutSegments}
+                footerLink={{
+                  note: `${reports?.totalCardsPrintedMonth?.toLocaleString("en-IN") || "28,400"} printed this month`,
+                  label: "Yield reports",
+                  href: "/plant/reports",
+                }}
+              />
             </div>
-            <div>
-              <div className="text-[11px] text-[var(--text-muted)]">QC Pending</div>
-              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                {stats?.qcPendingCount ?? 2}
-              </div>
-            </div>
-            <div>
-              <div className="text-[11px] text-[var(--text-muted)]">First-Pass Yield</div>
-              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                {stats?.firstPassYield || "99.4%"}
-              </div>
+            <div className="lg:col-span-3">
+              <HorizontalBarChart
+                title="Floor Stage Pipeline"
+                subtitle="Active orders by manufacturing stage"
+                rows={stagePipelineRows}
+                footerLink={{
+                  note: "Live print scheduling",
+                  label: "Print Queue",
+                  href: "/plant/queue",
+                }}
+              />
             </div>
           </div>
 
           {/* Production Queue Table with Stage Tabs */}
-          <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <section className="bg-[var(--shell-panel)] border border-[var(--shell-line)] rounded-[var(--radius-inset)] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--shell-line)] flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
                 {STAGE_TABS.map((tab) => (
                   <button
@@ -164,8 +337,8 @@ export default function PlantDashboardPage() {
                     onClick={() => setStageTab(tab.key)}
                     className={`pb-0.5 border-b-2 transition-colors cursor-pointer ${
                       stageTab === tab.key
-                        ? "border-[#18181B] dark:border-[#F4F4F5] text-[var(--text-primary)] font-semibold"
-                        : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                        ? "border-[var(--foreground)] text-[var(--foreground)] font-semibold"
+                        : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                     }`}
                   >
                     {tab.label}
@@ -174,13 +347,13 @@ export default function PlantDashboardPage() {
               </div>
 
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search order or school..."
-                  className="w-full lg:w-52 pl-8 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#9CA3AF]"
+                  className="w-full lg:w-52 pl-8 pr-3 py-1.5 text-xs bg-[var(--shell-tint)] border border-[var(--shell-line)] rounded-full text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none"
                 />
               </div>
             </div>
@@ -196,7 +369,7 @@ export default function PlantDashboardPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    <tr className="border-b border-[var(--shell-line)] text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
                       <th className="px-4 py-2.5">Order & School</th>
                       <th className="px-4 py-2.5">Spec</th>
                       <th className="px-4 py-2.5">Qty</th>
@@ -204,40 +377,40 @@ export default function PlantDashboardPage() {
                       <th className="px-4 py-2.5 w-28 text-right">Station</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--border-subtle)] text-xs">
+                  <tbody className="divide-y divide-[var(--shell-line)] text-xs">
                     {filteredOrders.map((ord) => {
                       const group = getStageGroup(ord.stage);
                       const station = getStationRoute(ord);
                       const dotClass =
                         group === "clarification"
-                          ? "bg-red-600"
+                          ? "bg-[var(--destructive)]"
                           : group === "dispatched"
-                          ? "bg-emerald-600"
-                          : "bg-amber-500";
+                          ? "bg-[var(--success)]"
+                          : "bg-[var(--warning)]";
                       const textClass =
                         group === "clarification"
-                          ? "text-red-700 dark:text-red-400"
+                          ? "text-[var(--destructive)]"
                           : group === "dispatched"
-                          ? "text-emerald-700 dark:text-emerald-400"
-                          : "text-amber-700 dark:text-amber-400";
+                          ? "text-[var(--success)]"
+                          : "text-[var(--brand-text)]";
 
                       return (
                         <tr
                           key={ord.id}
-                          className="hover:bg-[var(--bg-hover)] transition-colors"
+                          className="hover:bg-[var(--shell-tint)] transition-colors"
                         >
                           <td className="px-4 py-3">
-                            <div className="font-medium text-[var(--text-primary)]">
+                            <div className="font-medium text-[var(--foreground)]">
                               {ord.id} · {ord.schoolName}
                             </div>
-                            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                            <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">
                               {ord.batchName}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-[var(--text-primary)]">
+                          <td className="px-4 py-3 text-[var(--foreground)]">
                             {ord.cardType}
                           </td>
-                          <td className="px-4 py-3 font-medium text-[var(--text-primary)] tabular-nums">
+                          <td className="px-4 py-3 font-medium text-[var(--foreground)] tabular-nums">
                             {ord.totalQuantity}
                           </td>
                           <td className="px-4 py-3 whitespace-nowrap">
@@ -253,7 +426,7 @@ export default function PlantDashboardPage() {
                           <td className="px-4 py-3 text-right whitespace-nowrap">
                             <Link
                               href={station.href}
-                              className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+                              className="inline-flex items-center gap-1 font-medium text-[var(--success)] hover:underline"
                             >
                               <span>{station.label}</span>
                               <ChevronRight className="w-3.5 h-3.5" />
@@ -267,6 +440,30 @@ export default function PlantDashboardPage() {
               </div>
             )}
           </section>
+
+          {/* Floor Alerts + Pending Station Actions */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <AlertsNotificationsPanel
+              title="Floor Alerts & Line Status"
+              items={plantAlerts}
+              emptyLabel="All press lines online and no clarification holds."
+              viewAllHref="/plant/reports"
+              viewAllLabel="Telemetry"
+            />
+            <PendingTasksPanel
+              title="Pending Station Actions"
+              tasks={plantTasks}
+              emptyLabel="No pending production stations right now."
+            />
+          </div>
+
+          {/* Chronological Floor & Dispatch Feed */}
+          <ActivityFeedPanel
+            title="Recent Production & Dispatch Activity"
+            events={plantActivity}
+            viewAllHref="/plant/history"
+            viewAllLabel="Order history"
+          />
         </div>
       </PageContainer>
     </AppShell>

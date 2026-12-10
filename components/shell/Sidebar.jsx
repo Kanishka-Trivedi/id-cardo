@@ -41,7 +41,6 @@ import {
   Box,
   Factory,
   SlidersHorizontal,
-  Search,
   Home,
   UserCircle2,
   LogOut,
@@ -105,7 +104,6 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
     roleMeta,
     isSidebarCollapsed,
     setIsSidebarCollapsed,
-    setIsCommandPaletteOpen,
   } = useRole();
 
   const [expandedGroups, setExpandedGroups] = useState({});
@@ -365,24 +363,6 @@ export default function Sidebar({ isMobile = false, onCloseMobile }) {
                 Landing Home
               </span>
             </Link>
-
-            <button
-              type="button"
-              onClick={() => setIsCommandPaletteOpen(true)}
-              aria-label="Search (Ctrl+K)"
-              className="relative group w-[34px] h-[34px] rounded-full flex items-center justify-center text-[var(--shell-ink-icon)] hover:bg-[var(--shell-tint)] hover:text-[var(--shell-ink)] transition-colors cursor-pointer"
-            >
-              <span className="relative flex items-center justify-center w-6 h-6 rounded-full bg-[var(--accent)] text-[var(--shell-ink)]">
-                <Search className="w-3.5 h-3.5" strokeWidth={1.75} />
-                <span className="w-2 h-2 rounded-full bg-[var(--success)] ring-1 ring-[var(--shell-sheet)] absolute -bottom-0.5 -right-0.5" />
-              </span>
-              <span
-                role="tooltip"
-                className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-100 absolute left-full ml-2.5 px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-medium whitespace-nowrap shadow-md z-50"
-              >
-                Quick Search (Ctrl+K)
-              </span>
-            </button>
           </div>
         </div>
       </div>

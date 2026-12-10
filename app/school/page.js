@@ -6,6 +6,17 @@ import AppShell from "@/components/shell/AppShell";
 import PageContainer from "@/components/shell/PageContainer";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
+import {
+  KpiMetricGrid,
+  DonutStatusChart,
+  VerticalBarChart,
+  HorizontalBarChart,
+} from "@/components/overview/OverviewCharts";
+import {
+  AlertsNotificationsPanel,
+  PendingTasksPanel,
+  ActivityFeedPanel,
+} from "@/components/overview/OverviewFeeds";
 import { useWorkflow } from "@/context/WorkflowContext";
 import { schoolService } from "@/services/schoolService";
 import {
@@ -18,6 +29,7 @@ import {
   ChevronRight,
   AlertCircle,
   CheckCircle2,
+  RefreshCw,
 } from "@/components/ui/icons";
 
 export default function SchoolOverviewPage() {
@@ -25,7 +37,13 @@ export default function SchoolOverviewPage() {
   const [profile, setProfile] = useState(null);
   const [classes, setClasses] = useState([]);
   const [students, setStudents] = useState([]);
+  const [proofs, setProofs] = useState([]);
+  const [reprints, setReprints] = useState([]);
+  const [sharingGroups, setSharingGroups] = useState([]);
+  const [photoQcItems, setPhotoQcItems] = useState([]);
   const [auditLogs, setAuditLogs] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState("classes");
   const [searchTerm, setSearchTerm] = useState("");
   const [gformStats, setGformStats] = useState({
@@ -35,11 +53,32 @@ export default function SchoolOverviewPage() {
     perClassProgress: [],
   });
 
+  const loadSchoolData = () => {
+    return Promise.all([
+      schoolService.getProfile(),
+      schoolService.getClasses(),
+      schoolService.getStudents(),
+      schoolService.getAuditLogs(),
+      schoolService.getProofs(),
+      schoolService.getReprints(),
+      schoolService.getSharingGroups(),
+      schoolService.getPhotoQCItems(),
+    ]).then(([prof, cls, stu, logs, prf, rep, grp, pqc]) => {
+      setProfile(prof);
+      setClasses(cls);
+      setStudents(stu);
+      setAuditLogs(logs);
+      setProofs(prf);
+      setReprints(rep);
+      setSharingGroups(grp);
+      setPhotoQcItems(pqc);
+      setIsLoading(false);
+      setIsRefreshing(false);
+    });
+  };
+
   useEffect(() => {
-    schoolService.getProfile().then((data) => setProfile(data));
-    schoolService.getClasses().then((data) => setClasses(data));
-    schoolService.getStudents().then((data) => setStudents(data));
-    schoolService.getAuditLogs().then((data) => setAuditLogs(data));
+    loadSchoolData();
   }, []);
 
   useEffect(() => {
@@ -100,12 +139,17 @@ export default function SchoolOverviewPage() {
     );
   }, [effectiveClasses, searchTerm]);
 
-  if (!effectiveProfile) {
+  if (isLoading || !effectiveProfile) {
     return (
       <AppShell initialRole="school">
         <PageContainer title="School Operations">
-          <div className="py-10 text-center text-xs text-[var(--text-muted)]">
-            Loading campus workspace...
+          <div className="space-y-4 animate-pulse">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="h-24 rounded-[var(--radius-inset)] bg-[var(--secondary)]" />
+              ))}
+            </div>
+            <div className="h-64 rounded-[var(--radius-inset)] bg-[var(--secondary)]" />
           </div>
         </PageContainer>
       </AppShell>
@@ -118,36 +162,268 @@ export default function SchoolOverviewPage() {
   const verifiedConsentCount = effectiveStudents.filter(
     (s) => s.consentStatus === "verified" || s.consentStatus === "paper_signed"
   ).length;
+  const pendingConsentCount = Math.max(0, effectiveStudents.length - verifiedConsentCount);
   const consentPercentage =
     effectiveStudents.length > 0
       ? Math.round((verifiedConsentCount / effectiveStudents.length) * 100)
       : isCustomNewSchool
       ? 0
       : 94;
+
   const approvedPhotosCount = effectiveStudents.filter(
     (s) => s.photoStatus === "approved"
   ).length;
+  const pendingPhotosCount = Math.max(0, effectiveStudents.length - approvedPhotosCount);
   const photoPercentage =
     effectiveStudents.length > 0
       ? Math.round((approvedPhotosCount / effectiveStudents.length) * 100)
       : isCustomNewSchool
       ? 0
       : 85;
+
   const activeOrders = workflowState?.orders || [];
+  const pendingProofs = isCustomNewSchool
+    ? []
+    : proofs.filter((p) => p.status === "pending_approval");
+  const flaggedPhotos = isCustomNewSchool
+    ? []
+    : photoQcItems.filter((q) => q.qcStatus !== "approved");
+  const pendingReprints = isCustomNewSchool
+    ? []
+    : reprints.filter((r) => r.status === "pending_batch");
+  const activeGrants = isCustomNewSchool ? [] : sharingGroups;
+
   const effectiveLogs = isCustomNewSchool
     ? (workflowState?.auditTrail || []).map((a) => ({
+        id: a.id,
         actor: a.actor,
         details: a.action,
         time: a.timestamp,
+        category: a.role,
       }))
     : auditLogs;
+
+  const kpiItems = [
+    {
+      label: "Students Enrolled",
+      value: totalStudentsCount.toLocaleString("en-IN"),
+      meta: `${effectiveClasses.length} configured classes · ${effectiveProfile.currentAcademicYear || "2026-27"}`,
+      tone: "muted",
+      href: "/school/students",
+    },
+    {
+      label: "DPDP Consent Verified",
+      value: `${consentPercentage}%`,
+      meta: `${verifiedConsentCount} verified · ${pendingConsentCount} pending`,
+      tone: consentPercentage >= 80 ? "success" : "warning",
+      href: "/school/approvals",
+    },
+    {
+      label: "300 DPI Photo Readiness",
+      value: `${photoPercentage}%`,
+      meta: `${flaggedPhotos.length} QC flags awaiting review`,
+      tone: flaggedPhotos.length > 0 ? "warning" : "success",
+      href: "/school/photos",
+    },
+    {
+      label: "Active Orders & Forms",
+      value: String(activeOrders.length),
+      meta:
+        gformStats.totalReceived > 0
+          ? `${gformStats.totalReceived} Google Form responses received`
+          : `${pendingProofs.length} proofs awaiting sign-off`,
+      tone: pendingProofs.length > 0 ? "warning" : "muted",
+      href: "/school/orders",
+    },
+  ];
+
+  const classBarData = effectiveClasses.slice(0, 6).map((cls) => {
+    const matchedFormProg = (gformStats.perClassProgress || []).find(
+      (p) =>
+        p.classGrade?.toLowerCase() === cls.grade?.toLowerCase() ||
+        p.classId === cls.id
+    );
+    const total = (cls.totalStudents || 0) + (matchedFormProg?.imported || 0);
+    return {
+      label: cls.grade,
+      shortLabel: cls.grade.replace("Class ", "C"),
+      value: total,
+      tooltip: `${total} students · ${cls.idCardStatus || "Active"}`,
+      color: /approved|ready|print/i.test(cls.idCardStatus || "")
+        ? "#14b8a6"
+        : "#594c5b",
+    };
+  });
+
+  const compliancePeriods = {
+    Consent: {
+      centerLabel: "Verified",
+      centerValue: `${consentPercentage}%`,
+      segments:
+        effectiveStudents.length > 0
+          ? [
+              {
+                label: "Verified Consent",
+                shortLabel: "Verified",
+                value: verifiedConsentCount,
+                displayValue: `${verifiedConsentCount} students`,
+                color: "#14b8a6",
+              },
+              {
+                label: "Pending Parent Sign",
+                shortLabel: "Pending",
+                value: pendingConsentCount,
+                displayValue: `${pendingConsentCount} students`,
+                color: "#f5a524",
+              },
+            ]
+          : [],
+    },
+    Photos: {
+      centerLabel: "300 DPI",
+      centerValue: `${photoPercentage}%`,
+      segments:
+        effectiveStudents.length > 0
+          ? [
+              {
+                label: "Approved 300 DPI",
+                shortLabel: "Approved",
+                value: approvedPhotosCount,
+                displayValue: `${approvedPhotosCount} photos`,
+                color: "#14b8a6",
+              },
+              {
+                label: "Missing / Retake Needed",
+                shortLabel: "Pending",
+                value: pendingPhotosCount,
+                displayValue: `${pendingPhotosCount} photos`,
+                color: "#e40014",
+              },
+            ]
+          : [],
+    },
+  };
+
+  const pipelineRows = [
+    {
+      label: "Configured Classes",
+      value: effectiveClasses.length,
+      percent: Math.min(100, effectiveClasses.length * 15),
+      displayValue: `${effectiveClasses.length} cohorts`,
+      color: "#594c5b",
+    },
+    {
+      label: "DPDP Guardian Consent",
+      value: consentPercentage,
+      percent: consentPercentage,
+      displayValue: `${consentPercentage}%`,
+      color: "#14b8a6",
+    },
+    {
+      label: "Print-Ready 300 DPI Photos",
+      value: photoPercentage,
+      percent: photoPercentage,
+      displayValue: `${photoPercentage}%`,
+      color: "#14b8a6",
+    },
+    {
+      label: "Active Sharing Grants",
+      value: activeGrants.length,
+      percent: Math.min(100, activeGrants.length * 35),
+      displayValue: `${activeGrants.length} active`,
+      color: "#f5a524",
+    },
+  ];
+
+  const schoolAlerts = [
+    ...(pendingProofs.map((prf) => ({
+      id: prf.id,
+      level: "warning",
+      title: `Digital proof sign-off required (${prf.id})`,
+      description: `${prf.batchName} · ${prf.totalCards} cards from ${prf.resellerName}`,
+      time: prf.submittedAt,
+      href: "/school/proofs",
+    }))),
+    ...(flaggedPhotos.slice(0, 2).map((q) => ({
+      id: q.id,
+      level: "danger",
+      title: `Photo QC flag: ${q.studentName} (${q.classGrade || "Student"})`,
+      description: q.issue || "Requires daylight retake at 300 DPI",
+      time: "QC Check",
+      href: "/school/photos",
+    }))),
+    ...(pendingReprints.map((r) => ({
+      id: r.id,
+      level: "warning",
+      title: `Reprint request: ${r.studentName} (${r.classGrade})`,
+      description: `${r.reason} · ${r.feeAmount}`,
+      time: r.requestedAt,
+      href: "/school/orders",
+    }))),
+  ];
+
+  const schoolTasks = [
+    ...(nextAction
+      ? [
+          {
+            id: "next-action",
+            title: nextAction.title,
+            meta: `Responsible: ${nextAction.responsibleRole || "School Admin"}`,
+            href: nextAction.actionRoute || "/school/onboarding",
+            actionLabel: nextAction.actionLabel || "Continue",
+          },
+        ]
+      : []),
+    ...(pendingProofs.length > 0
+      ? [
+          {
+            id: "approve-proofs",
+            title: `Inspect & sign off ${pendingProofs.length} digital card proof`,
+            meta: `Watermarked CR80 layout · Reseller: ${effectiveProfile.assignedReseller?.name || "Partner"}`,
+            href: "/school/proofs",
+            actionLabel: "Review Proof",
+          },
+        ]
+      : []),
+    ...(gformStats.incompleteResponses > 0
+      ? [
+          {
+            id: "gform-verify",
+            title: `Verify ${gformStats.incompleteResponses} incoming Google Form submissions`,
+            meta: `${gformStats.totalReceived} total form responses collected`,
+            href: "/school/students",
+            actionLabel: "Review Roster",
+          },
+        ]
+      : []),
+    {
+      id: "sharing-grants",
+      title: `Manage ${activeGrants.length} active reseller data sharing grants`,
+      meta: `Assigned partner: ${effectiveProfile.assignedReseller?.name || "Pending"}`,
+      href: "/school/sharing",
+      actionLabel: "Data Sharing",
+    },
+  ];
 
   return (
     <AppShell initialRole="school">
       <PageContainer
         title={isCustomNewSchool ? effectiveProfile.name : "School Operations"}
+        subtitle={`${effectiveProfile.name} · UDISE ${effectiveProfile.udise || "Pending"} · Partner: ${effectiveProfile.assignedReseller?.name || "Unassigned"}`}
         actions={
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setIsRefreshing(true);
+                loadSchoolData();
+              }}
+              title="Refresh campus metrics"
+              aria-label="Refresh campus metrics"
+              className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-[var(--shell-line)] bg-[var(--shell-sheet)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--shell-tint)] transition-colors cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+            </button>
             <Link href="/school/students">
               <Button variant="secondary" size="sm">
                 Students Roster
@@ -174,20 +450,20 @@ export default function SchoolOverviewPage() {
         }
       >
         <div className="space-y-5">
-          {/* Compact Contextual Alert */}
+          {/* Priority Workflow Strip */}
           {nextAction && (
-            <div className="px-4 py-2.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-[var(--text-primary)]">
+            <div className="px-4 py-2.5 bg-[var(--shell-panel)] border border-[var(--shell-line)] rounded-[var(--radius-item)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 text-[var(--foreground)]">
                 {nextAction.status === "ready" ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--success)] shrink-0" />
                 ) : (
-                  <AlertCircle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-[var(--warning)] shrink-0" />
                 )}
                 <span>{nextAction.title}</span>
               </div>
               <Link
                 href={nextAction.actionRoute}
-                className="font-medium text-[var(--text-primary)] hover:underline inline-flex items-center gap-1 shrink-0"
+                className="font-medium text-[var(--foreground)] hover:underline inline-flex items-center gap-1 shrink-0"
               >
                 <span>{nextAction.actionLabel}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -195,49 +471,58 @@ export default function SchoolOverviewPage() {
             </div>
           )}
 
-          {/* Compact Campus Readiness Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 px-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl">
-            <div>
-              <div className="text-[11px] text-[var(--text-muted)]">Students Enrolled</div>
-              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                {totalStudentsCount}
-              </div>
+          {/* KPI Summary Cards */}
+          <KpiMetricGrid items={kpiItems} ariaLabel="School operational metrics" />
+
+          {/* Analytics & Charts Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div className="lg:col-span-5">
+              <VerticalBarChart
+                title="Enrolled Students by Class"
+                subtitle="Cohort capacity & active collection"
+                data={classBarData}
+                barColor="#594c5b"
+                emptyLabel="Configure classes to compare cohort counts"
+              />
             </div>
-            <div>
-              <div className="text-[11px] text-[var(--text-muted)]">DPDP Consent</div>
-              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                {consentPercentage}%
-              </div>
+            <div className="lg:col-span-4">
+              <DonutStatusChart
+                title="Compliance & Photo Mix"
+                subtitle="Switch between Consent & Photo QC"
+                periods={compliancePeriods}
+                emptyLabel="No student records collected yet"
+                footerLink={{
+                  note: "DPDP Parental Consent Engine",
+                  label: "Approvals",
+                  href: "/school/approvals",
+                }}
+              />
             </div>
-            <div>
-              <div className="text-[11px] text-[var(--text-muted)]">300 DPI Photos</div>
-              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                {photoPercentage}%
-              </div>
-            </div>
-            <div>
-              <div className="text-[11px] text-[var(--text-muted)]">
-                {gformStats.totalReceived > 0 ? "Form Responses" : "Active Orders"}
-              </div>
-              <div className="text-lg font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
-                {gformStats.totalReceived > 0
-                  ? gformStats.totalReceived
-                  : activeOrders.length}
-              </div>
+            <div className="lg:col-span-3">
+              <HorizontalBarChart
+                title="Campus Readiness"
+                subtitle="Pre-order readiness indicators"
+                rows={pipelineRows}
+                footerLink={{
+                  note: "Setup progress",
+                  label: "Guided Setup",
+                  href: "/school/onboarding",
+                }}
+              />
             </div>
           </div>
 
           {/* Primary Content Tabs: Class Readiness vs Orders & Proofs */}
-          <section className="bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <section className="bg-[var(--shell-panel)] border border-[var(--shell-line)] rounded-[var(--radius-inset)] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--shell-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div className="flex items-center gap-4 text-xs font-medium">
                 <button
                   type="button"
                   onClick={() => setActiveTab("classes")}
                   className={`pb-0.5 border-b-2 transition-colors cursor-pointer ${
                     activeTab === "classes"
-                      ? "border-[#18181B] dark:border-[#F4F4F5] text-[var(--text-primary)] font-semibold"
-                      : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      ? "border-[var(--foreground)] text-[var(--foreground)] font-semibold"
+                      : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   Class Readiness ({effectiveClasses.length})
@@ -247,8 +532,8 @@ export default function SchoolOverviewPage() {
                   onClick={() => setActiveTab("orders")}
                   className={`pb-0.5 border-b-2 transition-colors cursor-pointer ${
                     activeTab === "orders"
-                      ? "border-[#18181B] dark:border-[#F4F4F5] text-[var(--text-primary)] font-semibold"
-                      : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      ? "border-[var(--foreground)] text-[var(--foreground)] font-semibold"
+                      : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   Orders & Delivery ({activeOrders.length})
@@ -257,13 +542,13 @@ export default function SchoolOverviewPage() {
 
               {activeTab === "classes" && (
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="search"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Filter grade or teacher..."
-                    className="w-full sm:w-52 pl-8 pr-3 py-1.5 text-xs bg-[var(--bg-workspace)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#9CA3AF]"
+                    className="w-full sm:w-52 pl-8 pr-3 py-1.5 text-xs bg-[var(--shell-tint)] border border-[var(--shell-line)] rounded-full text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none"
                   />
                 </div>
               )}
@@ -283,7 +568,7 @@ export default function SchoolOverviewPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                      <tr className="border-b border-[var(--shell-line)] text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
                         <th className="px-4 py-2.5">Grade</th>
                         <th className="px-4 py-2.5">Sections</th>
                         <th className="px-4 py-2.5">Collection Stage</th>
@@ -292,7 +577,7 @@ export default function SchoolOverviewPage() {
                         <th className="px-4 py-2.5 w-10" aria-label="Open" />
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--border-subtle)] text-xs">
+                    <tbody className="divide-y divide-[var(--shell-line)] text-xs">
                       {filteredClasses.map((cls) => {
                         const readyLike = /approved|ready|print/i.test(
                           cls.idCardStatus || ""
@@ -306,31 +591,30 @@ export default function SchoolOverviewPage() {
                         );
                         const stageText = matchedFormProg
                           ? `Forms: ${matchedFormProg.received} received · ${
-                              matchedFormProg.verified +
-                              matchedFormProg.imported
+                              matchedFormProg.verified + matchedFormProg.imported
                             } verified`
                           : cls.idCardStatus || "Collecting Data";
 
                         return (
                           <tr
                             key={cls.id}
-                            className="hover:bg-[var(--bg-hover)] transition-colors"
+                            className="hover:bg-[var(--shell-tint)] transition-colors"
                           >
                             <td className="px-4 py-3">
-                              <div className="font-medium text-[var(--text-primary)]">
+                              <div className="font-medium text-[var(--foreground)]">
                                 {cls.grade}
                               </div>
-                              <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                              <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">
                                 {cls.classTeacher || "Unassigned"}
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-[var(--text-primary)]">
+                            <td className="px-4 py-3 text-[var(--foreground)]">
                               {(cls.sections || []).join(", ") || "All"}
                             </td>
-                            <td className="px-4 py-3 text-[var(--text-muted)]">
+                            <td className="px-4 py-3 text-[var(--muted-foreground)]">
                               {stageText}
                             </td>
-                            <td className="px-4 py-3 font-medium text-[var(--text-primary)] tabular-nums">
+                            <td className="px-4 py-3 font-medium text-[var(--foreground)] tabular-nums">
                               {(cls.totalStudents || 0) +
                                 (matchedFormProg?.imported || 0)}
                             </td>
@@ -338,13 +622,15 @@ export default function SchoolOverviewPage() {
                               <span
                                 className={`inline-flex items-center gap-1.5 font-medium ${
                                   readyLike
-                                    ? "text-emerald-700 dark:text-emerald-400"
-                                    : "text-amber-700 dark:text-amber-400"
+                                    ? "text-[var(--success)]"
+                                    : "text-[var(--brand-text)]"
                                 }`}
                               >
                                 <span
                                   className={`w-1.5 h-1.5 rounded-full ${
-                                    readyLike ? "bg-emerald-600" : "bg-amber-500"
+                                    readyLike
+                                      ? "bg-[var(--success)]"
+                                      : "bg-[var(--warning)]"
                                   }`}
                                 />
                                 <span>{readyLike ? "Ready" : "Active"}</span>
@@ -355,7 +641,7 @@ export default function SchoolOverviewPage() {
                                 href="/school/classes"
                                 title={`Open ${cls.grade}`}
                                 aria-label={`Open ${cls.grade}`}
-                                className="inline-flex items-center justify-center w-7 h-7 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors"
+                                className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--shell-tint)] transition-colors"
                               >
                                 <ChevronRight className="w-4 h-4" />
                               </Link>
@@ -377,24 +663,24 @@ export default function SchoolOverviewPage() {
                 />
               </div>
             ) : (
-              <div className="divide-y divide-[var(--border-subtle)]">
+              <div className="divide-y divide-[var(--shell-line)]">
                 {activeOrders.map((ord) => (
                   <div
                     key={ord.id}
-                    className="px-4 py-3 flex items-center justify-between gap-4 text-xs hover:bg-[var(--bg-hover)] transition-colors"
+                    className="px-4 py-3 flex items-center justify-between gap-4 text-xs hover:bg-[var(--shell-tint)] transition-colors"
                   >
                     <div>
-                      <div className="font-medium text-[var(--text-primary)]">
+                      <div className="font-medium text-[var(--foreground)]">
                         {ord.id} · {ord.batchName || "ID Card Order"}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">
                         {ord.cardCount || ord.totalQuantity || 0} cards ·{" "}
                         {ord.statusLabel || ord.stage}
                       </div>
                     </div>
                     <Link
                       href="/school/orders"
-                      className="text-xs font-medium text-[var(--text-primary)] hover:underline shrink-0"
+                      className="text-xs font-medium text-[var(--foreground)] hover:underline shrink-0"
                     >
                       Inspect →
                     </Link>
@@ -404,37 +690,27 @@ export default function SchoolOverviewPage() {
             )}
           </section>
 
-          {/* Compact Recent Campus Log */}
-          {effectiveLogs.length > 0 && (
-            <section className="pt-1 space-y-2">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-                  Recent Activity
-                </h2>
-                <Link
-                  href="/school/activity"
-                  className="text-xs font-medium text-[var(--text-primary)] hover:underline"
-                >
-                  View all →
-                </Link>
-              </div>
-              <div className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
-                {effectiveLogs.slice(0, 3).map((l, idx) => (
-                  <div
-                    key={idx}
-                    className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
-                  >
-                    <span className="text-[var(--text-primary)]">
-                      {l.actor}: {l.details}
-                    </span>
-                    <span className="text-[11px] text-[var(--text-muted)] shrink-0">
-                      {l.time}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
+          {/* Alerts + Pending Tasks */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <AlertsNotificationsPanel
+              title="Campus Alerts & Approvals"
+              items={schoolAlerts}
+              viewAllHref="/school/approvals"
+              viewAllLabel="Approvals"
+            />
+            <PendingTasksPanel
+              title="Pending Actions"
+              tasks={schoolTasks}
+            />
+          </div>
+
+          {/* Chronological Campus Activity */}
+          <ActivityFeedPanel
+            title="Recent Campus Activity"
+            events={effectiveLogs.slice(0, 5)}
+            viewAllHref="/school/activity"
+            viewAllLabel="Full audit log"
+          />
         </div>
       </PageContainer>
     </AppShell>

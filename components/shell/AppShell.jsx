@@ -8,6 +8,7 @@ import { useClientMounted, useOverlay } from "@/lib/useOverlay";
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 import CommandPalette from "./CommandPalette";
+import ShellBackdrop from "./ShellBackdrop";
 
 const AppShellNestingContext = createContext(false);
 
@@ -67,8 +68,10 @@ function AppShellInner({ children }) {
     <div
       data-app-shell
       data-role={currentRole}
-      className="flex h-dvh overflow-hidden bg-[var(--background)] text-[var(--foreground)] p-2 lg:p-3 gap-2.5 lg:gap-3"
+      className="relative isolate flex h-dvh overflow-hidden text-[var(--foreground)] p-2 lg:p-3 gap-2.5 lg:gap-3"
     >
+      <ShellBackdrop />
+
       {/* Desktop Fixed/Collapsible Sidebar (lg:flex) */}
       <Sidebar isMobile={false} />
 
@@ -79,7 +82,7 @@ function AppShellInner({ children }) {
       />
 
       {/* Right Main Column: Floating Rounded TopBar + Main Content Panel */}
-      <div className="flex-1 flex flex-col gap-2.5 lg:gap-3 min-w-0 overflow-hidden">
+      <div className="relative z-10 flex-1 flex flex-col gap-2.5 lg:gap-3 min-w-0 overflow-hidden">
         <TopBar onOpenMobileNav={() => setIsMobileNavOpen(true)} />
 
         <main className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[var(--shell-sheet)] rounded-[var(--radius-panel)] border border-[var(--shell-line)] app-warm-surface">
