@@ -474,8 +474,8 @@ export default function ResellerBatchGeneratorWizard() {
                 Preview of Card #1 in batch with live mapped student data and proof watermark.
               </p>
 
-              <div className="p-6 bg-[var(--bg-secondary)] rounded-xl flex items-center justify-center">
-                <div className="w-[320px] h-[200px] rounded-xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-4 shadow-xl relative overflow-hidden border border-white/20">
+              <div className="p-3 sm:p-6 bg-[var(--bg-secondary)] rounded-xl flex items-center justify-center">
+                <div className="w-full max-w-[320px] h-[200px] rounded-xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-4 shadow-xl relative overflow-hidden border border-white/20">
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none rotate-[-25deg]">
                     <span className="text-white/20 font-black text-2xl tracking-widest border-2 border-white/20 p-2 uppercase">
                       DIGITAL PROOF

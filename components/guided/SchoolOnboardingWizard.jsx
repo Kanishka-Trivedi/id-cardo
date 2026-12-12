@@ -705,7 +705,7 @@ export default function SchoolOnboardingWizard() {
                 </AlertDescription>
               </div>
             </Alert>
-            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] flex items-center justify-between gap-4">
+            <div className="p-4 rounded-xl bg-white border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="text-sm font-bold text-slate-900">11 Standard Student Card Fields Configured</div>
                 <p className="text-xs text-slate-600 mt-0.5">

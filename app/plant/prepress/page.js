@@ -68,8 +68,8 @@ export default function PrepressOverviewPage() {
         subtitle="Industrial RIP verification for incoming school orders: 300 DPI, ISO/IEC 7810 ID-1 cut lines, 3.0mm bleeds, and CMYK color profiles"
       >
         {/* Search */}
-        <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs flex items-center justify-between">
-          <div className="relative w-80">
+        <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-xl shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-2.5" />
             <input
               type="text"

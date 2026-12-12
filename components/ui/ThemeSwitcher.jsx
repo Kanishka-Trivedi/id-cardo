@@ -46,6 +46,22 @@ export default function ThemeSwitcher({ variant = "dropdown", className = "" }) 
     );
   }
 
+  if (variant === "compact") {
+    const isDark = theme === "dark";
+    const NextIcon = isDark ? Moon : Sun;
+    return (
+      <button
+        type="button"
+        onClick={() => setTheme(isDark ? "light" : "dark")}
+        title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        className={`w-8 h-8 rounded-full inline-flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--shell-tint)] transition-colors cursor-pointer shrink-0 ${className}`}
+      >
+        <NextIcon className="w-4 h-4" strokeWidth={1.75} />
+      </button>
+    );
+  }
+
   return (
     <div
       role="group"

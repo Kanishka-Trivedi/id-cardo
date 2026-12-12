@@ -55,7 +55,7 @@ export function CardFooter({ className, ...props }) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center justify-between gap-3 px-5 pb-5 pt-2 sm:px-6 rounded-b-xl",
+        "flex flex-wrap items-center justify-between gap-2.5 px-4 pb-4 pt-2 sm:px-6 sm:pb-5 rounded-b-xl",
         className
       )}
       {...props}

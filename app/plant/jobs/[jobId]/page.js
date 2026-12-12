@@ -171,9 +171,9 @@ function PrintJobDetailContent() {
               </div>
 
               {/* Rendered Card Canvas */}
-              <div className="p-6 bg-[var(--bg-secondary)] rounded-xl my-4 flex items-center justify-center">
+              <div className="p-3 sm:p-6 bg-[var(--bg-secondary)] rounded-xl my-4 flex items-center justify-center">
                 {activeSide === "front" ? (
-                  <div className="w-[280px] h-[175px] rounded-xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-3.5 shadow-lg relative overflow-hidden border border-white/20 flex flex-col justify-between">
+                  <div className="w-full max-w-[280px] h-[175px] rounded-xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-3.5 shadow-lg relative overflow-hidden border border-white/20 flex flex-col justify-between">
                     <div className="flex items-center gap-2">
                       <div className="w-6 h-6 rounded-full bg-[var(--bg-card)]/20 flex items-center justify-center text-[9px] font-bold">
                         DPS
@@ -203,7 +203,7 @@ function PrintJobDetailContent() {
                     </div>
                   </div>
                 ) : (
-                  <div className="w-[280px] h-[175px] rounded-xl bg-slate-900 text-white p-3.5 shadow-lg relative overflow-hidden border border-white/20 flex flex-col justify-between">
+                  <div className="w-full max-w-[280px] h-[175px] rounded-xl bg-slate-900 text-white p-3.5 shadow-lg relative overflow-hidden border border-white/20 flex flex-col justify-between">
                     <div className="text-center border-b border-slate-700 pb-1">
                       <div className="text-[9px] font-bold text-amber-300">GENERAL TERMS</div>
                     </div>

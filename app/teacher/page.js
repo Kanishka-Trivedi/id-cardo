@@ -458,7 +458,7 @@ export default function TeacherDashboardPage() {
       >
         <div className="space-y-5">
           {isOffline && (
-            <div className="px-4 py-2.5 bg-[var(--shell-panel)] border border-[var(--shell-line)] rounded-[var(--radius-item)] flex items-center justify-between gap-2 text-xs text-[var(--foreground)]">
+            <div className="px-4 py-2.5 bg-[var(--shell-panel)] border border-[var(--shell-line)] rounded-[var(--radius-item)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--foreground)]">
               <div className="flex items-center gap-2">
                 <WifiOff className="w-4 h-4 text-[var(--warning)] shrink-0" />
                 <span>Offline mode active. Edits are saved locally to sync later.</span>

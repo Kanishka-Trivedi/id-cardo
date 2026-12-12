@@ -266,7 +266,7 @@ function WatermarkedProofContent() {
           >
             {viewSide === "front" ? (
               // FRONT SIDE WITH WATERMARK OVERLAY
-              <div className="w-[380px] h-[240px] rounded-2xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-5 shadow-2xl relative overflow-hidden border-2 border-white/30 flex flex-col justify-between">
+              <div className="w-[310px] sm:w-[380px] max-w-full h-[196px] sm:h-[240px] rounded-2xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-4 sm:p-5 shadow-2xl relative overflow-hidden border-2 border-white/30 flex flex-col justify-between">
                 {/* Indelible Diagonal Watermark (Decision D2) */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none rotate-[-25deg] select-none z-30">
                   <div className="text-center">
@@ -328,7 +328,7 @@ function WatermarkedProofContent() {
               </div>
             ) : (
               // BACK SIDE WITH WATERMARK OVERLAY
-              <div className="w-[380px] h-[240px] rounded-2xl bg-slate-900 text-white p-5 shadow-2xl relative overflow-hidden border-2 border-white/30 flex flex-col justify-between">
+              <div className="w-[310px] sm:w-[380px] max-w-full h-[196px] sm:h-[240px] rounded-2xl bg-slate-900 text-white p-4 sm:p-5 shadow-2xl relative overflow-hidden border-2 border-white/30 flex flex-col justify-between">
                 {/* Indelible Diagonal Watermark */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none rotate-[-25deg] select-none z-30">
                   <div className="text-center">

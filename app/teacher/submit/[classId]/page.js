@@ -154,7 +154,7 @@ function SubmitClassForApprovalContent() {
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 bg-[var(--bg-workspace)] rounded-lg text-center">
                 <div className="text-[10px] text-[var(--text-muted)] uppercase">
                   Complete Profiles

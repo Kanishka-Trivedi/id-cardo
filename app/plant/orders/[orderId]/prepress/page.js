@@ -353,8 +353,8 @@ function PrepressValidationContent() {
               </div>
 
               {/* Visual Card Canvas with Bleed Guides */}
-              <div className="p-8 bg-[var(--bg-secondary)] rounded-xl my-4 flex items-center justify-center relative overflow-hidden">
-                <div className="relative">
+              <div className="p-4 sm:p-8 bg-[var(--bg-secondary)] rounded-xl my-4 flex items-center justify-center relative overflow-hidden">
+                <div className="relative w-full max-w-[320px]">
                   {/* Outer Bleed 3mm Outline */}
                   {showBleedOverlay && (
                     <div className="absolute -inset-3 border-2 border-dashed border-rose-400 rounded-xl pointer-events-none flex items-start justify-end p-1">
@@ -365,7 +365,7 @@ function PrepressValidationContent() {
                   )}
 
                   {/* Cut Line Finished Edge */}
-                  <div className="w-[320px] h-[200px] rounded-xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-4 shadow-xl relative overflow-hidden border border-white/20 flex flex-col justify-between">
+                  <div className="w-full max-w-[320px] h-[200px] rounded-xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-4 shadow-xl relative overflow-hidden border border-white/20 flex flex-col justify-between">
                     {/* Safe Zone Boundary */}
                     {showBleedOverlay && (
                       <div className="absolute inset-2 border border-emerald-400/60 rounded-lg pointer-events-none flex items-end justify-start p-1">

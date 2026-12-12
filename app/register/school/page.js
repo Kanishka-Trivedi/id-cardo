@@ -208,7 +208,7 @@ export default function SchoolRegistrationPage() {
               </div>
 
               {/* Heading */}
-              <h1 className="mt-5 font-sans font-semibold text-[25px] sm:text-[31px] xl:text-[33px] leading-[1.15] tracking-[-0.025em] text-[#F8FAFC] whitespace-nowrap">
+              <h1 className="mt-5 font-sans font-semibold text-[25px] sm:text-[31px] xl:text-[33px] leading-[1.15] tracking-[-0.025em] text-[#F8FAFC]">
                 {currentStepMeta.heading}
               </h1>
 
@@ -564,7 +564,7 @@ export default function SchoolRegistrationPage() {
               </div>
 
               <div>
-                <h1 className="font-sans font-semibold text-[25px] sm:text-[31px] xl:text-[33px] leading-[1.15] tracking-[-0.025em] text-[#F8FAFC] whitespace-nowrap">
+                <h1 className="font-sans font-semibold text-[25px] sm:text-[31px] xl:text-[33px] leading-[1.15] tracking-[-0.025em] text-[#F8FAFC]">
                   Registration submitted
                 </h1>
                 <p className="mt-2.5 text-[14px] text-[#94A3B8]">

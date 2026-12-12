@@ -242,11 +242,11 @@ export default function ResellerPortfolioPage() {
               </div>
 
               {/* Visual Card Canvas Rendering */}
-              <div className="p-6 bg-[var(--bg-workspace)] flex items-center justify-center">
+              <div className="p-3 sm:p-6 bg-[var(--bg-workspace)] flex items-center justify-center">
                 {card.orientation === "horizontal" ? (
                   // Horizontal CR80 Card Preview
                   <div
-                    className={`w-[320px] h-[200px] rounded-xl bg-gradient-to-br ${card.primaryColor} text-white p-4 shadow-lg flex flex-col justify-between relative overflow-hidden border border-white/20`}
+                    className={`w-full max-w-[320px] h-[200px] rounded-xl bg-gradient-to-br ${card.primaryColor} text-white p-4 shadow-lg flex flex-col justify-between relative overflow-hidden border border-white/20`}
                   >
                     {/* Top Stripe Accent */}
                     <div className={`absolute top-0 left-0 right-0 h-1.5 ${card.accentColor}`} />

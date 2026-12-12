@@ -125,7 +125,7 @@ export function DonutStatusChart({
           {emptyLabel}
         </div>
       ) : (
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col min-[380px]:flex-row min-[380px]:items-center gap-4">
           <div className="relative w-24 h-24 shrink-0 flex items-center justify-center">
             <svg viewBox="0 0 90 90" className="w-full h-full -rotate-90">
               <circle
@@ -296,7 +296,7 @@ export function VerticalBarChart({
             </span>
           </div>
 
-          <div className="grid gap-2 items-end h-36 pt-3 border-b border-[var(--shell-line)]"
+          <div className="grid gap-1.5 sm:gap-2 items-end h-36 pt-3 border-b border-[var(--shell-line)]"
             style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
           >
             {items.map((d, idx) => {
@@ -328,13 +328,13 @@ export function VerticalBarChart({
             })}
           </div>
           <div
-            className="grid gap-2 pt-1.5"
+            className="grid gap-1.5 sm:gap-2 pt-1.5"
             style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
           >
             {items.map((d, idx) => (
               <div
                 key={idx}
-                className="text-[10px] text-center text-[var(--muted-foreground)] truncate"
+                className="text-[9px] sm:text-[10px] text-center text-[var(--muted-foreground)] truncate"
                 title={d.label}
               >
                 {d.shortLabel || d.label}

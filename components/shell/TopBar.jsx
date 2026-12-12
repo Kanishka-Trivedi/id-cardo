@@ -11,9 +11,9 @@ export default function TopBar({ onOpenMobileNav }) {
   const { setIsCommandPaletteOpen } = useRole();
 
   return (
-    <header className="px-4 py-2.5 bg-[var(--shell-sheet)] border border-[var(--shell-line)] rounded-[var(--radius-panel)] flex items-center justify-between gap-3 sm:gap-4 shrink-0 z-20">
+    <header className="px-2.5 sm:px-4 py-2 sm:py-2.5 bg-[var(--shell-sheet)] border border-[var(--shell-line)] rounded-[var(--radius-panel)] flex items-center justify-between gap-2 sm:gap-4 shrink-0 z-20 min-w-0">
       {/* Left: Mobile Drawer Trigger + Breadcrumbs */}
-      <div className="flex items-center gap-2.5 min-w-0 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 md:flex-initial">
         <button
           type="button"
           onClick={onOpenMobileNav}
@@ -24,7 +24,7 @@ export default function TopBar({ onOpenMobileNav }) {
           <Menu className="w-4 h-4" strokeWidth={1.75} />
         </button>
 
-        <div className="min-w-0 overflow-hidden">
+        <div className="min-w-0 flex-1 overflow-hidden">
           <Breadcrumbs />
         </div>
       </div>
@@ -49,18 +49,21 @@ export default function TopBar({ onOpenMobileNav }) {
       </div>
 
       {/* Right: Mobile Search, Theme Switcher & Notifications */}
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
         <button
           type="button"
           onClick={() => setIsCommandPaletteOpen(true)}
           title="Search"
           aria-label="Search"
-          className="md:hidden w-8 h-8 rounded-full flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--shell-tint)]"
+          className="md:hidden w-8 h-8 rounded-full flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--shell-tint)] cursor-pointer shrink-0"
         >
           <Search className="w-4 h-4" strokeWidth={1.75} />
         </button>
 
-        <ThemeSwitcher variant="dropdown" className="hidden sm:inline-flex rounded-full" />
+        <ThemeSwitcher variant="compact" className="sm:hidden" />
+        <div className="hidden sm:flex items-center">
+          <ThemeSwitcher variant="dropdown" className="rounded-full" />
+        </div>
         <NotificationDropdown />
       </div>
     </header>
